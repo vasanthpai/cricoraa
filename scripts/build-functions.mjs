@@ -1,5 +1,6 @@
 // Bundles the engine and schema into one ES module that Supabase Edge Functions (Deno) import.
 // Run before `supabase functions serve` or deploy: `pnpm build:functions`.
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 await build({
@@ -8,7 +9,7 @@ await build({
       export * from '@cricoraa/engine';
       export { parseMatchEvent, parsePlayingConditions } from '@cricoraa/schema';
     `,
-    resolveDir: new URL('../apps/web', import.meta.url).pathname,
+    resolveDir: fileURLToPath(new URL('../apps/web', import.meta.url)),
     loader: 'ts',
   },
   bundle: true,
