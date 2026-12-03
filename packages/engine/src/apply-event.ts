@@ -1,4 +1,10 @@
-import type { BallEvent, DismissalKind, MatchEvent, PlayingConditions } from '@cricoraa/schema';
+import type {
+  BallEvent,
+  DismissalKind,
+  MatchEvent,
+  PlayingConditions,
+  TeamSide,
+} from '@cricoraa/schema';
 import { computeResult } from './result';
 import {
   fail,
@@ -10,7 +16,7 @@ import {
 } from './types';
 
 export function createMatch(conditions: PlayingConditions): MatchState {
-  return { conditions, innings: [], result: null };
+  return { conditions, innings: [], pendingPenalties: { home: 0, away: 0 }, result: null };
 }
 
 /** Dismissals that credit the bowler with the wicket. */
@@ -70,23 +76,40 @@ export function applyEvent(state: MatchState, event: MatchEvent): EngineResult<M
     case 'retire':
       return withOpenInnings(next, (inn) => retire(next, inn, event.playerId, event.kind));
     case 'penalty':
-      return withOpenInnings(next, (inn) => {
-        if (event.side !== inn.battingSide) {
-          return fail(
-            'notSupportedYet',
-            'Penalty runs to the fielding side are planned (see docs/rules-engine.md).',
-          );
-        }
-        inn.runs += event.runs;
-        inn.extras.penalties += event.runs;
-        return finish(next, inn);
-      });
+      return withOpenInnings(next, (inn) => penalty(next, inn, event.side, event.runs));
     case 'inningsEnd':
       return withOpenInnings(next, (inn) => {
         inn.closed = event.reason;
         return finish(next, inn);
       });
   }
+}
+
+/**
+ * Law 41.17: penalty runs to the batting side join the current innings. Runs to the fielding
+ * side join its most recent completed innings (raising the target if it batted first), or wait
+ * for its next innings if it hasn't batted yet.
+ */
+function penalty(
+  state: MatchState,
+  inn: InningsState,
+  side: TeamSide,
+  runs: number,
+): EngineResult<MatchState> {
+  if (side === inn.battingSide) {
+    inn.runs += runs;
+    inn.extras.penalties += runs;
+    return finish(state, inn);
+  }
+  const previous = state.innings.findLast((i) => i !== inn && i.battingSide === side);
+  if (!previous) {
+    state.pendingPenalties[side] += runs;
+    return ok(state);
+  }
+  previous.runs += runs;
+  previous.extras.penalties += runs;
+  if (inn.target !== null) inn.target = previous.runs + 1;
+  return finish(state, inn);
 }
 
 function withOpenInnings(
@@ -147,6 +170,10 @@ function startInnings(
     target: prev ? prev.runs + 1 : null,
     closed: null,
   };
+  const held = state.pendingPenalties[e.battingSide];
+  inn.runs += held;
+  inn.extras.penalties += held;
+  state.pendingPenalties[e.battingSide] = 0;
   for (const id of [e.strikerId, e.nonStrikerId]) {
     if (id !== null) {
       inn.batters[id] = newBatter(id);
@@ -155,7 +182,8 @@ function startInnings(
   }
   ensureBowler(inn, e.bowlerId);
   state.innings.push(inn);
-  return ok(state);
+  // Held penalty runs can reach the target before a ball is bowled.
+  return held > 0 ? finish(state, inn) : ok(state);
 }
 
 function batterIn(
