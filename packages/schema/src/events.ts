@@ -35,12 +35,16 @@ export type Wicket = z.infer<typeof WicketSchema>;
  * - `extra` + `extraRuns`: byes / leg byes run, or runs run/boundary off a wide.
  *   Penalty runs for wides and no-balls come from Playing Conditions, not from here.
  * - `boundary`: the runs were a boundary (no strike change from those runs).
+ * - `noBallRunsKind`: on a no-ball, whether `extraRuns` were byes or leg byes (Laws 18, 21).
+ *   Only the penalty is a no-ball extra. Missing means byes, so events stored before this
+ *   field existed still replay.
  */
 export const BallEventSchema = z.object({
   type: z.literal('ball'),
   batRuns: z.number().int().min(0).max(7).default(0),
   extra: ExtraKindSchema.optional(),
   extraRuns: z.number().int().min(0).max(7).default(0),
+  noBallRunsKind: z.enum(['bye', 'legBye']).optional(),
   boundary: z.boolean().default(false),
   wicket: WicketSchema.optional(),
 });
