@@ -1,0 +1,44 @@
+# Data model and security
+
+`match_events` is the source of truth. Every score, table and statistic is computed from it; `match_snapshots` is a cache that can be rebuilt at any time.
+
+## Tables (v0.1)
+
+| Table             | Purpose                                | Key columns                                                                                                                          |
+| ----------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `profiles`        | One per auth user (created by trigger) | `id`, `display_name`, `avatar_url`                                                                                                   |
+| `format_presets`  | System preset catalogue                | `key`, `name`, `conditions` (jsonb), `status`                                                                                        |
+| `teams`           | Teams                                  | `name`, `short_name`, `owner_id`                                                                                                     |
+| `players`         | Players                                | `name`, `nickname`, `batting_style`, `profile_id` (linked later), `owner_id`                                                         |
+| `matches`         | One match                              | `home_team_id`, `away_team_id`, `playing_conditions` (jsonb snapshot), `status`, `visibility`, `scorer_id`, `scorer_lock_expires_at` |
+| `match_players`   | Playing XIs                            | `match_id`, `team_id`, `player_id`, `is_captain`, `is_keeper`                                                                        |
+| `match_events`    | Append-only event log                  | `match_id`, `seq` (unique per match), `client_id` (idempotency, unique), `type`, `payload`                                           |
+| `match_snapshots` | Replayed state for viewers (Realtime)  | `match_id`, `state`, `last_seq`, `result`                                                                                            |
+
+## Planned
+
+| Release | Tables                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------ |
+| v0.2    | `tournaments`, `stages`, `groups`, `tournament_teams`, points/tie-break catalogue tables   |
+| v0.3    | `organizations`, `organization_members`, `registrations`, `payments`, `sponsors`, `themes` |
+| v0.5    | `auctions`, `auction_lots`, `bids`                                                         |
+| v1.x    | `clubs`, `memberships`, `training_sessions`, `attendance`, `coach_reviews`, `player_goals` |
+
+## Row Level Security
+
+| Table                             | Read                                | Write                                 |
+| --------------------------------- | ----------------------------------- | ------------------------------------- |
+| `profiles`                        | own row                             | own row                               |
+| `format_presets`                  | published rows, everyone            | service role only (admin tools)       |
+| `teams`, `players`                | everyone (names only)               | owner                                 |
+| `matches`, `match_players`        | public matches, or creator / scorer | creator                               |
+| `match_events`, `match_snapshots` | same as the match                   | **edge function only** (service role) |
+
+`can_read_match(match_id)` centralises the visibility check.
+
+## Conventions
+
+- UUID primary keys; `created_at timestamptz default now()`.
+- jsonb for rule documents validated by Zod at the edges.
+- Every migration enables RLS and adds policies for tables it creates.
+- Generate TypeScript types after migrations: `pnpm db:types`.

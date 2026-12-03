@@ -1,0 +1,60 @@
+# Roadmap
+
+Each release ships to real people before the next one starts. v0.1 is a private beta for friends; **v0.2 is the first public release**. Each release has a gate that must be met before it ships.
+
+| Release            | Users                   | Scope                                                                                                                                                                         | Gate                                                                                     |
+| ------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **v0.1 Scorebook** | Friends (private beta)  | Sign-in, quick match with presets, ball-by-ball scoring with every extra and dismissal, undo, offline, scorecard, public live link                                            | 10 real matches scored with no lost balls and no wrong totals; 30+ golden tests          |
+| **v0.2 League**    | First real tournament   | Tournaments, squads, round-robin fixtures, every result type, points table with NRR and tie-breakers, public tournament page, admin panel for presets                         | One full league finished on the app; table matches a hand calculation; 100+ golden tests |
+| **v0.3 Organizer** | 2–3 organizers          | Organizations and roles, groups + knockouts + playoffs, registration with UPI tracking, automatic posters, leaderboards, exports, organizer branding, Android app (Capacitor) | 3 tournaments run without help                                                           |
+| **v0.4 CricketIQ** | Organizers and captains | Qualification simulator, player profiles across tournaments, phase stats                                                                                                      | Simulator correct on 20 test cases                                                       |
+| **v0.5 Auction**   | League organizers       | Live auction room, AI match reports                                                                                                                                           | One real auction run on it                                                               |
+| **v1.0 Pro**       | Paying organizers       | Plans and billing, branding, sponsor slots, premium themes                                                                                                                    | First paying customer                                                                    |
+| **v1.x**           | Clubs and venues        | ClubOS, venue leagues, iOS app                                                                                                                                                | First monthly subscriber                                                                 |
+
+## v0.1 checklist
+
+Tick items as they land (in the same PR). Agents: keep this list current.
+
+### Week 1 — Foundation
+
+- [x] Monorepo with pnpm, TypeScript strict, ESLint, Prettier, Vitest, git hooks
+- [x] CI, staging deploy and release workflows
+- [x] Supabase config, first migration (profiles, teams, players, matches, events, snapshots) with RLS
+- [x] Playing Conditions schema with presets (T5, T6, T8 tennis-ball, T10, T20, 50 overs, box 6-a-side)
+- [ ] Repository on GitHub with branch protection, environments and secrets ([getting-started.md](getting-started.md))
+- [ ] Staging Supabase and Cloudflare projects live; first staging deploy green
+
+### Week 2 — Engine core
+
+- [x] Legal balls, runs, boundaries, strike rotation, end of over
+- [x] Wides, no-balls, byes, leg byes, free hit, configurable extra values and re-bowl rules
+- [x] Dismissals with validity rules (free hit, wides, non-striker); bowler credit
+- [x] Innings end (all out, overs, target) and results (runs, wickets, tie, conceded, abandoned)
+- [x] Undo, retirement (hurt / out / compulsory), last man standing, bowler limits
+- [ ] Leg-bye and bye runs off no-balls recorded separately for scorecards
+- [ ] Penalty runs to the fielding side
+- [ ] Super over rule module
+- [ ] Rain-reduced match: revised overs and manual target
+- [ ] Cricsheet converter and first 30 golden matches ([testing.md](testing.md))
+
+### Week 3 — Scorer app
+
+- [ ] Sign-in (Google and email magic link)
+- [ ] Teams and players, quick match setup (toss, format preset, overrides)
+- [ ] Scoring screen: one-tap runs, extras sheet, wicket sheet with all dismissal types, batter and bowler prompts, undo
+- [ ] Live scorecard and over-by-over view
+
+### Week 4 — Offline and sync
+
+- [ ] Outbox writes before any network call; sync with idempotency keys
+- [ ] `submit-events` hardened: single transaction (Postgres function), tests, scorer-lock handover
+- [ ] Sync status on screen; resume after app restart
+- [ ] Playwright test: full T5 match with the network off mid-innings
+
+### Week 5 — Share and ship
+
+- [ ] Public live match page via Realtime, WhatsApp link preview (Pages Function)
+- [ ] Shareable match summary card
+- [ ] Sentry and PostHog wired in
+- [ ] Release v0.1.0; three friends' teams score their weekend matches

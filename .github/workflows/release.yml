@@ -1,0 +1,85 @@
+name: Release
+
+# release-please keeps a "Release PR" open that bumps the version and writes CHANGELOG.md from
+# Conventional Commits. Merging that PR creates a tag + GitHub Release, which deploys production.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  deploy-production:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    # Configure required reviewers on the "production" environment in GitHub settings:
+    # the job waits for your manual approval before anything touches production.
+    environment:
+      name: production
+      url: ${{ vars.APP_URL }}
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Apply database migrations
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_REF"
+          supabase db push
+
+      - name: Deploy edge functions
+        run: |
+          pnpm build:functions
+          supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Build web app
+        run: pnpm build
+        env:
+          VITE_APP_ENV: production
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+
+      - name: Deploy to Cloudflare Pages (production branch)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=main
+
+      - name: Smoke tests against production
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
+        env:
+          BASE_URL: ${{ vars.APP_URL }}

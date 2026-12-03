@@ -1,0 +1,50 @@
+{
+  "source": "handwritten",
+  "description": "1-over, 3-a-side match with a wide, a single and a wicket; home win by 4 runs",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "Tiny",
+    "oversPerInnings": 1,
+    "playersPerSide": 3,
+    "maxOversPerBowler": 1,
+    "extras": {},
+    "retirement": {}
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "h1",
+      "nonStrikerId": "h2",
+      "bowlerId": "a1"
+    },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "h2" } },
+    { "type": "batterIn", "playerId": "h3" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "a1",
+      "nonStrikerId": "a2",
+      "bowlerId": "h1"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" }
+  ],
+  "expected": {
+    "innings": [
+      { "runs": 8, "wickets": 1, "legalBalls": 6 },
+      { "runs": 4, "wickets": 0, "legalBalls": 6 }
+    ],
+    "result": { "kind": "win", "winner": "home", "margin": { "type": "runs", "runs": 4 } }
+  }
+}

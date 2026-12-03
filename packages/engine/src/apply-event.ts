@@ -1,0 +1,401 @@
+import type { BallEvent, DismissalKind, MatchEvent, PlayingConditions } from '@cricoraa/schema';
+import { computeResult } from './result';
+import {
+  fail,
+  ok,
+  type BatterStats,
+  type EngineResult,
+  type InningsState,
+  type MatchState,
+} from './types';
+
+export function createMatch(conditions: PlayingConditions): MatchState {
+  return { conditions, innings: [], result: null };
+}
+
+/** Dismissals that credit the bowler with the wicket. */
+const BOWLER_CREDITED: ReadonlySet<DismissalKind> = new Set([
+  'bowled',
+  'caught',
+  'lbw',
+  'stumped',
+  'hitWicket',
+]);
+/** Dismissals possible off a wide. */
+const ALLOWED_ON_WIDE: ReadonlySet<DismissalKind> = new Set([
+  'stumped',
+  'runOut',
+  'hitWicket',
+  'obstructingTheField',
+]);
+/** Dismissals possible off a no-ball or a free hit. */
+const ALLOWED_ON_NO_BALL_OR_FREE_HIT: ReadonlySet<DismissalKind> = new Set([
+  'runOut',
+  'obstructingTheField',
+  'hitTheBallTwice',
+]);
+/** Dismissals that can remove the non-striker. */
+const CAN_DISMISS_NON_STRIKER: ReadonlySet<DismissalKind> = new Set([
+  'runOut',
+  'obstructingTheField',
+]);
+
+export function maxBalls(c: PlayingConditions): number | null {
+  return c.oversPerInnings === null ? null : c.oversPerInnings * c.ballsPerOver;
+}
+
+/**
+ * Apply one event. Pure: returns a new state and never mutates the input.
+ * `undo` events are resolved by `replay`, never passed here.
+ */
+export function applyEvent(state: MatchState, event: MatchEvent): EngineResult<MatchState> {
+  if (event.type === 'undo') {
+    return fail('undoNotApplicable', 'Undo events are resolved by replay(), not applyEvent().');
+  }
+  if (state.result !== null) {
+    return fail('matchComplete', 'The match already has a result.');
+  }
+
+  const next = structuredClone(state);
+
+  switch (event.type) {
+    case 'inningsStart':
+      return startInnings(next, event);
+    case 'batterIn':
+      return withOpenInnings(next, (inn) => batterIn(next, inn, event.playerId));
+    case 'bowlerChange':
+      return withOpenInnings(next, (inn) => bowlerChange(next, inn, event.playerId));
+    case 'ball':
+      return withOpenInnings(next, (inn) => ball(next, inn, event));
+    case 'retire':
+      return withOpenInnings(next, (inn) => retire(next, inn, event.playerId, event.kind));
+    case 'penalty':
+      return withOpenInnings(next, (inn) => {
+        if (event.side !== inn.battingSide) {
+          return fail(
+            'notSupportedYet',
+            'Penalty runs to the fielding side are planned (see docs/rules-engine.md).',
+          );
+        }
+        inn.runs += event.runs;
+        inn.extras.penalties += event.runs;
+        return finish(next, inn);
+      });
+    case 'inningsEnd':
+      return withOpenInnings(next, (inn) => {
+        inn.closed = event.reason;
+        return finish(next, inn);
+      });
+  }
+}
+
+function withOpenInnings(
+  state: MatchState,
+  fn: (inn: InningsState) => EngineResult<MatchState>,
+): EngineResult<MatchState> {
+  const inn = state.innings.at(-1);
+  if (!inn || inn.closed !== null) {
+    return fail('noOpenInnings', 'Start an innings first.');
+  }
+  return fn(inn);
+}
+
+function newBatter(playerId: string): BatterStats {
+  return { playerId, runs: 0, balls: 0, fours: 0, sixes: 0, status: 'notOut' };
+}
+
+function ensureBowler(inn: InningsState, playerId: string): void {
+  inn.bowlers[playerId] ??= { playerId, legalBalls: 0, runs: 0, wickets: 0, wides: 0, noBalls: 0 };
+}
+
+function startInnings(
+  state: MatchState,
+  e: Extract<MatchEvent, { type: 'inningsStart' }>,
+): EngineResult<MatchState> {
+  const c = state.conditions;
+  const prev = state.innings.at(-1);
+  if (prev && prev.closed === null) {
+    return fail('inningsInProgress', 'The current innings has not finished.');
+  }
+  if (state.innings.length >= 2 * c.inningsPerSide) {
+    return fail('noMoreInnings', 'All innings have been played.');
+  }
+  if (prev && prev.battingSide === e.battingSide) {
+    return fail('sameSideBatsAgain', 'The other side must bat in the second innings.');
+  }
+  if (e.nonStrikerId === null && !c.lastManStanding) {
+    return fail('nonStrikerRequired', 'A non-striker is required.');
+  }
+  if (e.strikerId === e.nonStrikerId) {
+    return fail('sameBatter', 'Striker and non-striker must be different players.');
+  }
+
+  const inn: InningsState = {
+    battingSide: e.battingSide,
+    runs: 0,
+    wickets: 0,
+    legalBalls: 0,
+    extras: { wides: 0, noBalls: 0, byes: 0, legByes: 0, penalties: 0 },
+    strikerId: e.strikerId,
+    nonStrikerId: e.nonStrikerId,
+    bowlerId: e.bowlerId,
+    previousOverBowlerId: null,
+    battingOrder: [],
+    batters: {},
+    bowlers: {},
+    freeHit: false,
+    target: prev ? prev.runs + 1 : null,
+    closed: null,
+  };
+  for (const id of [e.strikerId, e.nonStrikerId]) {
+    if (id !== null) {
+      inn.batters[id] = newBatter(id);
+      inn.battingOrder.push(id);
+    }
+  }
+  ensureBowler(inn, e.bowlerId);
+  state.innings.push(inn);
+  return ok(state);
+}
+
+function batterIn(
+  state: MatchState,
+  inn: InningsState,
+  playerId: string,
+): EngineResult<MatchState> {
+  if (playerId === inn.strikerId || playerId === inn.nonStrikerId) {
+    return fail('alreadyBatting', 'That player is already batting.');
+  }
+  const existing = inn.batters[playerId];
+  if (existing) {
+    const canReturn =
+      existing.status === 'retiredHurt' && state.conditions.retirement.retiredHurtCanReturn;
+    if (!canReturn) {
+      return fail('alreadyBatted', 'That player has already batted.');
+    }
+    existing.status = 'notOut';
+  } else {
+    if (inn.battingOrder.length >= state.conditions.playersPerSide) {
+      return fail('noBattersLeft', 'Every player in the side has already batted.');
+    }
+    inn.batters[playerId] = newBatter(playerId);
+    inn.battingOrder.push(playerId);
+  }
+  if (inn.strikerId === null) inn.strikerId = playerId;
+  else if (inn.nonStrikerId === null) inn.nonStrikerId = playerId;
+  else return fail('noVacancy', 'Both batting positions are filled.');
+  return ok(state);
+}
+
+function bowlerChange(
+  state: MatchState,
+  inn: InningsState,
+  playerId: string,
+): EngineResult<MatchState> {
+  const c = state.conditions;
+  const atOverStart = inn.legalBalls % c.ballsPerOver === 0;
+  if (atOverStart && playerId === inn.previousOverBowlerId) {
+    return fail('consecutiveOvers', 'A bowler cannot bowl two overs in a row.');
+  }
+  const bowled = inn.bowlers[playerId]?.legalBalls ?? 0;
+  if (
+    atOverStart &&
+    c.maxOversPerBowler !== null &&
+    Math.floor(bowled / c.ballsPerOver) >= c.maxOversPerBowler
+  ) {
+    return fail(
+      'bowlerOverLimit',
+      `This bowler has bowled the maximum ${c.maxOversPerBowler} overs.`,
+    );
+  }
+  ensureBowler(inn, playerId);
+  inn.bowlerId = playerId;
+  return ok(state);
+}
+
+function validateBall(state: MatchState, inn: InningsState, e: BallEvent): string | null {
+  const isWide = e.extra === 'wide';
+  const isNoBall = e.extra === 'noBall';
+  if (inn.strikerId === null) return 'A striker must come in before the next ball.';
+  if (inn.bowlerId === null) return 'Choose the bowler for the new over.';
+  if (
+    inn.nonStrikerId === null &&
+    !(state.conditions.lastManStanding && isLastBatter(state, inn))
+  ) {
+    return 'A non-striker must come in before the next ball.';
+  }
+  if ((isWide || e.extra === 'bye' || e.extra === 'legBye') && e.batRuns > 0) {
+    return 'Runs off a wide, bye or leg bye are not credited to the batter; use extraRuns.';
+  }
+  if (e.extra === undefined && e.extraRuns > 0) {
+    return 'extraRuns needs an extra type.';
+  }
+  if (e.boundary) {
+    const batBoundary = e.extraRuns === 0 && (e.batRuns === 4 || e.batRuns === 6);
+    const extraBoundary = e.batRuns === 0 && e.extraRuns === 4;
+    if (!batBoundary && !extraBoundary) return 'A boundary must be 4 or 6 runs.';
+  }
+  if (e.wicket) {
+    const w = e.wicket;
+    if (w.kind === 'timedOut') return 'Record a timed-out batter without a delivery.';
+    if (isWide && !ALLOWED_ON_WIDE.has(w.kind)) return `A batter cannot be ${w.kind} off a wide.`;
+    if ((isNoBall || (inn.freeHit && !isWide)) && !ALLOWED_ON_NO_BALL_OR_FREE_HIT.has(w.kind)) {
+      return `A batter cannot be ${w.kind} off a no-ball or free hit.`;
+    }
+    if (w.playerOutId !== inn.strikerId && w.playerOutId !== inn.nonStrikerId) {
+      return 'The dismissed player is not batting.';
+    }
+    if (w.playerOutId !== inn.strikerId && !CAN_DISMISS_NON_STRIKER.has(w.kind)) {
+      return `Only the striker can be ${w.kind}.`;
+    }
+    if (w.kind === 'caught' && (e.batRuns > 0 || e.extraRuns > 0)) {
+      return 'No runs are scored when a batter is caught.';
+    }
+  }
+  return null;
+}
+
+function ball(state: MatchState, inn: InningsState, e: BallEvent): EngineResult<MatchState> {
+  const invalid = validateBall(state, inn, e);
+  if (invalid) return fail('invalidBall', invalid);
+
+  const c = state.conditions;
+  const isWide = e.extra === 'wide';
+  const isNoBall = e.extra === 'noBall';
+  const legal = !(isWide && c.extras.wideRebowled) && !(isNoBall && c.extras.noBallRebowled);
+  const penalty = isWide ? c.extras.wideRuns : isNoBall ? c.extras.noBallRuns : 0;
+  const strikerId = inn.strikerId as string;
+  const bowlerId = inn.bowlerId as string;
+
+  // Team score and extras
+  inn.runs += e.batRuns + e.extraRuns + penalty;
+  if (isWide) inn.extras.wides += penalty + e.extraRuns;
+  else if (isNoBall) inn.extras.noBalls += penalty + e.extraRuns;
+  else if (e.extra === 'bye') inn.extras.byes += e.extraRuns;
+  else if (e.extra === 'legBye') inn.extras.legByes += e.extraRuns;
+
+  // Batter
+  const striker = inn.batters[strikerId] as BatterStats;
+  if (!isWide) striker.balls += 1;
+  striker.runs += e.batRuns;
+  if (e.boundary && e.batRuns === 4) striker.fours += 1;
+  if (e.boundary && e.batRuns === 6) striker.sixes += 1;
+
+  // Bowler: byes and leg byes are not charged; wides and no-ball penalties are.
+  ensureBowler(inn, bowlerId);
+  const bowler = inn.bowlers[bowlerId]!;
+  bowler.runs += e.batRuns + (isWide || isNoBall ? penalty : 0) + (isWide ? e.extraRuns : 0);
+  if (legal) bowler.legalBalls += 1;
+  if (isWide) bowler.wides += 1;
+  if (isNoBall) bowler.noBalls += 1;
+  if (legal) inn.legalBalls += 1;
+
+  // Free hit: set by a no-ball, survives wides, consumed by any other delivery.
+  if (isNoBall && c.extras.freeHitOnNoBall) inn.freeHit = true;
+  else if (!isWide) inn.freeHit = false;
+
+  // Strike rotation from runs physically run
+  const runsRun = e.boundary ? 0 : e.batRuns + e.extraRuns;
+  if (runsRun % 2 === 1) swapStrike(inn);
+
+  // Wicket
+  if (e.wicket) {
+    const out = inn.batters[e.wicket.playerOutId]!;
+    out.status = 'out';
+    out.dismissal = {
+      kind: e.wicket.kind,
+      ...(BOWLER_CREDITED.has(e.wicket.kind) ? { bowlerId } : {}),
+      ...(e.wicket.fielderId ? { fielderId: e.wicket.fielderId } : {}),
+    };
+    inn.wickets += 1;
+    if (BOWLER_CREDITED.has(e.wicket.kind)) bowler.wickets += 1;
+    vacate(inn, out.playerId);
+  }
+
+  // Compulsory retirement (e.g. retire at 30)
+  const retireAt = c.retirement.retireAtRuns;
+  if (retireAt !== null) {
+    for (const id of [inn.strikerId, inn.nonStrikerId]) {
+      const b = id ? inn.batters[id] : undefined;
+      if (b && b.status === 'notOut' && b.runs >= retireAt) {
+        b.status = 'retiredNotOut';
+        vacate(inn, b.playerId);
+      }
+    }
+  }
+
+  // End of over
+  if (legal && inn.legalBalls % c.ballsPerOver === 0) {
+    swapStrike(inn);
+    inn.previousOverBowlerId = bowlerId;
+    inn.bowlerId = null;
+  }
+
+  // Last man standing: the lone batter always faces.
+  if (
+    inn.strikerId === null &&
+    inn.nonStrikerId !== null &&
+    c.lastManStanding &&
+    isLastBatter(state, inn)
+  ) {
+    swapStrike(inn);
+  }
+
+  return finish(state, inn);
+}
+
+function retire(
+  state: MatchState,
+  inn: InningsState,
+  playerId: string,
+  kind: 'hurt' | 'out',
+): EngineResult<MatchState> {
+  if (playerId !== inn.strikerId && playerId !== inn.nonStrikerId) {
+    return fail('notBatting', 'Only a batter at the crease can retire.');
+  }
+  const b = inn.batters[playerId]!;
+  b.status = kind === 'hurt' ? 'retiredHurt' : 'retiredOut';
+  if (kind === 'out') inn.wickets += 1;
+  vacate(inn, playerId);
+  return finish(state, inn);
+}
+
+function swapStrike(inn: InningsState): void {
+  [inn.strikerId, inn.nonStrikerId] = [inn.nonStrikerId, inn.strikerId];
+}
+
+function vacate(inn: InningsState, playerId: string): void {
+  if (inn.strikerId === playerId) inn.strikerId = null;
+  if (inn.nonStrikerId === playerId) inn.nonStrikerId = null;
+}
+
+/** Players who can still bat: not out, at the crease or yet to come, or retired hurt and allowed back. */
+function battersRemaining(state: MatchState, inn: InningsState): number {
+  const c = state.conditions;
+  let gone = 0;
+  for (const b of Object.values(inn.batters)) {
+    if (b.status === 'out' || b.status === 'retiredOut' || b.status === 'retiredNotOut') gone += 1;
+    if (b.status === 'retiredHurt' && !c.retirement.retiredHurtCanReturn) gone += 1;
+  }
+  return c.playersPerSide - gone;
+}
+
+function isLastBatter(state: MatchState, inn: InningsState): boolean {
+  return battersRemaining(state, inn) === 1;
+}
+
+/** Close the innings if it is over, then compute the result if the match is over. */
+function finish(state: MatchState, inn: InningsState): EngineResult<MatchState> {
+  const c = state.conditions;
+  if (inn.closed === null) {
+    const limit = maxBalls(c);
+    const remaining = battersRemaining(state, inn);
+    if (inn.target !== null && inn.runs >= inn.target) inn.closed = 'targetReached';
+    else if (remaining === 0 || (remaining === 1 && !c.lastManStanding)) inn.closed = 'allOut';
+    else if (limit !== null && inn.legalBalls >= limit) inn.closed = 'oversComplete';
+  }
+  if (inn.closed !== null) {
+    state.result = computeResult(state);
+  }
+  return ok(state);
+}

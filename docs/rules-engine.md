@@ -1,0 +1,64 @@
+# Rules engine: formats, rules and results
+
+Every match is played under a **Playing Conditions** object (`packages/schema/src/playing-conditions.ts`): versioned JSON, set as a tournament default and snapshotted onto each match at the toss. The engine reads every rule from it; nothing is hard-coded.
+
+## Catalogue layers
+
+| Layer                  | Managed by        | Example                                  | Available                            |
+| ---------------------- | ----------------- | ---------------------------------------- | ------------------------------------ |
+| System presets         | Platform admin    | T10, T20, T8 tennis-ball, box 6-a-side   | Code + seed now; admin panel in v0.2 |
+| Organization templates | Organizer         | "Our Sunday League rules"                | v0.3                                 |
+| Tournament settings    | Organizer         | Picks a template, overrides single rules | v0.2                                 |
+| Match snapshot         | Automatic at toss | Exact rules the match used               | v0.1                                 |
+
+Any **combination** of supported options needs no code. A new **kind** of rule needs a rule module (use the `add-rule-module` skill), after which it appears as an option.
+
+## Supported settings
+
+| Setting                                        | Values                                    |
+| ---------------------------------------------- | ----------------------------------------- |
+| `oversPerInnings`                              | 1–50, or `null` for unlimited             |
+| `ballsPerOver`                                 | 1–10 (default 6)                          |
+| `playersPerSide`                               | 2–11                                      |
+| `maxOversPerBowler`                            | number or `null`                          |
+| `extras.wideRuns`, `extras.noBallRuns`         | 0, 1 or 2                                 |
+| `extras.wideRebowled`, `extras.noBallRebowled` | if false, the delivery counts as a ball   |
+| `extras.freeHitOnNoBall`                       | free hit after a no-ball                  |
+| `lastManStanding`                              | last batter may bat alone                 |
+| `retirement.retireAtRuns`                      | compulsory retirement (not out) at N runs |
+| `retirement.retiredHurtCanReturn`              | retired-hurt batter may return            |
+| `powerplays`                                   | phases for statistics                     |
+| `superOverOnTie`                               | stored; rule module planned               |
+
+## Supported deliveries
+
+Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs; byes; leg byes; dismissals: bowled, caught, LBW, run out (either end, after completed runs), stumped, hit wicket, obstructing the field, hit the ball twice. Validity is enforced: only run out, obstructing and hit-twice on no-balls and free hits; only stumped, run out, hit wicket and obstructing on wides; no runs when caught. Timed out is rejected on a delivery (planned as its own event).
+
+## Supported results
+
+Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result).
+
+## Points and NRR
+
+`netRunRate()` works in balls, treats an all-out innings as the full quota, and aggregates across matches before dividing. Points systems and tie-breaker chains arrive with tournaments in v0.2.
+
+## Planned rule modules
+
+| Rule                                                                                 | Target                      |
+| ------------------------------------------------------------------------------------ | --------------------------- |
+| Super over (repeatable)                                                              | v0.1                        |
+| Rain-reduced matches: revised overs, manual target, run-rate par                     | v0.1–v0.2                   |
+| Penalty runs to the fielding side                                                    | v0.1                        |
+| Timed out as its own event; retired out by rule                                      | v0.2                        |
+| Walkover, forfeit, awarded match, void/replay                                        | v0.2                        |
+| Points systems, bonus points, tie-breaker chains                                     | v0.2                        |
+| Boundary-count and bowl-out tie-breakers                                             | v0.2                        |
+| Batter crossing on a catch (pre-2022 local rule)                                     | v0.2                        |
+| Tennis-ball / box variants: one-tip-one-hand, wall and roof rules, run zones, no LBW | v0.2–v0.3                   |
+| Retire at N balls                                                                    | v0.2                        |
+| Two-innings matches, declarations, follow-on                                         | later                       |
+| DLS (licensed)                                                                       | only if a customer needs it |
+
+## Versioning
+
+`schemaVersion` increases when the shape of Playing Conditions changes incompatibly. Add a migration function from the previous version so stored match snapshots stay readable.

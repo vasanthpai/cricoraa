@@ -1,0 +1,30 @@
+name: Bug
+description: Something scored or behaved incorrectly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: Match events / steps to reproduce
+      description: For scoring bugs, paste the event list or the match link. It becomes a golden test.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment and device
+      placeholder: production, Android Chrome, v0.1.2
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Wrong score or result (release blocker)
+        - Feature broken
+        - Cosmetic

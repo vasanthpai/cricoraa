@@ -1,0 +1,57 @@
+/*
+ * Cricoraa design tokens.
+ *
+ * Every theme defines the same variables. Tailwind maps these --cr-* variables to utilities in apps/web/src/styles.css. Components reference tokens through Tailwind
+ * utilities (bg-surface, text-score, border-line…) and never use raw colour values.
+ * A new theme = a new [data-theme='…'] block here (and later, a row in the themes catalogue).
+ */
+
+:root,
+[data-theme='classic'] {
+  --cr-bg: oklch(98.5% 0.005 150);
+  --cr-surface: oklch(100% 0 0);
+  --cr-surface-muted: oklch(96% 0.01 150);
+  --cr-line: oklch(90% 0.01 150);
+  --cr-ink: oklch(22% 0.02 150);
+  --cr-ink-muted: oklch(48% 0.02 150);
+  --cr-brand: oklch(52% 0.14 150);
+  --cr-brand-ink: oklch(99% 0 0);
+  --cr-score: oklch(22% 0.02 150);
+  --cr-boundary: oklch(58% 0.16 250);
+  --cr-wicket: oklch(55% 0.2 27);
+  --cr-extra: oklch(70% 0.15 80);
+
+  --cr-radius-card: 0.75rem;
+  --cr-radius-button: 0.5rem;
+  --cr-font-sans: 'Inter', system-ui, sans-serif;
+  --cr-font-score: 'Inter', system-ui, sans-serif;
+}
+
+[data-theme='classic'][data-mode='dark'],
+:root[data-mode='dark'] {
+  --cr-bg: oklch(18% 0.015 150);
+  --cr-surface: oklch(22% 0.015 150);
+  --cr-surface-muted: oklch(26% 0.015 150);
+  --cr-line: oklch(32% 0.015 150);
+  --cr-ink: oklch(95% 0.01 150);
+  --cr-ink-muted: oklch(72% 0.01 150);
+  --cr-brand: oklch(68% 0.14 150);
+  --cr-brand-ink: oklch(15% 0.01 150);
+  --cr-score: oklch(97% 0.01 150);
+}
+
+/* Example second theme — proves the token system works. Not exposed in the UI until v1.0. */
+[data-theme='stadium-night'] {
+  --cr-bg: oklch(15% 0.03 265);
+  --cr-surface: oklch(20% 0.04 265);
+  --cr-surface-muted: oklch(25% 0.04 265);
+  --cr-line: oklch(32% 0.04 265);
+  --cr-ink: oklch(96% 0.01 265);
+  --cr-ink-muted: oklch(75% 0.02 265);
+  --cr-brand: oklch(80% 0.17 95);
+  --cr-brand-ink: oklch(15% 0.03 265);
+  --cr-score: oklch(85% 0.17 95);
+  --cr-boundary: oklch(75% 0.15 210);
+  --cr-wicket: oklch(65% 0.22 27);
+  --cr-extra: oklch(80% 0.14 60);
+}

@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '@cricoraa/themes/tokens.css';
+
+/*
+ * Map theme tokens to Tailwind utilities: bg-surface, text-ink, border-line, text-score…
+ * Components must use these utilities, never raw colours (enforced by ESLint).
+ */
+@theme inline {
+  --color-bg: var(--cr-bg);
+  --color-surface: var(--cr-surface);
+  --color-surface-muted: var(--cr-surface-muted);
+  --color-line: var(--cr-line);
+  --color-ink: var(--cr-ink);
+  --color-ink-muted: var(--cr-ink-muted);
+  --color-brand: var(--cr-brand);
+  --color-brand-ink: var(--cr-brand-ink);
+  --color-score: var(--cr-score);
+  --color-boundary: var(--cr-boundary);
+  --color-wicket: var(--cr-wicket);
+  --color-extra: var(--cr-extra);
+  --radius-card: var(--cr-radius-card);
+  --radius-button: var(--cr-radius-button);
+  --font-sans: var(--cr-font-sans);
+  --font-score: var(--cr-font-score);
+}
+
+html,
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+}

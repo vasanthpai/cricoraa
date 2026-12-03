@@ -1,0 +1,59 @@
+# Architecture
+
+Cricoraa is a **modular monolith with event sourcing**: one codebase, one Postgres database, clear module boundaries, and every ball stored as an immutable event. The same engine package runs on the scorer's phone and on the server.
+
+## How a ball travels
+
+```
+Scorer's phone                        Supabase                         Viewers (no login)
+──────────────                        ────────                         ──────────────────
+Scoring screen                        submit-events (edge function)    Live match page
+   │ one tap                            │ checks scorer lock              ▲
+   ▼                                    │ replays with the SAME engine    │ Realtime
+Engine (in browser) ── validates        ▼                                 │
+   │                                  match_events (append-only) ───► match_snapshots
+   ▼                                                                      │
+Offline outbox (IndexedDB) ── sync ──►                                Tournament page, link previews
+```
+
+1. The scorer taps a button. The engine applies the event locally and the score updates instantly, with or without signal.
+2. The event is written to the outbox (IndexedDB) with a `clientId` idempotency key and a sequence number.
+3. When online, the outbox sends events to `submit-events`, which checks the scorer lock, replays the full log with the engine and rejects anything invalid.
+4. Accepted events are appended to `match_events`, and the replayed state is written to `match_snapshots`.
+5. Viewers subscribe to the snapshot row through Supabase Realtime. Public pages can be cached at the CDN for a few seconds.
+
+**Offline behaviour:** the scorer always sees their own live score. Viewers see the last synced score with an "updated N min ago" label until the scorer reconnects; then queued balls sync in order.
+
+## Modules
+
+| Module  | Package / folder  | Depends on                                |
+| ------- | ----------------- | ----------------------------------------- |
+| Schema  | `packages/schema` | zod                                       |
+| Engine  | `packages/engine` | schema (types only at runtime boundaries) |
+| Themes  | `packages/themes` | —                                         |
+| Web app | `apps/web`        | engine, schema, themes, Supabase, Dexie   |
+| Backend | `supabase/`       | engine bundle (`pnpm build:functions`)    |
+
+Dependencies only point downwards. The engine never imports UI, storage or network code (ESLint enforces it).
+
+## Why this shape
+
+- **One engine everywhere** removes the classic bug of client and server disagreeing on the score. ([ADR 0002](adr/0002-event-sourced-scoring.md))
+- **Rules as data** lets organizers configure formats without deploys. ([ADR 0003](adr/0003-rules-as-data.md))
+- **Supabase** gives Postgres, auth, realtime and functions on a free tier with RLS-based multi-tenancy. ([ADR 0004](adr/0004-supabase-backend.md))
+- **PWA first, Capacitor later** reuses the same React code for Android and iOS. ([ADR 0005](adr/0005-pwa-first-capacitor-later.md))
+
+## Scaling path
+
+| Stage           | Trigger                                      | Change                                                          |
+| --------------- | -------------------------------------------- | --------------------------------------------------------------- |
+| Free tier       | Up to v0.2                                   | Nothing                                                         |
+| Supabase Pro    | Paying users, or production must never pause | Upgrade plan, daily backups                                     |
+| Busy match days | Hundreds of viewers on one match             | CDN-cache public pages; viewers subscribe to snapshots only     |
+| Large data      | Millions of events                           | Partition `match_events` by month; materialized views for stats |
+| Heavy analytics | CricketIQ queries slow the app               | Read replica or a separate analytics store                      |
+| Many teams      | Several developer teams                      | Split realtime or analytics into separate services              |
+
+## Mobile
+
+Capacitor wraps the PWA as Android (after v0.2) and iOS apps. Engine, schema and API code are shared by every client; only screens differ.
