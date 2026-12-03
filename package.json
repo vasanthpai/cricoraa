@@ -26,7 +26,8 @@
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > apps/web/src/lib/database.types.ts",
     "prepare": "husky",
-    "build:functions": "node scripts/build-functions.mjs"
+    "build:functions": "node scripts/build-functions.mjs",
+    "golden:import": "node scripts/golden-import.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

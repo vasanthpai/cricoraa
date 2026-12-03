@@ -45,6 +45,17 @@ Golden case format (`packages/engine/test/golden/<source>-<name>.json`):
 
 Use the `golden-test` skill to add one.
 
+### Importing Cricsheet matches
+
+Download a zip from [cricsheet.org/downloads](https://cricsheet.org/downloads/) (e.g. `t20s_json.zip`, `odis_json.zip`) and unzip it outside the repo, then:
+
+```bash
+pnpm golden:import survey <folder>              # replay every match, summarise what passes and why others are skipped
+pnpm golden:import add <folder>/<id>.json ...   # write golden cases to packages/engine/test/golden
+```
+
+The converter (`packages/engine/test/golden/cricsheet.ts`) replays each delivery through the engine as it converts, so problems are reported at the exact ball. Expected values come from the Cricsheet data alone: innings totals, wickets and balls, plus every batter's runs and balls and every bowler's balls, runs and wickets. Matches the engine can't represent yet are skipped with a reason (before October 2022, super overs, revised targets, absent-hurt batters, miscounted overs). `survey` is the quickest way to find engine bugs against thousands of real matches.
+
 ## Commands
 
 ```bash
