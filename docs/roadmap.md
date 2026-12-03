@@ -33,7 +33,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 - [x] Innings end (all out, overs, target) and results (runs, wickets, tie, conceded, abandoned)
 - [x] Undo, retirement (hurt / out / compulsory), last man standing, bowler limits
 - [x] Leg-bye and bye runs off no-balls recorded separately for scorecards
-- [ ] Penalty runs to the fielding side
+- [x] Penalty runs to the fielding side
 - [ ] Super over rule module
 - [ ] Rain-reduced match: revised overs and manual target
 - [ ] Cricsheet converter and first 30 golden matches ([testing.md](testing.md))

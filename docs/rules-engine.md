@@ -34,6 +34,10 @@ Any **combination** of supported options needs no code. A new **kind** of rule n
 
 Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs, or with byes or leg byes (`noBallRunsKind`; only the penalty counts as a no-ball extra and is charged to the bowler, the rest is recorded as byes or leg byes, per Laws 18 and 21; a missing kind means byes); byes; leg byes; dismissals: bowled, caught, LBW, run out (either end, after completed runs), stumped, hit wicket, obstructing the field, hit the ball twice. Validity is enforced: only run out, obstructing and hit-twice on no-balls and free hits; only stumped, run out, hit wicket and obstructing on wides; no runs when caught. Timed out is rejected on a delivery (planned as its own event).
 
+## Penalty runs
+
+A `penalty` event awards runs to either side (Law 41.17). Runs to the batting side are added to the current innings. Runs to the fielding side are added to its most recent completed innings, which raises the target if it batted first; if it hasn't batted yet they are held and added when its innings starts (and can win the chase outright). Penalty runs are shown as penalty extras and are never credited to a batter or charged to a bowler. Penalties are rejected between innings and after the result.
+
 ## Supported results
 
 Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result).
@@ -48,7 +52,6 @@ Win by runs · win by wickets (with balls remaining) · tie · conceded · aband
 | ------------------------------------------------------------------------------------ | --------------------------- |
 | Super over (repeatable)                                                              | v0.1                        |
 | Rain-reduced matches: revised overs, manual target, run-rate par                     | v0.1–v0.2                   |
-| Penalty runs to the fielding side                                                    | v0.1                        |
 | Timed out as its own event; retired out by rule                                      | v0.2                        |
 | Walkover, forfeit, awarded match, void/replay                                        | v0.2                        |
 | Points systems, bonus points, tie-breaker chains                                     | v0.2                        |

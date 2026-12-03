@@ -64,6 +64,8 @@ export type MatchResult =
 export interface MatchState {
   conditions: PlayingConditions;
   innings: InningsState[];
+  /** Penalty runs awarded to a side that hasn't batted yet, added when its innings starts. */
+  pendingPenalties: Record<TeamSide, number>;
   result: MatchResult | null;
 }
 
