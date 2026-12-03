@@ -1,0 +1,477 @@
+{
+  "source": "cricsheet:1453929",
+  "description": "Rwanda v Kenya, ICC Men's T20 World Cup Sub Regional Africa Qualifier, 2024-10-20 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "O Manishimwe",
+      "nonStrikerId": "D Ndikubwimana",
+      "bowlerId": "S Gill"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Koech" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Gill" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "LN Oluoch" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "O Manishimwe" } },
+    { "type": "batterIn", "playerId": "W Niyitanga" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Gill" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "W Niyitanga" } },
+    { "type": "bowlerChange", "playerId": "LN Oluoch" },
+    { "type": "batterIn", "playerId": "D Gumyusenge" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Koech" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "D Gumyusenge", "fielderId": "P Koech" }
+    },
+    { "type": "batterIn", "playerId": "Yves Cyusa" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Vraj Patel" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Koech" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Vraj Patel" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Sharma" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "SO Ngoche" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Sharma" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Yves Cyusa" } },
+    { "type": "batterIn", "playerId": "C Rububagumya" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SO Ngoche" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Sharma" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SO Ngoche" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "D Ndikubwimana", "fielderId": "P Sharma" }
+    },
+    { "type": "batterIn", "playerId": "E Rukiriza" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "C Rububagumya", "fielderId": "LN Oluoch" }
+    },
+    { "type": "batterIn", "playerId": "M Akayezu" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Sharma" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SO Ngoche" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "LN Oluoch" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "extra": "wide",
+      "wicket": { "kind": "hitWicket", "playerOutId": "M Akayezu" }
+    },
+    { "type": "batterIn", "playerId": "Muhammad Nadir" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Gill" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "P Sharma",
+      "nonStrikerId": "N Mugabe",
+      "bowlerId": "Z Bimenyimana"
+    },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "P Sharma", "fielderId": "M Akayezu" }
+    },
+    { "type": "batterIn", "playerId": "RN Patel" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "RN Patel" } },
+    { "type": "batterIn", "playerId": "RR Patel" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Ntirenganya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Z Bimenyimana" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Ntirenganya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "N Mugabe", "fielderId": "Yves Cyusa" }
+    },
+    { "type": "batterIn", "playerId": "IA Karim" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Z Bimenyimana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "I Ntirenganya" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Z Bimenyimana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Muhammad Nadir" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "RR Patel" } },
+    { "type": "bowlerChange", "playerId": "E Rukiriza" },
+    { "type": "batterIn", "playerId": "SR Bhudia" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muhammad Nadir" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Rukiriza" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Muhammad Nadir" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Akayezu" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "E Rukiriza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "M Akayezu" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "SR Bhudia" } },
+    { "type": "batterIn", "playerId": "S Gill" },
+    { "type": "ball", "batRuns": 4, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 100,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "O Manishimwe": {
+            "runs": 7,
+            "balls": 19
+          },
+          "D Ndikubwimana": {
+            "runs": 29,
+            "balls": 38
+          },
+          "W Niyitanga": {
+            "runs": 4,
+            "balls": 5
+          },
+          "D Gumyusenge": {
+            "runs": 0,
+            "balls": 6
+          },
+          "Yves Cyusa": {
+            "runs": 12,
+            "balls": 17
+          },
+          "C Rububagumya": {
+            "runs": 2,
+            "balls": 8
+          },
+          "E Rukiriza": {
+            "runs": 18,
+            "balls": 15
+          },
+          "M Akayezu": {
+            "runs": 8,
+            "balls": 7
+          },
+          "Muhammad Nadir": {
+            "runs": 4,
+            "balls": 5
+          }
+        },
+        "bowlers": {
+          "S Gill": {
+            "legalBalls": 24,
+            "runs": 14,
+            "wickets": 1
+          },
+          "P Koech": {
+            "legalBalls": 18,
+            "runs": 14,
+            "wickets": 1
+          },
+          "LN Oluoch": {
+            "legalBalls": 18,
+            "runs": 14,
+            "wickets": 2
+          },
+          "Vraj Patel": {
+            "legalBalls": 12,
+            "runs": 12,
+            "wickets": 0
+          },
+          "P Sharma": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 1
+          },
+          "SO Ngoche": {
+            "legalBalls": 24,
+            "runs": 23,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 101,
+        "wickets": 5,
+        "legalBalls": 90,
+        "batters": {
+          "P Sharma": {
+            "runs": 0,
+            "balls": 1
+          },
+          "N Mugabe": {
+            "runs": 3,
+            "balls": 7
+          },
+          "RN Patel": {
+            "runs": 1,
+            "balls": 3
+          },
+          "RR Patel": {
+            "runs": 13,
+            "balls": 17
+          },
+          "IA Karim": {
+            "runs": 30,
+            "balls": 40
+          },
+          "SR Bhudia": {
+            "runs": 39,
+            "balls": 21
+          },
+          "S Gill": {
+            "runs": 4,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Z Bimenyimana": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 2
+          },
+          "I Ntirenganya": {
+            "legalBalls": 18,
+            "runs": 8,
+            "wickets": 0
+          },
+          "Muhammad Nadir": {
+            "legalBalls": 18,
+            "runs": 13,
+            "wickets": 1
+          },
+          "E Rukiriza": {
+            "legalBalls": 18,
+            "runs": 32,
+            "wickets": 0
+          },
+          "M Akayezu": {
+            "legalBalls": 12,
+            "runs": 29,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 5,
+        "ballsRemaining": 30
+      }
+    }
+  }
+}

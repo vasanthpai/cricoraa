@@ -1,0 +1,507 @@
+{
+  "source": "cricsheet:1487633",
+  "description": "Switzerland v Luxembourg, Switzerland tour of Luxembourg, 2025-06-22 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "H Deshan",
+      "nonStrikerId": "G Cupido",
+      "bowlerId": "Sareer Shah"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "G Cupido", "fielderId": "A Manepalli" }
+    },
+    { "type": "batterIn", "playerId": "Ahmed Hassan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nanda" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 5 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sareer Shah" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "H Deshan" } },
+    { "type": "batterIn", "playerId": "Idrees Ul Haque" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nanda" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sareer Shah" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Nanda" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Idrees Ul Haque", "fielderId": "Sareer Shah" }
+    },
+    { "type": "bowlerChange", "playerId": "Mayank Nagayach" },
+    { "type": "batterIn", "playerId": "M Stanikzai" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Milad Momend" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "M Stanikzai" } },
+    { "type": "batterIn", "playerId": "D Johnson" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Venkateswaran" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Milad Momend" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Ahmed Hassan", "fielderId": "A Manepalli" }
+    },
+    { "type": "batterIn", "playerId": "Ali Nayyer" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Venkateswaran" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Ali Nayyer", "fielderId": "G Venkateswaran" }
+    },
+    { "type": "batterIn", "playerId": "NK Aneesh Kumar" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "NK Aneesh Kumar", "fielderId": "SKS Gill" }
+    },
+    { "type": "batterIn", "playerId": "Khalid Niazi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mayank Nagayach" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Venkateswaran" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Mayank Nagayach" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Venkateswaran" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mayank Nagayach" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sareer Shah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Milad Momend" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nanda" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "retire", "playerId": "Khalid Niazi", "kind": "out" },
+    { "type": "bowlerChange", "playerId": "Milad Momend" },
+    { "type": "batterIn", "playerId": "Sheraz Sirwari" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "D Johnson", "fielderId": "Sareer Shah" }
+    },
+    { "type": "batterIn", "playerId": "H Elder" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Sheraz Sirwari", "fielderId": "A Manepalli" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "SKS Gill",
+      "nonStrikerId": "Mayank Nagayach",
+      "bowlerId": "Ali Nayyer"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sheraz Sirwari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ali Nayyer" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sheraz Sirwari" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Johnson" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "H Elder" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Mayank Nagayach",
+        "fielderId": "Idrees Ul Haque"
+      }
+    },
+    { "type": "batterIn", "playerId": "A Manepalli" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Johnson" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "H Elder" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Khalid Niazi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NK Aneesh Kumar" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Khalid Niazi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Stanikzai" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Manepalli", "fielderId": "D Johnson" }
+    },
+    { "type": "batterIn", "playerId": "Anoop Orsu" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "D Johnson" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SKS Gill", "fielderId": "Ali Nayyer" }
+    },
+    { "type": "batterIn", "playerId": "V Vijh" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "M Stanikzai" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sheraz Sirwari" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Stanikzai" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ali Nayyer" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sheraz Sirwari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 139,
+        "wickets": 10,
+        "legalBalls": 120,
+        "batters": {
+          "H Deshan": {
+            "runs": 3,
+            "balls": 9
+          },
+          "G Cupido": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Ahmed Hassan": {
+            "runs": 45,
+            "balls": 25
+          },
+          "Idrees Ul Haque": {
+            "runs": 13,
+            "balls": 12
+          },
+          "M Stanikzai": {
+            "runs": 5,
+            "balls": 5
+          },
+          "D Johnson": {
+            "runs": 55,
+            "balls": 36
+          },
+          "Ali Nayyer": {
+            "runs": 0,
+            "balls": 3
+          },
+          "NK Aneesh Kumar": {
+            "runs": 0,
+            "balls": 2
+          },
+          "Khalid Niazi": {
+            "runs": 12,
+            "balls": 22
+          },
+          "Sheraz Sirwari": {
+            "runs": 1,
+            "balls": 3
+          },
+          "H Elder": {
+            "runs": 2,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "Sareer Shah": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 2
+          },
+          "A Nanda": {
+            "legalBalls": 24,
+            "runs": 35,
+            "wickets": 1
+          },
+          "Mayank Nagayach": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 0
+          },
+          "Milad Momend": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 3
+          },
+          "G Venkateswaran": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 140,
+        "wickets": 3,
+        "legalBalls": 105,
+        "batters": {
+          "SKS Gill": {
+            "runs": 27,
+            "balls": 27
+          },
+          "Mayank Nagayach": {
+            "runs": 18,
+            "balls": 18
+          },
+          "A Manepalli": {
+            "runs": 37,
+            "balls": 27
+          },
+          "Anoop Orsu": {
+            "runs": 33,
+            "balls": 21
+          },
+          "V Vijh": {
+            "runs": 21,
+            "balls": 12
+          }
+        },
+        "bowlers": {
+          "Ali Nayyer": {
+            "legalBalls": 18,
+            "runs": 22,
+            "wickets": 0
+          },
+          "Sheraz Sirwari": {
+            "legalBalls": 21,
+            "runs": 23,
+            "wickets": 0
+          },
+          "D Johnson": {
+            "legalBalls": 18,
+            "runs": 23,
+            "wickets": 1
+          },
+          "H Elder": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 1
+          },
+          "Khalid Niazi": {
+            "legalBalls": 12,
+            "runs": 16,
+            "wickets": 0
+          },
+          "NK Aneesh Kumar": {
+            "legalBalls": 6,
+            "runs": 12,
+            "wickets": 0
+          },
+          "M Stanikzai": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 7,
+        "ballsRemaining": 15
+      }
+    }
+  }
+}

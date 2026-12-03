@@ -1,0 +1,540 @@
+{
+  "source": "cricsheet:1383082",
+  "description": "Jersey v Germany, ICC Men's T20 World Cup Europe Region Qualifier, 2023-07-25 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "H Carlyon",
+      "nonStrikerId": "NA Greenwood",
+      "bowlerId": "D Klein"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ghulam Ahmadi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "D Klein" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sahir Naqash" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "H Carlyon", "fielderId": "D Klein" }
+    },
+    { "type": "batterIn", "playerId": "JW Jenner" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sahir Naqash" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "SVE Bharathi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "DA Blignaut" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J van Heerden" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J van Heerden" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "JW Jenner", "fielderId": "Faisal Mubashir" }
+    },
+    { "type": "batterIn", "playerId": "C Brennan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Klein" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J van Heerden" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "J van Heerden" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "C Brennan", "fielderId": "Sahir Naqash" }
+    },
+    { "type": "batterIn", "playerId": "AM Tribe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sahir Naqash" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AM Tribe", "fielderId": "V Ganesan" }
+    },
+    { "type": "batterIn", "playerId": "B Ward" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Ghulam Ahmadi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "retire", "playerId": "B Ward", "kind": "hurt" },
+    { "type": "batterIn", "playerId": "J Sumerauer" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "D Klein" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sahir Naqash" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Sumerauer", "fielderId": "SVE Bharathi" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "MJ Richardson",
+      "nonStrikerId": "J van Heerden",
+      "bowlerId": "EJB Miles"
+    },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "H Carlyon" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "J Sumerauer" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "MJ Richardson" } },
+    { "type": "batterIn", "playerId": "Muslim Yar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "CW Perchard" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Sumerauer" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Muslim Yar", "fielderId": "CW Perchard" }
+    },
+    { "type": "bowlerChange", "playerId": "EJB Miles" },
+    { "type": "batterIn", "playerId": "Sahir Naqash" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Sahir Naqash", "fielderId": "JAD Lawrenson" }
+    },
+    { "type": "batterIn", "playerId": "Faisal Mubashir" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Sumerauer" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "DG Blampied" },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CW Perchard" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J van Heerden", "fielderId": "J Sumerauer" }
+    },
+    { "type": "batterIn", "playerId": "H Singh" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NA Greenwood" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "EJB Miles" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "H Carlyon" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CW Perchard" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "NA Greenwood" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Sumerauer" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "H Singh", "fielderId": "H Carlyon" }
+    },
+    { "type": "batterIn", "playerId": "DA Blignaut" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "DA Blignaut", "fielderId": "DG Blampied" }
+    },
+    { "type": "batterIn", "playerId": "D Klein" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DG Blampied" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "D Klein", "fielderId": "JAD Lawrenson" }
+    },
+    { "type": "bowlerChange", "playerId": "EJB Miles" },
+    { "type": "batterIn", "playerId": "V Ganesan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "NA Greenwood" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CW Perchard" },
+    { "type": "ball", "extra": "bye", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "V Ganesan", "fielderId": "J Sumerauer" }
+    },
+    { "type": "batterIn", "playerId": "Ghulam Ahmadi" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DG Blampied" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 190,
+        "wickets": 5,
+        "legalBalls": 120,
+        "batters": {
+          "H Carlyon": {
+            "runs": 9,
+            "balls": 15
+          },
+          "NA Greenwood": {
+            "runs": 86,
+            "balls": 56
+          },
+          "JW Jenner": {
+            "runs": 46,
+            "balls": 24
+          },
+          "C Brennan": {
+            "runs": 16,
+            "balls": 12
+          },
+          "AM Tribe": {
+            "runs": 1,
+            "balls": 3
+          },
+          "B Ward": {
+            "runs": 6,
+            "balls": 4
+          },
+          "J Sumerauer": {
+            "runs": 13,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "D Klein": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 0
+          },
+          "Ghulam Ahmadi": {
+            "legalBalls": 12,
+            "runs": 22,
+            "wickets": 0
+          },
+          "Muslim Yar": {
+            "legalBalls": 24,
+            "runs": 31,
+            "wickets": 0
+          },
+          "Sahir Naqash": {
+            "legalBalls": 24,
+            "runs": 37,
+            "wickets": 3
+          },
+          "SVE Bharathi": {
+            "legalBalls": 6,
+            "runs": 13,
+            "wickets": 0
+          },
+          "DA Blignaut": {
+            "legalBalls": 6,
+            "runs": 17,
+            "wickets": 0
+          },
+          "J van Heerden": {
+            "legalBalls": 24,
+            "runs": 41,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 139,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "MJ Richardson": {
+            "runs": 5,
+            "balls": 9
+          },
+          "J van Heerden": {
+            "runs": 19,
+            "balls": 20
+          },
+          "Muslim Yar": {
+            "runs": 14,
+            "balls": 11
+          },
+          "Sahir Naqash": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Faisal Mubashir": {
+            "runs": 57,
+            "balls": 50
+          },
+          "H Singh": {
+            "runs": 15,
+            "balls": 13
+          },
+          "DA Blignaut": {
+            "runs": 1,
+            "balls": 2
+          },
+          "D Klein": {
+            "runs": 2,
+            "balls": 4
+          },
+          "V Ganesan": {
+            "runs": 11,
+            "balls": 10
+          },
+          "Ghulam Ahmadi": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "EJB Miles": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 1
+          },
+          "H Carlyon": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 0
+          },
+          "J Sumerauer": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 4
+          },
+          "CW Perchard": {
+            "legalBalls": 24,
+            "runs": 29,
+            "wickets": 2
+          },
+          "DG Blampied": {
+            "legalBalls": 18,
+            "runs": 31,
+            "wickets": 1
+          },
+          "NA Greenwood": {
+            "legalBalls": 18,
+            "runs": 12,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 51
+      }
+    }
+  }
+}

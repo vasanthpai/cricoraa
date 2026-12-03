@@ -1,0 +1,541 @@
+{
+  "source": "cricsheet:1528706",
+  "description": "England v Australia, England tour of Australia, 2026-11-21 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "PD Salt",
+      "nonStrikerId": "AHT Donald",
+      "bowlerId": "JD Davies"
+    },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "PD Salt", "fielderId": "MR Marsh" }
+    },
+    { "type": "batterIn", "playerId": "HC Brook" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RP Meredith" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Edwards" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AHT Donald", "fielderId": "MR Marsh" }
+    },
+    { "type": "batterIn", "playerId": "T Banton" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RP Meredith" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BJ Dwarshuis" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "J Edwards" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "JD Davies" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Zampa" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Nikhil Chaudhary" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "HC Brook", "fielderId": "SB Harper" }
+    },
+    { "type": "bowlerChange", "playerId": "BJ Dwarshuis" },
+    { "type": "batterIn", "playerId": "SM Curran" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "T Banton", "fielderId": "L Shaw" }
+    },
+    { "type": "batterIn", "playerId": "WG Jacks" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Nikhil Chaudhary" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Zampa" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "WG Jacks" } },
+    { "type": "batterIn", "playerId": "JM Cox" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Nikhil Chaudhary" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Zampa" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RP Meredith" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Nikhil Chaudhary" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SM Curran", "fielderId": "L Shaw" }
+    },
+    { "type": "batterIn", "playerId": "LA Dawson" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JD Davies" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "A Zampa" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RP Meredith" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "JM Cox", "fielderId": "JD Davies" }
+    },
+    { "type": "batterIn", "playerId": "J Overton" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Edwards" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "J Overton" } },
+    { "type": "batterIn", "playerId": "AU Rashid" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "LA Dawson", "fielderId": "SB Harper" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "MR Marsh",
+      "nonStrikerId": "J Fraser-McGurk",
+      "bowlerId": "LA Dawson"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "J Fraser-McGurk" } },
+    { "type": "bowlerChange", "playerId": "HT Crocombe" },
+    { "type": "batterIn", "playerId": "SB Harper" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "LA Dawson" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Overton" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SM Curran" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "HT Crocombe" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SB Harper", "fielderId": "WG Jacks" }
+    },
+    { "type": "bowlerChange", "playerId": "WG Jacks" },
+    { "type": "batterIn", "playerId": "Nikhil Chaudhary" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "AU Rashid" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "LA Dawson" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "AU Rashid" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SM Curran" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "MR Marsh", "fielderId": "LA Dawson" }
+    },
+    { "type": "bowlerChange", "playerId": "AU Rashid" },
+    { "type": "batterIn", "playerId": "TH David" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Overton" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "LA Dawson" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SM Curran" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AU Rashid" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "TH David", "fielderId": "J Overton" }
+    },
+    { "type": "batterIn", "playerId": "L Shaw" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "WG Jacks" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "L Shaw", "fielderId": "AU Rashid" }
+    },
+    { "type": "batterIn", "playerId": "JD Davies" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "JD Davies", "fielderId": "AHT Donald" }
+    },
+    { "type": "bowlerChange", "playerId": "J Overton" },
+    { "type": "batterIn", "playerId": "J Edwards" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Nikhil Chaudhary", "fielderId": "AHT Donald" }
+    },
+    { "type": "bowlerChange", "playerId": "WG Jacks" },
+    { "type": "batterIn", "playerId": "BJ Dwarshuis" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "HT Crocombe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SM Curran" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 187,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "PD Salt": {
+            "runs": 0,
+            "balls": 1
+          },
+          "AHT Donald": {
+            "runs": 10,
+            "balls": 7
+          },
+          "HC Brook": {
+            "runs": 65,
+            "balls": 28
+          },
+          "T Banton": {
+            "runs": 39,
+            "balls": 22
+          },
+          "SM Curran": {
+            "runs": 21,
+            "balls": 20
+          },
+          "WG Jacks": {
+            "runs": 3,
+            "balls": 3
+          },
+          "JM Cox": {
+            "runs": 27,
+            "balls": 20
+          },
+          "LA Dawson": {
+            "runs": 17,
+            "balls": 14
+          },
+          "J Overton": {
+            "runs": 2,
+            "balls": 4
+          },
+          "AU Rashid": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "JD Davies": {
+            "legalBalls": 18,
+            "runs": 22,
+            "wickets": 1
+          },
+          "RP Meredith": {
+            "legalBalls": 24,
+            "runs": 49,
+            "wickets": 1
+          },
+          "J Edwards": {
+            "legalBalls": 18,
+            "runs": 27,
+            "wickets": 2
+          },
+          "BJ Dwarshuis": {
+            "legalBalls": 12,
+            "runs": 23,
+            "wickets": 1
+          },
+          "A Zampa": {
+            "legalBalls": 24,
+            "runs": 43,
+            "wickets": 1
+          },
+          "Nikhil Chaudhary": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 191,
+        "wickets": 7,
+        "legalBalls": 119,
+        "batters": {
+          "MR Marsh": {
+            "runs": 37,
+            "balls": 32
+          },
+          "J Fraser-McGurk": {
+            "runs": 1,
+            "balls": 3
+          },
+          "SB Harper": {
+            "runs": 32,
+            "balls": 15
+          },
+          "Nikhil Chaudhary": {
+            "runs": 66,
+            "balls": 38
+          },
+          "TH David": {
+            "runs": 20,
+            "balls": 13
+          },
+          "L Shaw": {
+            "runs": 5,
+            "balls": 3
+          },
+          "JD Davies": {
+            "runs": 1,
+            "balls": 2
+          },
+          "J Edwards": {
+            "runs": 25,
+            "balls": 11
+          },
+          "BJ Dwarshuis": {
+            "runs": 1,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "LA Dawson": {
+            "legalBalls": 24,
+            "runs": 30,
+            "wickets": 1
+          },
+          "HT Crocombe": {
+            "legalBalls": 14,
+            "runs": 20,
+            "wickets": 1
+          },
+          "J Overton": {
+            "legalBalls": 18,
+            "runs": 44,
+            "wickets": 1
+          },
+          "SM Curran": {
+            "legalBalls": 23,
+            "runs": 37,
+            "wickets": 1
+          },
+          "WG Jacks": {
+            "legalBalls": 16,
+            "runs": 29,
+            "wickets": 2
+          },
+          "AU Rashid": {
+            "legalBalls": 24,
+            "runs": 30,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 3,
+        "ballsRemaining": 1
+      }
+    }
+  }
+}
