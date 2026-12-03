@@ -22,6 +22,12 @@ const ballArb: fc.Arbitrary<MatchEventInput> = fc.oneof(
     extra: fc.constant('noBall' as const),
     batRuns: fc.integer({ min: 0, max: 6 }),
   }),
+  fc.record({
+    type: fc.constant('ball' as const),
+    extra: fc.constant('noBall' as const),
+    extraRuns: fc.integer({ min: 1, max: 4 }),
+    noBallRunsKind: fc.constantFrom('bye' as const, 'legBye' as const),
+  }),
   fc.constant<MatchEventInput>({
     type: 'ball',
     wicket: { kind: 'bowled', playerOutId: '@striker' },

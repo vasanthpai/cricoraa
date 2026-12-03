@@ -230,6 +230,12 @@ function validateBall(state: MatchState, inn: InningsState, e: BallEvent): strin
   if (e.extra === undefined && e.extraRuns > 0) {
     return 'extraRuns needs an extra type.';
   }
+  if (isNoBall && e.batRuns > 0 && e.extraRuns > 0) {
+    return 'Runs off a no-ball are either off the bat or byes / leg byes, not both.';
+  }
+  if (e.noBallRunsKind !== undefined && !(isNoBall && e.extraRuns > 0)) {
+    return 'noBallRunsKind only applies to byes or leg byes run off a no-ball.';
+  }
   if (e.boundary) {
     const batBoundary = e.extraRuns === 0 && (e.batRuns === 4 || e.batRuns === 6);
     const extraBoundary = e.batRuns === 0 && e.extraRuns === 4;
@@ -267,11 +273,15 @@ function ball(state: MatchState, inn: InningsState, e: BallEvent): EngineResult<
   const strikerId = inn.strikerId as string;
   const bowlerId = inn.bowlerId as string;
 
-  // Team score and extras
+  // Team score and extras. Runs taken off a no-ball without the bat are byes or leg byes;
+  // only the penalty is a no-ball extra (Laws 18, 21).
   inn.runs += e.batRuns + e.extraRuns + penalty;
   if (isWide) inn.extras.wides += penalty + e.extraRuns;
-  else if (isNoBall) inn.extras.noBalls += penalty + e.extraRuns;
-  else if (e.extra === 'bye') inn.extras.byes += e.extraRuns;
+  else if (isNoBall) {
+    inn.extras.noBalls += penalty;
+    if (e.noBallRunsKind === 'legBye') inn.extras.legByes += e.extraRuns;
+    else inn.extras.byes += e.extraRuns;
+  } else if (e.extra === 'bye') inn.extras.byes += e.extraRuns;
   else if (e.extra === 'legBye') inn.extras.legByes += e.extraRuns;
 
   // Batter

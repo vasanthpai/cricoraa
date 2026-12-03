@@ -11,6 +11,9 @@ describe('describeBall', () => {
     [{ extra: 'wide' }, 'wd'],
     [{ extra: 'wide', extraRuns: 2 }, '3wd'],
     [{ extra: 'noBall', batRuns: 4 }, 'nb4'],
+    [{ extra: 'noBall', extraRuns: 2, noBallRunsKind: 'bye' }, 'nb+2b'],
+    [{ extra: 'noBall', extraRuns: 1, noBallRunsKind: 'legBye' }, 'nb+1lb'],
+    [{ extra: 'noBall', extraRuns: 1 }, 'nb+1b'],
     [{ extra: 'bye', extraRuns: 2 }, '2b'],
     [{ wicket: { kind: 'bowled', playerOutId: 'h1' } }, 'W'],
   ])('%j → %s', (input, label) => {
