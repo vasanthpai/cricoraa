@@ -22,8 +22,8 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 - [x] CI, staging deploy and release workflows
 - [x] Supabase config, first migration (profiles, teams, players, matches, events, snapshots) with RLS
 - [x] Playing Conditions schema with presets (T5, T6, T8 tennis-ball, T10, T20, 50 overs, box 6-a-side)
-- [ ] Repository on GitHub with branch protection, environments and secrets ([getting-started.md](getting-started.md))
-- [ ] Staging Supabase and Cloudflare projects live; first staging deploy green
+- [x] Repository on GitHub with branch protection, environments and secrets ([getting-started.md](getting-started.md))
+- [x] Staging Supabase and Cloudflare projects live; first staging deploy green
 
 ### Week 2 — Engine core
 
