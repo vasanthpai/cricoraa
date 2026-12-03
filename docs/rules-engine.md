@@ -32,7 +32,7 @@ Any **combination** of supported options needs no code. A new **kind** of rule n
 
 ## Supported deliveries
 
-Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs; byes; leg byes; dismissals: bowled, caught, LBW, run out (either end, after completed runs), stumped, hit wicket, obstructing the field, hit the ball twice. Validity is enforced: only run out, obstructing and hit-twice on no-balls and free hits; only stumped, run out, hit wicket and obstructing on wides; no runs when caught. Timed out is rejected on a delivery (planned as its own event).
+Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs, or with byes or leg byes (`noBallRunsKind`; only the penalty counts as a no-ball extra and is charged to the bowler, the rest is recorded as byes or leg byes, per Laws 18 and 21; a missing kind means byes); byes; leg byes; dismissals: bowled, caught, LBW, run out (either end, after completed runs), stumped, hit wicket, obstructing the field, hit the ball twice. Validity is enforced: only run out, obstructing and hit-twice on no-balls and free hits; only stumped, run out, hit wicket and obstructing on wides; no runs when caught. Timed out is rejected on a delivery (planned as its own event).
 
 ## Supported results
 
