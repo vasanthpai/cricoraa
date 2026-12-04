@@ -87,7 +87,11 @@ export const PenaltyEventSchema = z.object({
 
 export const InningsEndEventSchema = z.object({
   type: z.literal('inningsEnd'),
-  reason: z.enum(['declared', 'conceded', 'abandoned']),
+  /**
+   * `allOut`: no batter is left to come in, but a retired-hurt batter can't return (the engine
+   * would otherwise wait for them). Only accepted when that is the case.
+   */
+  reason: z.enum(['declared', 'conceded', 'abandoned', 'allOut']),
 });
 
 /** Voids the previous effective event. Events are never deleted, only voided. */
