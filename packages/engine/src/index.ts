@@ -1,6 +1,6 @@
 export * from './types';
 export { applyEvent, createMatch, maxBalls } from './apply-event';
-export { replay, effectiveEvents } from './replay';
+export { replay, effectiveEvents, resolveEvents } from './replay';
 export { computeResult } from './result';
 export { netRunRate, nrrBalls, formatNrr, type NrrInnings, type NrrMatch } from './nrr';
 export { formatOvers, runRate } from './format';

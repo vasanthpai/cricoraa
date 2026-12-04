@@ -9,7 +9,7 @@
  * targets, absent-hurt batters, …): see docs/rules-engine.md for the planned rule modules.
  */
 import {
-  parseMatchEvent,
+  parseScoringEvent,
   parsePlayingConditions,
   type DismissalKind,
   type MatchEventInput,
@@ -250,7 +250,7 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
   let state: MatchState = createMatch(pc);
 
   const apply = (e: MatchEventInput, where: string): void => {
-    const r = applyEvent(state, parseMatchEvent(e));
+    const r = applyEvent(state, parseScoringEvent(e));
     if (!r.ok) throw new Skip(`engine rejected ${e.type} at ${where}: ${r.error.message}`);
     state = r.value;
     events.push(e);
@@ -363,7 +363,7 @@ function crossedOnRunOut(
   const before = state.innings.at(-1)!;
   const survivor = [before.strikerId, before.nonStrikerId].find((p) => p !== w.playerOutId);
   if (!survivor) return false;
-  const r = applyEvent(state, parseMatchEvent(ball));
+  const r = applyEvent(state, parseScoringEvent(ball));
   if (!r.ok) return false;
   const after = r.value.innings.at(-1)!;
   if (after.closed !== null) return false;
