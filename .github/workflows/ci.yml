@@ -63,6 +63,11 @@ jobs:
       # Auth tests sign in against a local Supabase and read the emails from Mailpit.
       - name: Start local Supabase (database, auth, API, Mailpit)
         run: supabase start -x studio,imgproxy,storage-api,edge-runtime,logflare,vector,supavisor,postgres-meta,realtime
+      - name: DEBUG auth templates
+        run: |
+          docker ps --format '{{.Names}}'
+          docker inspect $(docker ps --format '{{.Names}}' | grep auth) --format '{{range .Config.Env}}{{println .}}{{end}}' | grep -i -E 'MAILER|TEMPLATE|SMTP' | sed 's/PASS.*/PASS=…/'
+          docker inspect $(docker ps --format '{{.Names}}' | grep auth) --format '{{json .Mounts}}'
       - name: Point the build at local Supabase
         run: |
           eval "$(supabase status -o env)"
