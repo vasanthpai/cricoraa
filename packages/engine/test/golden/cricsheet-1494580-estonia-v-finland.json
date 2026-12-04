@@ -1,0 +1,593 @@
+{
+  "source": "cricsheet:1494580",
+  "description": "Estonia v Finland, Finland Women's T20I Tri-Series, 2025-07-20 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "G Madanayake",
+      "nonStrikerId": "A Vessik",
+      "bowlerId": "D Unhale"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Mulepati" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Unhale" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Mulepati" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Unhale" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Mulepati" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "G Madanayake", "fielderId": "H Nguyen" }
+    },
+    { "type": "batterIn", "playerId": "B Wani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Saastamoinen" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Khullar" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "B Wani", "fielderId": "T Mulepati" }
+    },
+    { "type": "batterIn", "playerId": "Viktoria Frey" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Saastamoinen" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Bhandari" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Vessik", "fielderId": "D Unhale" }
+    },
+    { "type": "batterIn", "playerId": "C Lokuge" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "R Khullar" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Bhandari" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Saastamoinen" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Bhandari" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Viktoria Frey", "fielderId": "T Mulepati" }
+    },
+    { "type": "batterIn", "playerId": "H Kerge" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "H Dassanayake" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Bhandari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Saastamoinen" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "C Lokuge",
+        "fielderId": "H Nguyen",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Ragne Hallik" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Ragne Hallik",
+        "fielderId": "M Saastamoinen",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "M Valner" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Khullar" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Unhale" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "H Kerge" } },
+    { "type": "batterIn", "playerId": "E Ellermaa" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "E Ellermaa", "fielderId": "S Sheridan" }
+    },
+    { "type": "batterIn", "playerId": "L Sormus" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Mulepati" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "M Valner", "fielderId": "H Nguyen" }
+    },
+    { "type": "batterIn", "playerId": "S Pattenden" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "S Sheridan",
+      "nonStrikerId": "R Khullar",
+      "bowlerId": "M Valner"
+    },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "S Sheridan" } },
+    { "type": "batterIn", "playerId": "D Unhale" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Viktoria Frey" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "R Khullar" } },
+    { "type": "batterIn", "playerId": "T Mulepati" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "M Valner" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "D Unhale", "fielderId": "H Kerge" }
+    },
+    { "type": "batterIn", "playerId": "L Martin" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Viktoria Frey" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Valner" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "L Martin" } },
+    { "type": "batterIn", "playerId": "M Stolt" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Viktoria Frey" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Vessik" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "extra": "noBall",
+      "extraRuns": 4,
+      "boundary": true,
+      "noBallRunsKind": "bye"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ragne Hallik" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "M Stolt", "fielderId": "M Valner" }
+    },
+    { "type": "batterIn", "playerId": "M Saastamoinen" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Vessik" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ragne Hallik" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "T Mulepati", "fielderId": "Ragne Hallik" }
+    },
+    { "type": "batterIn", "playerId": "H Nguyen" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "C Lokuge" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ragne Hallik" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Madanayake" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "H Nguyen", "fielderId": "G Madanayake" }
+    },
+    { "type": "batterIn", "playerId": "P Bhandari" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "P Bhandari", "fielderId": "M Valner" }
+    },
+    { "type": "batterIn", "playerId": "A Khullar" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Vessik" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "M Saastamoinen" } },
+    { "type": "batterIn", "playerId": "H Dassanayake" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Madanayake" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "H Dassanayake", "fielderId": "C Lokuge" }
+    }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 104,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "G Madanayake": {
+            "runs": 14,
+            "balls": 24
+          },
+          "A Vessik": {
+            "runs": 10,
+            "balls": 22
+          },
+          "B Wani": {
+            "runs": 3,
+            "balls": 6
+          },
+          "Viktoria Frey": {
+            "runs": 20,
+            "balls": 17
+          },
+          "C Lokuge": {
+            "runs": 23,
+            "balls": 21
+          },
+          "H Kerge": {
+            "runs": 4,
+            "balls": 16
+          },
+          "Ragne Hallik": {
+            "runs": 0,
+            "balls": 1
+          },
+          "M Valner": {
+            "runs": 3,
+            "balls": 9
+          },
+          "E Ellermaa": {
+            "runs": 0,
+            "balls": 1
+          },
+          "L Sormus": {
+            "runs": 2,
+            "balls": 4
+          },
+          "S Pattenden": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "D Unhale": {
+            "legalBalls": 24,
+            "runs": 15,
+            "wickets": 1
+          },
+          "T Mulepati": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 2
+          },
+          "M Saastamoinen": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 0
+          },
+          "R Khullar": {
+            "legalBalls": 12,
+            "runs": 20,
+            "wickets": 1
+          },
+          "P Bhandari": {
+            "legalBalls": 24,
+            "runs": 24,
+            "wickets": 1
+          },
+          "H Dassanayake": {
+            "legalBalls": 6,
+            "runs": 3,
+            "wickets": 0
+          },
+          "A Khullar": {
+            "legalBalls": 6,
+            "runs": 4,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 71,
+        "wickets": 10,
+        "legalBalls": 90,
+        "batters": {
+          "S Sheridan": {
+            "runs": 0,
+            "balls": 2
+          },
+          "R Khullar": {
+            "runs": 0,
+            "balls": 4
+          },
+          "D Unhale": {
+            "runs": 4,
+            "balls": 5
+          },
+          "T Mulepati": {
+            "runs": 5,
+            "balls": 19
+          },
+          "L Martin": {
+            "runs": 4,
+            "balls": 11
+          },
+          "M Stolt": {
+            "runs": 5,
+            "balls": 11
+          },
+          "M Saastamoinen": {
+            "runs": 11,
+            "balls": 22
+          },
+          "H Nguyen": {
+            "runs": 5,
+            "balls": 6
+          },
+          "P Bhandari": {
+            "runs": 0,
+            "balls": 2
+          },
+          "A Khullar": {
+            "runs": 1,
+            "balls": 7
+          },
+          "H Dassanayake": {
+            "runs": 0,
+            "balls": 8
+          }
+        },
+        "bowlers": {
+          "M Valner": {
+            "legalBalls": 18,
+            "runs": 10,
+            "wickets": 3
+          },
+          "Viktoria Frey": {
+            "legalBalls": 18,
+            "runs": 13,
+            "wickets": 1
+          },
+          "A Vessik": {
+            "legalBalls": 18,
+            "runs": 13,
+            "wickets": 1
+          },
+          "Ragne Hallik": {
+            "legalBalls": 18,
+            "runs": 11,
+            "wickets": 1
+          },
+          "C Lokuge": {
+            "legalBalls": 6,
+            "runs": 12,
+            "wickets": 0
+          },
+          "G Madanayake": {
+            "legalBalls": 12,
+            "runs": 7,
+            "wickets": 2
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 33
+      }
+    }
+  }
+}
