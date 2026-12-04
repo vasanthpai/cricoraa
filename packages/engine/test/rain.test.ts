@@ -7,6 +7,7 @@ import { bowler, conditions, dot, dotOver, play, repeat, run, runs, start } from
  * (worked out by hand or a calculator — the engine applies it, it doesn't compute DLS).
  */
 const t20 = conditions('t20');
+const noSuperOver = conditions('t20', { superOverOnTie: false });
 const revise = (overs: number, target?: number): MatchEventInput => ({
   type: 'reviseInnings',
   overs,
@@ -137,8 +138,8 @@ describe('revised target', () => {
     });
   });
 
-  it('a tie when the chase ends one short of the revised target', () => {
-    const s = play(t20, [
+  it('a tie when the chase ends one short of the revised target (no super over)', () => {
+    const s = play(noSuperOver, [
       ...firstInnings,
       revise(1, 5),
       start('away'),
@@ -146,6 +147,18 @@ describe('revised target', () => {
       ...repeat(5, dot),
     ]);
     expect(s.result).toEqual({ kind: 'tie', revisedTarget: true });
+  });
+
+  it('…or a super over when the match has them (T20 preset)', () => {
+    const s = play(t20, [
+      ...firstInnings,
+      revise(1, 5),
+      start('away'),
+      runs(4, true),
+      ...repeat(5, dot),
+    ]);
+    expect(s.result).toBeNull();
+    expect(s.innings[1]!.closed).toBe('oversComplete');
   });
 
   it('a revision that the chase has already passed wins at once', () => {

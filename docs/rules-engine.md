@@ -29,11 +29,19 @@ Any **combination** of supported options needs no code. A new **kind** of rule n
 | `retirement.retireAtRuns`                      | compulsory retirement (not out) at N runs                                                                          |
 | `retirement.retiredHurtCanReturn`              | retired-hurt batter may return                                                                                     |
 | `powerplays`                                   | phases for statistics                                                                                              |
-| `superOverOnTie`                               | stored; rule module planned                                                                                        |
+| `superOverOnTie`                               | a tied match goes to a super over                                                                                  |
+| `superOver.wickets`, `superOver.overs`         | super-over innings ends after N wickets (default 2) or its overs (default 1)                                       |
+| `superOver.ifTiedAgain`                        | `repeat` (default), `tie` or `boundaryCount`                                                                       |
+| `superOver.maxSuperOvers`                      | with `repeat`: cap before calling it a tie (`null` = none)                                                         |
+| `superOver.sameBowlerAgain`                    | bowler of a super over may bowl the next one for that side (default no)                                            |
 
 ## Supported deliveries
 
 Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs, or with byes or leg byes (`noBallRunsKind`; only the penalty counts as a no-ball extra and is charged to the bowler, the rest is recorded as byes or leg byes, per Laws 18 and 21; a missing kind means byes); byes; leg byes; dismissals: bowled, caught, LBW, run out (either end, after completed runs), stumped, hit wicket, obstructing the field, hit the ball twice. Run outs and obstructing the field record whether the batters had crossed (`wicket.crossed`); if so they change ends before the dismissed batter leaves, so the incoming batter takes the end where the wicket was broken (Law 38.2). Validity is enforced: only run out, obstructing and hit-twice on no-balls and free hits; only stumped, run out, hit wicket and obstructing on wides; no runs when caught. Timed out is rejected on a delivery (planned as its own event).
+
+## Super overs
+
+When the match is tied and `superOverOnTie` is on, the result waits for a super over. The side that batted second bats first; in each repeat the side that batted second in the previous super over bats first. A super-over innings ends after `superOver.wickets` wickets, its overs, or when the target (first super-over score + 1) is reached. If it is tied again the organizer's `ifTiedAgain` applies: `repeat` (up to `maxSuperOvers`), `tie`, or `boundaryCount` (fours and sixes by batters across the whole match, super overs included; level is a tie). Unless `sameBowlerAgain` is on, whoever bowled the previous super over for a side can't bowl the next one. Rain revisions don't apply to super overs. The result is `win` with margin `{ type: 'superOver', round }` or `{ type: 'boundaryCount' }`.
 
 ## Rain-reduced matches
 
@@ -57,7 +65,6 @@ Win by runs · win by wickets (with balls remaining) · tie · conceded · aband
 
 | Rule                                                                                 | Target                      |
 | ------------------------------------------------------------------------------------ | --------------------------- |
-| Super over (repeatable)                                                              | v0.1                        |
 | Rain: run-rate par (result when a chase is abandoned)                                | v0.2                        |
 | Timed out as its own event; retired out by rule                                      | v0.2                        |
 | Walkover, forfeit, awarded match, void/replay                                        | v0.2                        |

@@ -57,8 +57,26 @@ export const PlayingConditionsSchema = z
       .array(z.object({ fromOver: z.number().int().min(1), toOver: z.number().int().min(1) }))
       .default([]),
 
-    /** A tied match goes to a super over. Super overs are a planned rule module. */
+    /** A tied match goes to a super over (rules below). */
     superOverOnTie: z.boolean().default(false),
+
+    /** Super-over rules, chosen by the organizer. Defaults follow ICC playing conditions. */
+    superOver: z
+      .object({
+        /** A super-over innings ends after this many wickets. */
+        wickets: z.number().int().min(1).max(10).default(2),
+        overs: z.number().int().min(1).max(2).default(1),
+        /**
+         * If a super over is tied: `repeat` (another one, the other side batting first),
+         * `tie` (the match is tied) or `boundaryCount` (most boundaries in the match wins).
+         */
+        ifTiedAgain: z.enum(['repeat', 'tie', 'boundaryCount']).default('repeat'),
+        /** With `repeat`: the most super overs to play before calling it a tie. `null` = no cap. */
+        maxSuperOvers: z.number().int().min(1).nullable().default(null),
+        /** The bowler of a super over may bowl the next one for the same side. */
+        sameBowlerAgain: z.boolean().default(false),
+      })
+      .prefault({}),
   })
   .superRefine((pc, ctx) => {
     if (pc.maxOversPerBowler !== null && pc.oversPerInnings !== null) {

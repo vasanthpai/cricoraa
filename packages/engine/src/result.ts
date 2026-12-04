@@ -1,15 +1,12 @@
-import type { TeamSide } from '@cricoraa/schema';
-import type { MatchResult, MatchState } from './types';
+import type { PlayingConditions, TeamSide } from '@cricoraa/schema';
+import type { InningsState, MatchResult, MatchState } from './types';
 
 const other = (side: TeamSide): TeamSide => (side === 'home' ? 'away' : 'home');
 
-/**
- * The match result, or `null` while the match is still in progress.
- * Super overs and rain-reduced targets are planned rule modules (docs/rules-engine.md).
- */
+/** The match result, or `null` while the match is still in progress (or waiting for a super over). */
 export function computeResult(state: MatchState): MatchResult | null {
   const c = state.conditions;
-  const [first, second] = state.innings;
+  const [first, second] = state.innings.filter((i) => i.superOver === null);
   if (!first) return null;
 
   for (const inn of state.innings) {
@@ -20,7 +17,38 @@ export function computeResult(state: MatchState): MatchResult | null {
   }
 
   if (!second || second.closed === null || first.closed === null) return null;
+  const main = mainResult(c, first, second);
+  if (main.kind !== 'tie' || !c.superOverOnTie) return main;
+  return superOverResult(state);
+}
 
+/** Super overs in order: the first untied one decides; a tied one follows `ifTiedAgain`. */
+function superOverResult(state: MatchState): MatchResult | null {
+  const rules = state.conditions.superOver;
+  for (let round = 1; ; round++) {
+    const [a, b] = state.innings.filter((i) => i.superOver === round);
+    if (!a || !b || a.closed === null || b.closed === null) return null;
+    if (a.runs !== b.runs) {
+      const winner = a.runs > b.runs ? a.battingSide : b.battingSide;
+      return { kind: 'win', winner, margin: { type: 'superOver', round } };
+    }
+    if (rules.ifTiedAgain === 'tie') return { kind: 'tie' };
+    if (rules.ifTiedAgain === 'boundaryCount') return boundaryCountResult(state);
+    if (rules.maxSuperOvers !== null && round >= rules.maxSuperOvers) return { kind: 'tie' };
+  }
+}
+
+function boundaryCountResult(state: MatchState): MatchResult {
+  const count: Record<TeamSide, number> = { home: 0, away: 0 };
+  for (const inn of state.innings) {
+    for (const b of Object.values(inn.batters)) count[inn.battingSide] += b.fours + b.sixes;
+  }
+  if (count.home === count.away) return { kind: 'tie' };
+  const winner: TeamSide = count.home > count.away ? 'home' : 'away';
+  return { kind: 'win', winner, margin: { type: 'boundaryCount' } };
+}
+
+function mainResult(c: PlayingConditions, first: InningsState, second: InningsState): MatchResult {
   // Against a revised (rain) target the chase is judged on the target, not the first total.
   const revised = second.targetRevised && second.target !== null;
   const par = revised ? second.target! - 1 : first.runs;

@@ -117,7 +117,9 @@ function penalty(
     inn.extras.penalties += runs;
     return finish(state, inn);
   }
-  const previous = state.innings.findLast((i) => i !== inn && i.battingSide === side);
+  const previous = state.innings.findLast(
+    (i) => i !== inn && i.battingSide === side && i.superOver === inn.superOver,
+  );
   if (!previous) {
     state.pendingPenalties[side] += runs;
     return ok(state);
@@ -152,6 +154,11 @@ function reviseInnings(
   e: Extract<MatchEvent, { type: 'reviseInnings' }>,
 ): EngineResult<MatchState> {
   const c = state.conditions;
+  const mainOver =
+    state.innings.length >= 2 * c.inningsPerSide && state.innings.at(-1)!.closed !== null;
+  if (mainOver || state.innings.some((i) => i.superOver !== null)) {
+    return fail('superOverInProgress', 'Rain revisions do not apply to a super over.');
+  }
   if (c.oversPerInnings !== null && e.overs > c.oversPerInnings) {
     return fail('revisionTooLong', `The match allows at most ${c.oversPerInnings} overs.`);
   }
@@ -179,6 +186,37 @@ function reviseInnings(
     open.targetRevised = true;
   }
   return finish(state, open);
+}
+
+/**
+ * The super-over innings that may start now, if any. The side that batted second (in the match,
+ * then in each tied super over) bats first in the next one. The caller has already checked that
+ * the match is waiting (no result yet, previous innings closed).
+ */
+function nextSuperOver(
+  state: MatchState,
+): { round: number; battingSide: TeamSide; first: boolean } | null {
+  const c = state.conditions;
+  const last = state.innings.at(-1);
+  if (!c.superOverOnTie || !last) return null;
+  const played = state.innings.filter((i) => i.superOver !== null).length;
+  if (played % 2 === 1) {
+    const battingSide = last.battingSide === 'home' ? 'away' : 'home';
+    return { round: last.superOver!, battingSide, first: false };
+  }
+  const round = played / 2 + 1;
+  if (round > 1 && c.superOver.ifTiedAgain !== 'repeat') return null;
+  if (c.superOver.maxSuperOvers !== null && round > c.superOver.maxSuperOvers) return null;
+  return { round, battingSide: last.battingSide, first: true };
+}
+
+/** Bowlers who may not bowl in this super over: whoever bowled the previous one for this side. */
+function barredFromSuperOver(state: MatchState, round: number, battingSide: TeamSide): Set<string> {
+  if (state.conditions.superOver.sameBowlerAgain || round === 1) return new Set();
+  const previous = state.innings.find(
+    (i) => i.superOver === round - 1 && i.battingSide === battingSide,
+  );
+  return new Set(Object.keys(previous?.bowlers ?? {}));
 }
 
 function withOpenInnings(
@@ -209,11 +247,22 @@ function startInnings(
   if (prev && prev.closed === null) {
     return fail('inningsInProgress', 'The current innings has not finished.');
   }
-  if (state.innings.length >= 2 * c.inningsPerSide) {
+  const isSuperOver = state.innings.length >= 2 * c.inningsPerSide;
+  const next = isSuperOver ? nextSuperOver(state) : null;
+  if (isSuperOver && !next) {
     return fail('noMoreInnings', 'All innings have been played.');
   }
-  if (prev && prev.battingSide === e.battingSide) {
+  if (next && e.battingSide !== next.battingSide) {
+    return fail(
+      'superOverBattingOrder',
+      `In super over ${next.round} ${next.battingSide} bats ${next.first ? 'first' : 'second'}.`,
+    );
+  }
+  if (!isSuperOver && prev && prev.battingSide === e.battingSide) {
     return fail('sameSideBatsAgain', 'The other side must bat in the second innings.');
+  }
+  if (next && barredFromSuperOver(state, next.round, e.battingSide).has(e.bowlerId)) {
+    return fail('superOverBowler', 'This bowler bowled the previous super over.');
   }
   if (e.nonStrikerId === null && !c.lastManStanding) {
     return fail('nonStrikerRequired', 'A non-striker is required.');
@@ -236,12 +285,19 @@ function startInnings(
     batters: {},
     bowlers: {},
     freeHit: false,
-    target: state.pendingTarget ?? (prev ? prev.runs + 1 : null),
-    targetRevised: state.pendingTarget !== null,
-    ballsLimit: oversToBalls(c, state.revisedOvers ?? c.oversPerInnings),
+    target: next
+      ? next.first
+        ? null
+        : prev!.runs + 1
+      : (state.pendingTarget ?? (prev ? prev.runs + 1 : null)),
+    targetRevised: !next && state.pendingTarget !== null,
+    ballsLimit: next
+      ? c.superOver.overs * c.ballsPerOver
+      : oversToBalls(c, state.revisedOvers ?? c.oversPerInnings),
+    superOver: next ? next.round : null,
     closed: null,
   };
-  state.pendingTarget = null;
+  if (!next) state.pendingTarget = null;
   const held = state.pendingPenalties[e.battingSide];
   inn.runs += held;
   inn.extras.penalties += held;
@@ -303,6 +359,12 @@ function bowlerChange(
     return fail('consecutiveOvers', 'A bowler cannot bowl two overs in a row.');
   }
   const bowled = inn.bowlers[playerId]?.legalBalls ?? 0;
+  if (
+    inn.superOver !== null &&
+    barredFromSuperOver(state, inn.superOver, inn.battingSide).has(playerId)
+  ) {
+    return fail('superOverBowler', 'This bowler bowled the previous super over.');
+  }
   const limit = bowlerOverLimit(c, inn);
   if (atOverStart && limit !== null && Math.floor(bowled / c.ballsPerOver) >= limit) {
     return fail('bowlerOverLimit', `This bowler has bowled the maximum ${limit} overs.`);
@@ -504,9 +566,11 @@ function finish(state: MatchState, inn: InningsState): EngineResult<MatchState> 
   if (inn.closed === null) {
     const limit = inn.ballsLimit;
     const remaining = battersRemaining(state, inn);
+    const superOverWickets = inn.superOver !== null && inn.wickets >= c.superOver.wickets;
     if (inn.target !== null && inn.runs >= inn.target) inn.closed = 'targetReached';
-    else if (remaining === 0 || (remaining === 1 && !c.lastManStanding)) inn.closed = 'allOut';
-    else if (limit !== null && inn.legalBalls >= limit) inn.closed = 'oversComplete';
+    else if (superOverWickets || remaining === 0 || (remaining === 1 && !c.lastManStanding)) {
+      inn.closed = 'allOut';
+    } else if (limit !== null && inn.legalBalls >= limit) inn.closed = 'oversComplete';
   }
   if (inn.closed !== null) {
     state.result = computeResult(state);

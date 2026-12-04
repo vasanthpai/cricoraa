@@ -54,7 +54,7 @@ pnpm golden:import survey <folder>              # replay every match, summarise 
 pnpm golden:import add <folder>/<id>.json ...   # write golden cases to packages/engine/test/golden
 ```
 
-The converter (`packages/engine/test/golden/cricsheet.ts`) replays each delivery through the engine as it converts, so problems are reported at the exact ball. Expected values come from the Cricsheet data alone: innings totals, wickets and balls, plus every batter's runs and balls and every bowler's balls, runs and wickets. Rain revisions are recorded before the chase (DLS targets) or where the data cuts the first innings short on a completed over. Matches the engine can't represent yet are skipped with a reason (before October 2022, super overs, revisions to part of an over, absent-hurt batters, miscounted overs). `survey` is the quickest way to find engine bugs against thousands of real matches.
+The converter (`packages/engine/test/golden/cricsheet.ts`) replays each delivery through the engine as it converts, so problems are reported at the exact ball. Expected values come from the Cricsheet data alone: innings totals, wickets and balls, plus every batter's runs and balls and every bowler's balls, runs and wickets. Rain revisions are recorded before the chase (DLS targets) or where the data cuts the first innings short on a completed over. Matches the engine can't represent yet are skipped with a reason (before October 2022, bowl-outs, revisions to part of an over, absent-hurt batters, miscounted overs). `survey` is the quickest way to find engine bugs against thousands of real matches.
 
 ## Commands
 

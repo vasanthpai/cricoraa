@@ -142,6 +142,8 @@ function conditionsFor(m: CricsheetMatch): PlayingConditionsInput {
       freeHitOnNoBall: true,
     },
     retirement: { retireAtRuns: null, retiredHurtCanReturn: true },
+    // ICC super-over rules (2 wickets, 1 over, repeat until decided) when the data has one.
+    superOverOnTie: m.innings.some((inn) => inn.super_over),
   };
 }
 
@@ -151,13 +153,16 @@ function checkSupported(m: CricsheetMatch): void {
   if (date < EARLIEST_DATE) throw new Skip('before October 2022 (batters crossed on a catch)');
   const method = info.outcome.method;
   if (method && method !== 'D/L' && method !== 'DLS') throw new Skip(`result by ${method}`);
-  if (info.outcome.eliminator || info.outcome.bowl_out) throw new Skip('decided by super over');
+  if (info.outcome.bowl_out) throw new Skip('decided by bowl-out');
   if (!info.outcome.winner && info.outcome.result !== 'tie') {
     throw new Skip(`outcome ${info.outcome.result ?? 'unknown'}`);
   }
-  if (innings.length !== 2) throw new Skip(`${innings.length} innings`);
+  const supers = innings.filter((inn) => inn.super_over).length;
+  if (innings.length - supers !== 2 || supers % 2 !== 0) {
+    throw new Skip(`${innings.length} innings`);
+  }
+  if (supers > 0 && !info.outcome.eliminator) throw new Skip('super over without a winner');
   for (const inn of innings) {
-    if (inn.super_over) throw new Skip('super over');
     if (inn.absent_hurt) throw new Skip('absent hurt batter');
     if (inn.penalty_runs) throw new Skip('penalty runs outside a delivery');
     if (inn.miscounted_overs) throw new Skip('miscounted over');
@@ -252,7 +257,7 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
   };
 
   for (const [i, inn] of m.innings.entries()) {
-    const side: TeamSide = i === 0 ? 'home' : 'away';
+    const side: TeamSide = inn.team === m.innings[0]!.team ? 'home' : 'away';
     let started = false;
     const balls = (inn.overs ?? []).flatMap((o) =>
       o.deliveries.map((d, b) => ({ d, where: `innings ${i + 1}, ball ${o.over}.${b + 1}` })),
@@ -395,6 +400,11 @@ function expectedResult(m: CricsheetMatch, homeTeam: string): MatchResult {
   const o = m.info.outcome;
   const revision = revisedChase(m);
   const flag = revision ? { revisedTarget: true as const } : {};
+  if (o.eliminator) {
+    const winner: TeamSide = o.eliminator === homeTeam ? 'home' : 'away';
+    const round = m.innings.filter((inn) => inn.super_over).length / 2;
+    return { kind: 'win', winner, margin: { type: 'superOver', round } };
+  }
   if (!o.winner) return { kind: 'tie', ...flag };
   const winner: TeamSide = o.winner === homeTeam ? 'home' : 'away';
   if (o.by?.runs !== undefined)
