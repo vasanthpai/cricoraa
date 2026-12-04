@@ -79,6 +79,13 @@ export function applyEvent(state: MatchState, event: MatchEvent): EngineResult<M
       return withOpenInnings(next, (inn) => penalty(next, inn, event.side, event.runs));
     case 'inningsEnd':
       return withOpenInnings(next, (inn) => {
+        if (event.reason === 'allOut') {
+          const vacancy = inn.strikerId === null || inn.nonStrikerId === null;
+          const yetToBat = next.conditions.playersPerSide - inn.battingOrder.length;
+          if (!vacancy || yetToBat > 0) {
+            return fail('battersRemaining', 'The side is not all out: a batter can still come in.');
+          }
+        }
         inn.closed = event.reason;
         return finish(next, inn);
       });

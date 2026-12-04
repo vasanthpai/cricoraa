@@ -41,6 +41,8 @@ A `penalty` event awards runs to either side (Law 41.17). Runs to the batting si
 
 ## Supported results
 
+An innings closes automatically when the side is all out, the overs are complete or the target is reached. If a retired-hurt batter can't return and nobody else is left to bat, the scorer ends the innings with `inningsEnd { reason: 'allOut' }`; the engine accepts it only in that situation.
+
 Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result).
 
 ## Points and NRR

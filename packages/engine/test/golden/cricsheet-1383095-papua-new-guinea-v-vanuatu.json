@@ -1,0 +1,544 @@
+{
+  "source": "cricsheet:1383095",
+  "description": "Papua New Guinea v Vanuatu, ICC Men's T20 World Cup East Asia-Pacific Qualifier, 2023-07-26 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "TP Ura",
+      "nonStrikerId": "K Doriga",
+      "bowlerId": "J Rasu"
+    },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PK Matautaava" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "N Nipiko" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "K Doriga" } },
+    { "type": "batterIn", "playerId": "A Vala" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Rasu" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Wotu" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PK Matautaava" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "N Nipiko" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "TP Ura", "fielderId": "PK Matautaava" }
+    },
+    { "type": "batterIn", "playerId": "L Siaka" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "W Nalisa" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Wotu" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "W Nalisa" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "D Wotu" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "L Siaka", "fielderId": "JD Allan" }
+    },
+    { "type": "batterIn", "playerId": "S Bau" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SH Obed" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Bau", "fielderId": "W Nalisa" }
+    },
+    { "type": "batterIn", "playerId": "H Hiri" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Wotu" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SH Obed" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PK Matautaava" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "W Nalisa" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PK Matautaava" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "H Hiri", "fielderId": "SH Obed" }
+    },
+    { "type": "batterIn", "playerId": "N Vanua" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Vala", "fielderId": "R Tari" }
+    },
+    { "type": "batterIn", "playerId": "CJA Amini" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "J Rasu" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "N Nipiko" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "W Nalisa" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "N Vanua" } },
+    { "type": "batterIn", "playerId": "J Kariko" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "N Nipiko",
+      "nonStrikerId": "C Tommy",
+      "bowlerId": "J Kariko"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nao" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SI Kamea" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nao" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "J Kariko" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "N Nipiko", "fielderId": "N Vanua" }
+    },
+    { "type": "batterIn", "playerId": "A Mansale" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "N Vanua" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SI Kamea" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CJA Amini" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "N Vanua" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Mansale", "fielderId": "A Vala" }
+    },
+    { "type": "batterIn", "playerId": "JD Allan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "JD Allan", "fielderId": "K Doriga" }
+    },
+    { "type": "bowlerChange", "playerId": "CJA Amini" },
+    { "type": "batterIn", "playerId": "J Rasu" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "C Tommy", "fielderId": "TP Ura" }
+    },
+    { "type": "batterIn", "playerId": "R Tari" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Kariko" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "N Vanua" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Nao" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CJA Amini" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "J Rasu" } },
+    { "type": "batterIn", "playerId": "PK Matautaava" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SI Kamea" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "R Tari", "fielderId": "K Doriga" }
+    },
+    { "type": "retire", "playerId": "PK Matautaava", "kind": "hurt" },
+    { "type": "batterIn", "playerId": "J Vira" },
+    { "type": "batterIn", "playerId": "SH Obed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CJA Amini" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Nao" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Kariko" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Vira", "fielderId": "A Vala" }
+    },
+    { "type": "batterIn", "playerId": "W Nalisa" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "N Vanua" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "W Nalisa", "fielderId": "A Vala" }
+    },
+    { "type": "batterIn", "playerId": "D Wotu" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "SI Kamea" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "D Wotu" } },
+    { "type": "inningsEnd", "reason": "allOut" }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 148,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "TP Ura": {
+            "runs": 25,
+            "balls": 19
+          },
+          "K Doriga": {
+            "runs": 8,
+            "balls": 10
+          },
+          "A Vala": {
+            "runs": 43,
+            "balls": 38
+          },
+          "L Siaka": {
+            "runs": 11,
+            "balls": 15
+          },
+          "S Bau": {
+            "runs": 1,
+            "balls": 2
+          },
+          "H Hiri": {
+            "runs": 16,
+            "balls": 15
+          },
+          "N Vanua": {
+            "runs": 23,
+            "balls": 14
+          },
+          "CJA Amini": {
+            "runs": 9,
+            "balls": 7
+          },
+          "J Kariko": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "J Rasu": {
+            "legalBalls": 18,
+            "runs": 25,
+            "wickets": 0
+          },
+          "PK Matautaava": {
+            "legalBalls": 24,
+            "runs": 20,
+            "wickets": 2
+          },
+          "N Nipiko": {
+            "legalBalls": 18,
+            "runs": 20,
+            "wickets": 2
+          },
+          "D Wotu": {
+            "legalBalls": 24,
+            "runs": 32,
+            "wickets": 1
+          },
+          "W Nalisa": {
+            "legalBalls": 24,
+            "runs": 32,
+            "wickets": 1
+          },
+          "SH Obed": {
+            "legalBalls": 12,
+            "runs": 16,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 109,
+        "wickets": 9,
+        "legalBalls": 116,
+        "batters": {
+          "N Nipiko": {
+            "runs": 10,
+            "balls": 11
+          },
+          "C Tommy": {
+            "runs": 17,
+            "balls": 33
+          },
+          "A Mansale": {
+            "runs": 7,
+            "balls": 12
+          },
+          "JD Allan": {
+            "runs": 1,
+            "balls": 2
+          },
+          "J Rasu": {
+            "runs": 11,
+            "balls": 10
+          },
+          "R Tari": {
+            "runs": 15,
+            "balls": 15
+          },
+          "PK Matautaava": {
+            "runs": 2,
+            "balls": 3
+          },
+          "J Vira": {
+            "runs": 9,
+            "balls": 13
+          },
+          "SH Obed": {
+            "runs": 21,
+            "balls": 11
+          },
+          "W Nalisa": {
+            "runs": 1,
+            "balls": 2
+          },
+          "D Wotu": {
+            "runs": 6,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "J Kariko": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 2
+          },
+          "A Nao": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 0
+          },
+          "SI Kamea": {
+            "legalBalls": 20,
+            "runs": 14,
+            "wickets": 2
+          },
+          "N Vanua": {
+            "legalBalls": 24,
+            "runs": 34,
+            "wickets": 3
+          },
+          "CJA Amini": {
+            "legalBalls": 24,
+            "runs": 12,
+            "wickets": 2
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 39
+      }
+    }
+  }
+}
