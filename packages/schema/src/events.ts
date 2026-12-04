@@ -25,6 +25,12 @@ export const WicketSchema = z.object({
   kind: DismissalKindSchema,
   playerOutId: PlayerIdSchema,
   fielderId: PlayerIdSchema.optional(),
+  /**
+   * Run out or obstructing only: the batters had crossed on the unfinished run, so the batter
+   * out was nearer the other end (Law 38.2). The incoming batter takes the end where the wicket
+   * was broken. Missing means not crossed.
+   */
+  crossed: z.boolean().optional(),
 });
 export type Wicket = z.infer<typeof WicketSchema>;
 

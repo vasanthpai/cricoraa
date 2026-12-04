@@ -210,8 +210,13 @@ function batterIn(
     inn.battingOrder.push(playerId);
   }
   if (inn.strikerId === null) inn.strikerId = playerId;
-  else if (inn.nonStrikerId === null) inn.nonStrikerId = playerId;
-  else return fail('noVacancy', 'Both batting positions are filled.');
+  else if (inn.nonStrikerId === null) {
+    // Local rule: the incoming batter faces, so the batter already in moves to the other end.
+    if (state.conditions.newBatterFacesNextBall) {
+      inn.nonStrikerId = inn.strikerId;
+      inn.strikerId = playerId;
+    } else inn.nonStrikerId = playerId;
+  } else return fail('noVacancy', 'Both batting positions are filled.');
   return ok(state);
 }
 
@@ -282,6 +287,9 @@ function validateBall(state: MatchState, inn: InningsState, e: BallEvent): strin
     if (w.playerOutId !== inn.strikerId && !CAN_DISMISS_NON_STRIKER.has(w.kind)) {
       return `Only the striker can be ${w.kind}.`;
     }
+    if (w.crossed !== undefined && !CAN_DISMISS_NON_STRIKER.has(w.kind)) {
+      return 'Only a run out or obstructing the field can record whether the batters crossed.';
+    }
     if (w.kind === 'caught' && (e.batRuns > 0 || e.extraRuns > 0)) {
       return 'No runs are scored when a batter is caught.';
     }
@@ -347,6 +355,8 @@ function ball(state: MatchState, inn: InningsState, e: BallEvent): EngineResult<
     };
     inn.wickets += 1;
     if (BOWLER_CREDITED.has(e.wicket.kind)) bowler.wickets += 1;
+    // Crossed on the unfinished run: the batters change ends before the dismissed one leaves.
+    if (e.wicket.crossed) swapStrike(inn);
     vacate(inn, out.playerId);
   }
 

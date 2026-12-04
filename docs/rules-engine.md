@@ -15,24 +15,25 @@ Any **combination** of supported options needs no code. A new **kind** of rule n
 
 ## Supported settings
 
-| Setting                                        | Values                                    |
-| ---------------------------------------------- | ----------------------------------------- |
-| `oversPerInnings`                              | 1–50, or `null` for unlimited             |
-| `ballsPerOver`                                 | 1–10 (default 6)                          |
-| `playersPerSide`                               | 2–11                                      |
-| `maxOversPerBowler`                            | number or `null`                          |
-| `extras.wideRuns`, `extras.noBallRuns`         | 0, 1 or 2                                 |
-| `extras.wideRebowled`, `extras.noBallRebowled` | if false, the delivery counts as a ball   |
-| `extras.freeHitOnNoBall`                       | free hit after a no-ball                  |
-| `lastManStanding`                              | last batter may bat alone                 |
-| `retirement.retireAtRuns`                      | compulsory retirement (not out) at N runs |
-| `retirement.retiredHurtCanReturn`              | retired-hurt batter may return            |
-| `powerplays`                                   | phases for statistics                     |
-| `superOverOnTie`                               | stored; rule module planned               |
+| Setting                                        | Values                                                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `oversPerInnings`                              | 1–50, or `null` for unlimited                                                                                      |
+| `ballsPerOver`                                 | 1–10 (default 6)                                                                                                   |
+| `playersPerSide`                               | 2–11                                                                                                               |
+| `maxOversPerBowler`                            | number or `null`                                                                                                   |
+| `extras.wideRuns`, `extras.noBallRuns`         | 0, 1 or 2                                                                                                          |
+| `extras.wideRebowled`, `extras.noBallRebowled` | if false, the delivery counts as a ball                                                                            |
+| `extras.freeHitOnNoBall`                       | free hit after a no-ball                                                                                           |
+| `lastManStanding`                              | last batter may bat alone                                                                                          |
+| `newBatterFacesNextBall`                       | local rule: every incoming batter faces the next ball (off = Laws: new batter takes the end where the wicket fell) |
+| `retirement.retireAtRuns`                      | compulsory retirement (not out) at N runs                                                                          |
+| `retirement.retiredHurtCanReturn`              | retired-hurt batter may return                                                                                     |
+| `powerplays`                                   | phases for statistics                                                                                              |
+| `superOverOnTie`                               | stored; rule module planned                                                                                        |
 
 ## Supported deliveries
 
-Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs, or with byes or leg byes (`noBallRunsKind`; only the penalty counts as a no-ball extra and is charged to the bowler, the rest is recorded as byes or leg byes, per Laws 18 and 21; a missing kind means byes); byes; leg byes; dismissals: bowled, caught, LBW, run out (either end, after completed runs), stumped, hit wicket, obstructing the field, hit the ball twice. Validity is enforced: only run out, obstructing and hit-twice on no-balls and free hits; only stumped, run out, hit wicket and obstructing on wides; no runs when caught. Timed out is rejected on a delivery (planned as its own event).
+Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs, or with byes or leg byes (`noBallRunsKind`; only the penalty counts as a no-ball extra and is charged to the bowler, the rest is recorded as byes or leg byes, per Laws 18 and 21; a missing kind means byes); byes; leg byes; dismissals: bowled, caught, LBW, run out (either end, after completed runs), stumped, hit wicket, obstructing the field, hit the ball twice. Run outs and obstructing the field record whether the batters had crossed (`wicket.crossed`); if so they change ends before the dismissed batter leaves, so the incoming batter takes the end where the wicket was broken (Law 38.2). Validity is enforced: only run out, obstructing and hit-twice on no-balls and free hits; only stumped, run out, hit wicket and obstructing on wides; no runs when caught. Timed out is rejected on a delivery (planned as its own event).
 
 ## Penalty runs
 
