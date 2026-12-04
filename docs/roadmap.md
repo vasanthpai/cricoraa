@@ -36,7 +36,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 - [x] Penalty runs to the fielding side
 - [x] Run out after the batters have crossed (#34, found by the Cricsheet survey)
 - [x] End the innings when only retired-hurt batters remain (#35, found by the Cricsheet survey)
-- [ ] Super over rule module
+- [x] Super over rule module
 - [x] Rain-reduced match: revised overs and manual target
 - [x] Cricsheet converter and first 30 golden matches ([testing.md](testing.md))
 
