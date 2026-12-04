@@ -94,6 +94,17 @@ export const InningsEndEventSchema = z.object({
   reason: z.enum(['declared', 'conceded', 'abandoned', 'allOut']),
 });
 
+/**
+ * Rain or delay: the umpires revise the overs per innings and, for the chase, may set a revised
+ * target (from DLS or a local method, worked out outside the engine). Applies to the current
+ * innings and every innings after it; recorded before the match, during or between innings.
+ */
+export const ReviseInningsEventSchema = z.object({
+  type: z.literal('reviseInnings'),
+  overs: z.number().int().min(1).max(50),
+  target: z.number().int().min(1).optional(),
+});
+
 /** Voids the previous effective event. Events are never deleted, only voided. */
 export const UndoEventSchema = z.object({ type: z.literal('undo') });
 
@@ -105,6 +116,7 @@ export const MatchEventSchema = z.discriminatedUnion('type', [
   RetireEventSchema,
   PenaltyEventSchema,
   InningsEndEventSchema,
+  ReviseInningsEventSchema,
   UndoEventSchema,
 ]);
 
