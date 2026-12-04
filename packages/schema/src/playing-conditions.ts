@@ -39,6 +39,12 @@ export const PlayingConditionsSchema = z
     /** The last remaining batter may continue alone. */
     lastManStanding: z.boolean().default(false),
 
+    /**
+     * Local rule: every incoming batter faces the next ball, whatever end the dismissed batter
+     * was at. Off = Laws of Cricket (the new batter takes the end where the wicket fell).
+     */
+    newBatterFacesNextBall: z.boolean().default(false),
+
     retirement: z.object({
       /** Batter must retire (not out) on reaching this many runs. `null` = off. */
       retireAtRuns: z.number().int().min(1).nullable().default(null),

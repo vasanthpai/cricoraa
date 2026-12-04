@@ -1,0 +1,583 @@
+{
+  "source": "cricsheet:1560727",
+  "description": "Namibia v United States of America, Women's Victoria T20 Series, 2026-11-11 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "KA Green",
+      "nonStrikerId": "M Gorases",
+      "bowlerId": "G Kodali"
+    },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Chopra" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Kodali" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "JL Aras" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "M Gorases", "fielderId": "T Chopra" }
+    },
+    { "type": "bowlerChange", "playerId": "G Kodali" },
+    { "type": "batterIn", "playerId": "SA Wittmann" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SA Wittmann", "fielderId": "L Shetty" }
+    },
+    { "type": "batterIn", "playerId": "M Mwatile" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "JL Aras" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "S Kambalapalli" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Chopra" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Shetty" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "KA Green" } },
+    { "type": "batterIn", "playerId": "W Mwatile" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AI Chudasama" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Shetty" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kambalapalli" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "M Mwatile", "fielderId": "E Claridge" }
+    },
+    { "type": "batterIn", "playerId": "E Van Zyl" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AI Chudasama" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kambalapalli" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AI Chudasama" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kambalapalli" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "E Van Zyl", "fielderId": "G Kodali" }
+    },
+    { "type": "batterIn", "playerId": "JA Diergaardt" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "JA Diergaardt" } },
+    { "type": "batterIn", "playerId": "SN Shihepo" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "L Shetty" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Chopra" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "W Mwatile", "fielderId": "T Chopra" }
+    },
+    { "type": "batterIn", "playerId": "N Benjamin" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Kodali" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "N Benjamin", "fielderId": "NP Doshi" }
+    },
+    { "type": "batterIn", "playerId": "V Hamunyela" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AI Chudasama" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "V Hamunyela", "fielderId": "E Claridge" }
+    },
+    { "type": "batterIn", "playerId": "EU Kejarukua" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "CR Pagydyala",
+      "nonStrikerId": "S Kambalapalli",
+      "bowlerId": "W Mwatile"
+    },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "EU Kejarukua" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "V Hamunyela" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "CR Pagydyala" } },
+    { "type": "batterIn", "playerId": "IM Vaghela" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "EU Kejarukua" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "V Hamunyela" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "IM Vaghela", "fielderId": "M Mwatile" }
+    },
+    { "type": "batterIn", "playerId": "E Claridge" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "S Kambalapalli",
+        "fielderId": "M Mwatile",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "NP Doshi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JA Diergaardt" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Mwatile" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "KA Green" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "V Hamunyela" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "EU Kejarukua" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "W Mwatile" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JA Diergaardt" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SN Shihepo" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Mwatile" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "E Claridge",
+        "fielderId": "M Gorases",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "RP Singh" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "NP Doshi", "fielderId": "W Mwatile" }
+    },
+    { "type": "batterIn", "playerId": "T Chopra" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "EU Kejarukua" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Mwatile" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "RP Singh" } },
+    { "type": "batterIn", "playerId": "AI Chudasama" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AI Chudasama", "fielderId": "KA Green" }
+    },
+    { "type": "batterIn", "playerId": "JL Aras" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "V Hamunyela" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "JL Aras" } },
+    { "type": "batterIn", "playerId": "G Kodali" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Mwatile" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2, "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "W Mwatile" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "G Kodali",
+        "fielderId": "KA Green",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "L Shetty" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JA Diergaardt" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 96,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "KA Green": {
+            "runs": 23,
+            "balls": 28
+          },
+          "M Gorases": {
+            "runs": 2,
+            "balls": 6
+          },
+          "SA Wittmann": {
+            "runs": 2,
+            "balls": 4
+          },
+          "M Mwatile": {
+            "runs": 20,
+            "balls": 20
+          },
+          "W Mwatile": {
+            "runs": 15,
+            "balls": 21
+          },
+          "E Van Zyl": {
+            "runs": 7,
+            "balls": 20
+          },
+          "JA Diergaardt": {
+            "runs": 0,
+            "balls": 1
+          },
+          "SN Shihepo": {
+            "runs": 23,
+            "balls": 15
+          },
+          "N Benjamin": {
+            "runs": 0,
+            "balls": 2
+          },
+          "V Hamunyela": {
+            "runs": 0,
+            "balls": 2
+          },
+          "EU Kejarukua": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "G Kodali": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 1
+          },
+          "T Chopra": {
+            "legalBalls": 18,
+            "runs": 15,
+            "wickets": 1
+          },
+          "JL Aras": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 0
+          },
+          "S Kambalapalli": {
+            "legalBalls": 24,
+            "runs": 14,
+            "wickets": 3
+          },
+          "L Shetty": {
+            "legalBalls": 18,
+            "runs": 15,
+            "wickets": 1
+          },
+          "AI Chudasama": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 97,
+        "wickets": 9,
+        "legalBalls": 119,
+        "batters": {
+          "CR Pagydyala": {
+            "runs": 9,
+            "balls": 12
+          },
+          "S Kambalapalli": {
+            "runs": 4,
+            "balls": 5
+          },
+          "IM Vaghela": {
+            "runs": 2,
+            "balls": 8
+          },
+          "E Claridge": {
+            "runs": 18,
+            "balls": 31
+          },
+          "NP Doshi": {
+            "runs": 19,
+            "balls": 25
+          },
+          "RP Singh": {
+            "runs": 9,
+            "balls": 7
+          },
+          "T Chopra": {
+            "runs": 17,
+            "balls": 21
+          },
+          "AI Chudasama": {
+            "runs": 2,
+            "balls": 2
+          },
+          "JL Aras": {
+            "runs": 2,
+            "balls": 4
+          },
+          "G Kodali": {
+            "runs": 3,
+            "balls": 4
+          },
+          "L Shetty": {
+            "runs": 1,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "W Mwatile": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 0
+          },
+          "EU Kejarukua": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 0
+          },
+          "V Hamunyela": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 3
+          },
+          "JA Diergaardt": {
+            "legalBalls": 17,
+            "runs": 13,
+            "wickets": 0
+          },
+          "M Mwatile": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 3
+          },
+          "KA Green": {
+            "legalBalls": 6,
+            "runs": 4,
+            "wickets": 0
+          },
+          "SN Shihepo": {
+            "legalBalls": 6,
+            "runs": 8,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 1,
+        "ballsRemaining": 1
+      }
+    }
+  }
+}

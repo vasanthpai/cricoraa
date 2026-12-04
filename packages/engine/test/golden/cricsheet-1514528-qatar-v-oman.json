@@ -1,0 +1,519 @@
+{
+  "source": "cricsheet:1514528",
+  "description": "Qatar v Oman, GCC Women's Twenty20 Championship Cup, 2025-12-18 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "CE Jacob",
+      "nonStrikerId": "SK Rana",
+      "bowlerId": "Alifiya Sayed"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sameera Khan" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Alifiya Sayed" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "CE Jacob", "fielderId": "PE Mendonca" }
+    },
+    { "type": "bowlerChange", "playerId": "Sameera Khan" },
+    { "type": "batterIn", "playerId": "Aysha" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Alifiya Sayed" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sameera Khan" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Aysha",
+        "fielderId": "J Gunasekar",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "G Candiru" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "PE Mendonca" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "G Candiru" } },
+    { "type": "batterIn", "playerId": "Shahreeennawab" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Dcosta" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PE Mendonca" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Dcosta" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PE Mendonca" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Gunasekar" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PE Mendonca" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Gunasekar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Afida Afthab" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SK Rana", "fielderId": "Sameera Khan" }
+    },
+    { "type": "batterIn", "playerId": "S Krisheta" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Gunasekar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Shahreeennawab", "fielderId": "J Gunasekar" }
+    },
+    { "type": "batterIn", "playerId": "Khadija Imtiaz" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Afida Afthab" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Gunasekar" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Khadija Imtiaz" } },
+    { "type": "batterIn", "playerId": "MT Jacob" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "MT Jacob", "fielderId": "J Gunasekar" }
+    },
+    { "type": "bowlerChange", "playerId": "Afida Afthab" },
+    { "type": "batterIn", "playerId": "Sargam Patel" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Sargam Patel" } },
+    { "type": "bowlerChange", "playerId": "A Dcosta" },
+    { "type": "batterIn", "playerId": "Lihara Ayeysekara" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Lihara Ayeysekara" } },
+    { "type": "batterIn", "playerId": "Roheed Akhtar" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "J Gunasekar",
+      "nonStrikerId": "N Joshi",
+      "bowlerId": "MT Jacob"
+    },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "N Joshi" } },
+    { "type": "batterIn", "playerId": "Fiza" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Aysha" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "MT Jacob" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Fiza",
+        "fielderId": "Lihara Ayeysekara",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "PE Mendonca" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Aysha" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shahreeennawab" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Khadija Imtiaz" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shahreeennawab" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Roheed Akhtar" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Candiru" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Roheed Akhtar" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Candiru" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Lihara Ayeysekara" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "G Candiru" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Gunasekar", "fielderId": "CE Jacob" }
+    },
+    { "type": "bowlerChange", "playerId": "Lihara Ayeysekara" },
+    { "type": "batterIn", "playerId": "Javed Hina" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Javed Hina",
+        "fielderId": "Lihara Ayeysekara",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "CM Saldanha" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Candiru" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Lihara Ayeysekara" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 97,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "CE Jacob": {
+            "runs": 12,
+            "balls": 11
+          },
+          "SK Rana": {
+            "runs": 39,
+            "balls": 44
+          },
+          "Aysha": {
+            "runs": 6,
+            "balls": 9
+          },
+          "G Candiru": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Shahreeennawab": {
+            "runs": 12,
+            "balls": 27
+          },
+          "S Krisheta": {
+            "runs": 16,
+            "balls": 19
+          },
+          "Khadija Imtiaz": {
+            "runs": 0,
+            "balls": 1
+          },
+          "MT Jacob": {
+            "runs": 1,
+            "balls": 3
+          },
+          "Sargam Patel": {
+            "runs": 1,
+            "balls": 2
+          },
+          "Lihara Ayeysekara": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Roheed Akhtar": {
+            "runs": 4,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "Alifiya Sayed": {
+            "legalBalls": 18,
+            "runs": 18,
+            "wickets": 0
+          },
+          "Sameera Khan": {
+            "legalBalls": 18,
+            "runs": 20,
+            "wickets": 0
+          },
+          "PE Mendonca": {
+            "legalBalls": 24,
+            "runs": 8,
+            "wickets": 1
+          },
+          "A Dcosta": {
+            "legalBalls": 18,
+            "runs": 22,
+            "wickets": 1
+          },
+          "J Gunasekar": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 2
+          },
+          "Afida Afthab": {
+            "legalBalls": 18,
+            "runs": 11,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 98,
+        "wickets": 4,
+        "legalBalls": 94,
+        "batters": {
+          "J Gunasekar": {
+            "runs": 32,
+            "balls": 35
+          },
+          "N Joshi": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Fiza": {
+            "runs": 2,
+            "balls": 6
+          },
+          "PE Mendonca": {
+            "runs": 37,
+            "balls": 44
+          },
+          "Javed Hina": {
+            "runs": 0,
+            "balls": 0
+          },
+          "CM Saldanha": {
+            "runs": 6,
+            "balls": 8
+          }
+        },
+        "bowlers": {
+          "MT Jacob": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 1
+          },
+          "Aysha": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 0
+          },
+          "Shahreeennawab": {
+            "legalBalls": 12,
+            "runs": 14,
+            "wickets": 0
+          },
+          "Khadija Imtiaz": {
+            "legalBalls": 6,
+            "runs": 8,
+            "wickets": 0
+          },
+          "Roheed Akhtar": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 0
+          },
+          "G Candiru": {
+            "legalBalls": 24,
+            "runs": 20,
+            "wickets": 1
+          },
+          "Lihara Ayeysekara": {
+            "legalBalls": 16,
+            "runs": 18,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 6,
+        "ballsRemaining": 26
+      }
+    }
+  }
+}

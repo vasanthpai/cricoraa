@@ -1,0 +1,552 @@
+{
+  "source": "cricsheet:1513095",
+  "description": "Rwanda v Nigeria, West Africa Trophy, 2025-12-09 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Hamza Khan",
+      "nonStrikerId": "D Ndikubwimana",
+      "bowlerId": "P Useni"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "O Isiyaku" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "P Useni" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "O Isiyaku" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SA Okpe" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IO Okpe" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SA Okpe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IO Okpe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SA Okpe" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Ndubudem" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "SA Okpe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Ndubudem" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Boniface" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Ndubudem" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Hamza Khan", "fielderId": "O Isiyaku" }
+    },
+    { "type": "batterIn", "playerId": "E Rukiriza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "K Boniface" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "E Ndubudem" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "D Ndikubwimana", "fielderId": "E Ndubudem" }
+    },
+    { "type": "batterIn", "playerId": "I Niyomugabo" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "O Isiyaku" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "E Rukiriza", "fielderId": "P Useni" }
+    },
+    { "type": "batterIn", "playerId": "D Gumyusenge" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "D Gumyusenge", "fielderId": "Sulaimon Runsewe" }
+    },
+    { "type": "batterIn", "playerId": "O Tuyisenge" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IO Okpe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "O Isiyaku" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "O Tuyisenge" } },
+    { "type": "batterIn", "playerId": "O Manishimwe" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IO Okpe" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "O Manishimwe" } },
+    { "type": "batterIn", "playerId": "JM Iradukunda" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "JM Iradukunda",
+        "fielderId": "Sulaimon Runsewe",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Muhammad Nadir" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "I Niyomugabo", "fielderId": "Sulaimon Runsewe" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Selim Salau",
+      "nonStrikerId": "Ali Rahmon",
+      "bowlerId": "Z Bimenyimana"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Ntirenganya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Z Bimenyimana" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JM Iradukunda" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muhammad Nadir" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "I Ntirenganya" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Selim Salau", "fielderId": "JM Iradukunda" }
+    },
+    { "type": "batterIn", "playerId": "Sulaimon Runsewe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "E Rukiriza" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Ali Rahmon" } },
+    { "type": "batterIn", "playerId": "I Danladi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muhammad Nadir" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "E Rukiriza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muhammad Nadir" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Sulaimon Runsewe" } },
+    { "type": "batterIn", "playerId": "SA Okpe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Rukiriza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muhammad Nadir" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SA Okpe", "fielderId": "E Rukiriza" }
+    },
+    { "type": "batterIn", "playerId": "P Useni" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Rukiriza" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Ntirenganya" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "P Useni" } },
+    { "type": "batterIn", "playerId": "VD Adewoye" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "VD Adewoye", "fielderId": "O Manishimwe" }
+    },
+    { "type": "batterIn", "playerId": "K Boniface" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Z Bimenyimana" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JM Iradukunda" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "I Danladi",
+        "fielderId": "O Tuyisenge",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "IO Okpe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Z Bimenyimana" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "K Boniface", "fielderId": "D Ndikubwimana" }
+    },
+    { "type": "batterIn", "playerId": "E Ndubudem" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "E Ndubudem" } },
+    { "type": "batterIn", "playerId": "O Isiyaku" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JM Iradukunda" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Ntirenganya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JM Iradukunda" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 128,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "Hamza Khan": {
+            "runs": 30,
+            "balls": 36
+          },
+          "D Ndikubwimana": {
+            "runs": 51,
+            "balls": 53
+          },
+          "E Rukiriza": {
+            "runs": 10,
+            "balls": 8
+          },
+          "I Niyomugabo": {
+            "runs": 22,
+            "balls": 9
+          },
+          "D Gumyusenge": {
+            "runs": 0,
+            "balls": 2
+          },
+          "O Tuyisenge": {
+            "runs": 7,
+            "balls": 5
+          },
+          "O Manishimwe": {
+            "runs": 5,
+            "balls": 3
+          },
+          "JM Iradukunda": {
+            "runs": 0,
+            "balls": 4
+          },
+          "Muhammad Nadir": {
+            "runs": 0,
+            "balls": 0
+          }
+        },
+        "bowlers": {
+          "P Useni": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 0
+          },
+          "O Isiyaku": {
+            "legalBalls": 24,
+            "runs": 35,
+            "wickets": 3
+          },
+          "SA Okpe": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 0
+          },
+          "IO Okpe": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 1
+          },
+          "E Ndubudem": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 2
+          },
+          "K Boniface": {
+            "legalBalls": 12,
+            "runs": 20,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 105,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "Selim Salau": {
+            "runs": 5,
+            "balls": 9
+          },
+          "Ali Rahmon": {
+            "runs": 26,
+            "balls": 30
+          },
+          "Sulaimon Runsewe": {
+            "runs": 4,
+            "balls": 11
+          },
+          "I Danladi": {
+            "runs": 15,
+            "balls": 24
+          },
+          "SA Okpe": {
+            "runs": 4,
+            "balls": 6
+          },
+          "P Useni": {
+            "runs": 15,
+            "balls": 7
+          },
+          "VD Adewoye": {
+            "runs": 0,
+            "balls": 2
+          },
+          "K Boniface": {
+            "runs": 4,
+            "balls": 8
+          },
+          "IO Okpe": {
+            "runs": 16,
+            "balls": 15
+          },
+          "E Ndubudem": {
+            "runs": 0,
+            "balls": 1
+          },
+          "O Isiyaku": {
+            "runs": 1,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "Z Bimenyimana": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 2
+          },
+          "I Ntirenganya": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 2
+          },
+          "JM Iradukunda": {
+            "legalBalls": 24,
+            "runs": 24,
+            "wickets": 0
+          },
+          "Muhammad Nadir": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 2
+          },
+          "E Rukiriza": {
+            "legalBalls": 24,
+            "runs": 23,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 23
+      }
+    }
+  }
+}

@@ -242,9 +242,11 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
   for (const [i, inn] of m.innings.entries()) {
     const side: TeamSide = i === 0 ? 'home' : 'away';
     let started = false;
-    for (const over of inn.overs ?? []) {
-      for (const [b, d] of over.deliveries.entries()) {
-        const where = `innings ${i + 1}, ball ${over.over}.${b + 1}`;
+    const balls = (inn.overs ?? []).flatMap((o) =>
+      o.deliveries.map((d, b) => ({ d, where: `innings ${i + 1}, ball ${o.over}.${b + 1}` })),
+    );
+    for (const [k, { d, where }] of balls.entries()) {
+      {
         if (!started) {
           apply(
             {
@@ -282,7 +284,11 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
               `Cricsheet ${d.batter} / ${d.non_striker}`,
           );
         }
-        apply(ballEvent(d, where), where);
+        const ball = ballEvent(d, where);
+        if (ball.type === 'ball' && ball.wicket && crossedOnRunOut(state, ball, balls[k + 1]?.d)) {
+          ball.wicket.crossed = true;
+        }
+        apply(ball, where);
         if (d.extras?.penalty) apply({ type: 'penalty', side, runs: d.extras.penalty }, where);
         for (const w of d.wickets ?? []) {
           const kind = RETIREMENTS[w.kind];
@@ -308,6 +314,31 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
       result: expectedResult(m, home),
     },
   };
+}
+
+/**
+ * Cricsheet doesn't say whether the batters crossed before a run out. Work it out from the
+ * surviving batter's end on the next ball: if replaying without a crossing leaves them at the
+ * other end, they had crossed.
+ */
+function crossedOnRunOut(
+  state: MatchState,
+  ball: Extract<MatchEventInput, { type: 'ball' }>,
+  next: CricsheetDelivery | undefined,
+): boolean {
+  const w = ball.wicket;
+  if (!w || (w.kind !== 'runOut' && w.kind !== 'obstructingTheField') || !next) return false;
+  const before = state.innings.at(-1)!;
+  const survivor = [before.strikerId, before.nonStrikerId].find((p) => p !== w.playerOutId);
+  if (!survivor) return false;
+  const r = applyEvent(state, parseMatchEvent(ball));
+  if (!r.ok) return false;
+  const after = r.value.innings.at(-1)!;
+  if (after.closed !== null) return false;
+  const engineFaces = after.strikerId === survivor;
+  const nextFaces = next.batter === survivor;
+  const inNext = nextFaces || next.non_striker === survivor;
+  return inNext && engineFaces !== nextFaces;
 }
 
 function expectedInnings(inn: CricsheetInnings): ExpectedInnings {

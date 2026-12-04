@@ -1,0 +1,508 @@
+{
+  "source": "cricsheet:1554585",
+  "description": "Ghana v Sierra Leone, Nigeria Quadrangular T20 Series, 2026-09-22 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "J Guatam",
+      "nonStrikerId": "J Solomon",
+      "bowlerId": "G Sesay"
+    },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "R Coker" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Sesay" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "R Coker" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Sesay" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Solomon", "fielderId": "EM Turay" }
+    },
+    { "type": "batterIn", "playerId": "OH Agbomadzie" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Coker" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Conteh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Coker" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mohamed Turay" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Conteh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Mohamed Turay" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "OH Agbomadzie",
+        "fielderId": "R Coker",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "R Baaleri" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Turay" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mohamed Turay" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "R Baaleri", "fielderId": "L Lamin" }
+    },
+    { "type": "batterIn", "playerId": "P Yevugah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Turay" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "P Yevugah" } },
+    { "type": "batterIn", "playerId": "Devender Singh" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Mohamed Turay" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AB Kamara" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Guatam", "fielderId": "EM Turay" }
+    },
+    { "type": "batterIn", "playerId": "TK Joseph" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "bowlerChange", "playerId": "A Turay" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Devender Singh" } },
+    { "type": "batterIn", "playerId": "Nitesh Hooda" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AB Kamara" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Sesay" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AB Kamara" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "TK Joseph", "fielderId": "G Sesay" }
+    },
+    { "type": "batterIn", "playerId": "D Ateak" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Nitesh Hooda", "fielderId": "AB Kamara" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "R Coker",
+      "nonStrikerId": "A Turay",
+      "bowlerId": "V Ateak"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nitesh Hooda" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "V Ateak" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "R Coker",
+        "fielderId": "OH Agbomadzie",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "AB Kamara" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "OH Agbomadzie" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "A Turay" } },
+    { "type": "batterIn", "playerId": "Y Jalloh" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "V Ateak" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "OH Agbomadzie" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Solomon" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "OH Agbomadzie" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Solomon" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Yevugah" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Solomon" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Yevugah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "OH Agbomadzie" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AB Kamara", "fielderId": "R Baaleri" }
+    },
+    { "type": "batterIn", "playerId": "EM Turay" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Yevugah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "V Ateak" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "P Yevugah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Baaleri" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Y Jalloh", "fielderId": "V Ateak" }
+    },
+    { "type": "bowlerChange", "playerId": "J Solomon" },
+    { "type": "batterIn", "playerId": "L Lamin" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Baaleri" },
+    { "type": "ball", "batRuns": 2 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 85,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "J Guatam": {
+            "runs": 42,
+            "balls": 47
+          },
+          "J Solomon": {
+            "runs": 3,
+            "balls": 12
+          },
+          "OH Agbomadzie": {
+            "runs": 5,
+            "balls": 11
+          },
+          "R Baaleri": {
+            "runs": 2,
+            "balls": 12
+          },
+          "P Yevugah": {
+            "runs": 5,
+            "balls": 6
+          },
+          "Devender Singh": {
+            "runs": 6,
+            "balls": 7
+          },
+          "TK Joseph": {
+            "runs": 15,
+            "balls": 13
+          },
+          "Nitesh Hooda": {
+            "runs": 3,
+            "balls": 10
+          },
+          "D Ateak": {
+            "runs": 1,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "G Sesay": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 1
+          },
+          "R Coker": {
+            "legalBalls": 24,
+            "runs": 8,
+            "wickets": 0
+          },
+          "S Conteh": {
+            "legalBalls": 12,
+            "runs": 14,
+            "wickets": 0
+          },
+          "Mohamed Turay": {
+            "legalBalls": 24,
+            "runs": 25,
+            "wickets": 1
+          },
+          "A Turay": {
+            "legalBalls": 18,
+            "runs": 10,
+            "wickets": 2
+          },
+          "AB Kamara": {
+            "legalBalls": 18,
+            "runs": 9,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 86,
+        "wickets": 4,
+        "legalBalls": 109,
+        "batters": {
+          "R Coker": {
+            "runs": 0,
+            "balls": 8
+          },
+          "A Turay": {
+            "runs": 11,
+            "balls": 7
+          },
+          "AB Kamara": {
+            "runs": 27,
+            "balls": 35
+          },
+          "Y Jalloh": {
+            "runs": 19,
+            "balls": 37
+          },
+          "EM Turay": {
+            "runs": 11,
+            "balls": 18
+          },
+          "L Lamin": {
+            "runs": 14,
+            "balls": 5
+          }
+        },
+        "bowlers": {
+          "V Ateak": {
+            "legalBalls": 24,
+            "runs": 8,
+            "wickets": 0
+          },
+          "Nitesh Hooda": {
+            "legalBalls": 6,
+            "runs": 13,
+            "wickets": 0
+          },
+          "OH Agbomadzie": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 2
+          },
+          "J Solomon": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 0
+          },
+          "P Yevugah": {
+            "legalBalls": 24,
+            "runs": 10,
+            "wickets": 0
+          },
+          "R Baaleri": {
+            "legalBalls": 7,
+            "runs": 11,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 6,
+        "ballsRemaining": 11
+      }
+    }
+  }
+}

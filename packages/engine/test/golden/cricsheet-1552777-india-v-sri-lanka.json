@@ -1,0 +1,490 @@
+{
+  "source": "cricsheet:1552777",
+  "description": "India v Sri Lanka, Asian Games Men's Cricket Competition, 2026-10-01 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "V Suryavanshi",
+      "nonStrikerId": "Abhishek Sharma",
+      "bowlerId": "KTH Ratnayake"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "SSD Arachchige" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Abhishek Sharma",
+        "fielderId": "Sineth Jayawardena"
+      }
+    },
+    { "type": "batterIn", "playerId": "SV Samson" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "KTH Ratnayake" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "SV Samson" } },
+    { "type": "bowlerChange", "playerId": "B Fernando" },
+    { "type": "batterIn", "playerId": "SS Iyer" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "KTH Ratnayake" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "B Fernando" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SSD Arachchige" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "V Suryavanshi",
+        "fielderId": "Sineth Jayawardena"
+      }
+    },
+    { "type": "batterIn", "playerId": "Ishan Kishan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "W Sahan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "V Viyaskanth" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "W Sahan" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "SS Iyer" } },
+    { "type": "batterIn", "playerId": "AR Patel" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SSD Arachchige" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Croospulle" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SSD Arachchige" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Croospulle" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AR Patel", "fielderId": "SSD Arachchige" }
+    },
+    { "type": "batterIn", "playerId": "Tilak Varma" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "MNK Fernando" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "Tilak Varma", "fielderId": "S de Livera" }
+    },
+    { "type": "bowlerChange", "playerId": "L Croospulle" },
+    { "type": "batterIn", "playerId": "S Dube" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MNK Fernando" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "L Croospulle" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "KTH Ratnayake" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Dube", "fielderId": "SSD Arachchige" }
+    },
+    { "type": "batterIn", "playerId": "Washington Sundar" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "B Fernando" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Sineth Jayawardena",
+      "nonStrikerId": "L Croospulle",
+      "bowlerId": "JJ Bumrah"
+    },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Sineth Jayawardena" } },
+    { "type": "batterIn", "playerId": "S de Livera" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S de Livera", "fielderId": "SV Samson" }
+    },
+    { "type": "batterIn", "playerId": "MNK Fernando" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AR Patel" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "L Croospulle",
+        "fielderId": "Ravi Bishnoi",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "SSD Arachchige" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JJ Bumrah" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AR Patel" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SSD Arachchige", "fielderId": "V Suryavanshi" }
+    },
+    { "type": "batterIn", "playerId": "KNA Bandara" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KNA Bandara", "fielderId": "Washington Sundar" }
+    },
+    { "type": "batterIn", "playerId": "C Karunaratne" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Washington Sundar" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "MNK Fernando", "fielderId": "SV Samson" }
+    },
+    { "type": "batterIn", "playerId": "W Sahan" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AR Patel" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Washington Sundar" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "W Sahan", "fielderId": "Abhishek Sharma" }
+    },
+    { "type": "batterIn", "playerId": "KTH Ratnayake" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ravi Bishnoi" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Washington Sundar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Abhishek Sharma" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "KTH Ratnayake", "fielderId": "Tilak Varma" }
+    },
+    { "type": "batterIn", "playerId": "V Viyaskanth" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "C Karunaratne", "fielderId": "SV Samson" }
+    },
+    { "type": "batterIn", "playerId": "B Fernando" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "B Fernando" } }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 169,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "V Suryavanshi": {
+            "runs": 38,
+            "balls": 21
+          },
+          "Abhishek Sharma": {
+            "runs": 7,
+            "balls": 3
+          },
+          "SV Samson": {
+            "runs": 7,
+            "balls": 9
+          },
+          "SS Iyer": {
+            "runs": 13,
+            "balls": 13
+          },
+          "Ishan Kishan": {
+            "runs": 80,
+            "balls": 46
+          },
+          "AR Patel": {
+            "runs": 8,
+            "balls": 13
+          },
+          "Tilak Varma": {
+            "runs": 2,
+            "balls": 4
+          },
+          "S Dube": {
+            "runs": 3,
+            "balls": 9
+          },
+          "Washington Sundar": {
+            "runs": 7,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "KTH Ratnayake": {
+            "legalBalls": 24,
+            "runs": 32,
+            "wickets": 2
+          },
+          "SSD Arachchige": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 2
+          },
+          "B Fernando": {
+            "legalBalls": 18,
+            "runs": 37,
+            "wickets": 0
+          },
+          "W Sahan": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 1
+          },
+          "V Viyaskanth": {
+            "legalBalls": 6,
+            "runs": 9,
+            "wickets": 0
+          },
+          "L Croospulle": {
+            "legalBalls": 24,
+            "runs": 25,
+            "wickets": 1
+          },
+          "MNK Fernando": {
+            "legalBalls": 12,
+            "runs": 20,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 45,
+        "wickets": 10,
+        "legalBalls": 59,
+        "batters": {
+          "Sineth Jayawardena": {
+            "runs": 0,
+            "balls": 2
+          },
+          "L Croospulle": {
+            "runs": 0,
+            "balls": 0
+          },
+          "S de Livera": {
+            "runs": 0,
+            "balls": 3
+          },
+          "MNK Fernando": {
+            "runs": 15,
+            "balls": 11
+          },
+          "SSD Arachchige": {
+            "runs": 9,
+            "balls": 8
+          },
+          "KNA Bandara": {
+            "runs": 0,
+            "balls": 3
+          },
+          "C Karunaratne": {
+            "runs": 4,
+            "balls": 8
+          },
+          "W Sahan": {
+            "runs": 1,
+            "balls": 8
+          },
+          "KTH Ratnayake": {
+            "runs": 5,
+            "balls": 15
+          },
+          "V Viyaskanth": {
+            "runs": 0,
+            "balls": 0
+          },
+          "B Fernando": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "JJ Bumrah": {
+            "legalBalls": 12,
+            "runs": 7,
+            "wickets": 2
+          },
+          "AR Patel": {
+            "legalBalls": 18,
+            "runs": 8,
+            "wickets": 2
+          },
+          "Washington Sundar": {
+            "legalBalls": 18,
+            "runs": 18,
+            "wickets": 1
+          },
+          "Ravi Bishnoi": {
+            "legalBalls": 6,
+            "runs": 4,
+            "wickets": 0
+          },
+          "Abhishek Sharma": {
+            "legalBalls": 5,
+            "runs": 2,
+            "wickets": 2
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 124
+      }
+    }
+  }
+}

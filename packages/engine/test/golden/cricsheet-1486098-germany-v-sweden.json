@@ -1,0 +1,590 @@
+{
+  "source": "cricsheet:1486098",
+  "description": "Germany v Sweden, ICC Women's T20 World Cup Europe Division 2 Qualifier, 2025-05-28 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "W Hornero-Garcia",
+      "nonStrikerId": "K Vijayaraghavan",
+      "bowlerId": "Kanchan Rana"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Zara Mohammad" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Kanchan Rana" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "K Vijayaraghavan", "fielderId": "Eman Asim" }
+    },
+    { "type": "batterIn", "playerId": "S Kolcharam" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Zara Mohammad" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "S Kolcharam" } },
+    { "type": "batterIn", "playerId": "CM Gough" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Kanchan Rana" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Zara Mohammad" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Kanchan Rana" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "H Shreya" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Shukla" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "extra": "noBall",
+      "wicket": { "kind": "runOut", "playerOutId": "W Hornero-Garcia", "fielderId": "G Shukla" }
+    },
+    { "type": "batterIn", "playerId": "JE Ronalds" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "H Shreya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Shukla" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Jayasooriya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "H Chamto" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Jayasooriya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "H Chamto" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Jayasooriya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "A Vaidya" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "CM Gough", "fielderId": "Eman Asim" }
+    },
+    { "type": "bowlerChange", "playerId": "Jayasooriya" },
+    { "type": "batterIn", "playerId": "N Kingsley" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "N Kingsley" } },
+    { "type": "batterIn", "playerId": "S Sadarangani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "A Vaidya" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zara Mohammad" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "S Sadarangani",
+        "fielderId": "E Thelander",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Rameesha Shahid" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "JE Ronalds" } },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "A Vaidya",
+      "nonStrikerId": "Eman Asim",
+      "bowlerId": "JE Ronalds"
+    },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Rameesha Shahid" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall", "extraRuns": 2, "noBallRunsKind": "bye" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JE Ronalds" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Eman Asim", "fielderId": "JE Ronalds" }
+    },
+    { "type": "batterIn", "playerId": "Abhilasha Singh" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Rameesha Shahid" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JE Ronalds" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CM Gough" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Abhilasha Singh",
+        "fielderId": "CM Gough",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "E Thelander" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JE Ronalds" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "CM Gough" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ashwini Balaji" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Kohli" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Ashwini Balaji" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "E Thelander", "fielderId": "I Edwards" }
+    },
+    { "type": "batterIn", "playerId": "Kanchan Rana" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "A Vaidya" } },
+    { "type": "batterIn", "playerId": "Jayasooriya" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Kohli" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Edwards" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Kohli" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Edwards" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Jayasooriya",
+        "fielderId": "JE Ronalds",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "G Shukla" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Kohli" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "G Shukla", "fielderId": "A Kohli" }
+    },
+    { "type": "batterIn", "playerId": "H Chamto" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "H Chamto", "fielderId": "JE Ronalds" }
+    },
+    { "type": "batterIn", "playerId": "Zara Mohammad" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Ashwini Balaji" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Zara Mohammad" } },
+    { "type": "batterIn", "playerId": "RG Somashekhar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CM Gough" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Edwards" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ashwini Balaji" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Kanchan Rana", "fielderId": "JE Ronalds" }
+    },
+    { "type": "batterIn", "playerId": "H Shreya" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 138,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "W Hornero-Garcia": {
+            "runs": 26,
+            "balls": 27
+          },
+          "K Vijayaraghavan": {
+            "runs": 1,
+            "balls": 7
+          },
+          "S Kolcharam": {
+            "runs": 0,
+            "balls": 2
+          },
+          "CM Gough": {
+            "runs": 43,
+            "balls": 40
+          },
+          "JE Ronalds": {
+            "runs": 26,
+            "balls": 37
+          },
+          "N Kingsley": {
+            "runs": 0,
+            "balls": 1
+          },
+          "S Sadarangani": {
+            "runs": 5,
+            "balls": 7
+          },
+          "Rameesha Shahid": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Kanchan Rana": {
+            "legalBalls": 24,
+            "runs": 24,
+            "wickets": 0
+          },
+          "Zara Mohammad": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 2
+          },
+          "H Shreya": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 0
+          },
+          "G Shukla": {
+            "legalBalls": 12,
+            "runs": 14,
+            "wickets": 0
+          },
+          "Jayasooriya": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 1
+          },
+          "H Chamto": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 0
+          },
+          "A Vaidya": {
+            "legalBalls": 12,
+            "runs": 18,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 99,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "A Vaidya": {
+            "runs": 22,
+            "balls": 22
+          },
+          "Eman Asim": {
+            "runs": 4,
+            "balls": 14
+          },
+          "Abhilasha Singh": {
+            "runs": 7,
+            "balls": 11
+          },
+          "E Thelander": {
+            "runs": 7,
+            "balls": 17
+          },
+          "Kanchan Rana": {
+            "runs": 26,
+            "balls": 29
+          },
+          "Jayasooriya": {
+            "runs": 9,
+            "balls": 12
+          },
+          "G Shukla": {
+            "runs": 4,
+            "balls": 4
+          },
+          "H Chamto": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Zara Mohammad": {
+            "runs": 3,
+            "balls": 4
+          },
+          "RG Somashekhar": {
+            "runs": 4,
+            "balls": 7
+          },
+          "H Shreya": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "JE Ronalds": {
+            "legalBalls": 24,
+            "runs": 12,
+            "wickets": 1
+          },
+          "Rameesha Shahid": {
+            "legalBalls": 12,
+            "runs": 9,
+            "wickets": 0
+          },
+          "CM Gough": {
+            "legalBalls": 18,
+            "runs": 17,
+            "wickets": 0
+          },
+          "Ashwini Balaji": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 3
+          },
+          "A Kohli": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 1
+          },
+          "I Edwards": {
+            "legalBalls": 18,
+            "runs": 24,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 39
+      }
+    }
+  }
+}

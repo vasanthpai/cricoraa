@@ -1,0 +1,589 @@
+{
+  "source": "cricsheet:1532637",
+  "description": "Indonesia v Philippines, ICC Men's T20 World Cup East Asia-Pacific Qualifier, 2026-05-08 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "GA Priandana",
+      "nonStrikerId": "S Jegannathan",
+      "bowlerId": "J Tuffin"
+    },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "GA Priandana",
+        "fielderId": "Kulwinderjeet Singh"
+      }
+    },
+    { "type": "batterIn", "playerId": "KN Chaddha" },
+    { "type": "ball", "extra": "bye", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Huzaifa Mohammed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KN Chaddha", "fielderId": "HER Tyler" }
+    },
+    { "type": "batterIn", "playerId": "Gaurav Tiwari" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Tuffin" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Huzaifa Mohammed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JEA Doctora" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Tuffin" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "N Tanner" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "ASF Sirah" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "S Jegannathan",
+        "fielderId": "Kulwinderjeet Singh"
+      }
+    },
+    { "type": "batterIn", "playerId": "IK Gamantika" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "N Tanner" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "ASF Sirah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "N Tanner" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Huzaifa Mohammed" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DC Smith" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JEA Doctora" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Chohan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "ASF Sirah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "N Tanner" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "ASF Sirah" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "IK Gamantika", "fielderId": "CJ Stamp" }
+    },
+    { "type": "batterIn", "playerId": "DJ Hawoe" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Tuffin" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "DJ Hawoe", "fielderId": "J Tuffin" }
+    },
+    { "type": "batterIn", "playerId": "Yudha Verdian" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Gaurav Tiwari", "fielderId": "G Chohan" }
+    },
+    { "type": "batterIn", "playerId": "Anjar Tadarus" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Yudha Verdian", "fielderId": "J Tuffin" }
+    },
+    { "type": "bowlerChange", "playerId": "Huzaifa Mohammed" },
+    { "type": "batterIn", "playerId": "GD Arta" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "GD Arta",
+        "fielderId": "HER Tyler",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "KD Kesuma" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "KD Kesuma",
+        "fielderId": "N Tanner",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "F Banunaek" },
+    { "type": "ball" },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Kulwinderjeet Singh",
+      "nonStrikerId": "DC Smith",
+      "bowlerId": "F Banunaek"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Kulwinderjeet Singh",
+        "fielderId": "S Jegannathan"
+      }
+    },
+    { "type": "batterIn", "playerId": "N Tanner" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Gaurav Tiwari" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "DC Smith" } },
+    { "type": "batterIn", "playerId": "A Donovan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Gaurav Tiwari" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Gaurav Tiwari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DJ Hawoe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "A Donovan",
+        "fielderId": "S Jegannathan",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "J Tuffin" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Gaurav Tiwari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DJ Hawoe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IK Gamantika" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Anjar Tadarus" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IK Gamantika" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Tuffin", "fielderId": "IK Gamantika" }
+    },
+    { "type": "batterIn", "playerId": "HER Tyler" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Anjar Tadarus" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IK Gamantika" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Anjar Tadarus" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "IK Gamantika" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "N Tanner", "fielderId": "DJ Hawoe" }
+    },
+    { "type": "batterIn", "playerId": "ASF Sirah" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "DJ Hawoe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "S Jegannathan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "ASF Sirah",
+        "fielderId": "KD Kesuma",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "G Chohan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Jegannathan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 132,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "GA Priandana": {
+            "runs": 0,
+            "balls": 2
+          },
+          "S Jegannathan": {
+            "runs": 11,
+            "balls": 17
+          },
+          "KN Chaddha": {
+            "runs": 1,
+            "balls": 6
+          },
+          "Gaurav Tiwari": {
+            "runs": 42,
+            "balls": 49
+          },
+          "IK Gamantika": {
+            "runs": 45,
+            "balls": 35
+          },
+          "DJ Hawoe": {
+            "runs": 8,
+            "balls": 3
+          },
+          "Yudha Verdian": {
+            "runs": 0,
+            "balls": 2
+          },
+          "Anjar Tadarus": {
+            "runs": 3,
+            "balls": 3
+          },
+          "GD Arta": {
+            "runs": 2,
+            "balls": 2
+          },
+          "KD Kesuma": {
+            "runs": 1,
+            "balls": 1
+          },
+          "F Banunaek": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "J Tuffin": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 2
+          },
+          "Huzaifa Mohammed": {
+            "legalBalls": 24,
+            "runs": 9,
+            "wickets": 1
+          },
+          "JEA Doctora": {
+            "legalBalls": 12,
+            "runs": 19,
+            "wickets": 0
+          },
+          "N Tanner": {
+            "legalBalls": 24,
+            "runs": 34,
+            "wickets": 0
+          },
+          "ASF Sirah": {
+            "legalBalls": 24,
+            "runs": 20,
+            "wickets": 2
+          },
+          "DC Smith": {
+            "legalBalls": 6,
+            "runs": 17,
+            "wickets": 0
+          },
+          "G Chohan": {
+            "legalBalls": 6,
+            "runs": 10,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 121,
+        "wickets": 6,
+        "legalBalls": 120,
+        "batters": {
+          "Kulwinderjeet Singh": {
+            "runs": 0,
+            "balls": 5
+          },
+          "DC Smith": {
+            "runs": 5,
+            "balls": 6
+          },
+          "N Tanner": {
+            "runs": 36,
+            "balls": 44
+          },
+          "A Donovan": {
+            "runs": 10,
+            "balls": 10
+          },
+          "J Tuffin": {
+            "runs": 12,
+            "balls": 16
+          },
+          "HER Tyler": {
+            "runs": 42,
+            "balls": 26
+          },
+          "ASF Sirah": {
+            "runs": 11,
+            "balls": 10
+          },
+          "G Chohan": {
+            "runs": 3,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "F Banunaek": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 1
+          },
+          "Gaurav Tiwari": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 0
+          },
+          "DJ Hawoe": {
+            "legalBalls": 18,
+            "runs": 24,
+            "wickets": 0
+          },
+          "IK Gamantika": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 2
+          },
+          "Anjar Tadarus": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 0
+          },
+          "S Jegannathan": {
+            "legalBalls": 12,
+            "runs": 13,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 11
+      }
+    }
+  }
+}

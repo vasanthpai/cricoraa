@@ -1,0 +1,560 @@
+{
+  "source": "cricsheet:1534056",
+  "description": "Croatia v Cyprus, ICC Men's T20 World Cup Sub Regional Europe Qualifier A, 2026-05-22 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "S Houghton",
+      "nonStrikerId": "CM Carroll",
+      "bowlerId": "Adam Senn"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Waqar Ali" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Houghton", "fielderId": "MPGT Ketiyage" }
+    },
+    { "type": "bowlerChange", "playerId": "Adam Senn" },
+    { "type": "batterIn", "playerId": "Rashid Hashmi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Rashid Hashmi", "fielderId": "Adam Senn" }
+    },
+    { "type": "batterIn", "playerId": "JR Newton" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Taranjit Singh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Waqar Ali" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "JR Newton" } },
+    { "type": "bowlerChange", "playerId": "Taranjit Singh" },
+    { "type": "batterIn", "playerId": "DJ Hall" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Waqar Ali" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RMR Brathwaite" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Adam Senn" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RMR Brathwaite" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Waqar Ali" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RMR Brathwaite" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "DJ Hall" } },
+    { "type": "batterIn", "playerId": "OSB Tilley" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "MPGT Ketiyage" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RMR Brathwaite" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "OSB Tilley", "fielderId": "Karan Singh" }
+    },
+    { "type": "bowlerChange", "playerId": "MPGT Ketiyage" },
+    { "type": "batterIn", "playerId": "A Razmilic" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Taranjit Singh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Adam Senn" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Razmilic", "fielderId": "MPGT Ketiyage" }
+    },
+    { "type": "batterIn", "playerId": "Saghar Manzoor" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MPGT Ketiyage" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "CM Carroll" } },
+    { "type": "batterIn", "playerId": "N Davidovic" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Karan Singh" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Taranjit Singh" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "N Davidovic", "fielderId": "Adam Senn" }
+    },
+    { "type": "batterIn", "playerId": "Borna Pejic" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Borna Pejic",
+        "fielderId": "Taranjit Singh",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Sajid Khan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "R Mazumder",
+      "nonStrikerId": "AA Senn",
+      "bowlerId": "JR Newton"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "N Davidovic" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JR Newton" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "OSB Tilley" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JR Newton" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CM Carroll" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DJ Hall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "N Davidovic" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DJ Hall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CM Carroll" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 2 },
+    { "type": "bowlerChange", "playerId": "S Houghton" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CM Carroll" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sajid Khan" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Borna Pejic" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DJ Hall" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "CM Carroll" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JR Newton" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DJ Hall" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "AA Senn", "fielderId": "Rashid Hashmi" }
+    },
+    { "type": "retire", "playerId": "R Mazumder", "kind": "out" },
+    { "type": "batterIn", "playerId": "Adam Senn" },
+    { "type": "batterIn", "playerId": "MPGT Ketiyage" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Adam Senn", "fielderId": "DJ Hall" }
+    },
+    { "type": "bowlerChange", "playerId": "S Houghton" },
+    { "type": "batterIn", "playerId": "Taranjit Singh" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Taranjit Singh", "fielderId": "CM Carroll" }
+    },
+    { "type": "batterIn", "playerId": "RMR Brathwaite" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "OSB Tilley" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RMR Brathwaite", "fielderId": "CM Carroll" }
+    },
+    { "type": "batterIn", "playerId": "Karan Singh" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "MPGT Ketiyage" } }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 147,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "S Houghton": {
+            "runs": 2,
+            "balls": 8
+          },
+          "CM Carroll": {
+            "runs": 95,
+            "balls": 57
+          },
+          "Rashid Hashmi": {
+            "runs": 0,
+            "balls": 0
+          },
+          "JR Newton": {
+            "runs": 1,
+            "balls": 5
+          },
+          "DJ Hall": {
+            "runs": 12,
+            "balls": 20
+          },
+          "OSB Tilley": {
+            "runs": 9,
+            "balls": 9
+          },
+          "A Razmilic": {
+            "runs": 1,
+            "balls": 7
+          },
+          "Saghar Manzoor": {
+            "runs": 9,
+            "balls": 8
+          },
+          "N Davidovic": {
+            "runs": 4,
+            "balls": 5
+          },
+          "Borna Pejic": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Sajid Khan": {
+            "runs": 0,
+            "balls": 0
+          }
+        },
+        "bowlers": {
+          "Adam Senn": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 1
+          },
+          "Waqar Ali": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 2
+          },
+          "Taranjit Singh": {
+            "legalBalls": 24,
+            "runs": 44,
+            "wickets": 1
+          },
+          "RMR Brathwaite": {
+            "legalBalls": 24,
+            "runs": 32,
+            "wickets": 2
+          },
+          "MPGT Ketiyage": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 1
+          },
+          "Karan Singh": {
+            "legalBalls": 6,
+            "runs": 5,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 140,
+        "wickets": 6,
+        "legalBalls": 120,
+        "batters": {
+          "R Mazumder": {
+            "runs": 62,
+            "balls": 67
+          },
+          "AA Senn": {
+            "runs": 40,
+            "balls": 38
+          },
+          "Adam Senn": {
+            "runs": 1,
+            "balls": 1
+          },
+          "MPGT Ketiyage": {
+            "runs": 14,
+            "balls": 8
+          },
+          "Taranjit Singh": {
+            "runs": 0,
+            "balls": 1
+          },
+          "RMR Brathwaite": {
+            "runs": 3,
+            "balls": 4
+          },
+          "Karan Singh": {
+            "runs": 1,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "JR Newton": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 0
+          },
+          "N Davidovic": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 0
+          },
+          "OSB Tilley": {
+            "legalBalls": 12,
+            "runs": 19,
+            "wickets": 2
+          },
+          "CM Carroll": {
+            "legalBalls": 24,
+            "runs": 15,
+            "wickets": 0
+          },
+          "DJ Hall": {
+            "legalBalls": 24,
+            "runs": 25,
+            "wickets": 1
+          },
+          "S Houghton": {
+            "legalBalls": 12,
+            "runs": 21,
+            "wickets": 1
+          },
+          "Sajid Khan": {
+            "legalBalls": 6,
+            "runs": 6,
+            "wickets": 0
+          },
+          "Borna Pejic": {
+            "legalBalls": 6,
+            "runs": 13,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 7
+      }
+    }
+  }
+}
