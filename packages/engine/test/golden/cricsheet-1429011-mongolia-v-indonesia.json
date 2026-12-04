@@ -1,0 +1,300 @@
+{
+  "source": "cricsheet:1429011",
+  "description": "Mongolia v Indonesia, Mongolia Women tour of Indonesia, 2024-04-22 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "O Erdenebaatar",
+      "nonStrikerId": "B Ichinkhorloo",
+      "bowlerId": "NKD Murtiari"
+    },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "NKDP Putri" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "B Ichinkhorloo" } },
+    { "type": "batterIn", "playerId": "T Ariuntsetseg" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NKD Murtiari" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NKDP Putri" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NKD Murtiari" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "T Ariuntsetseg", "fielderId": "SAN Maypriani" }
+    },
+    { "type": "batterIn", "playerId": "J Erdenesuvd" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NKDP Putri" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SI Bara" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "L Qiao" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SI Bara" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Erdenesuvd", "fielderId": "NKDP Putri" }
+    },
+    { "type": "batterIn", "playerId": "E Khaliunaa" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "L Qiao" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "E Khaliunaa" } },
+    { "type": "batterIn", "playerId": "G Anujin" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SI Bara" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "L Qiao" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "G Anujin" } },
+    { "type": "batterIn", "playerId": "G Urjindulam" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SI Bara" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "L Qiao" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "O Erdenebaatar" } },
+    { "type": "batterIn", "playerId": "M Enkhzul" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Hilva Noor" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "reviseInnings", "overs": 15 },
+    { "type": "reviseInnings", "overs": 14, "target": 29 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "NPAN Sakarini",
+      "nonStrikerId": "NLKWR Dewi",
+      "bowlerId": "O Erdenebaatar"
+    },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Ariuntsetseg" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Enkhzul" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Ariuntsetseg" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 28,
+        "wickets": 6,
+        "legalBalls": 90,
+        "batters": {
+          "O Erdenebaatar": {
+            "runs": 7,
+            "balls": 40
+          },
+          "B Ichinkhorloo": {
+            "runs": 1,
+            "balls": 3
+          },
+          "T Ariuntsetseg": {
+            "runs": 5,
+            "balls": 9
+          },
+          "J Erdenesuvd": {
+            "runs": 2,
+            "balls": 17
+          },
+          "E Khaliunaa": {
+            "runs": 1,
+            "balls": 4
+          },
+          "G Anujin": {
+            "runs": 3,
+            "balls": 6
+          },
+          "G Urjindulam": {
+            "runs": 3,
+            "balls": 10
+          },
+          "M Enkhzul": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "NKD Murtiari": {
+            "legalBalls": 18,
+            "runs": 7,
+            "wickets": 1
+          },
+          "NKDP Putri": {
+            "legalBalls": 18,
+            "runs": 1,
+            "wickets": 1
+          },
+          "SI Bara": {
+            "legalBalls": 24,
+            "runs": 6,
+            "wickets": 1
+          },
+          "L Qiao": {
+            "legalBalls": 24,
+            "runs": 9,
+            "wickets": 3
+          },
+          "Hilva Noor": {
+            "legalBalls": 6,
+            "runs": 2,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 29,
+        "wickets": 0,
+        "legalBalls": 21,
+        "batters": {
+          "NPAN Sakarini": {
+            "runs": 17,
+            "balls": 13
+          },
+          "NLKWR Dewi": {
+            "runs": 5,
+            "balls": 8
+          }
+        },
+        "bowlers": {
+          "O Erdenebaatar": {
+            "legalBalls": 6,
+            "runs": 6,
+            "wickets": 0
+          },
+          "T Ariuntsetseg": {
+            "legalBalls": 9,
+            "runs": 14,
+            "wickets": 0
+          },
+          "M Enkhzul": {
+            "legalBalls": 6,
+            "runs": 9,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 10,
+        "ballsRemaining": 63
+      },
+      "revisedTarget": true
+    }
+  }
+}

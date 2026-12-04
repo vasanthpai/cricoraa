@@ -149,7 +149,8 @@ function checkSupported(m: CricsheetMatch): void {
   const { info, innings } = m;
   const date = info.dates[0] ?? '';
   if (date < EARLIEST_DATE) throw new Skip('before October 2022 (batters crossed on a catch)');
-  if (info.outcome.method) throw new Skip(`result by ${info.outcome.method} (revised target)`);
+  const method = info.outcome.method;
+  if (method && method !== 'D/L' && method !== 'DLS') throw new Skip(`result by ${method}`);
   if (info.outcome.eliminator || info.outcome.bowl_out) throw new Skip('decided by super over');
   if (!info.outcome.winner && info.outcome.result !== 'tie') {
     throw new Skip(`outcome ${info.outcome.result ?? 'unknown'}`);
@@ -162,15 +163,26 @@ function checkSupported(m: CricsheetMatch): void {
     if (inn.miscounted_overs) throw new Skip('miscounted over');
     if (inn.declared || inn.forfeited) throw new Skip('declared or forfeited');
   }
-  const [first, second] = innings as [CricsheetInnings, CricsheetInnings];
+  const revision = revisedChase(m);
+  if (revision && !Number.isInteger(revision.overs)) throw new Skip('revised to part of an over');
+}
+
+/**
+ * The umpires' revision for the chase, if the second-innings target differs from a full chase.
+ * Cricsheet doesn't record when it was announced, so the converter records it before the chase;
+ * the first innings must have finished on its own (all out or its full overs).
+ */
+function revisedChase(m: CricsheetMatch): { overs: number; target: number } | null {
+  const [first, second] = m.innings as [CricsheetInnings, CricsheetInnings];
   const firstRuns = deliveries(first).reduce((n, d) => n + d.runs.total, 0);
   const t = second.target;
-  if (
-    t &&
-    ((t.runs !== undefined && t.runs !== firstRuns + 1) || (t.overs ?? info.overs) !== info.overs)
-  ) {
-    throw new Skip('revised target');
-  }
+  if (!t) return null;
+  const overs = t.overs ?? m.info.overs!;
+  const target = t.runs ?? firstRuns + 1;
+  if (target === firstRuns + 1 && overs === m.info.overs) return null;
+  // Same overs and no rain method: a typo in the data's target, not a revision.
+  if (overs === m.info.overs && !m.info.outcome.method) return null;
+  return { overs, target };
 }
 
 function deliveries(inn: CricsheetInnings): CricsheetDelivery[] {
@@ -247,6 +259,8 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
     );
     for (const [k, { d, where }] of balls.entries()) {
       {
+        const revision = i === 1 ? revisedChase(m) : null;
+        if (!started && revision) apply({ type: 'reviseInnings', ...revision }, where);
         if (!started) {
           apply(
             {
@@ -298,8 +312,16 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
     }
     // The data ended the innings but the engine is still waiting: a retired-hurt batter
     // couldn't return, so the side was all out.
-    if (state.innings.at(-1)?.closed === null) {
-      apply({ type: 'inningsEnd', reason: 'allOut' }, `end of innings ${i + 1}`);
+    const open = state.innings.at(-1);
+    if (open && open.closed === null) {
+      const where = `end of innings ${i + 1}`;
+      const stuck = open.strikerId === null || open.nonStrikerId === null;
+      // Cut short by rain at the end of an over: the umpires revised the overs.
+      if (!stuck && open.legalBalls > 0 && open.legalBalls % 6 === 0) {
+        apply({ type: 'reviseInnings', overs: open.legalBalls / 6 }, where);
+      } else {
+        apply({ type: 'inningsEnd', reason: 'allOut' }, where);
+      }
     }
   }
 
@@ -371,11 +393,13 @@ function expectedInnings(inn: CricsheetInnings): ExpectedInnings {
 
 function expectedResult(m: CricsheetMatch, homeTeam: string): MatchResult {
   const o = m.info.outcome;
-  if (!o.winner) return { kind: 'tie' };
+  const revision = revisedChase(m);
+  const flag = revision ? { revisedTarget: true as const } : {};
+  if (!o.winner) return { kind: 'tie', ...flag };
   const winner: TeamSide = o.winner === homeTeam ? 'home' : 'away';
   if (o.by?.runs !== undefined)
-    return { kind: 'win', winner, margin: { type: 'runs', runs: o.by.runs } };
-  const limit = (m.info.overs ?? 0) * 6;
+    return { kind: 'win', winner, margin: { type: 'runs', runs: o.by.runs }, ...flag };
+  const limit = (revision?.overs ?? m.info.overs ?? 0) * 6;
   const chaseBalls = deliveries(m.innings[1]!).filter(
     (d) => !d.extras?.wides && !d.extras?.noballs,
   ).length;
@@ -383,6 +407,7 @@ function expectedResult(m: CricsheetMatch, homeTeam: string): MatchResult {
     kind: 'win',
     winner,
     margin: { type: 'wickets', wickets: o.by?.wickets ?? 0, ballsRemaining: limit - chaseBalls },
+    ...flag,
   };
 }
 

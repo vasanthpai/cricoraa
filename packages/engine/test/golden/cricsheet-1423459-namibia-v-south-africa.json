@@ -1,0 +1,397 @@
+{
+  "source": "cricsheet:1423459",
+  "description": "Namibia v South Africa, Women's African Games, 2024-03-07 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Yasmeen Khan",
+      "nonStrikerId": "JA Diergaardt",
+      "bowlerId": "J Winster"
+    },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "L Jones" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Winster" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "JA Diergaardt" } },
+    { "type": "batterIn", "playerId": "M Gorases" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Jones" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Winster" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "L Jones" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "M Gorases" } },
+    { "type": "batterIn", "playerId": "W Mwatile" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "K Reyneke" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "C Wyngaard" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "K Reyneke" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Jafta" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "K Reyneke" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Jafta" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Yasmeen Khan" } },
+    { "type": "batterIn", "playerId": "E Van Zyl" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Reyneke" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Jafta" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Botha" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "N Shangase" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Winster" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "W Mwatile" } },
+    { "type": "batterIn", "playerId": "SN Shihepo" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "L Jones" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Botha" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "E Van Zyl" } },
+    { "type": "batterIn", "playerId": "KA Green" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SN Shihepo", "fielderId": "J Botha" }
+    },
+    { "type": "bowlerChange", "playerId": "G Jafta" },
+    { "type": "batterIn", "playerId": "M Mwatile" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "KA Green", "fielderId": "K Meso" }
+    },
+    { "type": "reviseInnings", "overs": 6, "target": 31 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "A Dercksen",
+      "nonStrikerId": "J Botha",
+      "bowlerId": "W Mwatile"
+    },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Dercksen", "fielderId": "M Gorases" }
+    },
+    { "type": "batterIn", "playerId": "F Tunnicliffe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "KA Green" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "F Tunnicliffe", "fielderId": "W Mwatile" }
+    },
+    { "type": "batterIn", "playerId": "N Shangase" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "N Shangase", "fielderId": "M Gorases" }
+    },
+    { "type": "batterIn", "playerId": "M Smit" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "W Mwatile" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "KA Green" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Botha", "fielderId": "M Gorases" }
+    },
+    { "type": "batterIn", "playerId": "K Meso" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SN Shihepo" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "V Hamunyela" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 89,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "Yasmeen Khan": {
+            "runs": 17,
+            "balls": 29
+          },
+          "JA Diergaardt": {
+            "runs": 0,
+            "balls": 6
+          },
+          "M Gorases": {
+            "runs": 5,
+            "balls": 11
+          },
+          "W Mwatile": {
+            "runs": 37,
+            "balls": 41
+          },
+          "E Van Zyl": {
+            "runs": 19,
+            "balls": 17
+          },
+          "SN Shihepo": {
+            "runs": 0,
+            "balls": 7
+          },
+          "KA Green": {
+            "runs": 2,
+            "balls": 6
+          },
+          "M Mwatile": {
+            "runs": 3,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "J Winster": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 2
+          },
+          "L Jones": {
+            "legalBalls": 24,
+            "runs": 7,
+            "wickets": 1
+          },
+          "K Reyneke": {
+            "legalBalls": 24,
+            "runs": 15,
+            "wickets": 0
+          },
+          "C Wyngaard": {
+            "legalBalls": 6,
+            "runs": 8,
+            "wickets": 0
+          },
+          "G Jafta": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 1
+          },
+          "J Botha": {
+            "legalBalls": 12,
+            "runs": 9,
+            "wickets": 2
+          },
+          "N Shangase": {
+            "legalBalls": 6,
+            "runs": 8,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 29,
+        "wickets": 4,
+        "legalBalls": 36,
+        "batters": {
+          "A Dercksen": {
+            "runs": 0,
+            "balls": 4
+          },
+          "J Botha": {
+            "runs": 5,
+            "balls": 7
+          },
+          "F Tunnicliffe": {
+            "runs": 2,
+            "balls": 4
+          },
+          "N Shangase": {
+            "runs": 0,
+            "balls": 1
+          },
+          "M Smit": {
+            "runs": 12,
+            "balls": 11
+          },
+          "K Meso": {
+            "runs": 3,
+            "balls": 9
+          }
+        },
+        "bowlers": {
+          "W Mwatile": {
+            "legalBalls": 12,
+            "runs": 7,
+            "wickets": 1
+          },
+          "KA Green": {
+            "legalBalls": 12,
+            "runs": 6,
+            "wickets": 3
+          },
+          "SN Shihepo": {
+            "legalBalls": 6,
+            "runs": 10,
+            "wickets": 0
+          },
+          "V Hamunyela": {
+            "legalBalls": 6,
+            "runs": 4,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 1
+      },
+      "revisedTarget": true
+    }
+  }
+}
