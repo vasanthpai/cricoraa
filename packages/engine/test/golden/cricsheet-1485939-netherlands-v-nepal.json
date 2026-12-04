@@ -1,0 +1,770 @@
+{
+  "source": "cricsheet:1485939",
+  "description": "Netherlands v Nepal, Scotland T20 Tri-Series, 2025-06-16 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": true
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "M Levitt",
+      "nonStrikerId": "MP O'Dowd",
+      "bowlerId": "NK Yadav"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Karan KC" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Rupesh Singh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "LN Rajbanshi" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "MP O'Dowd", "fielderId": "Karan KC" }
+    },
+    { "type": "batterIn", "playerId": "Vikramjit Singh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Rupesh Singh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DS Airee" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Lamichhane" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "M Levitt" } },
+    { "type": "batterIn", "playerId": "SA Edwards" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SA Edwards", "fielderId": "Rupesh Singh" }
+    },
+    { "type": "bowlerChange", "playerId": "DS Airee" },
+    { "type": "batterIn", "playerId": "AT Nidamanuru" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Lamichhane" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DS Airee" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "LN Rajbanshi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "NK Yadav" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Vikramjit Singh", "fielderId": "Lokesh Bam" }
+    },
+    { "type": "batterIn", "playerId": "NRJ Croes" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Lamichhane" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "NRJ Croes", "fielderId": "NK Yadav" }
+    },
+    { "type": "batterIn", "playerId": "ZB Lion-Cachet" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "LN Rajbanshi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Lamichhane" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Bhurtel" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "ZB Lion-Cachet", "fielderId": "NK Yadav" }
+    },
+    { "type": "bowlerChange", "playerId": "LN Rajbanshi" },
+    { "type": "batterIn", "playerId": "Saqib Zulfiqar" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "K Bhurtel" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Rupesh Singh" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "NK Yadav" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "AT Nidamanuru" } },
+    { "type": "batterIn", "playerId": "K Klein" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Karan KC" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "K Bhurtel",
+      "nonStrikerId": "Lokesh Bam",
+      "bowlerId": "K Klein"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "BE Fletcher" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Lokesh Bam", "fielderId": "SA Edwards" }
+    },
+    { "type": "batterIn", "playerId": "AK Sah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "K Klein" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AK Sah", "fielderId": "M Levitt" }
+    },
+    { "type": "batterIn", "playerId": "RK Paudel" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "BE Fletcher" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "ZB Lion-Cachet" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DT Doram" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "K Bhurtel", "fielderId": "MP O'Dowd" }
+    },
+    { "type": "batterIn", "playerId": "DS Airee" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "ZB Lion-Cachet" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DT Doram" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "DS Airee", "fielderId": "SA Edwards" }
+    },
+    { "type": "batterIn", "playerId": "K Thagunna" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "ZB Lion-Cachet" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Saqib Zulfiqar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Vikramjit Singh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Saqib Zulfiqar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Vikramjit Singh" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DT Doram" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "K Thagunna" } },
+    { "type": "batterIn", "playerId": "Rupesh Singh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Vikramjit Singh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BE Fletcher" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "ZB Lion-Cachet" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Rupesh Singh", "fielderId": "SA Edwards" }
+    },
+    { "type": "batterIn", "playerId": "Karan KC" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DT Doram" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Vikramjit Singh" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Karan KC", "fielderId": "M Levitt" }
+    },
+    { "type": "batterIn", "playerId": "S Lamichhane" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RK Paudel", "fielderId": "NRJ Croes" }
+    },
+    { "type": "bowlerChange", "playerId": "K Klein" },
+    { "type": "batterIn", "playerId": "NK Yadav" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "RK Paudel",
+      "nonStrikerId": "K Bhurtel",
+      "bowlerId": "DT Doram"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "K Bhurtel", "fielderId": "MP O'Dowd" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "M Levitt",
+      "nonStrikerId": "MP O'Dowd",
+      "bowlerId": "Karan KC"
+    },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "SA Edwards",
+      "nonStrikerId": "MP O'Dowd",
+      "bowlerId": "LN Rajbanshi"
+    },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SA Edwards", "fielderId": "DS Airee" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "RK Paudel",
+      "nonStrikerId": "DS Airee",
+      "bowlerId": "K Klein"
+    },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "RK Paudel",
+      "nonStrikerId": "DS Airee",
+      "bowlerId": "ZB Lion-Cachet"
+    },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RK Paudel", "fielderId": "K Klein" }
+    },
+    { "type": "batterIn", "playerId": "Rupesh Singh" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Rupesh Singh", "fielderId": "SA Edwards" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "M Levitt",
+      "nonStrikerId": "ZB Lion-Cachet",
+      "bowlerId": "S Lamichhane"
+    },
+    { "type": "ball", "batRuns": 6, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 152,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "M Levitt": {
+            "runs": 20,
+            "balls": 16
+          },
+          "MP O'Dowd": {
+            "runs": 19,
+            "balls": 11
+          },
+          "Vikramjit Singh": {
+            "runs": 30,
+            "balls": 29
+          },
+          "SA Edwards": {
+            "runs": 1,
+            "balls": 2
+          },
+          "AT Nidamanuru": {
+            "runs": 35,
+            "balls": 37
+          },
+          "NRJ Croes": {
+            "runs": 2,
+            "balls": 4
+          },
+          "ZB Lion-Cachet": {
+            "runs": 11,
+            "balls": 8
+          },
+          "Saqib Zulfiqar": {
+            "runs": 25,
+            "balls": 12
+          },
+          "K Klein": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "NK Yadav": {
+            "legalBalls": 17,
+            "runs": 18,
+            "wickets": 2
+          },
+          "Karan KC": {
+            "legalBalls": 7,
+            "runs": 11,
+            "wickets": 0
+          },
+          "Rupesh Singh": {
+            "legalBalls": 18,
+            "runs": 31,
+            "wickets": 0
+          },
+          "LN Rajbanshi": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 1
+          },
+          "DS Airee": {
+            "legalBalls": 18,
+            "runs": 23,
+            "wickets": 0
+          },
+          "S Lamichhane": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 3
+          },
+          "K Bhurtel": {
+            "legalBalls": 12,
+            "runs": 24,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 152,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "K Bhurtel": {
+            "runs": 34,
+            "balls": 23
+          },
+          "Lokesh Bam": {
+            "runs": 0,
+            "balls": 1
+          },
+          "AK Sah": {
+            "runs": 1,
+            "balls": 3
+          },
+          "RK Paudel": {
+            "runs": 48,
+            "balls": 35
+          },
+          "DS Airee": {
+            "runs": 3,
+            "balls": 7
+          },
+          "K Thagunna": {
+            "runs": 15,
+            "balls": 25
+          },
+          "Rupesh Singh": {
+            "runs": 19,
+            "balls": 14
+          },
+          "Karan KC": {
+            "runs": 8,
+            "balls": 5
+          },
+          "S Lamichhane": {
+            "runs": 4,
+            "balls": 3
+          },
+          "NK Yadav": {
+            "runs": 12,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "K Klein": {
+            "legalBalls": 18,
+            "runs": 32,
+            "wickets": 1
+          },
+          "BE Fletcher": {
+            "legalBalls": 18,
+            "runs": 40,
+            "wickets": 1
+          },
+          "ZB Lion-Cachet": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 1
+          },
+          "DT Doram": {
+            "legalBalls": 24,
+            "runs": 14,
+            "wickets": 3
+          },
+          "Saqib Zulfiqar": {
+            "legalBalls": 12,
+            "runs": 13,
+            "wickets": 0
+          },
+          "Vikramjit Singh": {
+            "legalBalls": 24,
+            "runs": 30,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 19,
+        "wickets": 1,
+        "legalBalls": 6,
+        "batters": {
+          "RK Paudel": {
+            "runs": 1,
+            "balls": 1
+          },
+          "K Bhurtel": {
+            "runs": 18,
+            "balls": 5
+          }
+        },
+        "bowlers": {
+          "DT Doram": {
+            "legalBalls": 6,
+            "runs": 19,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 19,
+        "wickets": 0,
+        "legalBalls": 6,
+        "batters": {
+          "M Levitt": {
+            "runs": 6,
+            "balls": 3
+          },
+          "MP O'Dowd": {
+            "runs": 12,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "Karan KC": {
+            "legalBalls": 6,
+            "runs": 18,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 17,
+        "wickets": 1,
+        "legalBalls": 6,
+        "batters": {
+          "SA Edwards": {
+            "runs": 9,
+            "balls": 4
+          },
+          "MP O'Dowd": {
+            "runs": 7,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "LN Rajbanshi": {
+            "legalBalls": 6,
+            "runs": 17,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 17,
+        "wickets": 0,
+        "legalBalls": 6,
+        "batters": {
+          "RK Paudel": {
+            "runs": 7,
+            "balls": 2
+          },
+          "DS Airee": {
+            "runs": 10,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "K Klein": {
+            "legalBalls": 6,
+            "runs": 17,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 0,
+        "wickets": 2,
+        "legalBalls": 4,
+        "batters": {
+          "RK Paudel": {
+            "runs": 0,
+            "balls": 1
+          },
+          "DS Airee": {
+            "runs": 0,
+            "balls": 0
+          },
+          "Rupesh Singh": {
+            "runs": 0,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "ZB Lion-Cachet": {
+            "legalBalls": 4,
+            "runs": 0,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 6,
+        "wickets": 0,
+        "legalBalls": 1,
+        "batters": {
+          "M Levitt": {
+            "runs": 6,
+            "balls": 1
+          },
+          "ZB Lion-Cachet": {
+            "runs": 0,
+            "balls": 0
+          }
+        },
+        "bowlers": {
+          "S Lamichhane": {
+            "legalBalls": 1,
+            "runs": 6,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "superOver",
+        "round": 3
+      }
+    }
+  }
+}
