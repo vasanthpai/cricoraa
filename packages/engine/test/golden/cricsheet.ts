@@ -296,6 +296,11 @@ function convert(m: CricsheetMatch, id: string): GoldenCase {
         }
       }
     }
+    // The data ended the innings but the engine is still waiting: a retired-hurt batter
+    // couldn't return, so the side was all out.
+    if (state.innings.at(-1)?.closed === null) {
+      apply({ type: 'inningsEnd', reason: 'allOut' }, `end of innings ${i + 1}`);
+    }
   }
 
   const [home, away] = m.innings.map((inn) => inn.team) as [string, string];
