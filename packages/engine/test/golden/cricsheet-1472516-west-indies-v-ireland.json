@@ -1,0 +1,528 @@
+{
+  "source": "cricsheet:1472516",
+  "description": "West Indies v Ireland, West Indies tour of Ireland, 2025-06-15 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "E Lewis",
+      "nonStrikerId": "SD Hope",
+      "bowlerId": "MJ Humphreys"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "MR Adair" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "BJ McCarthy" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MR Adair" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "L McCarthy" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MJ Humphreys" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "B White" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "MJ Humphreys" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L McCarthy" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "B White" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BJ McCarthy" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SD Hope", "fielderId": "HT Tector" }
+    },
+    { "type": "batterIn", "playerId": "R Powell" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "B White" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "MJ Humphreys" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "extra": "wide",
+      "wicket": { "kind": "stumped", "playerOutId": "R Powell", "fielderId": "L Tucker" }
+    },
+    { "type": "batterIn", "playerId": "SO Hetmyer" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "E Lewis", "fielderId": "PR Stirling" }
+    },
+    { "type": "batterIn", "playerId": "KU Carty" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "L McCarthy" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "BJ McCarthy" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "B White" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SO Hetmyer", "fielderId": "BJ McCarthy" }
+    },
+    { "type": "batterIn", "playerId": "JO Holder" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "MR Adair" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L McCarthy" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "MR Adair" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "JO Holder", "fielderId": "GR Adair" }
+    },
+    { "type": "batterIn", "playerId": "R Shepherd" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "BJ McCarthy" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "PR Stirling",
+      "nonStrikerId": "GR Adair",
+      "bowlerId": "AJ Hosein"
+    },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JO Holder" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "PR Stirling", "fielderId": "R Powell" }
+    },
+    { "type": "batterIn", "playerId": "HT Tector" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "AJ Hosein" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Shepherd" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JO Holder" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "G Motie" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Shepherd" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Motie" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RL Chase" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "HT Tector" } },
+    { "type": "batterIn", "playerId": "L Tucker" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AJ Hosein" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "L Tucker", "fielderId": "JO Holder" }
+    },
+    { "type": "batterIn", "playerId": "TH Tector" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "GR Adair", "fielderId": "G Motie" }
+    },
+    { "type": "bowlerChange", "playerId": "RL Chase" },
+    { "type": "batterIn", "playerId": "GH Dockrell" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AJ Hosein" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "GH Dockrell", "fielderId": "JO Holder" }
+    },
+    { "type": "bowlerChange", "playerId": "G Motie" },
+    { "type": "batterIn", "playerId": "MR Adair" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JO Holder" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "TH Tector", "fielderId": "SO Hetmyer" }
+    },
+    { "type": "batterIn", "playerId": "BJ McCarthy" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "R Shepherd" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "BJ McCarthy", "fielderId": "E Lewis" }
+    },
+    { "type": "batterIn", "playerId": "L McCarthy" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JO Holder" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 256,
+        "wickets": 5,
+        "legalBalls": 120,
+        "batters": {
+          "E Lewis": {
+            "runs": 91,
+            "balls": 44
+          },
+          "SD Hope": {
+            "runs": 51,
+            "balls": 27
+          },
+          "R Powell": {
+            "runs": 2,
+            "balls": 3
+          },
+          "SO Hetmyer": {
+            "runs": 15,
+            "balls": 7
+          },
+          "KU Carty": {
+            "runs": 49,
+            "balls": 22
+          },
+          "JO Holder": {
+            "runs": 18,
+            "balls": 13
+          },
+          "R Shepherd": {
+            "runs": 19,
+            "balls": 6
+          }
+        },
+        "bowlers": {
+          "MJ Humphreys": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 2
+          },
+          "MR Adair": {
+            "legalBalls": 24,
+            "runs": 52,
+            "wickets": 1
+          },
+          "BJ McCarthy": {
+            "legalBalls": 24,
+            "runs": 55,
+            "wickets": 1
+          },
+          "L McCarthy": {
+            "legalBalls": 24,
+            "runs": 81,
+            "wickets": 0
+          },
+          "B White": {
+            "legalBalls": 24,
+            "runs": 50,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 194,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "PR Stirling": {
+            "runs": 13,
+            "balls": 6
+          },
+          "GR Adair": {
+            "runs": 48,
+            "balls": 36
+          },
+          "HT Tector": {
+            "runs": 38,
+            "balls": 25
+          },
+          "L Tucker": {
+            "runs": 1,
+            "balls": 4
+          },
+          "TH Tector": {
+            "runs": 7,
+            "balls": 9
+          },
+          "GH Dockrell": {
+            "runs": 15,
+            "balls": 8
+          },
+          "MR Adair": {
+            "runs": 31,
+            "balls": 14
+          },
+          "BJ McCarthy": {
+            "runs": 2,
+            "balls": 3
+          },
+          "L McCarthy": {
+            "runs": 16,
+            "balls": 15
+          }
+        },
+        "bowlers": {
+          "AJ Hosein": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 3
+          },
+          "JO Holder": {
+            "legalBalls": 24,
+            "runs": 49,
+            "wickets": 2
+          },
+          "R Shepherd": {
+            "legalBalls": 18,
+            "runs": 23,
+            "wickets": 1
+          },
+          "AS Joseph": {
+            "legalBalls": 24,
+            "runs": 44,
+            "wickets": 0
+          },
+          "G Motie": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 0
+          },
+          "RL Chase": {
+            "legalBalls": 12,
+            "runs": 16,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 62
+      }
+    }
+  }
+}

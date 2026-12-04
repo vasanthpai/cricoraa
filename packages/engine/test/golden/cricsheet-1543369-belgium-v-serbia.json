@@ -1,0 +1,574 @@
+{
+  "source": "cricsheet:1543369",
+  "description": "Belgium v Serbia, ICC Men's T20 World Cup Sub Regional Europe Qualifier B, 2026-07-10 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "A Raza",
+      "nonStrikerId": "Aziz Mohammad",
+      "bowlerId": "P Nedeljkovic"
+    },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Raza", "fielderId": "Luka Woods" }
+    },
+    { "type": "batterIn", "playerId": "Omid Mailk Khel" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MV Pavlovic" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Nedeljkovic" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Aziz Mohammad", "fielderId": "P Nedeljkovic" }
+    },
+    { "type": "bowlerChange", "playerId": "MV Pavlovic" },
+    { "type": "batterIn", "playerId": "Sheraz Sheikh" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "V Zimonjic" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MV Pavlovic" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "V Zimonjic" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Sheraz Sheikh", "fielderId": "ML Kostic" }
+    },
+    { "type": "batterIn", "playerId": "Shaheryar Butt" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "MV Pavlovic" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "V Zimonjic" },
+    {
+      "type": "ball",
+      "extra": "noBall",
+      "extraRuns": 4,
+      "boundary": true,
+      "noBallRunsKind": "bye"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Luka Woods" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Janicijevic" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Luka Woods" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Janicijevic" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Luka Woods" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "WAE Burton" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Omid Mailk Khel", "fielderId": "ML Kostic" }
+    },
+    { "type": "batterIn", "playerId": "Saber Zakhil" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Nedeljkovic" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "WAE Burton" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Nedeljkovic" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Shaheryar Butt", "fielderId": "MV Pavlovic" }
+    },
+    { "type": "batterIn", "playerId": "B Niaz" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "WAE Burton" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Saber Zakhil", "fielderId": "MV Pavlovic" }
+    },
+    { "type": "batterIn", "playerId": "Khalid Ahmadi" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "B Niaz", "fielderId": "S Tosic" }
+    },
+    { "type": "batterIn", "playerId": "Sajad Ahmadzai" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "V Zimonjic" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Khalid Ahmadi", "fielderId": "BM Pecic" }
+    },
+    { "type": "batterIn", "playerId": "Zaki Ul Hassan" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Luka Woods",
+      "nonStrikerId": "BM Pecic",
+      "bowlerId": "R Thapliyal"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sajad Ahmadzai" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "BM Pecic", "fielderId": "Sajad Ahmadzai" }
+    },
+    { "type": "batterIn", "playerId": "A Dizija" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zaki Ul Hassan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sajad Ahmadzai" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zaki Ul Hassan" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Khalid Ahmadi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Thapliyal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "A Dizija" } },
+    { "type": "batterIn", "playerId": "LA Dunbar" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Khalid Ahmadi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Thapliyal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Luka Woods" } },
+    { "type": "batterIn", "playerId": "ML Kostic" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Saber Zakhil" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sheraz Sheikh" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Saber Zakhil" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "ML Kostic" } },
+    { "type": "batterIn", "playerId": "WAE Burton" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sheraz Sheikh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "WAE Burton", "fielderId": "B Niaz" }
+    },
+    { "type": "batterIn", "playerId": "MV Pavlovic" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Khalid Ahmadi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "MV Pavlovic" } },
+    { "type": "batterIn", "playerId": "V Zimonjic" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sheraz Sheikh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sajad Ahmadzai" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Thapliyal" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zaki Ul Hassan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "V Zimonjic" } },
+    { "type": "batterIn", "playerId": "P Nedeljkovic" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Aziz Mohammad" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "LA Dunbar", "fielderId": "A Raza" }
+    },
+    { "type": "batterIn", "playerId": "M Janicijevic" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Khalid Ahmadi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "P Nedeljkovic" } },
+    { "type": "batterIn", "playerId": "S Tosic" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "S Tosic" } }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 171,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "A Raza": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Aziz Mohammad": {
+            "runs": 7,
+            "balls": 5
+          },
+          "Omid Mailk Khel": {
+            "runs": 39,
+            "balls": 44
+          },
+          "Sheraz Sheikh": {
+            "runs": 3,
+            "balls": 9
+          },
+          "Shaheryar Butt": {
+            "runs": 50,
+            "balls": 36
+          },
+          "Saber Zakhil": {
+            "runs": 24,
+            "balls": 13
+          },
+          "B Niaz": {
+            "runs": 10,
+            "balls": 5
+          },
+          "Khalid Ahmadi": {
+            "runs": 6,
+            "balls": 5
+          },
+          "Sajad Ahmadzai": {
+            "runs": 5,
+            "balls": 3
+          },
+          "Zaki Ul Hassan": {
+            "runs": 2,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "P Nedeljkovic": {
+            "legalBalls": 24,
+            "runs": 41,
+            "wickets": 3
+          },
+          "MV Pavlovic": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 0
+          },
+          "V Zimonjic": {
+            "legalBalls": 24,
+            "runs": 23,
+            "wickets": 2
+          },
+          "Luka Woods": {
+            "legalBalls": 18,
+            "runs": 36,
+            "wickets": 0
+          },
+          "M Janicijevic": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 0
+          },
+          "WAE Burton": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 3
+          }
+        }
+      },
+      {
+        "runs": 107,
+        "wickets": 10,
+        "legalBalls": 118,
+        "batters": {
+          "Luka Woods": {
+            "runs": 26,
+            "balls": 25
+          },
+          "BM Pecic": {
+            "runs": 4,
+            "balls": 2
+          },
+          "A Dizija": {
+            "runs": 11,
+            "balls": 19
+          },
+          "LA Dunbar": {
+            "runs": 19,
+            "balls": 30
+          },
+          "ML Kostic": {
+            "runs": 7,
+            "balls": 12
+          },
+          "WAE Burton": {
+            "runs": 3,
+            "balls": 5
+          },
+          "MV Pavlovic": {
+            "runs": 0,
+            "balls": 3
+          },
+          "V Zimonjic": {
+            "runs": 13,
+            "balls": 13
+          },
+          "P Nedeljkovic": {
+            "runs": 7,
+            "balls": 7
+          },
+          "M Janicijevic": {
+            "runs": 2,
+            "balls": 2
+          },
+          "S Tosic": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "R Thapliyal": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 2
+          },
+          "Sajad Ahmadzai": {
+            "legalBalls": 18,
+            "runs": 17,
+            "wickets": 1
+          },
+          "Zaki Ul Hassan": {
+            "legalBalls": 18,
+            "runs": 22,
+            "wickets": 1
+          },
+          "Khalid Ahmadi": {
+            "legalBalls": 22,
+            "runs": 17,
+            "wickets": 3
+          },
+          "Saber Zakhil": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 1
+          },
+          "Sheraz Sheikh": {
+            "legalBalls": 18,
+            "runs": 18,
+            "wickets": 1
+          },
+          "Aziz Mohammad": {
+            "legalBalls": 6,
+            "runs": 9,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 64
+      }
+    }
+  }
+}

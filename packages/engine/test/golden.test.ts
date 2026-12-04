@@ -1,23 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parsePlayingConditions } from '@cricoraa/schema';
+import { diffGolden, type GoldenCase } from './golden/cricsheet';
 import { run } from './helpers';
 
 /**
  * Golden replays: real (or hand-checked) matches with known totals and results.
- * Add cases with the `golden-test` skill. Format: docs/testing.md.
+ * Add cases with the `golden-test` skill or `pnpm golden:import`. Format: docs/testing.md.
+ * When a case lists batters and bowlers, every figure on the scorecard is checked too.
  */
-interface GoldenCase {
-  source: string;
-  description?: string;
-  conditions: unknown;
-  events: Parameters<typeof run>[1];
-  expected: {
-    innings: { runs: number; wickets: number; legalBalls: number }[];
-    result: unknown;
-  };
-}
-
 const dir = new URL('./golden/', import.meta.url);
 const cases = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
@@ -34,12 +25,7 @@ describe('golden matches', () => {
     const r = run(parsePlayingConditions(g.conditions), g.events);
     if (!r.ok)
       throw new Error(`${r.error.code} at event ${r.error.eventIndex}: ${r.error.message}`);
-    const innings = r.value.innings.map(({ runs, wickets, legalBalls }) => ({
-      runs,
-      wickets,
-      legalBalls,
-    }));
-    expect(innings).toEqual(g.expected.innings);
-    expect(r.value.result).toEqual(g.expected.result);
+    expect(r.value.innings).toHaveLength(g.expected.innings.length);
+    expect(diffGolden(r.value, g.expected)).toBeNull();
   });
 });
