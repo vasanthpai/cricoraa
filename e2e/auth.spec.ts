@@ -18,15 +18,25 @@ async function latestEmail(request: APIRequestContext, to: string) {
     const { messages } = (await search.json()) as { messages: { ID: string }[] };
     if (messages.length > 0) {
       const message = await request.get(`${mailpit}/api/v1/message/${messages[0]!.ID}`);
-      return (await message.json()) as { HTML: string; Text: string };
+      return (await message.json()) as { HTML: string };
     }
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
   throw new Error(`No email for ${to}`);
 }
 
+// Letters only, so the address can never be mistaken for the sign-in code.
 const uniqueEmail = (name: string) =>
-  `${name}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+  `${name}-${Math.random()
+    .toString(36)
+    .replace(/[^a-z]/g, '')}@example.com`;
+
+/** The code sits alone in its own paragraph of the email. */
+function codeFrom(html: string): string {
+  const match = />\s*(\d{6,8})\s*</.exec(html);
+  if (!match) throw new Error(`No sign-in code in the email:\n${html}`);
+  return match[1]!;
+}
 
 async function requestLink(page: Page, email: string) {
   await page.getByLabel('Email').fill(email);
@@ -60,8 +70,8 @@ test.describe('sign-in', () => {
     await page.goto('/sign-in');
     await requestLink(page, email);
 
-    const { Text } = await latestEmail(request, email);
-    await page.getByLabel('Code').fill(/\b(\d{6,8})\b/.exec(Text)![1]!);
+    const { HTML } = await latestEmail(request, email);
+    await page.getByLabel('Code').fill(codeFrom(HTML));
     await page.getByRole('button', { name: 'Sign in with code' }).click();
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 
@@ -87,8 +97,8 @@ test.describe('sign-in', () => {
     const email = uniqueEmail('reload');
     await page.goto('/sign-in');
     await requestLink(page, email);
-    const { Text } = await latestEmail(request, email);
-    await page.getByLabel('Code').fill(/\b(\d{6,8})\b/.exec(Text)![1]!);
+    const { HTML } = await latestEmail(request, email);
+    await page.getByLabel('Code').fill(codeFrom(HTML));
     await page.getByRole('button', { name: 'Sign in with code' }).click();
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
 
