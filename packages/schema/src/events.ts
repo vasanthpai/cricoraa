@@ -53,6 +53,14 @@ export const BallEventSchema = z.object({
   noBallRunsKind: z.enum(['bye', 'legBye']).optional(),
   boundary: z.boolean().default(false),
   wicket: WicketSchema.optional(),
+  /**
+   * Who the scorer saw facing, at the other end and bowling. Optional, but the app always sends
+   * them: replay rejects a ball whose names disagree with the engine, so a correction to an
+   * earlier ball can never silently move later balls to another player.
+   */
+  strikerId: PlayerIdSchema.optional(),
+  nonStrikerId: PlayerIdSchema.nullable().optional(),
+  bowlerId: PlayerIdSchema.optional(),
 });
 
 export const InningsStartEventSchema = z.object({
@@ -68,9 +76,14 @@ export const BatterInEventSchema = z.object({
   playerId: PlayerIdSchema,
 });
 
+/**
+ * `overStart`: the change starts a new over (`true`) or replaces a bowler mid-over (`false`).
+ * Optional; when given, replay checks it, so a correction that moves an over boundary is caught.
+ */
 export const BowlerChangeEventSchema = z.object({
   type: z.literal('bowlerChange'),
   playerId: PlayerIdSchema,
+  overStart: z.boolean().optional(),
 });
 
 export const RetireEventSchema = z.object({
@@ -108,7 +121,8 @@ export const ReviseInningsEventSchema = z.object({
 /** Voids the previous effective event. Events are never deleted, only voided. */
 export const UndoEventSchema = z.object({ type: z.literal('undo') });
 
-export const MatchEventSchema = z.discriminatedUnion('type', [
+/** Events that score the match (everything except `undo` and `correction`). */
+export const ScoringEventSchema = z.discriminatedUnion('type', [
   BallEventSchema,
   InningsStartEventSchema,
   BatterInEventSchema,
@@ -117,7 +131,26 @@ export const MatchEventSchema = z.discriminatedUnion('type', [
   PenaltyEventSchema,
   InningsEndEventSchema,
   ReviseInningsEventSchema,
+]);
+export type ScoringEvent = z.infer<typeof ScoringEventSchema>;
+export type ScoringEventInput = z.input<typeof ScoringEventSchema>;
+
+/**
+ * Corrects an earlier event: the effective events from position `from` (0-based, in the event
+ * list as it stands after earlier undos and corrections) are replaced by `events` — the corrected
+ * event followed by the repaired rest of the match. The replaced events stay in the log; an
+ * `undo` straight after restores them.
+ */
+export const CorrectionEventSchema = z.object({
+  type: z.literal('correction'),
+  from: z.number().int().min(0),
+  events: z.array(ScoringEventSchema).max(5000),
+});
+
+export const MatchEventSchema = z.discriminatedUnion('type', [
+  ...ScoringEventSchema.options,
   UndoEventSchema,
+  CorrectionEventSchema,
 ]);
 
 export type MatchEvent = z.infer<typeof MatchEventSchema>;
@@ -126,4 +159,8 @@ export type BallEvent = z.infer<typeof BallEventSchema>;
 
 export function parseMatchEvent(input: unknown): MatchEvent {
   return MatchEventSchema.parse(input);
+}
+
+export function parseScoringEvent(input: unknown): ScoringEvent {
+  return ScoringEventSchema.parse(input);
 }

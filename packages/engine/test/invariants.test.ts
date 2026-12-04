@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import type { MatchEventInput } from '@cricoraa/schema';
 import { applyEvent, createMatch } from '../src/apply-event';
-import { parseMatchEvent } from '@cricoraa/schema';
+import { parseScoringEvent } from '@cricoraa/schema';
 import { conditions } from './helpers';
 import type { MatchState } from '../src/types';
 
@@ -64,7 +64,7 @@ describe('engine invariants', () => {
       fc.property(fc.array(ballArb, { minLength: 1, maxLength: 120 }), (balls) => {
         let s = createMatch(c);
         const step = (e: MatchEventInput): boolean => {
-          const r = applyEvent(s, parseMatchEvent(resolve(e, s)));
+          const r = applyEvent(s, parseScoringEvent(resolve(e, s)));
           if (r.ok) s = r.value;
           return r.ok;
         };

@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { applyEvent, createMatch, type MatchState } from '@cricoraa/engine';
 import {
   getPreset,
-  parseMatchEvent,
+  parseScoringEvent,
   type BallEvent,
-  type MatchEvent,
+  type ScoringEvent,
   type MatchEventInput,
 } from '@cricoraa/schema';
 
@@ -32,7 +32,7 @@ interface Derived {
 }
 
 function tryApply(state: MatchState, input: MatchEventInput): MatchState | null {
-  const r = applyEvent(state, parseMatchEvent(input));
+  const r = applyEvent(state, parseScoringEvent(input));
   return r.ok ? r.value : null;
 }
 
@@ -83,7 +83,7 @@ function derive(inputs: readonly MatchEventInput[]): Derived {
   let state = autoFill(createMatch(DEMO_CONDITIONS));
   const balls: ScoredBall[] = [];
   for (const input of inputs) {
-    const event = parseMatchEvent(input) as MatchEvent;
+    const event: ScoringEvent = parseScoringEvent(input);
     const inn = state.innings.at(-1);
     const r = applyEvent(state, event);
     if (!r.ok) return { state, balls, error: r.error.message };

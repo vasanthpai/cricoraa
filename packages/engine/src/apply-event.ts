@@ -1,7 +1,7 @@
 import type {
   BallEvent,
   DismissalKind,
-  MatchEvent,
+  ScoringEvent,
   PlayingConditions,
   TeamSide,
 } from '@cricoraa/schema';
@@ -59,12 +59,9 @@ export function maxBalls(c: PlayingConditions): number | null {
 
 /**
  * Apply one event. Pure: returns a new state and never mutates the input.
- * `undo` events are resolved by `replay`, never passed here.
+ * `undo` and `correction` events are resolved by `replay`, never passed here.
  */
-export function applyEvent(state: MatchState, event: MatchEvent): EngineResult<MatchState> {
-  if (event.type === 'undo') {
-    return fail('undoNotApplicable', 'Undo events are resolved by replay(), not applyEvent().');
-  }
+export function applyEvent(state: MatchState, event: ScoringEvent): EngineResult<MatchState> {
   if (state.result !== null) {
     return fail('matchComplete', 'The match already has a result.');
   }
@@ -77,7 +74,9 @@ export function applyEvent(state: MatchState, event: MatchEvent): EngineResult<M
     case 'batterIn':
       return withOpenInnings(next, (inn) => batterIn(next, inn, event.playerId));
     case 'bowlerChange':
-      return withOpenInnings(next, (inn) => bowlerChange(next, inn, event.playerId));
+      return withOpenInnings(next, (inn) =>
+        bowlerChange(next, inn, event.playerId, event.overStart),
+      );
     case 'ball':
       return withOpenInnings(next, (inn) => ball(next, inn, event));
     case 'retire':
@@ -151,7 +150,7 @@ function bowlerOverLimit(c: PlayingConditions, inn: InningsState): number | null
 
 function reviseInnings(
   state: MatchState,
-  e: Extract<MatchEvent, { type: 'reviseInnings' }>,
+  e: Extract<ScoringEvent, { type: 'reviseInnings' }>,
 ): EngineResult<MatchState> {
   const c = state.conditions;
   const mainOver =
@@ -240,7 +239,7 @@ function ensureBowler(inn: InningsState, playerId: string): void {
 
 function startInnings(
   state: MatchState,
-  e: Extract<MatchEvent, { type: 'inningsStart' }>,
+  e: Extract<ScoringEvent, { type: 'inningsStart' }>,
 ): EngineResult<MatchState> {
   const c = state.conditions;
   const prev = state.innings.at(-1);
@@ -352,9 +351,18 @@ function bowlerChange(
   state: MatchState,
   inn: InningsState,
   playerId: string,
+  overStart: boolean | undefined,
 ): EngineResult<MatchState> {
   const c = state.conditions;
   const atOverStart = inn.legalBalls % c.ballsPerOver === 0;
+  if (overStart !== undefined && overStart !== atOverStart) {
+    return fail(
+      'overStartMismatch',
+      overStart
+        ? 'This bowler change was recorded at the start of an over, but the over is not finished.'
+        : 'This bowler change was recorded mid-over, but a new over is starting.',
+    );
+  }
   if (atOverStart && playerId === inn.previousOverBowlerId) {
     return fail('consecutiveOvers', 'A bowler cannot bowl two overs in a row.');
   }
@@ -425,7 +433,37 @@ function validateBall(state: MatchState, inn: InningsState, e: BallEvent): strin
   return null;
 }
 
+/**
+ * The names recorded with a ball must match the engine. A mismatch means an earlier correction
+ * changed who was facing or bowling, and the balls after it need repairing.
+ */
+function checkRecordedNames(inn: InningsState, e: BallEvent): EngineResult<null> {
+  if (e.bowlerId !== undefined && e.bowlerId !== inn.bowlerId) {
+    return fail(
+      'bowlerMismatch',
+      inn.bowlerId === null
+        ? `Ball recorded as bowled by ${e.bowlerId}, but a new over is starting.`
+        : `Ball recorded as bowled by ${e.bowlerId}, but ${inn.bowlerId} is bowling.`,
+    );
+  }
+  if (e.strikerId !== undefined && e.strikerId !== inn.strikerId) {
+    return fail(
+      'strikerMismatch',
+      `Ball recorded as faced by ${e.strikerId}, but ${inn.strikerId ?? 'nobody'} is on strike.`,
+    );
+  }
+  if (e.nonStrikerId !== undefined && e.nonStrikerId !== inn.nonStrikerId) {
+    return fail(
+      'nonStrikerMismatch',
+      `Ball recorded with ${e.nonStrikerId ?? 'nobody'} at the non-striker's end, but it is ${inn.nonStrikerId ?? 'nobody'}.`,
+    );
+  }
+  return ok(null);
+}
+
 function ball(state: MatchState, inn: InningsState, e: BallEvent): EngineResult<MatchState> {
+  const names = checkRecordedNames(inn, e);
+  if (!names.ok) return names;
   const invalid = validateBall(state, inn, e);
   if (invalid) return fail('invalidBall', invalid);
 
