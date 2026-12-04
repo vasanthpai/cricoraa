@@ -1,0 +1,490 @@
+{
+  "source": "cricsheet:1412541",
+  "description": "Zimbabwe v Sri Lanka, Zimbabwe tour of Sri Lanka, 2024-01-11 (male ODI)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "50-over international (Cricsheet)",
+    "oversPerInnings": 50,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 10,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "J Gumbie",
+      "nonStrikerId": "T Kaitano",
+      "bowlerId": "D Madushanka"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Madushanka" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "D Madushanka" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PVD Chameera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Liyanage" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PVD Chameera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "T Kaitano", "fielderId": "D Madushanka" }
+    },
+    { "type": "bowlerChange", "playerId": "PVD Chameera" },
+    { "type": "batterIn", "playerId": "CR Ervine" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "J Gumbie" } },
+    { "type": "batterIn", "playerId": "M Shumba" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "CR Ervine" } },
+    { "type": "bowlerChange", "playerId": "PVD Chameera" },
+    { "type": "batterIn", "playerId": "Sikandar Raza" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "M Shumba" } },
+    { "type": "batterIn", "playerId": "RP Burl" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Liyanage" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Liyanage" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "RP Burl" } },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "batterIn", "playerId": "C Madande" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "Sikandar Raza", "fielderId": "BKG Mendis" }
+    },
+    { "type": "batterIn", "playerId": "LM Jongwe" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "C Madande" } },
+    { "type": "batterIn", "playerId": "WP Masakadza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Madushanka" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Madushanka" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "LM Jongwe", "fielderId": "BKG Mendis" }
+    },
+    { "type": "batterIn", "playerId": "R Ngarava" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "WP Masakadza", "fielderId": "PVD Chameera" }
+    },
+    { "type": "batterIn", "playerId": "B Muzarabani" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "B Muzarabani" } },
+    { "type": "reviseInnings", "overs": 27, "target": 97 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "S Daniel",
+      "nonStrikerId": "WIA Fernando",
+      "bowlerId": "R Ngarava"
+    },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "WIA Fernando", "fielderId": "J Gumbie" }
+    },
+    { "type": "batterIn", "playerId": "BKG Mendis" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "bowlerChange", "playerId": "B Muzarabani" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Ngarava" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "B Muzarabani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Ngarava" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "B Muzarabani" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sikandar Raza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "B Muzarabani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sikandar Raza" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "B Muzarabani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sikandar Raza" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "B Muzarabani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "WP Masakadza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Daniel", "fielderId": "M Shumba" }
+    },
+    { "type": "batterIn", "playerId": "S Samarawickrama" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "LM Jongwe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "WP Masakadza" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "LM Jongwe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "WP Masakadza" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 96,
+        "wickets": 10,
+        "legalBalls": 137,
+        "batters": {
+          "J Gumbie": {
+            "runs": 29,
+            "balls": 34
+          },
+          "T Kaitano": {
+            "runs": 17,
+            "balls": 24
+          },
+          "CR Ervine": {
+            "runs": 0,
+            "balls": 6
+          },
+          "M Shumba": {
+            "runs": 2,
+            "balls": 9
+          },
+          "Sikandar Raza": {
+            "runs": 10,
+            "balls": 11
+          },
+          "RP Burl": {
+            "runs": 9,
+            "balls": 13
+          },
+          "C Madande": {
+            "runs": 0,
+            "balls": 1
+          },
+          "LM Jongwe": {
+            "runs": 14,
+            "balls": 17
+          },
+          "WP Masakadza": {
+            "runs": 11,
+            "balls": 20
+          },
+          "R Ngarava": {
+            "runs": 2,
+            "balls": 2
+          },
+          "B Muzarabani": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "D Madushanka": {
+            "legalBalls": 30,
+            "runs": 31,
+            "wickets": 1
+          },
+          "M Theekshana": {
+            "legalBalls": 30,
+            "runs": 15,
+            "wickets": 1
+          },
+          "PVD Chameera": {
+            "legalBalls": 24,
+            "runs": 14,
+            "wickets": 0
+          },
+          "J Liyanage": {
+            "legalBalls": 18,
+            "runs": 17,
+            "wickets": 1
+          },
+          "PWH de Silva": {
+            "legalBalls": 35,
+            "runs": 19,
+            "wickets": 7
+          }
+        }
+      },
+      {
+        "runs": 97,
+        "wickets": 2,
+        "legalBalls": 100,
+        "batters": {
+          "S Daniel": {
+            "runs": 12,
+            "balls": 28
+          },
+          "WIA Fernando": {
+            "runs": 0,
+            "balls": 4
+          },
+          "BKG Mendis": {
+            "runs": 66,
+            "balls": 51
+          },
+          "S Samarawickrama": {
+            "runs": 14,
+            "balls": 17
+          }
+        },
+        "bowlers": {
+          "R Ngarava": {
+            "legalBalls": 18,
+            "runs": 20,
+            "wickets": 1
+          },
+          "B Muzarabani": {
+            "legalBalls": 36,
+            "runs": 38,
+            "wickets": 0
+          },
+          "Sikandar Raza": {
+            "legalBalls": 18,
+            "runs": 12,
+            "wickets": 0
+          },
+          "WP Masakadza": {
+            "legalBalls": 16,
+            "runs": 15,
+            "wickets": 1
+          },
+          "LM Jongwe": {
+            "legalBalls": 12,
+            "runs": 10,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 8,
+        "ballsRemaining": 62
+      },
+      "revisedTarget": true
+    }
+  }
+}

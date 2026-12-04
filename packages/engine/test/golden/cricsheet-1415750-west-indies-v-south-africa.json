@@ -1,0 +1,534 @@
+{
+  "source": "cricsheet:1415750",
+  "description": "West Indies v South Africa, ICC Men's T20 World Cup, 2024-06-23 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    }
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "KR Mayers",
+      "nonStrikerId": "SD Hope",
+      "bowlerId": "M Jansen"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SD Hope", "fielderId": "T Stubbs" }
+    },
+    { "type": "batterIn", "playerId": "N Pooran" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AK Markram" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "N Pooran", "fielderId": "M Jansen" }
+    },
+    { "type": "batterIn", "playerId": "RL Chase" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Jansen" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AK Markram" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "KA Maharaj" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AK Markram" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "KA Maharaj" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AK Markram" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KR Mayers", "fielderId": "T Stubbs" }
+    },
+    { "type": "bowlerChange", "playerId": "KA Maharaj" },
+    { "type": "batterIn", "playerId": "R Powell" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "R Powell", "fielderId": "Q de Kock" }
+    },
+    { "type": "batterIn", "playerId": "SE Rutherford" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "SE Rutherford", "fielderId": "AK Markram" }
+    },
+    { "type": "batterIn", "playerId": "AD Russell" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "KA Maharaj" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RL Chase", "fielderId": "K Rabada" }
+    },
+    { "type": "batterIn", "playerId": "AJ Hosein" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Rabada" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "AD Russell",
+        "fielderId": "A Nortje",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "AS Joseph" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AJ Hosein", "fielderId": "K Rabada" }
+    },
+    { "type": "batterIn", "playerId": "G Motie" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "K Rabada" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "reviseInnings", "overs": 17, "target": 123 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Q de Kock",
+      "nonStrikerId": "RR Hendricks",
+      "bowlerId": "AJ Hosein"
+    },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AD Russell" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RR Hendricks", "fielderId": "N Pooran" }
+    },
+    { "type": "batterIn", "playerId": "AK Markram" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Q de Kock", "fielderId": "SE Rutherford" }
+    },
+    { "type": "bowlerChange", "playerId": "AJ Hosein" },
+    { "type": "batterIn", "playerId": "T Stubbs" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AD Russell" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AJ Hosein" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AK Markram", "fielderId": "KR Mayers" }
+    },
+    { "type": "batterIn", "playerId": "H Klaasen" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Motie" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "H Klaasen", "fielderId": "N Pooran" }
+    },
+    { "type": "bowlerChange", "playerId": "OC McCoy" },
+    { "type": "batterIn", "playerId": "DA Miller" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AD Russell" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RL Chase" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "DA Miller" } },
+    { "type": "batterIn", "playerId": "M Jansen" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AD Russell" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RL Chase" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "T Stubbs", "fielderId": "KR Mayers" }
+    },
+    { "type": "batterIn", "playerId": "KA Maharaj" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AS Joseph" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RL Chase" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KA Maharaj", "fielderId": "AS Joseph" }
+    },
+    { "type": "batterIn", "playerId": "K Rabada" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "OC McCoy" },
+    { "type": "ball", "batRuns": 6, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 135,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "KR Mayers": {
+            "runs": 35,
+            "balls": 34
+          },
+          "SD Hope": {
+            "runs": 0,
+            "balls": 1
+          },
+          "N Pooran": {
+            "runs": 1,
+            "balls": 3
+          },
+          "RL Chase": {
+            "runs": 52,
+            "balls": 42
+          },
+          "R Powell": {
+            "runs": 1,
+            "balls": 2
+          },
+          "SE Rutherford": {
+            "runs": 0,
+            "balls": 4
+          },
+          "AD Russell": {
+            "runs": 15,
+            "balls": 9
+          },
+          "AJ Hosein": {
+            "runs": 6,
+            "balls": 11
+          },
+          "AS Joseph": {
+            "runs": 11,
+            "balls": 7
+          },
+          "G Motie": {
+            "runs": 4,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "M Jansen": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 1
+          },
+          "AK Markram": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 1
+          },
+          "KA Maharaj": {
+            "legalBalls": 24,
+            "runs": 24,
+            "wickets": 1
+          },
+          "A Nortje": {
+            "legalBalls": 24,
+            "runs": 26,
+            "wickets": 0
+          },
+          "T Shamsi": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 3
+          },
+          "K Rabada": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 124,
+        "wickets": 7,
+        "legalBalls": 97,
+        "batters": {
+          "Q de Kock": {
+            "runs": 12,
+            "balls": 7
+          },
+          "RR Hendricks": {
+            "runs": 0,
+            "balls": 1
+          },
+          "AK Markram": {
+            "runs": 18,
+            "balls": 15
+          },
+          "T Stubbs": {
+            "runs": 29,
+            "balls": 27
+          },
+          "H Klaasen": {
+            "runs": 22,
+            "balls": 10
+          },
+          "DA Miller": {
+            "runs": 4,
+            "balls": 14
+          },
+          "M Jansen": {
+            "runs": 21,
+            "balls": 14
+          },
+          "KA Maharaj": {
+            "runs": 2,
+            "balls": 6
+          },
+          "K Rabada": {
+            "runs": 5,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "AJ Hosein": {
+            "legalBalls": 18,
+            "runs": 31,
+            "wickets": 0
+          },
+          "AD Russell": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 2
+          },
+          "AS Joseph": {
+            "legalBalls": 24,
+            "runs": 25,
+            "wickets": 2
+          },
+          "G Motie": {
+            "legalBalls": 6,
+            "runs": 20,
+            "wickets": 0
+          },
+          "OC McCoy": {
+            "legalBalls": 7,
+            "runs": 15,
+            "wickets": 0
+          },
+          "RL Chase": {
+            "legalBalls": 18,
+            "runs": 12,
+            "wickets": 3
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 3,
+        "ballsRemaining": 5
+      },
+      "revisedTarget": true
+    }
+  }
+}

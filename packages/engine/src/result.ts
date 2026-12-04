@@ -21,9 +21,14 @@ export function computeResult(state: MatchState): MatchResult | null {
 
   if (!second || second.closed === null || first.closed === null) return null;
 
-  if (second.runs > first.runs) {
+  // Against a revised (rain) target the chase is judged on the target, not the first total.
+  const revised = second.targetRevised && second.target !== null;
+  const par = revised ? second.target! - 1 : first.runs;
+  const flag = revised ? { revisedTarget: true as const } : {};
+
+  if (second.runs > par) {
     const wicketsAvailable = c.lastManStanding ? c.playersPerSide : c.playersPerSide - 1;
-    const limit = c.oversPerInnings === null ? null : c.oversPerInnings * c.ballsPerOver;
+    const limit = second.ballsLimit;
     return {
       kind: 'win',
       winner: second.battingSide,
@@ -32,14 +37,16 @@ export function computeResult(state: MatchState): MatchResult | null {
         wickets: wicketsAvailable - second.wickets,
         ballsRemaining: limit === null ? null : limit - second.legalBalls,
       },
+      ...flag,
     };
   }
-  if (first.runs > second.runs) {
+  if (par > second.runs) {
     return {
       kind: 'win',
       winner: first.battingSide,
-      margin: { type: 'runs', runs: first.runs - second.runs },
+      margin: { type: 'runs', runs: par - second.runs },
+      ...flag,
     };
   }
-  return { kind: 'tie' };
+  return { kind: 'tie', ...flag };
 }

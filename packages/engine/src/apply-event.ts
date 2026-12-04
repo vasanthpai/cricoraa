@@ -16,7 +16,14 @@ import {
 } from './types';
 
 export function createMatch(conditions: PlayingConditions): MatchState {
-  return { conditions, innings: [], pendingPenalties: { home: 0, away: 0 }, result: null };
+  return {
+    conditions,
+    innings: [],
+    pendingPenalties: { home: 0, away: 0 },
+    revisedOvers: null,
+    pendingTarget: null,
+    result: null,
+  };
 }
 
 /** Dismissals that credit the bowler with the wicket. */
@@ -77,6 +84,8 @@ export function applyEvent(state: MatchState, event: MatchEvent): EngineResult<M
       return withOpenInnings(next, (inn) => retire(next, inn, event.playerId, event.kind));
     case 'penalty':
       return withOpenInnings(next, (inn) => penalty(next, inn, event.side, event.runs));
+    case 'reviseInnings':
+      return reviseInnings(next, event);
     case 'inningsEnd':
       return withOpenInnings(next, (inn) => {
         if (event.reason === 'allOut') {
@@ -115,8 +124,61 @@ function penalty(
   }
   previous.runs += runs;
   previous.extras.penalties += runs;
-  if (inn.target !== null) inn.target = previous.runs + 1;
+  // A revised target moves with the runs; otherwise it is simply the new total plus one.
+  if (inn.targetRevised) inn.target! += runs;
+  else if (inn.target !== null) inn.target = previous.runs + 1;
   return finish(state, inn);
+}
+
+function oversToBalls(c: PlayingConditions, overs: number | null): number | null {
+  return overs === null ? null : overs * c.ballsPerOver;
+}
+
+/**
+ * Bowler limit for this innings. In a reduced innings it scales with the overs, rounded up
+ * (20 overs / 4 each → 10 overs / 2 each; 12 overs → 3 each), as playing conditions usually say.
+ */
+function bowlerOverLimit(c: PlayingConditions, inn: InningsState): number | null {
+  const full = maxBalls(c);
+  if (c.maxOversPerBowler === null || full === null || inn.ballsLimit === null) {
+    return c.maxOversPerBowler;
+  }
+  if (inn.ballsLimit === full) return c.maxOversPerBowler;
+  return Math.ceil((c.maxOversPerBowler * inn.ballsLimit) / full);
+}
+
+function reviseInnings(
+  state: MatchState,
+  e: Extract<MatchEvent, { type: 'reviseInnings' }>,
+): EngineResult<MatchState> {
+  const c = state.conditions;
+  if (c.oversPerInnings !== null && e.overs > c.oversPerInnings) {
+    return fail('revisionTooLong', `The match allows at most ${c.oversPerInnings} overs.`);
+  }
+  const current = state.innings.at(-1);
+  const open = current !== undefined && current.closed === null ? current : null;
+  const balls = e.overs * c.ballsPerOver;
+  if (open && balls < open.legalBalls) {
+    return fail('revisionTooShort', 'More overs than that have already been bowled.');
+  }
+  // The chase is the last innings: open now, or the next one to start.
+  const chaseIndex = 2 * c.inningsPerSide - 1;
+  const inningsIndex = open ? state.innings.length - 1 : state.innings.length;
+  if (e.target !== undefined && inningsIndex !== chaseIndex) {
+    return fail('noChase', 'A revised target can only be set for the chasing innings.');
+  }
+
+  state.revisedOvers = e.overs;
+  if (!open) {
+    if (e.target !== undefined) state.pendingTarget = e.target;
+    return ok(state);
+  }
+  open.ballsLimit = balls;
+  if (e.target !== undefined) {
+    open.target = e.target;
+    open.targetRevised = true;
+  }
+  return finish(state, open);
 }
 
 function withOpenInnings(
@@ -174,9 +236,12 @@ function startInnings(
     batters: {},
     bowlers: {},
     freeHit: false,
-    target: prev ? prev.runs + 1 : null,
+    target: state.pendingTarget ?? (prev ? prev.runs + 1 : null),
+    targetRevised: state.pendingTarget !== null,
+    ballsLimit: oversToBalls(c, state.revisedOvers ?? c.oversPerInnings),
     closed: null,
   };
+  state.pendingTarget = null;
   const held = state.pendingPenalties[e.battingSide];
   inn.runs += held;
   inn.extras.penalties += held;
@@ -238,15 +303,9 @@ function bowlerChange(
     return fail('consecutiveOvers', 'A bowler cannot bowl two overs in a row.');
   }
   const bowled = inn.bowlers[playerId]?.legalBalls ?? 0;
-  if (
-    atOverStart &&
-    c.maxOversPerBowler !== null &&
-    Math.floor(bowled / c.ballsPerOver) >= c.maxOversPerBowler
-  ) {
-    return fail(
-      'bowlerOverLimit',
-      `This bowler has bowled the maximum ${c.maxOversPerBowler} overs.`,
-    );
+  const limit = bowlerOverLimit(c, inn);
+  if (atOverStart && limit !== null && Math.floor(bowled / c.ballsPerOver) >= limit) {
+    return fail('bowlerOverLimit', `This bowler has bowled the maximum ${limit} overs.`);
   }
   ensureBowler(inn, playerId);
   inn.bowlerId = playerId;
@@ -443,7 +502,7 @@ function isLastBatter(state: MatchState, inn: InningsState): boolean {
 function finish(state: MatchState, inn: InningsState): EngineResult<MatchState> {
   const c = state.conditions;
   if (inn.closed === null) {
-    const limit = maxBalls(c);
+    const limit = inn.ballsLimit;
     const remaining = battersRemaining(state, inn);
     if (inn.target !== null && inn.runs >= inn.target) inn.closed = 'targetReached';
     else if (remaining === 0 || (remaining === 1 && !c.lastManStanding)) inn.closed = 'allOut';

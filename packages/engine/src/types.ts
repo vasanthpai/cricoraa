@@ -50,6 +50,10 @@ export interface InningsState {
   freeHit: boolean;
   /** Runs needed to win (second innings only). */
   target: number | null;
+  /** The target was set by the umpires after a revision, not by the first-innings score. */
+  targetRevised: boolean;
+  /** Legal balls allowed this innings (revised for rain); `null` = unlimited. */
+  ballsLimit: number | null;
   closed: InningsCloseReason | null;
 }
 
@@ -58,14 +62,21 @@ export type ResultMargin =
   | { type: 'wickets'; wickets: number; ballsRemaining: number | null }
   | { type: 'conceded' };
 
+/** `revisedTarget`: decided against a target the umpires revised (rain), not the plain scores. */
 export type MatchResult =
-  { kind: 'win'; winner: TeamSide; margin: ResultMargin } | { kind: 'tie' } | { kind: 'noResult' };
+  | { kind: 'win'; winner: TeamSide; margin: ResultMargin; revisedTarget?: true }
+  | { kind: 'tie'; revisedTarget?: true }
+  | { kind: 'noResult' };
 
 export interface MatchState {
   conditions: PlayingConditions;
   innings: InningsState[];
   /** Penalty runs awarded to a side that hasn't batted yet, added when its innings starts. */
   pendingPenalties: Record<TeamSide, number>;
+  /** Overs per innings after a rain revision; applies to every innings started afterwards. */
+  revisedOvers: number | null;
+  /** Revised target announced between innings, applied when the chase starts. */
+  pendingTarget: number | null;
   result: MatchResult | null;
 }
 
