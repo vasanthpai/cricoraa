@@ -54,13 +54,19 @@ export interface InningsState {
   targetRevised: boolean;
   /** Legal balls allowed this innings (revised for rain); `null` = unlimited. */
   ballsLimit: number | null;
+  /** Super-over round this innings belongs to (1, 2, …); `null` for the main innings. */
+  superOver: number | null;
   closed: InningsCloseReason | null;
 }
 
 export type ResultMargin =
   | { type: 'runs'; runs: number }
   | { type: 'wickets'; wickets: number; ballsRemaining: number | null }
-  | { type: 'conceded' };
+  | { type: 'conceded' }
+  /** Decided by a super over; `round` is which one (a tied super over can be repeated). */
+  | { type: 'superOver'; round: number }
+  /** Super over tied; decided by most boundaries (fours and sixes) in the whole match. */
+  | { type: 'boundaryCount' };
 
 /** `revisedTarget`: decided against a target the umpires revised (rain), not the plain scores. */
 export type MatchResult =
