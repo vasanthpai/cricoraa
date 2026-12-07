@@ -1,10 +1,28 @@
-import { createBrowserRouter, RouterProvider } from 'react-router';
-import { Home } from './routes/Home';
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router';
+import { AppShell } from './components/AppShell';
+import { Account } from './features/account/Account';
+import { AuthCallback } from './features/auth/AuthCallback';
+import { useAuth } from './features/auth/auth-context';
+import { RequireAuth } from './features/auth/RequireAuth';
+import { SignIn } from './features/auth/SignIn';
 import { DemoScorer } from './features/scoring/DemoScorer';
+import { Home } from './routes/Home';
+
+/** Home is public, but signed-in users see it inside the app shell with the navigation. */
+function HomeLayout() {
+  const auth = useAuth();
+  return auth.status === 'signedIn' ? <AppShell /> : <Outlet />;
+}
 
 const router = createBrowserRouter([
-  { path: '/', element: <Home /> },
+  { element: <HomeLayout />, children: [{ path: '/', element: <Home /> }] },
+  { path: '/sign-in', element: <SignIn /> },
+  { path: '/auth/callback', element: <AuthCallback /> },
   { path: '/demo', element: <DemoScorer /> },
+  {
+    element: <RequireAuth />,
+    children: [{ element: <AppShell />, children: [{ path: '/account', element: <Account /> }] }],
+  },
 ]);
 
 export function App() {

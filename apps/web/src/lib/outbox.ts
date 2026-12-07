@@ -27,3 +27,8 @@ class CricoraaDb extends Dexie {
 }
 
 export const db = new CricoraaDb();
+
+/** Scored events not yet accepted by the server (Dexie indexes skip nulls, so filter). */
+export function countUnsynced(): Promise<number> {
+  return db.outbox.filter((e) => e.syncedAt === null).count();
+}

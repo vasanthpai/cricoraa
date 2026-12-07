@@ -23,6 +23,16 @@ Edge functions get `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROL
 
 CI/CD secrets live in GitHub Environments (`staging`, `production`); the full list is in [getting-started.md](getting-started.md#7-secrets-and-variables).
 
+## Sign-in (Supabase Auth)
+
+The app uses Google and email sign-in (PKCE). Each hosted project needs:
+
+- **URL configuration:** the Site URL is the app's URL. The Redirect URLs include `<app URL>/**` (staging also `http://localhost:5173/**`). Google and the email link return to `/auth/callback`. The page to go back to is kept in the browser, not in the URL.
+- **Email templates:** Authentication → Emails → "Magic link" and "Confirm signup" use [supabase/templates/magic-link.html](../supabase/templates/magic-link.html) and [confirmation.html](../supabase/templates/confirmation.html). They contain the link and the code (`{{ .Token }}`). The code works when the link opens in another browser or app, for example the installed app or an email app's built-in browser. Local Supabase reads them from `config.jsonc`.
+- **Google provider:** enabled with the OAuth client. Until the Google app is published, only listed test users can sign in.
+
+The session is kept in localStorage (`cricoraa.auth`) and survives an app restart. If the access token expires while the phone has no signal, the app keeps the scorer signed in with the stored user and refreshes the token when the signal returns. Signing out never deletes unsynced balls in the outbox.
+
 ## Rules
 
 - Never point local development at production.
