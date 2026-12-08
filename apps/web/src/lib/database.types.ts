@@ -218,6 +218,9 @@ isOneToOne: false
             "can_read_match":
 { Args: { "p_match_id": string }; Returns: boolean
                            }
+            "create_match":
+{ Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
+                           }
           }
           Enums: {
             [_ in never]: never

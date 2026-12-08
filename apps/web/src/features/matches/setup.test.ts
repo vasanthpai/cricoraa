@@ -1,0 +1,146 @@
+import { describe, expect, it } from 'vitest';
+import { getPreset } from '@cricoraa/schema';
+import {
+  battingFirst,
+  conditionsFrom,
+  describeConditions,
+  rulesFormFor,
+  xiProblem,
+  xisClash,
+} from './setup';
+
+describe('rulesFormFor', () => {
+  it('shows the preset values as editable fields', () => {
+    expect(rulesFormFor('t8TennisBall')).toEqual({
+      oversPerInnings: '8',
+      playersPerSide: '8',
+      maxOversPerBowler: '2',
+      wideRuns: '1',
+      noBallRuns: '1',
+      wideRebowled: true,
+      noBallRebowled: true,
+      freeHitOnNoBall: true,
+      lastManStanding: false,
+      retireAtRuns: '30',
+    });
+  });
+
+  it('leaves optional limits empty when the preset has none', () => {
+    expect(rulesFormFor('t5').retireAtRuns).toBe('');
+  });
+});
+
+describe('conditionsFrom', () => {
+  it('returns the preset unchanged when nothing was edited', () => {
+    const result = conditionsFrom('t20', rulesFormFor('t20'));
+    expect(result).toEqual({ ok: true, value: getPreset('t20') });
+  });
+
+  it('applies the edits and marks the format as custom', () => {
+    const form = { ...rulesFormFor('t5'), playersPerSide: '7', wideRuns: '0', wideRebowled: false };
+    const result = conditionsFrom('t5', form);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.name).toBe('T5 (custom)');
+    expect(result.value.playersPerSide).toBe(7);
+    expect(result.value.extras).toMatchObject({ wideRuns: 0, wideRebowled: false });
+    expect(result.value.oversPerInnings).toBe(5);
+  });
+
+  it('treats empty optional limits as off', () => {
+    const form = { ...rulesFormFor('t8TennisBall'), maxOversPerBowler: '', retireAtRuns: ' ' };
+    const result = conditionsFrom('t8TennisBall', form);
+    expect(result.ok && result.value.maxOversPerBowler).toBeNull();
+    expect(result.ok && result.value.retirement.retireAtRuns).toBeNull();
+  });
+
+  it('trims powerplays to the shorter innings', () => {
+    const form = { ...rulesFormFor('odi50'), oversPerInnings: '20', maxOversPerBowler: '4' };
+    const result = conditionsFrom('odi50', form);
+    expect(result.ok && result.value.powerplays).toEqual([
+      { fromOver: 1, toOver: 10 },
+      { fromOver: 11, toOver: 20 },
+    ]);
+  });
+
+  it('explains each invalid field in plain words', () => {
+    const form = {
+      ...rulesFormFor('t10'),
+      oversPerInnings: '0',
+      playersPerSide: '12',
+      wideRuns: 'x',
+      retireAtRuns: '-5',
+    };
+    expect(conditionsFrom('t10', form)).toEqual({
+      ok: false,
+      errors: {
+        oversPerInnings: 'Overs: 1 to 50.',
+        playersPerSide: 'Players per side: 2 to 11.',
+        wideRuns: 'Runs for a wide: 0, 1 or 2.',
+        retireAtRuns: 'Retire at: 1 run or more, or leave empty.',
+      },
+    });
+  });
+
+  it('keeps a bowler within the innings', () => {
+    const form = { ...rulesFormFor('t10'), oversPerInnings: '3', maxOversPerBowler: '4' };
+    expect(conditionsFrom('t10', form)).toEqual({
+      ok: false,
+      errors: { maxOversPerBowler: 'A bowler cannot be allowed more overs than the innings has.' },
+    });
+  });
+});
+
+describe('xiProblem', () => {
+  const xi = (count: number, captainId: string | null = 'p1', keeperId: string | null = null) => ({
+    playerIds: Array.from({ length: count }, (_, i) => `p${i + 1}`),
+    captainId,
+    keeperId,
+  });
+
+  it('accepts the right number of players with a captain', () => {
+    expect(xiProblem(xi(6), 6)).toBeNull();
+    expect(xiProblem(xi(6, 'p1', 'p2'), 6)).toBeNull();
+  });
+
+  it('needs exactly the players per side', () => {
+    expect(xiProblem(xi(4), 6)).toBe('Pick 6 players (4 picked).');
+    expect(xiProblem(xi(7), 6)).toBe('Pick 6 players (7 picked).');
+  });
+
+  it('needs a captain from the XI', () => {
+    expect(xiProblem(xi(6, null), 6)).toBe('Choose a captain.');
+    expect(xiProblem(xi(6, 'p9'), 6)).toBe('Choose a captain.');
+  });
+
+  it('allows no keeper, but a chosen keeper must be playing', () => {
+    expect(xiProblem(xi(6, 'p1', 'p9'), 6)).toBe('Choose a keeper from the players picked.');
+  });
+});
+
+describe('xisClash', () => {
+  it('finds a player picked for both teams', () => {
+    expect(xisClash(['a', 'b'], ['c', 'b'])).toBe('b');
+    expect(xisClash(['a'], ['c'])).toBeNull();
+  });
+});
+
+describe('battingFirst', () => {
+  it('follows the toss winner’s choice', () => {
+    expect(battingFirst({ winner: 'home', choice: 'bat' })).toBe('home');
+    expect(battingFirst({ winner: 'home', choice: 'bowl' })).toBe('away');
+    expect(battingFirst({ winner: 'away', choice: 'bat' })).toBe('away');
+    expect(battingFirst({ winner: 'away', choice: 'bowl' })).toBe('home');
+  });
+});
+
+describe('describeConditions', () => {
+  it('sums up the format in one line', () => {
+    expect(describeConditions(getPreset('t8TennisBall'))).toBe(
+      '8 overs · 8 a side · 2 overs per bowler · retire at 30',
+    );
+    expect(describeConditions(getPreset('box6'))).toBe(
+      '6 overs · 6 a side · 1 over per bowler · last man stands · retire at 25',
+    );
+  });
+});

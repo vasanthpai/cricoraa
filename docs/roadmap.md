@@ -45,7 +45,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 - [x] Sign-in (Google and email magic link), app shell (#13)
 - [x] Teams and players: squads, rename, edit (#14 part 1)
-- [ ] Quick match setup (toss, format preset, overrides) (#14 part 2)
+- [x] Quick match setup: teams, format preset with overrides, playing XIs, toss (#14 part 2)
 - [ ] Scoring screen: one-tap runs, extras sheet, wicket sheet with all dismissal types, batter and bowler prompts, undo
 - [ ] Live scorecard and over-by-over view
 - [ ] Edit an earlier ball: repair the balls after it, ask the scorer what the app can't know, preview before saving (#41)
