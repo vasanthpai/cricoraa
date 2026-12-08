@@ -34,7 +34,10 @@ test('create teams, fill a squad, rename, and it is all still there after a relo
 
   // Edit a player, then remove one (with a confirm step).
   await page.getByRole('button', { name: 'Edit Imran Shaikh' }).click();
-  await page.getByRole('form', { name: 'Edit Imran Shaikh' }).getByLabel('Name').fill('Imran S');
+  await page
+    .getByRole('form', { name: 'Edit Imran Shaikh' })
+    .getByLabel('Name', { exact: true })
+    .fill('Imran S');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('Imran S', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Remove Suresh Nair' }).click();
