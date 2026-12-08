@@ -14,7 +14,7 @@ test('score an over, change bowler, undo, and keep the score after a reload', as
 
   // Openers and the opening bowler.
   await page
-    .getByRole('region', { name: 'Striker' })
+    .getByRole('region', { name: 'Striker', exact: true })
     .getByRole('button', { name: 'Lalit' })
     .click();
   await page
