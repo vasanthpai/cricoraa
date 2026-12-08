@@ -1,6 +1,6 @@
 import { applyTheme } from '@cricoraa/themes';
 import type { MatchState } from '@cricoraa/engine';
-import type { BallEvent, MatchEvent, TeamSide } from '@cricoraa/schema';
+import type { MatchEvent, TeamSide } from '@cricoraa/schema';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import {
@@ -10,13 +10,17 @@ import {
   batterChoices,
   bowlerChangeEvent,
   bowlerChoices,
+  extraBallEvent,
+  extraFeedback,
   lastEventLabel,
   nextStep,
   openersProblem,
+  penaltyEvent,
   resultText,
   scoreboard,
   thisOver,
   type Choice,
+  type ExtraChoice,
   type LoggedBall,
   type Names,
 } from './session';
@@ -90,11 +94,20 @@ function Scorer({ session }: { session: ScoringSession }) {
 
       <div className="flex flex-1 flex-col justify-end gap-3 p-4">
         {step.kind === 'ball' && (
-          <RunPad
+          <BallPad
+            state={state}
+            roster={roster}
             onRuns={(runs, boundary) => {
               const event = ballEvent(state, runs, boundary);
-              void record(event, ballFeedback(event as BallEvent, names));
+              void record(event, ballFeedback(event, names));
             }}
+            onExtra={(choice) => {
+              const event = extraBallEvent(state, choice);
+              void record(event, extraFeedback(event, state.conditions, names));
+            }}
+            onPenalty={(side, runs) =>
+              void record(penaltyEvent(side, runs), `${runs} penalty runs to ${roster[side].name}`)
+            }
           />
         )}
         {step.kind === 'bowler' && (
@@ -254,7 +267,208 @@ function PadButton({
   );
 }
 
-function RunPad({ onRuns }: { onRuns: (runs: number, boundary: boolean) => void }) {
+type ExtraKind = ExtraChoice['kind'] | 'penalty';
+
+const EXTRA_TITLES: Record<ExtraKind, string> = {
+  wide: 'Wide',
+  noBall: 'No-ball',
+  bye: 'Byes',
+  legBye: 'Leg byes',
+  penalty: 'Penalty runs',
+};
+
+const EXTRA_BUTTONS: Record<ExtraChoice['kind'], string> = {
+  wide: 'Wide',
+  noBall: 'No-ball',
+  bye: 'Bye',
+  legBye: 'Leg bye',
+};
+
+/** Runs, extras and (in 3.6) the wicket: the scorer's main pad. */
+function BallPad({
+  state,
+  roster,
+  onRuns,
+  onExtra,
+  onPenalty,
+}: {
+  state: MatchState;
+  roster: ScoringSession['roster'];
+  onRuns: (runs: number, boundary: boolean) => void;
+  onExtra: (choice: ExtraChoice) => void;
+  onPenalty: (side: TeamSide, runs: number) => void;
+}) {
+  const [extra, setExtra] = useState<ExtraKind | null>(null);
+  const inn = state.innings.at(-1)!;
+
+  if (extra) {
+    return (
+      <ExtraSheet
+        kind={extra}
+        state={state}
+        roster={roster}
+        onDone={() => setExtra(null)}
+        onExtra={onExtra}
+        onPenalty={onPenalty}
+      />
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      {inn.freeHit && (
+        <p className="border-extra text-extra rounded-button border-2 py-2 text-center text-lg font-bold">
+          FREE HIT
+        </p>
+      )}
+      <RunPad onRuns={onRuns} onPenalty={() => setExtra('penalty')} />
+      <div className="grid grid-cols-4 gap-2" aria-label="Extras">
+        {(['wide', 'noBall', 'bye', 'legBye'] as const).map((kind) => (
+          <button
+            key={kind}
+            type="button"
+            onClick={() => setExtra(kind)}
+            className="border-extra text-extra rounded-button min-h-14 border-2 text-sm font-bold"
+          >
+            {EXTRA_BUTTONS[kind]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ExtraSheet({
+  kind,
+  state,
+  roster,
+  onDone,
+  onExtra,
+  onPenalty,
+}: {
+  kind: ExtraKind;
+  state: MatchState;
+  roster: ScoringSession['roster'];
+  onDone: () => void;
+  onExtra: (choice: ExtraChoice) => void;
+  onPenalty: (side: TeamSide, runs: number) => void;
+}) {
+  const [from, setFrom] = useState<'bat' | 'bye' | 'legBye'>('bat');
+  const c = state.conditions.extras;
+  const inn = state.innings.at(-1)!;
+  const fielding: TeamSide = inn.battingSide === 'home' ? 'away' : 'home';
+  const pick = (choice: ExtraChoice) => {
+    onExtra(choice);
+    onDone();
+  };
+
+  let note = '';
+  let options: { runs: number; label: string }[] = [];
+  if (kind === 'wide') {
+    note = `A wide is worth ${c.wideRuns}${c.wideRebowled ? ' and is bowled again' : ''}. Add any runs the batters ran.`;
+    options = [0, 1, 2, 3, 4].map((runs) => ({
+      runs,
+      label: runs === 0 ? 'Wide only' : runs === 4 ? '+4 (boundary)' : `+${runs} run`,
+    }));
+  } else if (kind === 'noBall') {
+    note = `A no-ball is worth ${c.noBallRuns}${c.freeHitOnNoBall ? '; the next ball is a free hit' : ''}. Add the runs and where they came from.`;
+    options = (from === 'bat' ? [0, 1, 2, 3, 4, 6] : [1, 2, 3, 4]).map((runs) => ({
+      runs,
+      label:
+        runs === 0 ? 'No-ball only' : runs === 4 || runs === 6 ? `+${runs} (boundary)` : `+${runs}`,
+    }));
+  } else if (kind === 'bye' || kind === 'legBye') {
+    note = 'Runs the batters ran without hitting the ball. Four is a boundary.';
+    options = [1, 2, 3, 4].map((runs) => ({
+      runs,
+      label: runs === 4 ? '4 (boundary)' : String(runs),
+    }));
+  }
+
+  return (
+    <section aria-label={EXTRA_TITLES[kind]} className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-bold">{EXTRA_TITLES[kind]}</h2>
+        <button type="button" onClick={onDone} className="text-brand font-semibold">
+          Cancel
+        </button>
+      </div>
+      {kind === 'penalty' ? (
+        <>
+          <p className="text-ink-muted text-sm">Penalty runs the umpire awards (usually 5).</p>
+          <div className="grid grid-cols-2 gap-2">
+            {([inn.battingSide, fielding] as const).map((side) => (
+              <button
+                key={side}
+                type="button"
+                onClick={() => {
+                  onPenalty(side, 5);
+                  onDone();
+                }}
+                className="bg-surface border-line rounded-button min-h-16 border font-semibold"
+              >
+                5 to {roster[side].name}
+                <span className="text-ink-muted block text-xs">
+                  {side === inn.battingSide ? 'batting' : 'fielding'}
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="text-ink-muted text-sm">{note}</p>
+          {kind === 'noBall' && (
+            <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Runs came from">
+              {(['bat', 'bye', 'legBye'] as const).map((source) => (
+                <button
+                  key={source}
+                  type="button"
+                  role="radio"
+                  aria-checked={from === source}
+                  onClick={() => setFrom(source)}
+                  className={`rounded-button min-h-12 border text-sm font-semibold ${
+                    from === source
+                      ? 'border-brand bg-brand text-brand-ink'
+                      : 'border-line bg-surface'
+                  }`}
+                >
+                  {source === 'bat' ? 'Off the bat' : source === 'bye' ? 'Byes' : 'Leg byes'}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="grid grid-cols-3 gap-2">
+            {options.map(({ runs, label }) => (
+              <button
+                key={runs}
+                type="button"
+                onClick={() =>
+                  pick(
+                    kind === 'noBall'
+                      ? { kind, runs, from: runs === 0 ? 'bat' : from }
+                      : { kind: kind as 'wide' | 'bye' | 'legBye', runs },
+                  )
+                }
+                className="bg-surface border-line rounded-button min-h-16 border font-semibold"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+function RunPad({
+  onRuns,
+  onPenalty,
+}: {
+  onRuns: (runs: number, boundary: boolean) => void;
+  onPenalty: () => void;
+}) {
   const [more, setMore] = useState(false);
   return (
     <div className="grid grid-cols-4 gap-2" aria-label="Runs">
@@ -295,6 +509,13 @@ function RunPad({ onRuns }: { onRuns: (runs: number, boundary: boolean) => void 
             className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
           >
             4 run (not a boundary)
+          </button>
+          <button
+            type="button"
+            onClick={onPenalty}
+            className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
+          >
+            Penalty runs
           </button>
         </>
       )}

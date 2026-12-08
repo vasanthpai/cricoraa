@@ -72,3 +72,64 @@ test('score an over, change bowler, undo, and keep the score after a reload', as
   await page.getByRole('link', { name: '← Match' }).click();
   await expect(page.getByRole('link', { name: 'Continue scoring' })).toBeVisible();
 });
+
+test('extras: a wide, a no-ball with a free hit, byes, penalty runs and an undo', async ({
+  page,
+  request,
+}) => {
+  await signInWithCode(page, request, uniqueEmail('extras'));
+  await setUpMatch(page);
+  await page.getByRole('link', { name: 'Start scoring' }).click();
+  await page
+    .getByRole('region', { name: 'Striker', exact: true })
+    .getByRole('button', { name: 'Lalit' })
+    .click();
+  await page
+    .getByRole('region', { name: 'Non-striker' })
+    .getByRole('button', { name: 'Lokesh' })
+    .click();
+  await page
+    .getByRole('region', { name: 'Opening bowler' })
+    .getByRole('button', { name: 'Tarun' })
+    .click();
+  await page.getByRole('button', { name: 'Start innings' }).click();
+
+  // Wide plus a run: 2 runs, not a legal ball, the batters crossed.
+  await page.getByRole('button', { name: 'Wide', exact: true }).click();
+  await page.getByRole('region', { name: 'Wide' }).getByRole('button', { name: '+1 run' }).click();
+  await expect(page.getByText('Wide · 2 runs')).toBeVisible();
+  await expect(page.getByText('Lions 2/0')).toBeVisible();
+  await expect(page.getByText('0.0 ov')).toBeVisible();
+
+  // No-ball hit for four by Lokesh: 5 runs and a free hit.
+  await page.getByRole('button', { name: 'No-ball', exact: true }).click();
+  await page
+    .getByRole('region', { name: 'No-ball' })
+    .getByRole('button', { name: '+4 (boundary)' })
+    .click();
+  await expect(page.getByText('No-ball · +4 to Lokesh · Free hit next')).toBeVisible();
+  await expect(page.getByText('Lions 7/0')).toBeVisible();
+  await expect(page.getByText('FREE HIT', { exact: true })).toBeVisible();
+
+  // The free hit is used up by the next legal ball.
+  await page.getByRole('button', { name: '1 run', exact: true }).click();
+  await expect(page.getByText('FREE HIT', { exact: true })).toBeHidden();
+
+  // Two byes, then undo them.
+  await page.getByRole('button', { name: 'Bye', exact: true }).click();
+  await page.getByRole('region', { name: 'Byes' }).getByRole('button', { name: '2' }).click();
+  await expect(page.getByText('Lions 10/0')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo 2b' }).click();
+  await expect(page.getByText('Lions 8/0')).toBeVisible();
+  await expect(page.getByRole('list', { name: 'This over' }).getByRole('listitem')).toHaveText([
+    '2wd',
+    'nb4',
+    '1',
+  ]);
+
+  // Five penalty runs to the batting side.
+  await page.getByRole('button', { name: 'More runs' }).click();
+  await page.getByRole('button', { name: 'Penalty runs' }).click();
+  await page.getByRole('button', { name: /5 to Lions/ }).click();
+  await expect(page.getByText('Lions 13/0')).toBeVisible();
+});

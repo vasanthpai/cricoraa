@@ -4,6 +4,7 @@ import {
   getPreset,
   parseMatchEvent,
   parsePlayingConditions,
+  type BallEvent,
   type MatchEvent,
   type MatchEventInput,
 } from '@cricoraa/schema';
@@ -13,9 +14,12 @@ import {
   batterChoices,
   bowlerChangeEvent,
   bowlerChoices,
+  extraBallEvent,
+  extraFeedback,
   lastEventLabel,
   nextStep,
   openersProblem,
+  penaltyEvent,
   resultText,
   scoreboard,
   thisOver,
@@ -276,5 +280,88 @@ describe('lastEventLabel', () => {
     );
     expect(lastEventLabel(events([open]), names)).toBe('start of innings');
     expect(lastEventLabel(events([]), names)).toBeNull();
+  });
+});
+
+describe('extras', () => {
+  // T5 defaults: wide and no-ball are worth 1, re-bowled, free hit after a no-ball.
+  function score(events: MatchEvent[]) {
+    const r = replay(conditions, events);
+    if (!r.ok) throw new Error(r.error.message);
+    return r.value;
+  }
+  const opened = (): MatchEvent[] => [parseMatchEvent(open)];
+  const after = (
+    scored: MatchEvent[],
+    build: (s: MatchState) => BallEvent,
+  ): { events: MatchEvent[]; event: BallEvent } => {
+    const event = build(score(scored));
+    return { events: [...scored, event], event };
+  };
+
+  it('a wide with runs run: penalty plus the runs, not a legal ball', () => {
+    const { events, event } = after(opened(), (s) => extraBallEvent(s, { kind: 'wide', runs: 2 }));
+    const inn = score(events).innings[0]!;
+    expect(inn).toMatchObject({ runs: 3, legalBalls: 0, strikerId: 'h1' });
+    expect(extraFeedback(event, conditions, names)).toBe('Wide · 3 runs');
+  });
+
+  it('a wide that runs to the boundary counts four extras', () => {
+    const { events } = after(opened(), (s) => extraBallEvent(s, { kind: 'wide', runs: 4 }));
+    expect(score(events).innings[0]!.runs).toBe(5);
+  });
+
+  it('a no-ball hit for four: batter gets 4, free hit next', () => {
+    const { events, event } = after(opened(), (s) =>
+      extraBallEvent(s, { kind: 'noBall', runs: 4, from: 'bat' }),
+    );
+    const inn = score(events).innings[0]!;
+    expect(inn).toMatchObject({ runs: 5, legalBalls: 0, freeHit: true });
+    expect(inn.batters.h1!.runs).toBe(4);
+    expect(extraFeedback(event, conditions, names)).toBe('No-ball · +4 to Lalit · Free hit next');
+  });
+
+  it('leg byes off a no-ball are recorded as leg byes', () => {
+    const { events, event } = after(opened(), (s) =>
+      extraBallEvent(s, { kind: 'noBall', runs: 1, from: 'legBye' }),
+    );
+    const inn = score(events).innings[0]!;
+    expect(inn).toMatchObject({ runs: 2, strikerId: 'h2' });
+    expect(inn.batters.h1!.runs).toBe(0);
+    expect(extraFeedback(event, conditions, names)).toBe('No-ball · 1 leg bye · Free hit next');
+  });
+
+  it('byes and leg byes are legal balls and rotate the strike on odd runs', () => {
+    const byes = after(opened(), (s) => extraBallEvent(s, { kind: 'bye', runs: 1 }));
+    expect(score(byes.events).innings[0]).toMatchObject({
+      runs: 1,
+      legalBalls: 1,
+      strikerId: 'h2',
+    });
+    expect(extraFeedback(byes.event, conditions, names)).toBe('1 bye');
+    const legByes = after(opened(), (s) => extraBallEvent(s, { kind: 'legBye', runs: 4 }));
+    expect(score(legByes.events).innings[0]).toMatchObject({ runs: 4, strikerId: 'h1' });
+    expect(extraFeedback(legByes.event, conditions, names)).toBe('4 leg byes');
+  });
+
+  it('every extra records the striker, non-striker and bowler', () => {
+    expect(extraBallEvent(stateOf([open]), { kind: 'bye', runs: 2 })).toMatchObject({
+      strikerId: 'h1',
+      nonStrikerId: 'h2',
+      bowlerId: 'a1',
+    });
+  });
+
+  it('penalty runs go to the side chosen', () => {
+    const events = [...opened(), penaltyEvent('home', 5)];
+    expect(score(events).innings[0]!.runs).toBe(5);
+    expect(lastEventLabel(events, names)).toBe('5 penalty runs');
+  });
+
+  it('labels extras for Undo without crediting the batter', () => {
+    const { events } = after(opened(), (s) => extraBallEvent(s, { kind: 'wide', runs: 0 }));
+    expect(lastEventLabel(events, names)).toBe('wd');
+    const nb = after(opened(), (s) => extraBallEvent(s, { kind: 'noBall', runs: 2, from: 'bat' }));
+    expect(lastEventLabel(nb.events, names)).toBe('nb2 by Lalit');
   });
 });

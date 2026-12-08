@@ -150,6 +150,72 @@ export function ballEvent(state: MatchState, batRuns: number, boundary: boolean)
   }) as BallEvent;
 }
 
+/** An extra as the scorer picks it: the kind, the runs, and for a no-ball where they came from. */
+export type ExtraChoice =
+  | { kind: 'wide'; runs: number }
+  | { kind: 'noBall'; runs: number; from: 'bat' | 'bye' | 'legBye' }
+  | { kind: 'bye' | 'legBye'; runs: number };
+
+/**
+ * A delivery with an extra. Four runs off byes, leg byes or a wide count as a boundary (the
+ * usual case); a four that was run is recorded as runs, not here.
+ */
+export function extraBallEvent(state: MatchState, choice: ExtraChoice): BallEvent {
+  const inn = state.innings.at(-1)!;
+  const { runs } = choice;
+  const fields =
+    choice.kind === 'noBall' && choice.from === 'bat'
+      ? { extra: 'noBall', batRuns: runs, boundary: runs === 4 || runs === 6 }
+      : choice.kind === 'noBall'
+        ? { extra: 'noBall', extraRuns: runs, noBallRunsKind: choice.from, boundary: runs === 4 }
+        : { extra: choice.kind, extraRuns: runs, boundary: runs === 4 };
+  return parseScoringEvent({
+    type: 'ball',
+    ...fields,
+    strikerId: inn.strikerId!,
+    nonStrikerId: inn.nonStrikerId,
+    bowlerId: inn.bowlerId!,
+  }) as BallEvent;
+}
+
+export function penaltyEvent(side: TeamSide, runs: number): ScoringEvent {
+  return parseScoringEvent({ type: 'penalty', side, runs });
+}
+
+const count = (n: number, word: string, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
+
+/** "Wide · 3 runs", "No-ball · +4 to Lalit · Free hit next", "2 leg byes". */
+export function extraFeedback(
+  event: BallEvent,
+  conditions: PlayingConditions,
+  names: Names,
+): string {
+  switch (event.extra) {
+    case 'wide':
+      return `Wide · ${count(conditions.extras.wideRuns + event.extraRuns, 'run')}`;
+    case 'noBall': {
+      const parts = ['No-ball'];
+      if (event.batRuns > 0)
+        parts.push(`+${event.batRuns} to ${names[event.strikerId ?? ''] ?? 'the batter'}`);
+      else if (event.extraRuns > 0) {
+        parts.push(
+          event.noBallRunsKind === 'legBye'
+            ? count(event.extraRuns, 'leg bye')
+            : count(event.extraRuns, 'bye'),
+        );
+      }
+      if (conditions.extras.freeHitOnNoBall) parts.push('Free hit next');
+      return parts.join(' · ');
+    }
+    case 'bye':
+      return count(event.extraRuns, 'bye');
+    case 'legBye':
+      return count(event.extraRuns, 'leg bye');
+    default:
+      return ballFeedback(event, names);
+  }
+}
+
 export function bowlerChangeEvent(state: MatchState, playerId: string): ScoringEvent {
   const inn = state.innings.at(-1)!;
   return {
@@ -258,7 +324,9 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
   switch (last.type) {
     case 'ball': {
       const label = describeBall(last);
-      return label === '•' ? 'dot ball' : `${label} by ${name(last.strikerId)}`;
+      if (label === '•') return 'dot ball';
+      // Only runs off the bat are the batter's: "nb2 by Lalit", but "2wd", "1lb".
+      return last.batRuns > 0 ? `${label} by ${name(last.strikerId)}` : label;
     }
     case 'bowlerChange':
       return `${name(last.playerId)} to bowl`;
@@ -266,6 +334,8 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
       return `${name(last.playerId)} in`;
     case 'inningsStart':
       return 'start of innings';
+    case 'penalty':
+      return `${last.runs} penalty runs`;
     default:
       return 'last entry';
   }
