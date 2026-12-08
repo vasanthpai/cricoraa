@@ -23,6 +23,7 @@ describe('rulesFormFor', () => {
       freeHitOnNoBall: true,
       lastManStanding: false,
       retireAtRuns: '30',
+      limitOvers: true,
       bowlersAllowedMore: [],
     });
   });
@@ -49,11 +50,35 @@ describe('conditionsFrom', () => {
     expect(result.value.oversPerInnings).toBe(5);
   });
 
-  it('treats empty optional limits as off', () => {
-    const form = { ...rulesFormFor('t8TennisBall'), maxOversPerBowler: '', retireAtRuns: ' ' };
+  it('treats an empty retirement score as off', () => {
+    const form = { ...rulesFormFor('t8TennisBall'), retireAtRuns: ' ' };
     const result = conditionsFrom('t8TennisBall', form);
-    expect(result.ok && result.value.maxOversPerBowler).toBeNull();
     expect(result.ok && result.value.retirement.retireAtRuns).toBeNull();
+  });
+
+  it('the bowling limit tick box, not an empty number, turns the limit off', () => {
+    const off = {
+      ...rulesFormFor('t8TennisBall'),
+      limitOvers: false,
+      bowlersAllowedMore: [{ bowlers: '1', maxOvers: '3' }],
+    };
+    const result = conditionsFrom('t8TennisBall', off);
+    expect(result.ok && result.value.maxOversPerBowler).toBeNull();
+    expect(result.ok && result.value.bowlersAllowedMore).toEqual([]);
+
+    // Ticked but cleared while typing a new number: ask for it, keep the limit on.
+    const typing = { ...rulesFormFor('t8TennisBall'), maxOversPerBowler: '' };
+    expect(conditionsFrom('t8TennisBall', typing)).toEqual({
+      ok: false,
+      errors: { maxOversPerBowler: 'Enter up to how many overs a bowler can bowl.' },
+    });
+  });
+
+  it('starts with the limit off for formats without one', () => {
+    const form = rulesFormFor('t20');
+    expect(form.limitOvers).toBe(true);
+    const unlimited = { ...form, limitOvers: false };
+    expect(conditionsFrom('t20', unlimited).ok).toBe(true);
   });
 
   it('trims powerplays to the shorter innings', () => {

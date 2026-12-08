@@ -23,6 +23,8 @@ export type RulesForm = {
   freeHitOnNoBall: boolean;
   lastManStanding: boolean;
   retireAtRuns: string;
+  /** The bowling limit tick box. Separate from the number, which is empty while retyping. */
+  limitOvers: boolean;
   /** "1 bowler up to 2 overs" rows (local 2+1+1+1 rules). */
   bowlersAllowedMore: { bowlers: string; maxOvers: string }[];
 };
@@ -43,6 +45,7 @@ export function rulesFormFor(presetKey: PresetKey): RulesForm {
     freeHitOnNoBall: preset.extras.freeHitOnNoBall,
     lastManStanding: preset.lastManStanding,
     retireAtRuns: text(preset.retirement.retireAtRuns),
+    limitOvers: preset.maxOversPerBowler !== null,
     bowlersAllowedMore: preset.bowlersAllowedMore.map((row) => ({
       bowlers: text(row.bowlers),
       maxOvers: text(row.maxOvers),
@@ -59,7 +62,7 @@ const optionalWhole = (value: string) => (value.trim() === '' ? null : whole(val
 const FIELD_MESSAGES: Partial<Record<RulesField, string>> = {
   oversPerInnings: 'Overs: 1 to 50.',
   playersPerSide: 'Players per side: 2 to 11.',
-  maxOversPerBowler: 'Overs per bowler: 1 or more, or leave empty.',
+  maxOversPerBowler: 'Enter up to how many overs a bowler can bowl.',
   wideRuns: 'Runs for a wide: 0, 1 or 2.',
   noBallRuns: 'Runs for a no-ball: 0, 1 or 2.',
   retireAtRuns: 'Retire at: 1 run or more, or leave empty.',
@@ -78,7 +81,7 @@ export function conditionsFrom(presetKey: PresetKey, form: RulesForm): Condition
     ...preset,
     oversPerInnings,
     playersPerSide: whole(form.playersPerSide),
-    maxOversPerBowler: optionalWhole(form.maxOversPerBowler),
+    maxOversPerBowler: form.limitOvers ? whole(form.maxOversPerBowler) : null,
     extras: {
       ...preset.extras,
       wideRuns: whole(form.wideRuns),
@@ -89,7 +92,7 @@ export function conditionsFrom(presetKey: PresetKey, form: RulesForm): Condition
     },
     lastManStanding: form.lastManStanding,
     retirement: { ...preset.retirement, retireAtRuns: optionalWhole(form.retireAtRuns) },
-    bowlersAllowedMore: form.bowlersAllowedMore.map((row) => ({
+    bowlersAllowedMore: (form.limitOvers ? form.bowlersAllowedMore : []).map((row) => ({
       bowlers: whole(row.bowlers),
       maxOvers: whole(row.maxOvers),
     })),
