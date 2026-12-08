@@ -6,6 +6,7 @@ import { useAuth } from './features/auth/auth-context';
 import { RequireAuth } from './features/auth/RequireAuth';
 import { SignIn } from './features/auth/SignIn';
 import { DemoScorer } from './features/scoring/DemoScorer';
+import { ScoringScreen } from './features/scoring/ScoringScreen';
 import { MatchPage } from './features/matches/MatchPage';
 import { NewMatch } from './features/matches/NewMatch';
 import { TeamDetail } from './features/teams/TeamDetail';
@@ -26,6 +27,8 @@ const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
+      // Full screen: the bottom navigation would sit where the scorer's thumb taps.
+      { path: '/matches/:matchId/score', element: <ScoringScreen /> },
       {
         element: <AppShell />,
         children: [

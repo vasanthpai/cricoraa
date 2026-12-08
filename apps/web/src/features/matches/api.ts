@@ -33,27 +33,31 @@ export function useMyMatches(userId: string) {
   });
 }
 
+/** A match with its teams, frozen rules, toss and XIs. */
+export async function fetchMatch(matchId: string) {
+  const { data, error } = await client()
+    .from('matches')
+    .select(
+      `id, status, visibility, ground, toss, playing_conditions, created_at, ${TEAMS},
+       match_players(team_id, is_captain, is_keeper, players(id, name, nickname))`,
+    )
+    .eq('id', matchId)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    ...data,
+    // Validated when the match was created; the engine re-checks it on every replay.
+    playing_conditions: data.playing_conditions as unknown as PlayingConditions,
+    toss: data.toss as Toss | null,
+  };
+}
+export type MatchDetails = NonNullable<Awaited<ReturnType<typeof fetchMatch>>>;
+
 export function useMatch(matchId: string) {
   return useQuery({
     queryKey: matchKeys.detail(matchId),
-    queryFn: async () => {
-      const { data, error } = await client()
-        .from('matches')
-        .select(
-          `id, status, visibility, ground, toss, playing_conditions, created_at, ${TEAMS},
-           match_players(team_id, is_captain, is_keeper, players(id, name, nickname))`,
-        )
-        .eq('id', matchId)
-        .maybeSingle();
-      if (error) throw error;
-      if (!data) return null;
-      return {
-        ...data,
-        // Validated when the match was created; the engine re-checks it on every replay.
-        playing_conditions: data.playing_conditions as unknown as PlayingConditions,
-        toss: data.toss as Toss | null,
-      };
-    },
+    queryFn: () => fetchMatch(matchId),
   });
 }
 

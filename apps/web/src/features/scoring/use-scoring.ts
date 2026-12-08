@@ -1,0 +1,136 @@
+import { createMatch, replay, type MatchState } from '@cricoraa/engine';
+import {
+  parseMatchEvent,
+  parsePlayingConditions,
+  type MatchEvent,
+  type TeamSide,
+} from '@cricoraa/schema';
+import { useQuery } from '@tanstack/react-query';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { appendEvent, db, loadEvents } from '../../lib/outbox';
+import { fetchMatch, type MatchDetails } from '../matches/api';
+import { battingFirst } from '../matches/setup';
+import type { Names, Roster } from './session';
+
+/**
+ * The match setup for scoring: from the server when online (and saved on the phone), otherwise
+ * the copy saved the last time it was opened.
+ */
+function useScoringMatch(matchId: string) {
+  return useQuery({
+    queryKey: ['scoring', 'match', matchId],
+    queryFn: async (): Promise<MatchDetails | null> => {
+      try {
+        const match = await fetchMatch(matchId);
+        if (match) await db.matches.put({ matchId, match, savedAt: Date.now() });
+        return match;
+      } catch (error) {
+        const saved = await db.matches.get(matchId);
+        if (saved) return saved.match as MatchDetails;
+        throw error;
+      }
+    },
+    networkMode: 'always',
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
+function rosterOf(match: MatchDetails): Roster {
+  const players = (teamId: string) =>
+    match.match_players
+      .filter((entry) => entry.team_id === teamId)
+      .map((entry) => ({ id: entry.players.id, name: entry.players.name }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  return {
+    home: { name: match.home.name, players: players(match.home.id) },
+    away: { name: match.away.name, players: players(match.away.id) },
+  };
+}
+
+export type ScoringSession = {
+  match: MatchDetails;
+  roster: Roster;
+  names: Names;
+  battingFirst: TeamSide;
+  events: MatchEvent[];
+  state: MatchState;
+  /** The engine's message when the stored events can't be replayed (should never happen). */
+  replayError: string | null;
+  /** Validates with the engine, saves on the phone, then updates the screen. */
+  record: (event: MatchEvent) => Promise<string | null>;
+};
+
+export function useScoringSession(matchId: string) {
+  const match = useScoringMatch(matchId);
+  const [events, setEvents] = useState<MatchEvent[] | null>(null);
+  const saving = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadEvents(matchId).then((loaded) => {
+      if (!cancelled) setEvents(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [matchId]);
+
+  const conditions = useMemo(
+    () => (match.data ? parsePlayingConditions(match.data.playing_conditions) : null),
+    [match.data],
+  );
+  const replayed = useMemo(
+    () => (conditions && events ? replay(conditions, events) : null),
+    [conditions, events],
+  );
+
+  const record = useCallback(
+    async (event: MatchEvent): Promise<string | null> => {
+      if (!conditions || !events || saving.current) return null;
+      // Only schema-valid events (defaults filled in) are checked, saved and later synced.
+      let parsed: MatchEvent;
+      try {
+        parsed = parseMatchEvent(event);
+      } catch {
+        return 'That entry isn’t valid. Please try again.';
+      }
+      const next = [...events, parsed];
+      const result = replay(conditions, next);
+      if (!result.ok) return result.error.message;
+      saving.current = true;
+      try {
+        await appendEvent(matchId, parsed);
+        setEvents(next);
+        return null;
+      } catch {
+        return 'Couldn’t save on this phone. Check the storage space and try again.';
+      } finally {
+        saving.current = false;
+      }
+    },
+    [conditions, events, matchId],
+  );
+
+  const session = useMemo((): ScoringSession | null => {
+    if (!match.data || !events || !replayed || !conditions) return null;
+    const roster = rosterOf(match.data);
+    const names = Object.fromEntries(
+      [...roster.home.players, ...roster.away.players].map((p) => [p.id, p.name]),
+    );
+    const toss = match.data.toss;
+    return {
+      match: match.data,
+      roster,
+      names,
+      battingFirst: toss ? battingFirst(toss) : 'home',
+      events,
+      // A log the engine rejects is shown as an error over an empty match, never hidden.
+      state: replayed.ok ? replayed.value : createMatch(conditions),
+      replayError: replayed.ok ? null : replayed.error.message,
+      record,
+    };
+  }, [match.data, events, replayed, conditions, record]);
+
+  return { session, loading: match.isPending || events === null, failed: match.isError };
+}
