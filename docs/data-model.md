@@ -38,6 +38,12 @@
 
 `can_read_match(match_id)` centralises the visibility check.
 
+## Functions
+
+| Function       | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `create_match` | Quick match setup in one transaction: the match with its Playing Conditions frozen onto it, the toss (`{winner: home/away, choice: bat/bowl}`) and both playing XIs. Runs as the caller (RLS applies). Checks: both teams are the caller's, each XI has exactly `playersPerSide` players from its own squad, a captain in the XI, a keeper (optional) in the XI, and no player on both sides. Errors use code `22023` with a readable message. |
+
 ## Conventions
 
 - UUID primary keys; `created_at timestamptz default now()`.

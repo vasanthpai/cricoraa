@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { env } from '../lib/env';
 import { useAuth } from '../features/auth/auth-context';
 import { displayName } from '../features/auth/stored-session';
+import { RecentMatches } from '../features/matches/RecentMatches';
 
 export function Home() {
   const auth = useAuth();
@@ -12,10 +13,21 @@ export function Home() {
         <h1 className="text-brand text-3xl font-bold">Cricoraa</h1>
         <p className="text-ink-muted mt-1">
           {auth.status === 'signedIn'
-            ? `Hi ${displayName(auth.user)}. Match setup arrives next.`
+            ? `Hi ${displayName(auth.user)}.`
             : 'Score matches and run cricket tournaments — even offline.'}
         </p>
       </div>
+      {auth.status === 'signedIn' && (
+        <>
+          <Link
+            to="/matches/new"
+            className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+          >
+            New match
+          </Link>
+          <RecentMatches userId={auth.user.id} />
+        </>
+      )}
       {auth.status === 'signedOut' && (
         <Link
           to="/sign-in"

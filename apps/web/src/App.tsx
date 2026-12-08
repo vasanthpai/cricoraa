@@ -6,6 +6,8 @@ import { useAuth } from './features/auth/auth-context';
 import { RequireAuth } from './features/auth/RequireAuth';
 import { SignIn } from './features/auth/SignIn';
 import { DemoScorer } from './features/scoring/DemoScorer';
+import { MatchPage } from './features/matches/MatchPage';
+import { NewMatch } from './features/matches/NewMatch';
 import { TeamDetail } from './features/teams/TeamDetail';
 import { Teams } from './features/teams/Teams';
 import { Home } from './routes/Home';
@@ -27,6 +29,8 @@ const router = createBrowserRouter([
       {
         element: <AppShell />,
         children: [
+          { path: '/matches/new', element: <NewMatch /> },
+          { path: '/matches/:matchId', element: <MatchPage /> },
           { path: '/teams', element: <Teams /> },
           { path: '/teams/:teamId', element: <TeamDetail /> },
           { path: '/account', element: <Account /> },
