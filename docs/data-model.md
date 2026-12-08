@@ -9,7 +9,8 @@
 | `profiles`        | One per auth user (created by trigger) | `id`, `display_name`, `avatar_url`                                                                                                   |
 | `format_presets`  | System preset catalogue                | `key`, `name`, `conditions` (jsonb), `status`                                                                                        |
 | `teams`           | Teams                                  | `name`, `short_name`, `owner_id`                                                                                                     |
-| `players`         | Players                                | `name`, `nickname`, `batting_style`, `profile_id` (linked later), `owner_id`                                                         |
+| `players`         | Players                                | `name`, `nickname` (≤ 40), `batting_style`, `profile_id` (linked later), `owner_id`                                                  |
+| `team_players`    | Squads: which players are in a team    | `team_id`, `player_id`, `added_at`. A player can be in several squads ([ADR 0010](adr/0010-squads-and-online-team-setup.md))         |
 | `matches`         | One match                              | `home_team_id`, `away_team_id`, `playing_conditions` (jsonb snapshot), `status`, `visibility`, `scorer_id`, `scorer_lock_expires_at` |
 | `match_players`   | Playing XIs                            | `match_id`, `team_id`, `player_id`, `is_captain`, `is_keeper`                                                                        |
 | `match_events`    | Append-only event log                  | `match_id`, `seq` (unique per match), `client_id` (idempotency, unique), `type`, `payload`                                           |
@@ -31,6 +32,7 @@
 | `profiles`                        | own row                             | own row                               |
 | `format_presets`                  | published rows, everyone            | service role only (admin tools)       |
 | `teams`, `players`                | everyone (names only)               | owner                                 |
+| `team_players`                    | everyone                            | team owner adds and removes           |
 | `matches`, `match_players`        | public matches, or creator / scorer | creator                               |
 | `match_events`, `match_snapshots` | same as the match                   | **edge function only** (service role) |
 
@@ -41,4 +43,6 @@
 - UUID primary keys; `created_at timestamptz default now()`.
 - jsonb for rule documents validated by Zod at the edges.
 - Every migration enables RLS and adds policies for tables it creates.
-- Generate TypeScript types after migrations: `pnpm db:types`.
+- Generate TypeScript types after migrations: `pnpm db:types` (needs Docker). CI regenerates them and fails if `database.types.ts` is stale; the job uploads the fresh file as the `database-types` artifact.
+- RLS tests live in `supabase/tests/*.sql` (pgTAP) and run with `supabase test db` in CI.
+- Teams and players are not deleted in v0.1: matches point to them. Removing a player from a squad deletes only the `team_players` row.

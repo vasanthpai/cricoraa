@@ -3,6 +3,7 @@ import { useAuth } from '../features/auth/auth-context';
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
+  { to: '/teams', label: 'Teams', end: false },
   { to: '/account', label: 'Account', end: false },
 ];
 

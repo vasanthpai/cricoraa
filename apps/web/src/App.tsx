@@ -6,6 +6,8 @@ import { useAuth } from './features/auth/auth-context';
 import { RequireAuth } from './features/auth/RequireAuth';
 import { SignIn } from './features/auth/SignIn';
 import { DemoScorer } from './features/scoring/DemoScorer';
+import { TeamDetail } from './features/teams/TeamDetail';
+import { Teams } from './features/teams/Teams';
 import { Home } from './routes/Home';
 
 /** Home is public, but signed-in users see it inside the app shell with the navigation. */
@@ -21,7 +23,16 @@ const router = createBrowserRouter([
   { path: '/demo', element: <DemoScorer /> },
   {
     element: <RequireAuth />,
-    children: [{ element: <AppShell />, children: [{ path: '/account', element: <Account /> }] }],
+    children: [
+      {
+        element: <AppShell />,
+        children: [
+          { path: '/teams', element: <Teams /> },
+          { path: '/teams/:teamId', element: <TeamDetail /> },
+          { path: '/account', element: <Account /> },
+        ],
+      },
+    ],
   },
 ]);
 
