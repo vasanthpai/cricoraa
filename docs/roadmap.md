@@ -47,7 +47,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 - [x] Teams and players: squads, rename, edit (#14 part 1)
 - [x] Quick match setup: teams, format preset with overrides, playing XIs, toss (#14 part 2)
 - [x] Scoring screen: one-tap runs, extras sheet, wicket sheet with all dismissal types, batter and bowler prompts, undo (#15)
-- [ ] Live scorecard and over-by-over view
+- [x] Live scorecard and over-by-over view (#16)
 - [ ] Edit an earlier ball: repair the balls after it, ask the scorer what the app can't know, preview before saving (#41)
 
 ### Week 4 — Offline and sync

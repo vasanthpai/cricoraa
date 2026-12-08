@@ -17,3 +17,11 @@ export function describeBall(e: BallEvent): string {
       return e.batRuns === 0 ? '•' : String(e.batRuns);
   }
 }
+
+/** Colour tokens for a ball label: wickets red, extras amber, boundaries highlighted. */
+export function ballStyle(label: string): string {
+  if (label.includes('W')) return 'border-wicket text-wicket';
+  if (/wd|nb|b|lb/.test(label)) return 'border-extra text-extra';
+  if (label === '4' || label === '6') return 'border-boundary text-boundary';
+  return 'border-line text-ink';
+}

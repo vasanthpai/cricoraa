@@ -36,7 +36,7 @@ function useScoringMatch(matchId: string) {
   });
 }
 
-function rosterOf(match: MatchDetails): Roster {
+export function rosterOf(match: MatchDetails): Roster {
   const players = (teamId: string) =>
     match.match_players
       .filter((entry) => entry.team_id === teamId)
