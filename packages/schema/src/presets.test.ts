@@ -29,3 +29,35 @@ describe('presets', () => {
     expect(result.success).toBe(false);
   });
 });
+
+describe('bowlers allowed more overs', () => {
+  const parse = (overrides: object) =>
+    PlayingConditionsSchema.safeParse({ ...PRESETS.t5, maxOversPerBowler: 1, ...overrides });
+  const messages = (overrides: object) => {
+    const result = parse(overrides);
+    return result.success ? [] : result.error.issues.map((issue) => issue.message);
+  };
+
+  it('defaults to none, so existing matches are unchanged', () => {
+    expect(getPreset('t20').bowlersAllowedMore).toEqual([]);
+  });
+
+  it('accepts allowances above the normal limit and within the innings', () => {
+    expect(parse({ bowlersAllowedMore: [{ bowlers: 1, maxOvers: 2 }] }).success).toBe(true);
+  });
+
+  it('needs a normal limit to be more than', () => {
+    expect(
+      messages({ maxOversPerBowler: null, bowlersAllowedMore: [{ bowlers: 1, maxOvers: 2 }] }),
+    ).toEqual(['Set the overs per bowler before allowing some bowlers more.']);
+  });
+
+  it('must be more than the normal limit and fit the innings', () => {
+    expect(messages({ bowlersAllowedMore: [{ bowlers: 1, maxOvers: 1 }] })).toEqual([
+      'Must be more than the overs every bowler may bowl.',
+    ]);
+    expect(messages({ bowlersAllowedMore: [{ bowlers: 1, maxOvers: 6 }] })).toEqual([
+      'A bowler cannot be allowed more overs than the innings has.',
+    ]);
+  });
+});
