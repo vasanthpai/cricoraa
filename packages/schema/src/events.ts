@@ -118,6 +118,12 @@ export const ReviseInningsEventSchema = z.object({
   target: z.number().int().min(1).optional(),
 });
 
+/**
+ * The umpire says the other batter is facing (a scorer can't see every crossing): swap the
+ * ends without a delivery. Later balls record their striker, so replay checks the swap.
+ */
+export const SwapStrikeEventSchema = z.object({ type: z.literal('swapStrike') });
+
 /** Voids the previous effective event. Events are never deleted, only voided. */
 export const UndoEventSchema = z.object({ type: z.literal('undo') });
 
@@ -131,6 +137,7 @@ export const ScoringEventSchema = z.discriminatedUnion('type', [
   PenaltyEventSchema,
   InningsEndEventSchema,
   ReviseInningsEventSchema,
+  SwapStrikeEventSchema,
 ]);
 export type ScoringEvent = z.infer<typeof ScoringEventSchema>;
 export type ScoringEventInput = z.input<typeof ScoringEventSchema>;

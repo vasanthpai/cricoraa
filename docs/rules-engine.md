@@ -58,6 +58,10 @@ A `reviseInnings { overs, target? }` event records the umpires' revision. It can
 
 A `penalty` event awards runs to either side (Law 41.17). Runs to the batting side are added to the current innings. Runs to the fielding side are added to its most recent completed innings, which raises the target if it batted first; if it hasn't batted yet they are held and added when its innings starts (and can win the chase outright). Penalty runs are shown as penalty extras and are never credited to a batter or charged to a bowler. Penalties are rejected between innings and after the result.
 
+## Swap strike
+
+A `swapStrike` event swaps the striker and non-striker without a delivery, for when the umpire says the other batter is facing (the scorer can't always see whether the batters crossed). It needs two batters at the crease and an open innings. Later balls record their striker, so a swap that disagrees with them fails replay with `strikerMismatch`. Undo reverses it like any other event.
+
 ## Supported results
 
 An innings closes automatically when the side is all out, the overs are complete or the target is reached. If a retired-hurt batter can't return and nobody else is left to bat, the scorer ends the innings with `inningsEnd { reason: 'allOut' }`; the engine accepts it only in that situation.
