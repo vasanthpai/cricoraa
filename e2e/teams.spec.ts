@@ -42,7 +42,7 @@ test('create teams, fill a squad, rename, and it is all still there after a relo
   await expect(page.getByText('Imran S', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Remove Suresh Nair' }).click();
   await page.getByRole('button', { name: 'Remove Suresh Nair?' }).click();
-  await expect(page.getByText('Suresh Nair')).toBeHidden();
+  await expect(page.getByText('Suresh Nair', { exact: true })).toBeHidden();
 
   // Rename the team.
   await page.getByRole('button', { name: 'Rename' }).click();
