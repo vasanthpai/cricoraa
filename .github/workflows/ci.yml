@@ -43,6 +43,19 @@ jobs:
         run: supabase db start
       - name: Lint database (RLS, functions)
         run: supabase db lint --level warning
+      - name: Row Level Security tests (pgTAP)
+        run: supabase test db
+      - name: Database types match the migrations
+        run: |
+          supabase gen types typescript --local > apps/web/src/lib/database.types.ts
+          git diff --exit-code apps/web/src/lib/database.types.ts
+      # Regenerated types to copy in when the check above fails.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: database-types
+          path: apps/web/src/lib/database.types.ts
+          retention-days: 7
 
   e2e:
     name: End-to-end (Playwright)
