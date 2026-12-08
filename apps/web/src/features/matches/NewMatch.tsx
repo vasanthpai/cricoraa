@@ -378,6 +378,13 @@ function FormatStep({
                 aria-invalid={Boolean(errors[field])}
               />
               <FormError message={errors[field] ?? null} />
+              {field === 'maxOversPerBowler' && (
+                <BowlersAllowedMore
+                  rows={rules.bowlersAllowedMore}
+                  onChange={(bowlersAllowedMore) => onRules({ ...rules, bowlersAllowedMore })}
+                  error={errors.bowlersAllowedMore ?? null}
+                />
+              )}
             </div>
           ))}
           {TOGGLE_FIELDS.map(({ field, label }) => (
@@ -394,6 +401,69 @@ function FormatStep({
         </div>
       )}
     </div>
+  );
+}
+
+/** "1 bowler up to 2 overs" rows, for local rules like 2+1+1+1 in a 5-over match. */
+function BowlersAllowedMore({
+  rows,
+  onChange,
+  error,
+}: {
+  rows: RulesForm['bowlersAllowedMore'];
+  onChange: (rows: RulesForm['bowlersAllowedMore']) => void;
+  error: string | null;
+}) {
+  const update = (index: number, change: Partial<RulesForm['bowlersAllowedMore'][number]>) =>
+    onChange(rows.map((row, i) => (i === index ? { ...row, ...change } : row)));
+
+  return (
+    <fieldset className="border-line rounded-card mt-2 flex flex-col gap-2 border p-3">
+      <legend className="px-1 text-sm font-semibold">Some bowlers may bowl more</legend>
+      {rows.map((row, index) => (
+        <div
+          key={index}
+          className="flex items-center gap-2"
+          aria-label={`Allowance ${index + 1}`}
+          role="group"
+        >
+          <input
+            aria-label={`Allowance ${index + 1}: bowlers`}
+            inputMode="numeric"
+            value={row.bowlers}
+            onChange={(event) => update(index, { bowlers: event.target.value })}
+            className="bg-surface border-line rounded-button w-14 border px-2 py-2 text-center"
+          />
+          <span>{row.bowlers === '1' ? 'bowler' : 'bowlers'} up to</span>
+          <input
+            aria-label={`Allowance ${index + 1}: overs`}
+            inputMode="numeric"
+            value={row.maxOvers}
+            onChange={(event) => update(index, { maxOvers: event.target.value })}
+            className="bg-surface border-line rounded-button w-14 border px-2 py-2 text-center"
+          />
+          <span>overs</span>
+          <button
+            type="button"
+            onClick={() => onChange(rows.filter((_, i) => i !== index))}
+            aria-label={`Remove allowance ${index + 1}`}
+            className="text-ink-muted ml-auto text-sm font-semibold"
+          >
+            Remove
+          </button>
+        </div>
+      ))}
+      <FormError message={error} />
+      {rows.length < 5 && (
+        <button
+          type="button"
+          onClick={() => onChange([...rows, { bowlers: '1', maxOvers: '' }])}
+          className="text-brand self-start text-sm font-semibold"
+        >
+          + Add
+        </button>
+      )}
+    </fieldset>
   );
 }
 

@@ -35,7 +35,12 @@ test('set up a T5 match with new teams and reach the match page', async ({ page,
   await choose(page, 'T5');
   await page.getByRole('button', { name: 'Change rules' }).click();
   await page.getByLabel('Players per side').fill('3');
-  await expect(page.getByText('5 overs · 3 a side · 1 over per bowler')).toBeVisible();
+  // Local rule: one bowler may bowl 2 overs, the rest 1.
+  await page.getByRole('button', { name: '+ Add' }).click();
+  await page.getByLabel('Allowance 1: overs').fill('2');
+  await expect(
+    page.getByText('5 overs · 3 a side · 1 over per bowler (1 bowler up to 2)'),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();
 
   // Step 3: home XI.

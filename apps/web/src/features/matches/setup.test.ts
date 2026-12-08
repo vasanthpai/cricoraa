@@ -22,6 +22,7 @@ describe('rulesFormFor', () => {
       freeHitOnNoBall: true,
       lastManStanding: false,
       retireAtRuns: '30',
+      bowlersAllowedMore: [],
     });
   });
 
@@ -142,5 +143,52 @@ describe('describeConditions', () => {
     expect(describeConditions(getPreset('box6'))).toBe(
       '6 overs · 6 a side · 1 over per bowler · last man stands · retire at 25',
     );
+  });
+});
+
+describe('bowlers allowed more overs', () => {
+  const twoOneOneOne = {
+    ...rulesFormFor('t5'),
+    bowlersAllowedMore: [{ bowlers: '1', maxOvers: '2' }],
+  };
+
+  it('adds the allowance (5 overs, 2+1+1+1)', () => {
+    const result = conditionsFrom('t5', twoOneOneOne);
+    expect(result.ok && result.value.bowlersAllowedMore).toEqual([{ bowlers: 1, maxOvers: 2 }]);
+    expect(result.ok && result.value.name).toBe('T5 (custom)');
+    expect(result.ok && describeConditions(result.value)).toBe(
+      '5 overs · 11 a side · 1 over per bowler (1 bowler up to 2)',
+    );
+  });
+
+  it('describes several allowances', () => {
+    const form = {
+      ...rulesFormFor('t10'),
+      maxOversPerBowler: '1',
+      bowlersAllowedMore: [
+        { bowlers: '1', maxOvers: '3' },
+        { bowlers: '2', maxOvers: '2' },
+      ],
+    };
+    const result = conditionsFrom('t10', form);
+    expect(result.ok && describeConditions(result.value)).toBe(
+      '10 overs · 11 a side · 1 over per bowler (1 bowler up to 3, 2 bowlers up to 2)',
+    );
+  });
+
+  it('explains an allowance that is not more than the normal limit', () => {
+    const form = { ...twoOneOneOne, bowlersAllowedMore: [{ bowlers: '1', maxOvers: '1' }] };
+    expect(conditionsFrom('t5', form)).toEqual({
+      ok: false,
+      errors: { bowlersAllowedMore: 'Must be more than the overs every bowler may bowl.' },
+    });
+  });
+
+  it('explains blank or non-numeric rows', () => {
+    const form = { ...twoOneOneOne, bowlersAllowedMore: [{ bowlers: '', maxOvers: '2' }] };
+    expect(conditionsFrom('t5', form)).toEqual({
+      ok: false,
+      errors: { bowlersAllowedMore: 'Enter how many bowlers, and up to how many overs.' },
+    });
   });
 });
