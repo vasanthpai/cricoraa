@@ -18,7 +18,9 @@ create function public.create_match(
 ) returns uuid
 language plpgsql security invoker set search_path = '' as $$
 declare
-  v_match_id uuid;
+  -- Chosen here, not read back with RETURNING: RETURNING needs the select policy, which can't
+  -- see the new row within the same statement.
+  v_match_id uuid := gen_random_uuid();
   v_players_per_side int := (p_playing_conditions ->> 'playersPerSide')::int;
   v_side record;
   v_player uuid;
@@ -86,11 +88,10 @@ begin
   end if;
 
   insert into public.matches
-    (home_team_id, away_team_id, playing_conditions, toss, visibility, ground)
+    (id, home_team_id, away_team_id, playing_conditions, toss, visibility, ground)
   values
-    (p_home_team_id, p_away_team_id, p_playing_conditions, p_toss, p_visibility,
-     nullif(btrim(p_ground), ''))
-  returning id into v_match_id;
+    (v_match_id, p_home_team_id, p_away_team_id, p_playing_conditions, p_toss, p_visibility,
+     nullif(btrim(p_ground), ''));
 
   insert into public.match_players (match_id, team_id, player_id, is_captain, is_keeper)
   select v_match_id, s.team_id, p.value::uuid,

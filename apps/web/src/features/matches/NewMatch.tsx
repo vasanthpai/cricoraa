@@ -38,8 +38,8 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
   const createMatch = useCreateMatch();
 
   const [step, setStep] = useState(0);
-  const [homeTeamId, setHomeTeamId] = useState('');
-  const [awayTeamId, setAwayTeamId] = useState('');
+  const [teamIds, setTeamIds] = useState<Record<Side, string>>({ home: '', away: '' });
+  const { home: homeTeamId, away: awayTeamId } = teamIds;
   const [presetKey, setPresetKey] = useState<PresetKey>('t8TennisBall');
   const [rules, setRules] = useState<RulesForm>(() => rulesFormFor('t8TennisBall'));
   const [homeXi, setHomeXi] = useState(emptyXi);
@@ -102,16 +102,18 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
     setStep(step - 1);
   };
 
-  // A changed team or player count invalidates the XIs picked so far.
+  // A changed team invalidates the XI picked for that side.
   const pickTeam = (side: Side, id: string) => {
-    if (side === 'home') {
-      setHomeTeamId(id);
-      setHomeXi(emptyXi());
-    } else {
-      setAwayTeamId(id);
-      setAwayXi(emptyXi());
-    }
+    setTeamIds((current) => ({ ...current, [side]: id }));
+    (side === 'home' ? setHomeXi : setAwayXi)(emptyXi());
   };
+
+  // A team created here fills the first empty slot. Reads the latest state, because a second
+  // team can be added before the first one's slot has rendered.
+  const pickNewTeam = (id: string) =>
+    setTeamIds((current) =>
+      !current.home ? { ...current, home: id } : !current.away ? { ...current, away: id } : current,
+    );
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
@@ -135,6 +137,7 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
           homeTeamId={homeTeamId}
           awayTeamId={awayTeamId}
           onPick={pickTeam}
+          onCreated={pickNewTeam}
         />
       )}
 
@@ -207,11 +210,13 @@ function TeamsStep({
   homeTeamId,
   awayTeamId,
   onPick,
+  onCreated,
 }: {
   ownerId: string;
   homeTeamId: string;
   awayTeamId: string;
   onPick: (side: Side, id: string) => void;
+  onCreated: (id: string) => void;
 }) {
   const teams = useMyTeams(ownerId);
   const createTeam = useCreateTeam(ownerId);
@@ -227,7 +232,7 @@ function TeamsStep({
     createTeam.mutate(team.value, {
       onSuccess: (created) => {
         setName('');
-        onPick(homeTeamId ? 'away' : 'home', created.id);
+        onCreated(created.id);
       },
       onError: () => setError(saveErrorMessage()),
     });

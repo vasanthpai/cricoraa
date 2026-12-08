@@ -21,12 +21,14 @@ test('set up a T5 match with new teams and reach the match page', async ({ page,
 
   // Step 1: teams, created on the spot.
   await expect(page.getByRole('heading', { name: 'Teams' })).toBeVisible();
-  for (const team of ['Lions', 'Tigers']) {
+  for (const [team, slot] of [
+    ['Lions', 'Home team'],
+    ['Tigers', 'Away team'],
+  ] as const) {
     await page.getByLabel('New team name').fill(team);
     await page.getByRole('button', { name: '+ Add team' }).click();
+    await expect(page.getByLabel(slot).locator('option:checked')).toHaveText(`${team} (0)`);
   }
-  await expect(page.getByLabel('Home team')).toHaveValue(/.+/);
-  await expect(page.getByLabel('Away team')).toHaveValue(/.+/);
   await page.getByRole('button', { name: 'Next' }).click();
 
   // Step 2: T5, changed to 3 players per side.
