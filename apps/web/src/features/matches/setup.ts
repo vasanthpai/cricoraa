@@ -23,6 +23,8 @@ export type RulesForm = {
   freeHitOnNoBall: boolean;
   lastManStanding: boolean;
   retireAtRuns: string;
+  /** "1 bowler up to 2 overs" rows (local 2+1+1+1 rules). */
+  bowlersAllowedMore: { bowlers: string; maxOvers: string }[];
 };
 export type RulesField = keyof RulesForm;
 
@@ -41,6 +43,10 @@ export function rulesFormFor(presetKey: PresetKey): RulesForm {
     freeHitOnNoBall: preset.extras.freeHitOnNoBall,
     lastManStanding: preset.lastManStanding,
     retireAtRuns: text(preset.retirement.retireAtRuns),
+    bowlersAllowedMore: preset.bowlersAllowedMore.map((row) => ({
+      bowlers: text(row.bowlers),
+      maxOvers: text(row.maxOvers),
+    })),
   };
 }
 
@@ -57,6 +63,7 @@ const FIELD_MESSAGES: Partial<Record<RulesField, string>> = {
   wideRuns: 'Runs for a wide: 0, 1 or 2.',
   noBallRuns: 'Runs for a no-ball: 0, 1 or 2.',
   retireAtRuns: 'Retire at: 1 run or more, or leave empty.',
+  bowlersAllowedMore: 'Enter how many bowlers, and up to how many overs.',
 };
 
 export type ConditionsResult =
@@ -82,6 +89,10 @@ export function conditionsFrom(presetKey: PresetKey, form: RulesForm): Condition
     },
     lastManStanding: form.lastManStanding,
     retirement: { ...preset.retirement, retireAtRuns: optionalWhole(form.retireAtRuns) },
+    bowlersAllowedMore: form.bowlersAllowedMore.map((row) => ({
+      bowlers: whole(row.bowlers),
+      maxOvers: whole(row.maxOvers),
+    })),
     // A powerplay past the last over would skew phase statistics.
     powerplays: Number.isInteger(oversPerInnings)
       ? preset.powerplays
@@ -99,7 +110,10 @@ export function conditionsFrom(presetKey: PresetKey, form: RulesForm): Condition
 
   const errors: Partial<Record<RulesField, string>> = {};
   for (const issue of parsed.error.issues) {
-    const field = issue.path.at(-1) as RulesField;
+    // Allowance rows report as one field: ['bowlersAllowedMore', 0, 'maxOvers'].
+    const field = (
+      issue.path[0] === 'bowlersAllowedMore' ? issue.path[0] : issue.path.at(-1)
+    ) as RulesField;
     const message = issue.code === 'custom' ? issue.message : FIELD_MESSAGES[field];
     if (message && !errors[field]) errors[field] = message;
   }
@@ -141,7 +155,16 @@ export function describeConditions(c: PlayingConditions): string {
     `${c.playersPerSide} a side`,
   ];
   if (c.maxOversPerBowler !== null) {
-    parts.push(`${c.maxOversPerBowler} ${c.maxOversPerBowler === 1 ? 'over' : 'overs'} per bowler`);
+    const more = c.bowlersAllowedMore
+      .map(
+        ({ bowlers, maxOvers }) =>
+          `${bowlers} ${bowlers === 1 ? 'bowler' : 'bowlers'} up to ${maxOvers}`,
+      )
+      .join(', ');
+    parts.push(
+      `${c.maxOversPerBowler} ${c.maxOversPerBowler === 1 ? 'over' : 'overs'} per bowler` +
+        (more ? ` (${more})` : ''),
+    );
   }
   if (c.lastManStanding) parts.push('last man stands');
   if (c.retirement.retireAtRuns !== null) parts.push(`retire at ${c.retirement.retireAtRuns}`);

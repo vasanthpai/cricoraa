@@ -5,7 +5,7 @@
 insert into public.format_presets (key, name, conditions, sort_order) values
   ('t10', 'T10', '{
     "schemaVersion": 1, "name": "T10", "oversPerInnings": 10, "ballsPerOver": 6,
-    "playersPerSide": 11, "inningsPerSide": 1, "maxOversPerBowler": 2,
+    "playersPerSide": 11, "inningsPerSide": 1, "maxOversPerBowler": 2, "bowlersAllowedMore": [],
     "extras": {"wideRuns": 1, "noBallRuns": 1, "wideRebowled": true, "noBallRebowled": true, "freeHitOnNoBall": true},
     "lastManStanding": false,
     "newBatterFacesNextBall": false,
@@ -15,7 +15,7 @@ insert into public.format_presets (key, name, conditions, sort_order) values
   }', 1),
   ('t20', 'T20', '{
     "schemaVersion": 1, "name": "T20", "oversPerInnings": 20, "ballsPerOver": 6,
-    "playersPerSide": 11, "inningsPerSide": 1, "maxOversPerBowler": 4,
+    "playersPerSide": 11, "inningsPerSide": 1, "maxOversPerBowler": 4, "bowlersAllowedMore": [],
     "extras": {"wideRuns": 1, "noBallRuns": 1, "wideRebowled": true, "noBallRebowled": true, "freeHitOnNoBall": true},
     "lastManStanding": false,
     "newBatterFacesNextBall": false,
@@ -25,7 +25,7 @@ insert into public.format_presets (key, name, conditions, sort_order) values
   }', 2),
   ('t8TennisBall', 'T8 tennis-ball', '{
     "schemaVersion": 1, "name": "T8 tennis-ball", "oversPerInnings": 8, "ballsPerOver": 6,
-    "playersPerSide": 8, "inningsPerSide": 1, "maxOversPerBowler": 2,
+    "playersPerSide": 8, "inningsPerSide": 1, "maxOversPerBowler": 2, "bowlersAllowedMore": [],
     "extras": {"wideRuns": 1, "noBallRuns": 1, "wideRebowled": true, "noBallRebowled": true, "freeHitOnNoBall": true},
     "lastManStanding": false,
     "newBatterFacesNextBall": false,
@@ -35,7 +35,7 @@ insert into public.format_presets (key, name, conditions, sort_order) values
   }', 3),
   ('box6', 'Box cricket 6-a-side', '{
     "schemaVersion": 1, "name": "Box cricket 6-a-side", "oversPerInnings": 6, "ballsPerOver": 6,
-    "playersPerSide": 6, "inningsPerSide": 1, "maxOversPerBowler": 1,
+    "playersPerSide": 6, "inningsPerSide": 1, "maxOversPerBowler": 1, "bowlersAllowedMore": [],
     "extras": {"wideRuns": 1, "noBallRuns": 1, "wideRebowled": true, "noBallRebowled": true, "freeHitOnNoBall": true},
     "lastManStanding": true,
     "newBatterFacesNextBall": false,

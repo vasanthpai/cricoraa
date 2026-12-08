@@ -5,6 +5,7 @@ import type {
   PlayingConditions,
   TeamSide,
 } from '@cricoraa/schema';
+import { bowlerOverLimitError } from './bowler-limits';
 import { computeResult } from './result';
 import {
   fail,
@@ -133,19 +134,6 @@ function penalty(
 
 function oversToBalls(c: PlayingConditions, overs: number | null): number | null {
   return overs === null ? null : overs * c.ballsPerOver;
-}
-
-/**
- * Bowler limit for this innings. In a reduced innings it scales with the overs, rounded up
- * (20 overs / 4 each → 10 overs / 2 each; 12 overs → 3 each), as playing conditions usually say.
- */
-function bowlerOverLimit(c: PlayingConditions, inn: InningsState): number | null {
-  const full = maxBalls(c);
-  if (c.maxOversPerBowler === null || full === null || inn.ballsLimit === null) {
-    return c.maxOversPerBowler;
-  }
-  if (inn.ballsLimit === full) return c.maxOversPerBowler;
-  return Math.ceil((c.maxOversPerBowler * inn.ballsLimit) / full);
 }
 
 function reviseInnings(
@@ -366,17 +354,14 @@ function bowlerChange(
   if (atOverStart && playerId === inn.previousOverBowlerId) {
     return fail('consecutiveOvers', 'A bowler cannot bowl two overs in a row.');
   }
-  const bowled = inn.bowlers[playerId]?.legalBalls ?? 0;
   if (
     inn.superOver !== null &&
     barredFromSuperOver(state, inn.superOver, inn.battingSide).has(playerId)
   ) {
     return fail('superOverBowler', 'This bowler bowled the previous super over.');
   }
-  const limit = bowlerOverLimit(c, inn);
-  if (atOverStart && limit !== null && Math.floor(bowled / c.ballsPerOver) >= limit) {
-    return fail('bowlerOverLimit', `This bowler has bowled the maximum ${limit} overs.`);
-  }
+  const overLimit = atOverStart ? bowlerOverLimitError(c, inn, playerId) : null;
+  if (overLimit) return fail('bowlerOverLimit', overLimit);
   ensureBowler(inn, playerId);
   inn.bowlerId = playerId;
   return ok(state);

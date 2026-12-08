@@ -22,6 +22,19 @@ export const PlayingConditionsSchema = z
     inningsPerSide: z.literal(1).default(1),
     /** Max overs one bowler may bowl. `null` = no limit. */
     maxOversPerBowler: z.number().int().min(1).nullable(),
+    /**
+     * Local rule: a few bowlers may bowl more than `maxOversPerBowler`, first come first served.
+     * 5 overs "2+1+1+1" = 1 over each, `[{ bowlers: 1, maxOvers: 2 }]`.
+     */
+    bowlersAllowedMore: z
+      .array(
+        z.object({
+          bowlers: z.number().int().min(1).max(11),
+          maxOvers: z.number().int().min(1).max(50),
+        }),
+      )
+      .max(5)
+      .default([]),
 
     extras: z.object({
       /** Penalty runs for a wide (0, 1 or 2). */
@@ -84,6 +97,30 @@ export const PlayingConditionsSchema = z
         ctx.addIssue({
           code: 'custom',
           path: ['maxOversPerBowler'],
+          message: 'A bowler cannot be allowed more overs than the innings has.',
+        });
+      }
+    }
+    for (const [i, allowance] of pc.bowlersAllowedMore.entries()) {
+      const path = ['bowlersAllowedMore', i, 'maxOvers'];
+      if (pc.maxOversPerBowler === null) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['bowlersAllowedMore'],
+          message: 'Set the overs per bowler before allowing some bowlers more.',
+        });
+        break;
+      }
+      if (allowance.maxOvers <= pc.maxOversPerBowler) {
+        ctx.addIssue({
+          code: 'custom',
+          path,
+          message: 'Must be more than the overs every bowler may bowl.',
+        });
+      } else if (pc.oversPerInnings !== null && allowance.maxOvers > pc.oversPerInnings) {
+        ctx.addIssue({
+          code: 'custom',
+          path,
           message: 'A bowler cannot be allowed more overs than the innings has.',
         });
       }
