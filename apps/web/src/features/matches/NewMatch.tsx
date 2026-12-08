@@ -9,6 +9,7 @@ import { suggestShortName, validatePlayer, validateTeam } from '../teams/team-fo
 import { createMatchErrorMessage, useCreateMatch } from './api';
 import {
   battingFirst,
+  bowlingPlan,
   conditionsFrom,
   describeConditions,
   rulesFormFor,
@@ -52,6 +53,7 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
   const teamName = (id: string) => teams.data?.find((team) => team.id === id)?.name ?? '';
   const conditions = conditionsFrom(presetKey, rules);
   const playersPerSide = conditions.ok ? conditions.value.playersPerSide : 0;
+  const plan = conditions.ok ? bowlingPlan(conditions.value) : null;
 
   const stepProblem = (): string | null => {
     switch (step) {
@@ -59,7 +61,10 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
         if (!homeTeamId || !awayTeamId) return 'Pick both teams.';
         return homeTeamId === awayTeamId ? 'Pick two different teams.' : null;
       case 1:
-        return conditions.ok ? null : 'Fix the rules marked below.';
+        if (!conditions.ok) return 'Fix the rules marked below.';
+        return plan && plan.bowlersNeeded > playersPerSide
+          ? 'Not enough players to bowl all the overs. Change the bowling limit.'
+          : null;
       case 2:
         return xiProblem(homeXi, playersPerSide);
       case 3: {
@@ -148,6 +153,7 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
             rules={rules}
             errors={conditions.ok ? {} : conditions.errors}
             summary={conditions.ok ? describeConditions(conditions.value) : null}
+            plan={plan}
             onPreset={(key) => {
               setPresetKey(key);
               setRules(rulesFormFor(key));
@@ -312,7 +318,6 @@ function Choice({
 const NUMBER_FIELDS: { field: RulesField; label: string }[] = [
   { field: 'oversPerInnings', label: 'Overs per innings' },
   { field: 'playersPerSide', label: 'Players per side' },
-  { field: 'maxOversPerBowler', label: 'Overs per bowler (empty = no limit)' },
   { field: 'wideRuns', label: 'Runs for a wide' },
   { field: 'noBallRuns', label: 'Runs for a no-ball' },
   { field: 'retireAtRuns', label: 'Batter retires at (empty = never)' },
@@ -329,6 +334,7 @@ function FormatStep({
   rules,
   errors,
   summary,
+  plan,
   onPreset,
   onRules,
 }: {
@@ -336,6 +342,7 @@ function FormatStep({
   rules: RulesForm;
   errors: Partial<Record<RulesField, string>>;
   summary: string | null;
+  plan: ReturnType<typeof bowlingPlan>;
   onPreset: (key: PresetKey) => void;
   onRules: (rules: RulesForm) => void;
 }) {
@@ -378,11 +385,13 @@ function FormatStep({
                 aria-invalid={Boolean(errors[field])}
               />
               <FormError message={errors[field] ?? null} />
-              {field === 'maxOversPerBowler' && (
-                <BowlersAllowedMore
-                  rows={rules.bowlersAllowedMore}
-                  onChange={(bowlersAllowedMore) => onRules({ ...rules, bowlersAllowedMore })}
-                  error={errors.bowlersAllowedMore ?? null}
+              {field === 'playersPerSide' && (
+                <BowlingLimit
+                  rules={rules}
+                  onRules={onRules}
+                  errors={errors}
+                  plan={plan}
+                  playersPerSide={Number(rules.playersPerSide)}
                 />
               )}
             </div>
@@ -404,64 +413,121 @@ function FormatStep({
   );
 }
 
-/** "1 bowler up to 2 overs" rows, for local rules like 2+1+1+1 in a 5-over match. */
-function BowlersAllowedMore({
-  rows,
-  onChange,
-  error,
+type AllowanceRow = RulesForm['bowlersAllowedMore'][number];
+
+/**
+ * One plain sentence per limit, e.g. 8 overs: "2 bowlers can bowl up to 2 overs each", "Every
+ * other bowler: up to 1 over", then the split and how many bowlers that needs.
+ */
+function BowlingLimit({
+  rules,
+  onRules,
+  errors,
+  plan,
+  playersPerSide,
 }: {
-  rows: RulesForm['bowlersAllowedMore'];
-  onChange: (rows: RulesForm['bowlersAllowedMore']) => void;
-  error: string | null;
+  rules: RulesForm;
+  onRules: (rules: RulesForm) => void;
+  errors: Partial<Record<RulesField, string>>;
+  plan: ReturnType<typeof bowlingPlan>;
+  playersPerSide: number;
 }) {
-  const update = (index: number, change: Partial<RulesForm['bowlersAllowedMore'][number]>) =>
-    onChange(rows.map((row, i) => (i === index ? { ...row, ...change } : row)));
+  const limited = rules.maxOversPerBowler.trim() !== '';
+  const rows = rules.bowlersAllowedMore;
+  const setRows = (bowlersAllowedMore: AllowanceRow[]) => onRules({ ...rules, bowlersAllowedMore });
+  const update = (index: number, change: Partial<AllowanceRow>) =>
+    setRows(rows.map((row, i) => (i === index ? { ...row, ...change } : row)));
+  // ICC-style default when turning the limit on: a fifth of the overs each.
+  const defaultLimit = String(Math.max(1, Math.ceil((Number(rules.oversPerInnings) || 5) / 5)));
+  const short = plan !== null && plan.bowlersNeeded > playersPerSide;
+  const small = 'bg-surface border-line rounded-button w-14 border px-2 py-2 text-center';
 
   return (
-    <fieldset className="border-line rounded-card mt-2 flex flex-col gap-2 border p-3">
-      <legend className="px-1 text-sm font-semibold">Some bowlers may bowl more</legend>
-      {rows.map((row, index) => (
-        <div
-          key={index}
-          className="flex items-center gap-2"
-          aria-label={`Allowance ${index + 1}`}
-          role="group"
-        >
-          <input
-            aria-label={`Allowance ${index + 1}: bowlers`}
-            inputMode="numeric"
-            value={row.bowlers}
-            onChange={(event) => update(index, { bowlers: event.target.value })}
-            className="bg-surface border-line rounded-button w-14 border px-2 py-2 text-center"
-          />
-          <span>{row.bowlers === '1' ? 'bowler' : 'bowlers'} up to</span>
-          <input
-            aria-label={`Allowance ${index + 1}: overs`}
-            inputMode="numeric"
-            value={row.maxOvers}
-            onChange={(event) => update(index, { maxOvers: event.target.value })}
-            className="bg-surface border-line rounded-button w-14 border px-2 py-2 text-center"
-          />
-          <span>overs</span>
-          <button
-            type="button"
-            onClick={() => onChange(rows.filter((_, i) => i !== index))}
-            aria-label={`Remove allowance ${index + 1}`}
-            className="text-ink-muted ml-auto text-sm font-semibold"
-          >
-            Remove
-          </button>
-        </div>
-      ))}
-      <FormError message={error} />
-      {rows.length < 5 && (
-        <button
-          type="button"
-          onClick={() => onChange([...rows, { bowlers: '1', maxOvers: '' }])}
-          className="text-brand self-start text-sm font-semibold"
-        >
-          + Add
-        </button>
+    <fieldset className="border-line rounded-card mt-3 flex flex-col gap-3 border p-3">
+      <legend className="px-1 text-sm font-semibold">Bowling limit</legend>
+      <label className="flex items-center gap-3">
+        <input
+          type="checkbox"
+          checked={limited}
+          onChange={(event) =>
+            onRules({
+              ...rules,
+              maxOversPerBowler: event.target.checked ? defaultLimit : '',
+              bowlersAllowedMore: [],
+            })
+          }
+          className="size-5"
+        />
+        Limit how many overs a bowler can bowl
+      </label>
+      {limited && (
+        <>
+          {rows.map((row, index) => (
+            <div key={index} className="flex flex-wrap items-center gap-2">
+              <input
+                aria-label={`Row ${index + 1}: how many bowlers`}
+                inputMode="numeric"
+                value={row.bowlers}
+                onChange={(event) => update(index, { bowlers: event.target.value })}
+                className={small}
+              />
+              <span>{row.bowlers.trim() === '1' ? 'bowler can' : 'bowlers can'} bowl up to</span>
+              <input
+                aria-label={`Row ${index + 1}: up to how many overs`}
+                inputMode="numeric"
+                value={row.maxOvers}
+                onChange={(event) => update(index, { maxOvers: event.target.value })}
+                className={small}
+              />
+              <span>{row.bowlers.trim() === '1' ? 'overs' : 'overs each'}</span>
+              <button
+                type="button"
+                onClick={() => setRows(rows.filter((_, i) => i !== index))}
+                aria-label={`Remove row ${index + 1}`}
+                className="text-ink-muted ml-auto text-sm font-semibold"
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          <FormError message={errors.bowlersAllowedMore ?? null} />
+          {rows.length < 5 && (
+            <button
+              type="button"
+              onClick={() =>
+                setRows([
+                  ...rows,
+                  { bowlers: '1', maxOvers: String(Number(rules.maxOversPerBowler) + 1 || 2) },
+                ])
+              }
+              className="text-brand self-start text-sm font-semibold"
+            >
+              + Let some bowlers bowl more
+            </button>
+          )}
+          <div className="flex flex-wrap items-center gap-2">
+            <span>{rows.length > 0 ? 'Every other bowler: up to' : 'Every bowler: up to'}</span>
+            <input
+              aria-label={
+                rows.length > 0
+                  ? 'Every other bowler: up to how many overs'
+                  : 'Every bowler: up to how many overs'
+              }
+              inputMode="numeric"
+              value={rules.maxOversPerBowler}
+              onChange={(event) => onRules({ ...rules, maxOversPerBowler: event.target.value })}
+              className={small}
+            />
+            <span>{rules.maxOversPerBowler.trim() === '1' ? 'over' : 'overs'}</span>
+          </div>
+          <FormError message={errors.maxOversPerBowler ?? null} />
+          {plan && (
+            <p className={short ? 'text-wicket text-sm' : 'text-ink-muted text-sm'}>
+              {plan.text} You need at least {plan.bowlersNeeded} bowlers
+              {short ? `, but a team has only ${playersPerSide} players.` : '.'}
+            </p>
+          )}
+        </>
       )}
     </fieldset>
   );

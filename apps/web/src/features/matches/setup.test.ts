@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { getPreset } from '@cricoraa/schema';
+import { getPreset, type PlayingConditions } from '@cricoraa/schema';
 import {
   battingFirst,
+  bowlingPlan,
   conditionsFrom,
   describeConditions,
   rulesFormFor,
@@ -138,10 +139,10 @@ describe('battingFirst', () => {
 describe('describeConditions', () => {
   it('sums up the format in one line', () => {
     expect(describeConditions(getPreset('t8TennisBall'))).toBe(
-      '8 overs · 8 a side · 2 overs per bowler · retire at 30',
+      '8 overs · 8 a side · up to 2 overs per bowler · retire at 30',
     );
     expect(describeConditions(getPreset('box6'))).toBe(
-      '6 overs · 6 a side · 1 over per bowler · last man stands · retire at 25',
+      '6 overs · 6 a side · up to 1 over per bowler · last man stands · retire at 25',
     );
   });
 });
@@ -157,7 +158,7 @@ describe('bowlers allowed more overs', () => {
     expect(result.ok && result.value.bowlersAllowedMore).toEqual([{ bowlers: 1, maxOvers: 2 }]);
     expect(result.ok && result.value.name).toBe('T5 (custom)');
     expect(result.ok && describeConditions(result.value)).toBe(
-      '5 overs · 11 a side · 1 over per bowler (1 bowler up to 2)',
+      '5 overs · 11 a side · 1 bowler up to 2 overs, others 1',
     );
   });
 
@@ -172,7 +173,7 @@ describe('bowlers allowed more overs', () => {
     };
     const result = conditionsFrom('t10', form);
     expect(result.ok && describeConditions(result.value)).toBe(
-      '10 overs · 11 a side · 1 over per bowler (1 bowler up to 3, 2 bowlers up to 2)',
+      '10 overs · 11 a side · 1 bowler up to 3 overs, 2 bowlers up to 2, others 1',
     );
   });
 
@@ -190,5 +191,45 @@ describe('bowlers allowed more overs', () => {
       ok: false,
       errors: { bowlersAllowedMore: 'Enter how many bowlers, and up to how many overs.' },
     });
+  });
+});
+
+describe('bowlingPlan', () => {
+  const plan = (overrides: Partial<PlayingConditions>) =>
+    bowlingPlan({ ...getPreset('t8TennisBall'), ...overrides });
+
+  it('splits 8 overs: 2 bowlers up to 2 each, the rest 1', () => {
+    expect(
+      plan({ maxOversPerBowler: 1, bowlersAllowedMore: [{ bowlers: 2, maxOvers: 2 }] }),
+    ).toEqual({ text: '8 overs = 2 bowlers × 2 + 4 bowlers × 1.', bowlersNeeded: 6 });
+  });
+
+  it('works without exceptions', () => {
+    expect(plan({ maxOversPerBowler: 2, bowlersAllowedMore: [] })).toEqual({
+      text: '8 overs = 4 bowlers × 2.',
+      bowlersNeeded: 4,
+    });
+  });
+
+  it('uses only as many long spells as the overs need', () => {
+    expect(
+      plan({
+        oversPerInnings: 5,
+        maxOversPerBowler: 1,
+        bowlersAllowedMore: [{ bowlers: 3, maxOvers: 3 }],
+      }),
+    ).toEqual({ text: '5 overs = 1 bowler × 3 + 1 bowler × 2.', bowlersNeeded: 2 });
+  });
+
+  it('shows a part spell for the last bowler', () => {
+    expect(plan({ oversPerInnings: 5, maxOversPerBowler: 2, bowlersAllowedMore: [] })).toEqual({
+      text: '5 overs = 2 bowlers × 2 + 1 bowler × 1.',
+      bowlersNeeded: 3,
+    });
+  });
+
+  it('has nothing to say without a limit', () => {
+    expect(plan({ maxOversPerBowler: null, bowlersAllowedMore: [] })).toBeNull();
+    expect(plan({ oversPerInnings: null })).toBeNull();
   });
 });
