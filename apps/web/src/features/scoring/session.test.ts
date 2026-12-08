@@ -5,6 +5,7 @@ import {
   parseMatchEvent,
   parsePlayingConditions,
   type BallEvent,
+  type DismissalKind,
   type MatchEvent,
   type MatchEventInput,
 } from '@cricoraa/schema';
@@ -14,6 +15,8 @@ import {
   batterChoices,
   bowlerChangeEvent,
   bowlerChoices,
+  dismissalOptions,
+  dismissalText,
   extraBallEvent,
   extraFeedback,
   lastEventLabel,
@@ -21,8 +24,12 @@ import {
   openersProblem,
   penaltyEvent,
   resultText,
+  retireEvent,
   scoreboard,
+  swapStrikeEvent,
   thisOver,
+  wicketEvent,
+  wicketFeedback,
   type Roster,
 } from './session';
 
@@ -363,5 +370,128 @@ describe('extras', () => {
     expect(lastEventLabel(events, names)).toBe('wd');
     const nb = after(opened(), (s) => extraBallEvent(s, { kind: 'noBall', runs: 2, from: 'bat' }));
     expect(lastEventLabel(nb.events, names)).toBe('nb2 by Lalit');
+  });
+});
+
+describe('wickets', () => {
+  const opened = (): MatchEvent[] => [parseMatchEvent(open)];
+  function score(scored: MatchEvent[]) {
+    const r = replay(conditions, scored);
+    if (!r.ok) throw new Error(r.error.message);
+    return r.value;
+  }
+  const reasons = (s: MatchState, delivery: 'legal' | 'wide' | 'noBall') =>
+    Object.fromEntries(dismissalOptions(s, delivery).map((o) => [o.kind, o.reason]));
+
+  it('allows every way out off a legal ball (timed out comes later)', () => {
+    const options = dismissalOptions(stateOf([open]), 'legal');
+    expect(options.map((o) => o.label)).toEqual([
+      'Bowled',
+      'Caught',
+      'LBW',
+      'Run out',
+      'Stumped',
+      'Hit wicket',
+      'Obstructing',
+      'Hit twice',
+    ]);
+    expect(options.every((o) => o.reason === null)).toBe(true);
+  });
+
+  it('greys out what can’t happen off a wide', () => {
+    expect(reasons(stateOf([open]), 'wide')).toMatchObject({
+      bowled: 'Not out off a wide',
+      caught: 'Not out off a wide',
+      stumped: null,
+      runOut: null,
+    });
+  });
+
+  it('greys out bowled, caught and LBW on a free hit', () => {
+    const afterNoBall = [
+      ...opened(),
+      extraBallEvent(stateOf([open]), { kind: 'noBall', runs: 0, from: 'bat' }),
+    ];
+    expect(reasons(score(afterNoBall), 'legal')).toMatchObject({
+      bowled: 'Not out on a free hit',
+      lbw: 'Not out on a free hit',
+      runOut: null,
+    });
+    expect(reasons(stateOf([open]), 'noBall')).toMatchObject({ caught: 'Not out off a no-ball' });
+  });
+
+  it('a catch: batter out, bowler credited, a new batter is needed', () => {
+    const event = wicketEvent(stateOf([open]), {
+      kind: 'caught',
+      delivery: 'legal',
+      playerOutId: 'h1',
+      fielderId: 'a2',
+      runs: 0,
+    });
+    const s = score([...opened(), event]);
+    const inn = s.innings[0]!;
+    expect(inn).toMatchObject({ wickets: 1, strikerId: null, legalBalls: 1 });
+    expect(inn.bowlers.a1!.wickets).toBe(1);
+    expect(nextStep(s, 'home')).toEqual({ kind: 'batter' });
+    expect(wicketFeedback(event, names)).toBe('OUT! Lalit c Tejas b Tarun');
+    expect(lastEventLabel([...opened(), event], names)).toBe('W Lalit');
+  });
+
+  it('a run out of the non-striker after a completed run, batters crossed', () => {
+    const event = wicketEvent(stateOf([open]), {
+      kind: 'runOut',
+      delivery: 'legal',
+      playerOutId: 'h2',
+      fielderId: 'a3',
+      runs: 1,
+      crossed: true,
+    });
+    const inn = score([...opened(), event]).innings[0]!;
+    expect(inn).toMatchObject({ runs: 1, wickets: 1 });
+    expect(inn.batters.h1!.runs).toBe(1);
+    expect(inn.bowlers.a1!.wickets).toBe(0);
+    expect(wicketFeedback(event, names)).toBe('OUT! Lokesh run out (Tanmay)');
+  });
+
+  it('a stumping off a wide', () => {
+    const event = wicketEvent(stateOf([open]), {
+      kind: 'stumped',
+      delivery: 'wide',
+      playerOutId: 'h1',
+      fielderId: 'a3',
+      runs: 0,
+    });
+    const inn = score([...opened(), event]).innings[0]!;
+    expect(inn).toMatchObject({ runs: 1, wickets: 1, legalBalls: 0 });
+    expect(wicketFeedback(event, names)).toBe('OUT! Lalit st †Tanmay b Tarun');
+  });
+
+  it('writes dismissals the way a scorecard does', () => {
+    const text = (kind: DismissalKind, fielderId?: string) =>
+      dismissalText({ kind, playerOutId: 'h1', fielderId }, 'a1', names);
+    expect(text('bowled')).toBe('b Tarun');
+    expect(text('caught', 'a1')).toBe('c & b Tarun');
+    expect(text('caught')).toBe('caught b Tarun');
+    expect(text('lbw')).toBe('lbw b Tarun');
+    expect(text('runOut')).toBe('run out');
+    expect(text('hitWicket')).toBe('hit wicket b Tarun');
+    expect(text('obstructingTheField')).toBe('obstructing the field');
+    expect(text('hitTheBallTwice')).toBe('hit the ball twice');
+  });
+});
+
+describe('retire and swap strike', () => {
+  it('retired hurt leaves a vacancy and can come back', () => {
+    const events = [parseMatchEvent(open), retireEvent('h1', 'hurt')];
+    const r = replay(conditions, events);
+    expect(r.ok && r.value.innings[0]!.strikerId).toBeNull();
+    expect(lastEventLabel(events, names)).toBe('Lalit retired hurt');
+  });
+
+  it('swap strike changes ends and labels the undo', () => {
+    const events = [parseMatchEvent(open), swapStrikeEvent()];
+    const r = replay(conditions, events);
+    expect(r.ok && r.value.innings[0]!.strikerId).toBe('h2');
+    expect(lastEventLabel(events, names)).toBe('strike swap');
   });
 });
