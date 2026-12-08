@@ -9,7 +9,9 @@ import {
 import {
   parseScoringEvent,
   type BallEvent,
+  type DismissalKind,
   type MatchEvent,
+  type Wicket,
   type PlayingConditions,
   type ScoringEvent,
   type TeamSide,
@@ -21,7 +23,10 @@ import { describeBall } from './describe-ball';
  * engine decides every rule: choices are tried against it, and its message explains a refusal.
  */
 export type Player = { id: string; name: string };
-export type Roster = Record<TeamSide, { name: string; players: Player[] }>;
+export type Roster = Record<
+  TeamSide,
+  { name: string; players: Player[]; keeperId?: string | null }
+>;
 export type Names = Record<string, string>;
 
 export type Step =
@@ -323,6 +328,7 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
   const name = (id: string | null | undefined) => (id ? (names[id] ?? 'batter') : 'batter');
   switch (last.type) {
     case 'ball': {
+      if (last.wicket) return `W ${name(last.wicket.playerOutId)}`;
       const label = describeBall(last);
       if (label === '•') return 'dot ball';
       // Only runs off the bat are the batter's: "nb2 by Lalit", but "2wd", "1lb".
@@ -336,6 +342,10 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
       return 'start of innings';
     case 'penalty':
       return `${last.runs} penalty runs`;
+    case 'retire':
+      return `${name(last.playerId)} retired ${last.kind}`;
+    case 'swapStrike':
+      return 'strike swap';
     default:
       return 'last entry';
   }
@@ -370,4 +380,128 @@ export function resultText(result: MatchResult | null, roster: Roster): string {
     case 'boundaryCount':
       return `${winner} won on boundary count`;
   }
+}
+
+/** Ways out the scorer can pick. Timed out needs its own event (planned for v0.2). */
+export const DISMISSALS: { kind: DismissalKind; label: string }[] = [
+  { kind: 'bowled', label: 'Bowled' },
+  { kind: 'caught', label: 'Caught' },
+  { kind: 'lbw', label: 'LBW' },
+  { kind: 'runOut', label: 'Run out' },
+  { kind: 'stumped', label: 'Stumped' },
+  { kind: 'hitWicket', label: 'Hit wicket' },
+  { kind: 'obstructingTheField', label: 'Obstructing' },
+  { kind: 'hitTheBallTwice', label: 'Hit twice' },
+];
+
+/** Run outs and obstructing can remove either batter; the rest only the striker. */
+export const EITHER_BATTER: ReadonlySet<DismissalKind> = new Set(['runOut', 'obstructingTheField']);
+export const NEEDS_FIELDER: ReadonlySet<DismissalKind> = new Set(['caught', 'runOut', 'stumped']);
+
+export type Delivery = 'legal' | 'wide' | 'noBall';
+
+export type WicketChoice = {
+  kind: DismissalKind;
+  delivery: Delivery;
+  playerOutId: string;
+  fielderId?: string;
+  /** Runs completed before a run out (off the bat, or as wides off a wide). */
+  runs: number;
+  /** Run out or obstructing: the batters had crossed on the unfinished run. */
+  crossed?: boolean;
+};
+
+export function wicketEvent(state: MatchState, choice: WicketChoice): BallEvent {
+  const inn = state.innings.at(-1)!;
+  const wicket: Wicket = { kind: choice.kind, playerOutId: choice.playerOutId };
+  if (choice.fielderId) wicket.fielderId = choice.fielderId;
+  if (EITHER_BATTER.has(choice.kind) && choice.crossed !== undefined) {
+    wicket.crossed = choice.crossed;
+  }
+  const runs =
+    choice.delivery === 'wide'
+      ? { extra: 'wide', extraRuns: choice.runs }
+      : choice.delivery === 'noBall'
+        ? { extra: 'noBall', batRuns: choice.runs }
+        : { batRuns: choice.runs };
+  return parseScoringEvent({
+    type: 'ball',
+    ...runs,
+    wicket,
+    strikerId: inn.strikerId!,
+    nonStrikerId: inn.nonStrikerId,
+    bowlerId: inn.bowlerId!,
+  }) as BallEvent;
+}
+
+/** The engine's refusal, in words a scorer uses. */
+function plainReason(message: string, state: MatchState, delivery: Delivery): string {
+  if (/off a wide/.test(message)) return 'Not out off a wide';
+  if (/no-ball or free hit/.test(message)) {
+    return delivery === 'noBall' ? 'Not out off a no-ball' : 'Not out on a free hit';
+  }
+  return message;
+}
+
+/** Every way out, with the engine's reason when it can't happen on this delivery. */
+export function dismissalOptions(
+  state: MatchState,
+  delivery: Delivery,
+): { kind: DismissalKind; label: string; reason: string | null }[] {
+  const inn = state.innings.at(-1)!;
+  const batters = [inn.strikerId, inn.nonStrikerId].filter((id): id is string => id !== null);
+  return DISMISSALS.map(({ kind, label }) => {
+    const candidates = EITHER_BATTER.has(kind) ? batters : batters.slice(0, 1);
+    let reason: string | null = 'No batter can be out this way.';
+    for (const playerOutId of candidates) {
+      const r = applyEvent(state, wicketEvent(state, { kind, delivery, playerOutId, runs: 0 }));
+      if (r.ok) {
+        reason = null;
+        break;
+      }
+      reason = plainReason(r.error.message, state, delivery);
+    }
+    return { kind, label, reason };
+  });
+}
+
+/** As a scorecard writes it: "c Tejas b Tarun", "st †Tanmay b Tarun", "run out (Tanmay)". */
+export function dismissalText(wicket: Wicket, bowlerId: string | undefined, names: Names): string {
+  const bowler = bowlerId ? (names[bowlerId] ?? bowlerId) : '';
+  const fielder = wicket.fielderId ? (names[wicket.fielderId] ?? wicket.fielderId) : null;
+  switch (wicket.kind) {
+    case 'bowled':
+      return `b ${bowler}`;
+    case 'caught':
+      if (!fielder) return `caught b ${bowler}`;
+      return wicket.fielderId === bowlerId ? `c & b ${bowler}` : `c ${fielder} b ${bowler}`;
+    case 'lbw':
+      return `lbw b ${bowler}`;
+    case 'runOut':
+      return fielder ? `run out (${fielder})` : 'run out';
+    case 'stumped':
+      return fielder ? `st †${fielder} b ${bowler}` : `stumped b ${bowler}`;
+    case 'hitWicket':
+      return `hit wicket b ${bowler}`;
+    case 'obstructingTheField':
+      return 'obstructing the field';
+    case 'hitTheBallTwice':
+      return 'hit the ball twice';
+    case 'timedOut':
+      return 'timed out';
+  }
+}
+
+export function wicketFeedback(event: BallEvent, names: Names): string {
+  if (!event.wicket) return ballFeedback(event, names);
+  const out = names[event.wicket.playerOutId] ?? event.wicket.playerOutId;
+  return `OUT! ${out} ${dismissalText(event.wicket, event.bowlerId, names)}`;
+}
+
+export function retireEvent(playerId: string, kind: 'hurt' | 'out'): ScoringEvent {
+  return parseScoringEvent({ type: 'retire', playerId, kind });
+}
+
+export function swapStrikeEvent(): ScoringEvent {
+  return parseScoringEvent({ type: 'swapStrike' });
 }

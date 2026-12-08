@@ -1,6 +1,6 @@
 import { applyTheme } from '@cricoraa/themes';
-import type { MatchState } from '@cricoraa/engine';
-import type { MatchEvent, TeamSide } from '@cricoraa/schema';
+import { applyEvent, type MatchState } from '@cricoraa/engine';
+import type { BallEvent, DismissalKind, MatchEvent, TeamSide } from '@cricoraa/schema';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import {
@@ -16,7 +16,17 @@ import {
   nextStep,
   openersProblem,
   penaltyEvent,
+  dismissalOptions,
+  dismissalText,
+  EITHER_BATTER,
+  NEEDS_FIELDER,
   resultText,
+  retireEvent,
+  swapStrikeEvent,
+  wicketEvent,
+  wicketFeedback,
+  type Delivery,
+  type WicketChoice,
   scoreboard,
   thisOver,
   type Choice,
@@ -108,6 +118,8 @@ function Scorer({ session }: { session: ScoringSession }) {
             onPenalty={(side, runs) =>
               void record(penaltyEvent(side, runs), `${runs} penalty runs to ${roster[side].name}`)
             }
+            names={names}
+            onEvent={(event, message) => void record(event, message)}
           />
         )}
         {step.kind === 'bowler' && (
@@ -291,16 +303,43 @@ function BallPad({
   onRuns,
   onExtra,
   onPenalty,
+  names,
+  onEvent,
 }: {
   state: MatchState;
   roster: ScoringSession['roster'];
   onRuns: (runs: number, boundary: boolean) => void;
   onExtra: (choice: ExtraChoice) => void;
   onPenalty: (side: TeamSide, runs: number) => void;
+  names: Names;
+  onEvent: (event: MatchEvent, message: string) => void;
 }) {
-  const [extra, setExtra] = useState<ExtraKind | null>(null);
+  const [extra, setExtra] = useState<ExtraKind | 'wicket' | 'retire' | null>(null);
   const inn = state.innings.at(-1)!;
 
+  if (extra === 'wicket') {
+    return (
+      <WicketSheet
+        state={state}
+        roster={roster}
+        names={names}
+        onDone={() => setExtra(null)}
+        onOut={(event) => onEvent(event, wicketFeedback(event, names))}
+      />
+    );
+  }
+  if (extra === 'retire') {
+    return (
+      <RetireSheet
+        state={state}
+        names={names}
+        onDone={() => setExtra(null)}
+        onRetire={(playerId, kind) =>
+          onEvent(retireEvent(playerId, kind), `${names[playerId]} retired ${kind}`)
+        }
+      />
+    );
+  }
   if (extra) {
     return (
       <ExtraSheet
@@ -321,7 +360,12 @@ function BallPad({
           FREE HIT
         </p>
       )}
-      <RunPad onRuns={onRuns} onPenalty={() => setExtra('penalty')} />
+      <RunPad
+        onRuns={onRuns}
+        onPenalty={() => setExtra('penalty')}
+        onRetire={() => setExtra('retire')}
+        onSwap={inn.nonStrikerId ? () => onEvent(swapStrikeEvent(), 'Strike swapped') : undefined}
+      />
       <div className="grid grid-cols-4 gap-2" aria-label="Extras">
         {(['wide', 'noBall', 'bye', 'legBye'] as const).map((kind) => (
           <button
@@ -334,7 +378,281 @@ function BallPad({
           </button>
         ))}
       </div>
+      <button
+        type="button"
+        onClick={() => setExtra('wicket')}
+        className="bg-wicket text-surface rounded-button min-h-16 text-xl font-bold tracking-wide"
+      >
+        WICKET
+      </button>
     </div>
+  );
+}
+
+function Segmented<T extends string | number>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: { value: T; label: string; disabled?: string | null }[];
+  value: T | null;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="text-sm font-semibold">{label}</p>
+      <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={label}>
+        {options.map((option) => (
+          <button
+            key={String(option.value)}
+            type="button"
+            role="radio"
+            aria-checked={value === option.value}
+            disabled={Boolean(option.disabled)}
+            title={option.disabled ?? undefined}
+            onClick={() => onChange(option.value)}
+            className={`rounded-button flex min-h-12 flex-col items-center justify-center border px-1 text-sm font-semibold disabled:opacity-40 ${
+              value === option.value
+                ? 'border-brand bg-brand text-brand-ink'
+                : 'border-line bg-surface'
+            }`}
+          >
+            {option.label}
+            {option.disabled && <span className="text-xs font-normal">{option.disabled}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** How out, on which delivery, by whom: then one OUT button that reads like the scorecard. */
+function WicketSheet({
+  state,
+  roster,
+  names,
+  onDone,
+  onOut,
+}: {
+  state: MatchState;
+  roster: ScoringSession['roster'];
+  names: Names;
+  onDone: () => void;
+  onOut: (event: BallEvent) => void;
+}) {
+  const inn = state.innings.at(-1)!;
+  const fielding: TeamSide = inn.battingSide === 'home' ? 'away' : 'home';
+  const [delivery, setDelivery] = useState<Delivery>('legal');
+  const [kind, setKind] = useState<DismissalKind | null>(null);
+  const [playerOutId, setPlayerOutId] = useState<string>(inn.strikerId!);
+  const [fielderId, setFielderId] = useState<string | null>(null);
+  const [runs, setRuns] = useState(0);
+  const [crossed, setCrossed] = useState(false);
+  const options = dismissalOptions(state, delivery);
+
+  const pickKind = (next: DismissalKind) => {
+    setKind(next);
+    setPlayerOutId(inn.strikerId!);
+    setRuns(0);
+    setCrossed(false);
+    setFielderId(next === 'stumped' ? (roster[fielding].keeperId ?? null) : null);
+  };
+
+  const choice: WicketChoice | null = kind
+    ? {
+        kind,
+        delivery,
+        playerOutId,
+        fielderId: fielderId ?? undefined,
+        runs: EITHER_BATTER.has(kind) ? runs : 0,
+        crossed: EITHER_BATTER.has(kind) ? crossed : undefined,
+      }
+    : null;
+  const event = choice ? wicketEvent(state, choice) : null;
+  const trial = event ? applyEvent(state, event) : null;
+  const problem = trial && !trial.ok ? trial.error.message : null;
+  const batters = [inn.strikerId, inn.nonStrikerId].filter((id): id is string => id !== null);
+
+  return (
+    <section aria-label="Wicket" className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <h2 className="text-wicket text-lg font-bold">Wicket</h2>
+        <button type="button" onClick={onDone} className="text-brand font-semibold">
+          Cancel
+        </button>
+      </div>
+      <Segmented
+        label="The delivery"
+        value={delivery}
+        onChange={(next) => {
+          setDelivery(next);
+          setKind(null);
+        }}
+        options={[
+          { value: 'legal', label: inn.freeHit ? 'Free hit' : 'Legal' },
+          { value: 'wide', label: 'Wide' },
+          { value: 'noBall', label: 'No-ball' },
+        ]}
+      />
+      <div className="flex flex-col gap-1">
+        <p className="text-sm font-semibold">How out?</p>
+        <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="How out?">
+          {options.map((option) => (
+            <button
+              key={option.kind}
+              type="button"
+              role="radio"
+              aria-checked={kind === option.kind}
+              disabled={option.reason !== null}
+              onClick={() => pickKind(option.kind)}
+              className={`rounded-button flex min-h-14 flex-col items-center justify-center border px-1 text-sm font-semibold disabled:opacity-40 ${
+                kind === option.kind
+                  ? 'border-wicket bg-wicket text-surface'
+                  : 'border-line bg-surface'
+              }`}
+            >
+              {option.label}
+              {option.reason && <span className="text-xs font-normal">{option.reason}</span>}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {kind && EITHER_BATTER.has(kind) && batters.length > 1 && (
+        <Segmented
+          label="Who is out?"
+          value={playerOutId}
+          onChange={setPlayerOutId}
+          options={batters.map((id) => ({
+            value: id,
+            label: `${names[id] ?? id}${id === inn.strikerId ? ' (striker)' : ''}`,
+          }))}
+        />
+      )}
+      {kind && EITHER_BATTER.has(kind) && (
+        <>
+          <Segmented
+            label="Runs completed"
+            value={runs}
+            onChange={setRuns}
+            options={[0, 1, 2, 3].map((value) => ({ value, label: String(value) }))}
+          />
+          <Segmented
+            label="Had they crossed?"
+            value={crossed ? 'yes' : 'no'}
+            onChange={(value) => setCrossed(value === 'yes')}
+            options={[
+              { value: 'no', label: 'No' },
+              { value: 'yes', label: 'Yes' },
+            ]}
+          />
+        </>
+      )}
+      {kind && NEEDS_FIELDER.has(kind) && (
+        <div className="flex flex-col gap-1">
+          <p className="text-sm font-semibold">
+            {kind === 'caught'
+              ? 'Caught by'
+              : kind === 'stumped'
+                ? 'Stumped by'
+                : 'Fielder (optional)'}
+          </p>
+          <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Fielder">
+            {roster[fielding].players.map((player) => (
+              <button
+                key={player.id}
+                type="button"
+                role="radio"
+                aria-checked={fielderId === player.id}
+                onClick={() => setFielderId(fielderId === player.id ? null : player.id)}
+                className={`rounded-button min-h-12 border px-1 text-sm font-semibold ${
+                  fielderId === player.id
+                    ? 'border-brand bg-brand text-brand-ink'
+                    : 'border-line bg-surface'
+                }`}
+              >
+                {player.name}
+                {player.id === inn.bowlerId ? ' (bowler)' : ''}
+                {player.id === roster[fielding].keeperId ? ' †' : ''}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {problem && (
+        <p role="alert" className="text-wicket text-sm">
+          {problem}
+        </p>
+      )}
+      <button
+        type="button"
+        disabled={!event || problem !== null}
+        onClick={() => {
+          if (!event) return;
+          onOut(event);
+          onDone();
+        }}
+        className="bg-wicket text-surface rounded-button min-h-16 px-4 text-lg font-bold disabled:opacity-40"
+      >
+        {event?.wicket
+          ? `OUT — ${names[event.wicket.playerOutId] ?? ''} ${dismissalText(event.wicket, inn.bowlerId ?? undefined, names)}`
+          : 'Choose how they were out'}
+      </button>
+    </section>
+  );
+}
+
+function RetireSheet({
+  state,
+  names,
+  onDone,
+  onRetire,
+}: {
+  state: MatchState;
+  names: Names;
+  onDone: () => void;
+  onRetire: (playerId: string, kind: 'hurt' | 'out') => void;
+}) {
+  const inn = state.innings.at(-1)!;
+  const canReturn = state.conditions.retirement.retiredHurtCanReturn;
+  const batters = [inn.strikerId, inn.nonStrikerId].filter((id): id is string => id !== null);
+  return (
+    <section aria-label="Retire batter" className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-bold">Retire batter</h2>
+        <button type="button" onClick={onDone} className="text-brand font-semibold">
+          Cancel
+        </button>
+      </div>
+      <p className="text-ink-muted text-sm">
+        Retired hurt is not out{canReturn ? ' and can bat again later' : ''}. Retired out counts as
+        a wicket.
+      </p>
+      {batters.map((id) => (
+        <div key={id} className="flex flex-col gap-2">
+          <p className="font-semibold">{names[id] ?? id}</p>
+          <div className="grid grid-cols-2 gap-2">
+            {(['hurt', 'out'] as const).map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                onClick={() => {
+                  onRetire(id, kind);
+                  onDone();
+                }}
+                aria-label={`${names[id] ?? id} retired ${kind}`}
+                className="bg-surface border-line rounded-button min-h-14 border font-semibold"
+              >
+                Retired {kind}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -465,9 +783,14 @@ function ExtraSheet({
 function RunPad({
   onRuns,
   onPenalty,
+  onRetire,
+  onSwap,
 }: {
   onRuns: (runs: number, boundary: boolean) => void;
   onPenalty: () => void;
+  onRetire: () => void;
+  /** Missing when only one batter is in (last man standing). */
+  onSwap?: () => void;
 }) {
   const [more, setMore] = useState(false);
   return (
@@ -517,6 +840,22 @@ function RunPad({
           >
             Penalty runs
           </button>
+          <button
+            type="button"
+            onClick={onRetire}
+            className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
+          >
+            Retire batter
+          </button>
+          {onSwap && (
+            <button
+              type="button"
+              onClick={onSwap}
+              className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
+            >
+              Swap strike
+            </button>
+          )}
         </>
       )}
     </div>

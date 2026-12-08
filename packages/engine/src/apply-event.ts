@@ -86,6 +86,14 @@ export function applyEvent(state: MatchState, event: ScoringEvent): EngineResult
       return withOpenInnings(next, (inn) => penalty(next, inn, event.side, event.runs));
     case 'reviseInnings':
       return reviseInnings(next, event);
+    case 'swapStrike':
+      return withOpenInnings(next, (inn) => {
+        if (inn.strikerId === null || inn.nonStrikerId === null) {
+          return fail('noNonStriker', 'Strike can only be swapped with two batters in.');
+        }
+        swapStrike(inn);
+        return ok(next);
+      });
     case 'inningsEnd':
       return withOpenInnings(next, (inn) => {
         if (event.reason === 'allOut') {
