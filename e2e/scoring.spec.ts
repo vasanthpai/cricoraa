@@ -231,4 +231,35 @@ test('wickets: free-hit rules, a catch with undo, a run out with crossing, all o
   // The chase starts.
   await expect(page.getByText('Tigers need 4 to win.')).toBeVisible();
   await expect(page.getByText('Tigers bat')).toBeVisible();
+
+  // The scorecard matches the paper book: how out, extras, total and fall of wickets.
+  await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
+  const innings = page.getByRole('region', { name: 'Lions innings' });
+  const batting = innings.getByRole('table', { name: 'Lions innings batting' });
+  await expect(batting.getByRole('row', { name: /^Lalit/ })).toContainText('c Tejas b Tarun');
+  await expect(batting.getByRole('row', { name: /^Lokesh/ })).toContainText('run out (Tanmay)');
+  await expect(batting.getByRole('row', { name: /^Liyakat/ })).toContainText('not out');
+  await expect(innings).toContainText('Extras2 (wd 1, nb 1, b 0, lb 0)');
+  await expect(innings).toContainText('Total3/2 (0.3 ov)');
+  await expect(innings).toContainText('Fall of wickets: 1-2 (Lalit, 0.2), 2-3 (Lokesh, 0.3)');
+  await expect(
+    innings
+      .getByRole('table', { name: 'Lions innings bowling' })
+      .getByRole('row', { name: /^Tarun/ }),
+  ).toContainText('Tarun0.3031');
+
+  // Over by over: every delivery labelled, with the runs and the score.
+  await page.getByRole('tab', { name: 'Overs' }).click();
+  const firstOver = innings.getByRole('listitem', { name: 'Over 1' });
+  await expect(firstOver).toContainText('3 runs · 3/2');
+  await expect(firstOver.getByRole('listitem')).toHaveText(['wd', 'nb', '•', 'W', 'W']);
+
+  // Back to scoring, and the match page shows the same card.
+  await page.getByRole('button', { name: 'Back to scoring' }).click();
+  await page.getByRole('link', { name: '← Match' }).click();
+  await expect(
+    page.getByRole('region', { name: 'Scorecard so far' }).getByRole('region', {
+      name: 'Lions innings',
+    }),
+  ).toContainText('3/2');
 });

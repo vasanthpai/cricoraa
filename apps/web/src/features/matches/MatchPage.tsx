@@ -1,14 +1,19 @@
+import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { loadEvents } from '../../lib/outbox';
+import { ScorecardView } from '../scoring/ScorecardView';
+import { scorecard } from '../scoring/scorecard';
+import { rosterOf } from '../scoring/use-scoring';
 import { battingFirst, describeConditions, type Side } from './setup';
 import { useMatch } from './api';
 
-/** A created match. Scoring (3.4) starts from here: openers and bowler, then ball by ball. */
+/** A created match: rules, toss and XIs, the way into scoring, and the scorecard so far. */
 export function MatchPage() {
   const { matchId = '' } = useParams();
   const match = useMatch(matchId);
-  const scored = useScoredOnThisPhone(matchId);
+  const events = useEventsOnThisPhone(matchId);
+  const scored = events.length > 0;
 
   if (match.isPending) return <p className="text-ink-muted p-6">Loading match…</p>;
   if (!match.data) {
@@ -60,6 +65,14 @@ export function MatchPage() {
       >
         {scored ? 'Continue scoring' : 'Start scoring'}
       </Link>
+      {scored && (
+        <section aria-label="Scorecard so far" className="flex flex-col gap-2">
+          <h2 className="font-semibold">Scorecard</h2>
+          <ScorecardView
+            cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}
+          />
+        </section>
+      )}
       {(['home', 'away'] as const).map((side) => (
         <section key={side} aria-label={`${team[side].name} XI`} className="flex flex-col gap-2">
           <h2 className="font-semibold">{team[side].name} XI</h2>
@@ -78,11 +91,11 @@ export function MatchPage() {
   );
 }
 
-/** Whether this phone already holds scored events for the match. */
-function useScoredOnThisPhone(matchId: string): boolean {
-  const [scored, setScored] = useState(false);
+/** Events scored for this match on this phone (other phones' balls arrive with sync, week 4). */
+function useEventsOnThisPhone(matchId: string): MatchEvent[] {
+  const [events, setEvents] = useState<MatchEvent[]>([]);
   useEffect(() => {
-    void loadEvents(matchId).then((events) => setScored(events.length > 0));
+    void loadEvents(matchId).then(setEvents);
   }, [matchId]);
-  return scored;
+  return events;
 }

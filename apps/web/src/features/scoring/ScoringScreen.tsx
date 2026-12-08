@@ -34,6 +34,9 @@ import {
   type LoggedBall,
   type Names,
 } from './session';
+import { ballStyle } from './describe-ball';
+import { ScorecardView } from './ScorecardView';
+import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
 
 /** Bright sun washes out dark screens: the scorer always gets the light theme. */
@@ -73,6 +76,7 @@ function Scorer({ session }: { session: ScoringSession }) {
   const { state, events, names, roster, match } = session;
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [showCard, setShowCard] = useState(false);
   const step = nextStep(state, session.battingFirst);
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
   const undoLabel = lastEventLabel(events, names);
@@ -83,15 +87,42 @@ function Scorer({ session }: { session: ScoringSession }) {
     setFeedback(problem ? null : message);
   };
 
+  if (showCard) {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 p-4">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-ink-muted">
+            {roster.home.name} v {roster.away.name}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowCard(false)}
+            className="bg-brand text-brand-ink rounded-button px-4 py-2 font-semibold"
+          >
+            Back to scoring
+          </button>
+        </div>
+        <ScorecardView cards={scorecard(state.conditions, events, roster)} />
+      </main>
+    );
+  }
+
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col">
-      <div className="flex items-center justify-between px-4 pt-3 text-sm">
+      <div className="flex items-center justify-between gap-2 px-4 pt-3 text-sm">
         <Link to={`/matches/${match.id}`} className="text-brand font-semibold">
           ← Match
         </Link>
-        <span className="text-ink-muted">
+        <span className="text-ink-muted truncate">
           {roster.home.name} v {roster.away.name}
         </span>
+        <button
+          type="button"
+          onClick={() => setShowCard(true)}
+          className="text-brand font-semibold"
+        >
+          Scorecard
+        </button>
       </div>
 
       <Header state={state} names={names} roster={roster} log={log} />
@@ -241,7 +272,7 @@ function Header({
         {over.map((ball, i) => (
           <li
             key={i}
-            className={`rounded-button flex size-9 items-center justify-center border-2 text-sm font-bold ${dotStyle(ball.label)}`}
+            className={`rounded-button flex size-9 items-center justify-center border-2 text-sm font-bold ${ballStyle(ball.label)}`}
           >
             {ball.label}
           </li>
@@ -249,13 +280,6 @@ function Header({
       </ol>
     </section>
   );
-}
-
-function dotStyle(label: string): string {
-  if (label.includes('W')) return 'border-wicket text-wicket';
-  if (/wd|nb|b|lb/.test(label)) return 'border-extra text-extra';
-  if (label === '4' || label === '6') return 'border-boundary text-boundary';
-  return 'border-line text-ink';
 }
 
 function PadButton({

@@ -22,7 +22,7 @@ Offline outbox (IndexedDB) ── sync ──►                                
 4. Accepted events are appended to `match_events`, and the replayed state is written to `match_snapshots`.
 5. Viewers subscribe to the snapshot row through Supabase Realtime. Public pages can be cached at the CDN for a few seconds.
 
-**Offline behaviour:** the scorer always sees their own live score. Opening a match to score saves its setup (rules, teams, XIs) in IndexedDB (`matches` table), so scoring keeps working without signal after the first open. Scoring writes each event to the outbox before the screen updates; the screen state is `replay(conditions, events)` of that log. Until sync lands (v0.1 week 4), events stay on the scoring phone. Viewers see the last synced score with an "updated N min ago" label until the scorer reconnects; then queued balls sync in order.
+**Offline behaviour:** the scorer always sees their own live score. Opening a match to score saves its setup (rules, teams, XIs) in IndexedDB (`matches` table), so scoring keeps working without signal after the first open. Scoring writes each event to the outbox before the screen updates; the screen state is `replay(conditions, events)` of that log. The scorecard and over-by-over view are worked out from the same log on the phone (maidens, fall of wickets and the over list come from the order of the balls; every total comes from the engine), so they also work offline. Until sync lands (v0.1 week 4), events stay on the scoring phone. Viewers see the last synced score with an "updated N min ago" label until the scorer reconnects; then queued balls sync in order.
 
 ## Modules
 

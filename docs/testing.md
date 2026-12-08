@@ -45,6 +45,8 @@ Golden case format (`packages/engine/test/golden/<source>-<name>.json`):
 
 Use the `golden-test` skill to add one.
 
+The web app's scorecard (`apps/web/src/features/scoring/scorecard.test.ts`) is also checked against every golden match: each batter's and bowler's figures equal the engine's, batters' runs plus extras equal the total, the fall of wickets counts every wicket, and the over-by-over runs add up to the total.
+
 ### Importing Cricsheet matches
 
 Download a zip from [cricsheet.org/downloads](https://cricsheet.org/downloads/) (e.g. `t20s_json.zip`, `odis_json.zip`) and unzip it outside the repo, then:
