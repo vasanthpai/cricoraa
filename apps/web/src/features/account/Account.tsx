@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { countUnsynced } from '../../lib/outbox';
+import { queryClient } from '../../lib/query-client';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../auth/auth-context';
 import { displayName } from '../auth/stored-session';
@@ -25,6 +26,8 @@ export function Account() {
       return;
     }
     await client.auth.signOut({ scope: 'local' });
+    // The next account on this phone must not see this one's teams.
+    queryClient.clear();
     navigate('/', { replace: true });
   };
 

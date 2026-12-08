@@ -4,15 +4,15 @@ Correctness is the product: a wrong score loses an organizer for good. The bar r
 
 ## Test layers
 
-| Layer         | What it checks                                 | Where                                     | Runs                                           |
-| ------------- | ---------------------------------------------- | ----------------------------------------- | ---------------------------------------------- |
-| Unit          | Each rule and Law                              | `packages/*/test`, `*.test.ts`            | Every commit (`pnpm test`)                     |
-| Golden replay | Real matches give identical totals and results | `packages/engine/test/golden/`            | Every PR                                       |
-| Property      | Invariants over thousands of random matches    | `packages/engine/test/invariants.test.ts` | Every PR                                       |
-| Seed sync     | `seed.sql` presets equal code presets          | `packages/schema/src/seed-sync.test.ts`   | Every PR                                       |
-| Database      | Migrations apply; lint for RLS issues          | CI job `database`                         | Every PR                                       |
-| End to end    | Real browser flows on mobile and desktop       | `e2e/` (Playwright)                       | Every PR, and as smoke tests after each deploy |
-| Field test    | Real scorers at real matches                   | You, at the ground                        | Before each release                            |
+| Layer         | What it checks                                 | Where                                        | Runs                                           |
+| ------------- | ---------------------------------------------- | -------------------------------------------- | ---------------------------------------------- |
+| Unit          | Each rule and Law                              | `packages/*/test`, `*.test.ts`               | Every commit (`pnpm test`)                     |
+| Golden replay | Real matches give identical totals and results | `packages/engine/test/golden/`               | Every PR                                       |
+| Property      | Invariants over thousands of random matches    | `packages/engine/test/invariants.test.ts`    | Every PR                                       |
+| Seed sync     | `seed.sql` presets equal code presets          | `packages/schema/src/seed-sync.test.ts`      | Every PR                                       |
+| Database      | Migrations apply; lint; RLS tests; types fresh | CI job `database`, `supabase/tests/` (pgTAP) | Every PR                                       |
+| End to end    | Real browser flows on mobile and desktop       | `e2e/` (Playwright)                          | Every PR, and as smoke tests after each deploy |
+| Field test    | Real scorers at real matches                   | You, at the ground                           | Before each release                            |
 
 ## Invariants checked today
 
