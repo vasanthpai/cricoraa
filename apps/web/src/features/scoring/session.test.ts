@@ -157,8 +157,25 @@ describe('batterChoices', () => {
 });
 
 describe('recorded names on every event (ADR 0009)', () => {
+  it('a ball scored on screen replays to the right total', () => {
+    // Regression: the screen built balls without the schema defaults and the total became NaN.
+    let state = stateOf([open]);
+    const scored: MatchEvent[] = [parseMatchEvent(open)];
+    for (const [runs, boundary] of [
+      [1, false],
+      [4, true],
+    ] as const) {
+      const event = ballEvent(state, runs, boundary);
+      scored.push(event);
+      const r = replay(conditions, scored);
+      if (!r.ok) throw new Error(r.error.message);
+      state = r.value;
+    }
+    expect(state.innings[0]).toMatchObject({ runs: 5, strikerId: 'h2' });
+  });
+
   it('a ball records striker, non-striker and bowler', () => {
-    expect(ballEvent(stateOf([open]), 4, true)).toEqual({
+    expect(ballEvent(stateOf([open]), 4, true)).toMatchObject({
       type: 'ball',
       batRuns: 4,
       boundary: true,

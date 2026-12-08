@@ -6,12 +6,13 @@ import {
   type MatchResult,
   type MatchState,
 } from '@cricoraa/engine';
-import type {
-  BallEvent,
-  MatchEvent,
-  PlayingConditions,
-  ScoringEvent,
-  TeamSide,
+import {
+  parseScoringEvent,
+  type BallEvent,
+  type MatchEvent,
+  type PlayingConditions,
+  type ScoringEvent,
+  type TeamSide,
 } from '@cricoraa/schema';
 import { describeBall } from './describe-ball';
 
@@ -133,17 +134,20 @@ export function bowlerChoices(state: MatchState, players: Player[]): Choice[] {
   );
 }
 
-/** Every ball records who was batting and bowling, so a later correction can be checked. */
+/**
+ * Every ball records who was batting and bowling, so a later correction can be checked. Parsed
+ * by the schema so its defaults (no extras, no wicket) are filled in, as the engine expects.
+ */
 export function ballEvent(state: MatchState, batRuns: number, boundary: boolean): BallEvent {
   const inn = state.innings.at(-1)!;
-  return {
+  return parseScoringEvent({
     type: 'ball',
     batRuns,
     boundary,
     strikerId: inn.strikerId!,
     nonStrikerId: inn.nonStrikerId,
     bowlerId: inn.bowlerId!,
-  } as BallEvent;
+  }) as BallEvent;
 }
 
 export function bowlerChangeEvent(state: MatchState, playerId: string): ScoringEvent {

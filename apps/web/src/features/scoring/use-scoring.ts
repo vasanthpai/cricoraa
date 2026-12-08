@@ -1,5 +1,10 @@
 import { createMatch, replay, type MatchState } from '@cricoraa/engine';
-import { parsePlayingConditions, type MatchEvent, type TeamSide } from '@cricoraa/schema';
+import {
+  parseMatchEvent,
+  parsePlayingConditions,
+  type MatchEvent,
+  type TeamSide,
+} from '@cricoraa/schema';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { appendEvent, db, loadEvents } from '../../lib/outbox';
@@ -83,12 +88,19 @@ export function useScoringSession(matchId: string) {
   const record = useCallback(
     async (event: MatchEvent): Promise<string | null> => {
       if (!conditions || !events || saving.current) return null;
-      const next = [...events, event];
+      // Only schema-valid events (defaults filled in) are checked, saved and later synced.
+      let parsed: MatchEvent;
+      try {
+        parsed = parseMatchEvent(event);
+      } catch {
+        return 'That entry isn’t valid. Please try again.';
+      }
+      const next = [...events, parsed];
       const result = replay(conditions, next);
       if (!result.ok) return result.error.message;
       saving.current = true;
       try {
-        await appendEvent(matchId, event);
+        await appendEvent(matchId, parsed);
         setEvents(next);
         return null;
       } catch {
