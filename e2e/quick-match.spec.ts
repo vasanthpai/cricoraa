@@ -38,7 +38,15 @@ test('set up a T5 match with new teams and reach the match page', async ({ page,
   // Local rule: one bowler may bowl 2 overs, the rest 1.
   await page.getByRole('button', { name: '+ Let some bowlers bowl more' }).click();
   await expect(page.getByLabel('Row 1: up to how many overs')).toHaveValue('2');
-  await expect(page.getByLabel('Every other bowler: up to how many overs')).toHaveValue('1');
+  const everyOther = page.getByLabel('Every other bowler: up to how many overs');
+  await expect(everyOther).toHaveValue('1');
+  // Clearing the number to retype it keeps the limit on (it used to untick the box).
+  await everyOther.fill('');
+  await expect(
+    page.getByRole('checkbox', { name: 'Limit how many overs a bowler can bowl' }),
+  ).toBeChecked();
+  await expect(page.getByText('Enter up to how many overs a bowler can bowl.')).toBeVisible();
+  await everyOther.fill('1');
   await expect(
     page.getByText('5 overs · 3 a side · 1 bowler up to 2 overs, others 1'),
   ).toBeVisible();

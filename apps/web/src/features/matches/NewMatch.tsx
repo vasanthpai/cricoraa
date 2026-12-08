@@ -432,7 +432,7 @@ function BowlingLimit({
   plan: ReturnType<typeof bowlingPlan>;
   playersPerSide: number;
 }) {
-  const limited = rules.maxOversPerBowler.trim() !== '';
+  const limited = rules.limitOvers;
   const rows = rules.bowlersAllowedMore;
   const setRows = (bowlersAllowedMore: AllowanceRow[]) => onRules({ ...rules, bowlersAllowedMore });
   const update = (index: number, change: Partial<AllowanceRow>) =>
@@ -452,8 +452,8 @@ function BowlingLimit({
           onChange={(event) =>
             onRules({
               ...rules,
-              maxOversPerBowler: event.target.checked ? defaultLimit : '',
-              bowlersAllowedMore: [],
+              limitOvers: event.target.checked,
+              maxOversPerBowler: rules.maxOversPerBowler.trim() || defaultLimit,
             })
           }
           className="size-5"
