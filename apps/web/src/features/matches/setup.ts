@@ -155,18 +155,53 @@ export function describeConditions(c: PlayingConditions): string {
     `${c.playersPerSide} a side`,
   ];
   if (c.maxOversPerBowler !== null) {
-    const more = c.bowlersAllowedMore
-      .map(
-        ({ bowlers, maxOvers }) =>
-          `${bowlers} ${bowlers === 1 ? 'bowler' : 'bowlers'} up to ${maxOvers}`,
-      )
-      .join(', ');
+    const base = c.maxOversPerBowler;
     parts.push(
-      `${c.maxOversPerBowler} ${c.maxOversPerBowler === 1 ? 'over' : 'overs'} per bowler` +
-        (more ? ` (${more})` : ''),
+      c.bowlersAllowedMore.length === 0
+        ? `up to ${base} ${base === 1 ? 'over' : 'overs'} per bowler`
+        : c.bowlersAllowedMore
+            .map(
+              ({ bowlers, maxOvers }, i) =>
+                `${bowlers} ${bowlers === 1 ? 'bowler' : 'bowlers'} up to ${maxOvers}` +
+                (i === 0 ? ' overs' : ''),
+            )
+            .concat(`others ${base}`)
+            .join(', '),
     );
   }
   if (c.lastManStanding) parts.push('last man stands');
   if (c.retirement.retireAtRuns !== null) parts.push(`retire at ${c.retirement.retireAtRuns}`);
   return parts.join(' · ');
+}
+
+/**
+ * How the overs split between bowlers at the limits, in plain words, and the fewest bowlers a
+ * side needs to bowl them all: "8 overs = 2 bowlers × 2 + 4 bowlers × 1." Longest spells first.
+ */
+export function bowlingPlan(c: PlayingConditions): { text: string; bowlersNeeded: number } | null {
+  if (c.oversPerInnings === null || c.maxOversPerBowler === null) return null;
+  const spells: number[] = [];
+  let remaining = c.oversPerInnings;
+  const longSpells = c.bowlersAllowedMore
+    .flatMap(({ bowlers, maxOvers }) => Array<number>(bowlers).fill(maxOvers))
+    .sort((a, b) => b - a);
+  for (const spell of [...longSpells, ...Array<number>(remaining).fill(c.maxOversPerBowler)]) {
+    if (remaining <= 0) break;
+    const overs = Math.min(spell, remaining);
+    spells.push(overs);
+    remaining -= overs;
+  }
+
+  const groups: { bowlers: number; overs: number }[] = [];
+  for (const overs of spells) {
+    const last = groups.at(-1);
+    if (last?.overs === overs) last.bowlers += 1;
+    else groups.push({ bowlers: 1, overs });
+  }
+  const text = groups
+    .map(({ bowlers, overs }) => `${bowlers} ${bowlers === 1 ? 'bowler' : 'bowlers'} × ${overs}`)
+    .join(' + ');
+  // Nobody bowls two overs in a row, so more than one over always needs two bowlers.
+  const bowlersNeeded = Math.max(spells.length, c.oversPerInnings > 1 ? 2 : 1);
+  return { text: `${c.oversPerInnings} overs = ${text}.`, bowlersNeeded };
 }

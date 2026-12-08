@@ -36,10 +36,19 @@ test('set up a T5 match with new teams and reach the match page', async ({ page,
   await page.getByRole('button', { name: 'Change rules' }).click();
   await page.getByLabel('Players per side').fill('3');
   // Local rule: one bowler may bowl 2 overs, the rest 1.
-  await page.getByRole('button', { name: '+ Add' }).click();
-  await page.getByLabel('Allowance 1: overs').fill('2');
+  await page.getByRole('button', { name: '+ Let some bowlers bowl more' }).click();
+  await expect(page.getByLabel('Row 1: up to how many overs')).toHaveValue('2');
+  await expect(page.getByLabel('Every other bowler: up to how many overs')).toHaveValue('1');
   await expect(
-    page.getByText('5 overs · 3 a side · 1 over per bowler (1 bowler up to 2)'),
+    page.getByText('5 overs · 3 a side · 1 bowler up to 2 overs, others 1'),
+  ).toBeVisible();
+  // 5 overs need 4 bowlers, but only 3 play: the screen says so and won't go on.
+  await expect(
+    page.getByText('You need at least 4 bowlers, but a team has only 3 players.'),
+  ).toBeVisible();
+  await page.getByLabel('Row 1: how many bowlers').fill('2');
+  await expect(
+    page.getByText('5 overs = 2 bowlers × 2 + 1 bowler × 1. You need at least 3 bowlers.'),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();
 
@@ -68,7 +77,9 @@ test('set up a T5 match with new teams and reach the match page', async ({ page,
 
   // The match page.
   await expect(page.getByRole('heading', { name: 'Lions v Tigers' })).toBeVisible();
-  await expect(page.getByText('T5 (custom) · 5 overs · 3 a side')).toBeVisible();
+  await expect(
+    page.getByText('T5 (custom) · 5 overs · 3 a side · 2 bowlers up to 2 overs'),
+  ).toBeVisible();
   await expect(page.getByText('Tigers won the toss and chose to bowl.')).toBeVisible();
   const lions = page.getByRole('region', { name: 'Lions XI' });
   await expect(lions.getByRole('listitem')).toHaveText(['Lalit (c)', 'Liyakat', 'Lokesh (wk)']);
