@@ -1,0 +1,299 @@
+import {
+  applyEvent,
+  formatOvers,
+  resolveEvents,
+  runRate,
+  type MatchResult,
+  type MatchState,
+} from '@cricoraa/engine';
+import type {
+  BallEvent,
+  MatchEvent,
+  PlayingConditions,
+  ScoringEvent,
+  TeamSide,
+} from '@cricoraa/schema';
+import { describeBall } from './describe-ball';
+
+/**
+ * What the scoring screen shows and asks for, worked out from the replayed match state. The
+ * engine decides every rule: choices are tried against it, and its message explains a refusal.
+ */
+export type Player = { id: string; name: string };
+export type Roster = Record<TeamSide, { name: string; players: Player[] }>;
+export type Names = Record<string, string>;
+
+export type Step =
+  | { kind: 'openers'; battingSide: TeamSide }
+  | { kind: 'batter' }
+  | { kind: 'bowler' }
+  | { kind: 'ball' }
+  /** `result` is null only if no innings can start and the engine has no result. */
+  | { kind: 'finished'; result: MatchResult | null };
+
+const other = (side: TeamSide): TeamSide => (side === 'home' ? 'away' : 'home');
+
+function tryEvent(state: MatchState, event: ScoringEvent) {
+  return applyEvent(state, event);
+}
+
+/** Sides the engine would let open the next innings (dummy players: only the side matters). */
+function sidesThatCanBat(state: MatchState): TeamSide[] {
+  return (['home', 'away'] as const).filter(
+    (battingSide) =>
+      tryEvent(state, {
+        type: 'inningsStart',
+        battingSide,
+        strikerId: '?striker',
+        nonStrikerId: '?nonStriker',
+        bowlerId: '?bowler',
+      }).ok,
+  );
+}
+
+export function nextStep(state: MatchState, battingFirst: TeamSide): Step {
+  if (state.result) return { kind: 'finished', result: state.result };
+  const inn = state.innings.at(-1);
+  if (!inn || inn.closed !== null) {
+    const sides = sidesThatCanBat(state);
+    if (sides.length === 0) return { kind: 'finished', result: null };
+    const battingSide = sides.includes(battingFirst) && !inn ? battingFirst : sides[0]!;
+    return { kind: 'openers', battingSide };
+  }
+  if (inn.strikerId === null) return { kind: 'batter' };
+  if (inn.nonStrikerId === null) {
+    // Last man standing bats on alone when nobody is left to come in.
+    const someoneCanCome = tryEvent(state, { type: 'batterIn', playerId: '?next' }).ok;
+    if (someoneCanCome) return { kind: 'batter' };
+  }
+  if (inn.bowlerId === null) return { kind: 'bowler' };
+  return { kind: 'ball' };
+}
+
+export function openersProblem(
+  state: MatchState,
+  battingSide: TeamSide,
+  strikerId: string | null,
+  nonStrikerId: string | null,
+  bowlerId: string | null,
+): string | null {
+  if (!strikerId) return 'Choose the striker.';
+  if (!nonStrikerId && !state.conditions.lastManStanding) return 'Choose the non-striker.';
+  if (!bowlerId) return 'Choose the bowler.';
+  const r = tryEvent(state, {
+    type: 'inningsStart',
+    battingSide,
+    strikerId,
+    nonStrikerId,
+    bowlerId,
+  });
+  return r.ok ? null : r.error.message;
+}
+
+export type Choice = { player: Player; reason: string | null; figures?: string };
+
+/** Available players first (in roster order), then the blocked ones with the engine's reason. */
+const availableFirst = (choices: Choice[]) => [
+  ...choices.filter((c) => c.reason === null),
+  ...choices.filter((c) => c.reason !== null),
+];
+
+export function batterChoices(state: MatchState, players: Player[]): Choice[] {
+  const choices: Choice[] = [];
+  for (const player of players) {
+    const r = tryEvent(state, { type: 'batterIn', playerId: player.id });
+    if (!r.ok && r.error.code === 'alreadyBatting') continue;
+    choices.push({ player, reason: r.ok ? null : r.error.message });
+  }
+  return availableFirst(choices);
+}
+
+function bowlingFigures(state: MatchState, playerId: string): string | undefined {
+  const inn = state.innings.at(-1);
+  const figures = inn?.bowlers[playerId];
+  if (!figures) return undefined;
+  const bpo = state.conditions.ballsPerOver;
+  const overs =
+    figures.legalBalls % bpo === 0
+      ? String(figures.legalBalls / bpo)
+      : formatOvers(figures.legalBalls, bpo);
+  return `${overs} ov · ${figures.runs} runs · ${figures.wickets} wkt`;
+}
+
+export function bowlerChoices(state: MatchState, players: Player[]): Choice[] {
+  return availableFirst(
+    players.map((player) => {
+      const r = tryEvent(state, bowlerChangeEvent(state, player.id));
+      return {
+        player,
+        reason: r.ok ? null : r.error.message,
+        figures: bowlingFigures(state, player.id),
+      };
+    }),
+  );
+}
+
+/** Every ball records who was batting and bowling, so a later correction can be checked. */
+export function ballEvent(state: MatchState, batRuns: number, boundary: boolean): BallEvent {
+  const inn = state.innings.at(-1)!;
+  return {
+    type: 'ball',
+    batRuns,
+    boundary,
+    strikerId: inn.strikerId!,
+    nonStrikerId: inn.nonStrikerId,
+    bowlerId: inn.bowlerId!,
+  } as BallEvent;
+}
+
+export function bowlerChangeEvent(state: MatchState, playerId: string): ScoringEvent {
+  const inn = state.innings.at(-1)!;
+  return {
+    type: 'bowlerChange',
+    playerId,
+    overStart: inn.legalBalls % state.conditions.ballsPerOver === 0,
+  };
+}
+
+export type Scoreboard = {
+  battingSide: TeamSide;
+  runs: number;
+  wickets: number;
+  overs: string;
+  runRate: string;
+  freeHit: boolean;
+  chase: { target: number; need: number; ballsLeft: number | null; requiredRate: string } | null;
+};
+
+export function scoreboard(state: MatchState): Scoreboard | null {
+  const inn = state.innings.at(-1);
+  if (!inn) return null;
+  const bpo = state.conditions.ballsPerOver;
+  const ballsLeft = inn.ballsLimit === null ? null : inn.ballsLimit - inn.legalBalls;
+  const need = inn.target === null ? null : Math.max(0, inn.target - inn.runs);
+  return {
+    battingSide: inn.battingSide,
+    runs: inn.runs,
+    wickets: inn.wickets,
+    overs: formatOvers(inn.legalBalls, bpo),
+    runRate: runRate(inn.runs, inn.legalBalls, bpo).toFixed(2),
+    freeHit: inn.freeHit,
+    chase:
+      inn.target === null || need === null
+        ? null
+        : {
+            target: inn.target,
+            need,
+            ballsLeft,
+            requiredRate:
+              ballsLeft === null || ballsLeft === 0 ? '–' : ((need / ballsLeft) * bpo).toFixed(2),
+          },
+  };
+}
+
+export type LoggedBall = { innings: number; over: number; label: string; event: BallEvent };
+
+/** Every effective ball (undone ones removed) with its innings and over. */
+export function ballLog(
+  conditions: PlayingConditions,
+  events: readonly MatchEvent[],
+): LoggedBall[] {
+  const resolved = resolveEvents(events);
+  if (!resolved.ok) return [];
+  let state = replayStart(conditions);
+  const balls: LoggedBall[] = [];
+  for (const event of resolved.value) {
+    const inn = state.innings.at(-1);
+    const r = applyEvent(state, event);
+    if (!r.ok) break;
+    if (event.type === 'ball' && inn) {
+      balls.push({
+        innings: state.innings.length - 1,
+        over: Math.floor(inn.legalBalls / conditions.ballsPerOver),
+        label: describeBall(event),
+        event,
+      });
+    }
+    state = r.value;
+  }
+  return balls;
+}
+
+function replayStart(conditions: PlayingConditions): MatchState {
+  return {
+    conditions,
+    innings: [],
+    pendingPenalties: { home: 0, away: 0 },
+    revisedOvers: null,
+    pendingTarget: null,
+    result: null,
+  };
+}
+
+/** The over being bowled, or the one just finished until the next bowler is chosen. */
+export function thisOver(state: MatchState, log: LoggedBall[]): LoggedBall[] {
+  const index = state.innings.length - 1;
+  const inn = state.innings[index];
+  if (!inn) return [];
+  const bpo = state.conditions.ballsPerOver;
+  const finished = inn.bowlerId === null || inn.closed !== null;
+  const over =
+    finished && inn.legalBalls > 0 && inn.legalBalls % bpo === 0
+      ? inn.legalBalls / bpo - 1
+      : Math.floor(inn.legalBalls / bpo);
+  return log.filter((b) => b.innings === index && b.over === over);
+}
+
+/** What Undo will remove, in a few words: "4 by Lalit", "Tejas to bowl". */
+export function lastEventLabel(events: readonly MatchEvent[], names: Names): string | null {
+  const resolved = resolveEvents(events);
+  if (!resolved.ok) return null;
+  const last = resolved.value.at(-1);
+  if (!last) return null;
+  const name = (id: string | null | undefined) => (id ? (names[id] ?? 'batter') : 'batter');
+  switch (last.type) {
+    case 'ball': {
+      const label = describeBall(last);
+      return label === '•' ? 'dot ball' : `${label} by ${name(last.strikerId)}`;
+    }
+    case 'bowlerChange':
+      return `${name(last.playerId)} to bowl`;
+    case 'batterIn':
+      return `${name(last.playerId)} in`;
+    case 'inningsStart':
+      return 'start of innings';
+    default:
+      return 'last entry';
+  }
+}
+
+/** "+4 to Lalit" after a tap, so a wrong tap is noticed at once. */
+export function ballFeedback(event: BallEvent, names: Names): string {
+  const batter = (event.strikerId && names[event.strikerId]) || 'the batter';
+  if (event.batRuns === 0) return 'Dot ball';
+  return `+${event.batRuns} to ${batter}`;
+}
+
+export function resultText(result: MatchResult | null, roster: Roster): string {
+  if (!result) return 'Match over';
+  if (result.kind === 'tie') return 'Match tied';
+  if (result.kind === 'noResult') return 'No result';
+  const winner = roster[result.winner].name;
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const m = result.margin;
+  switch (m.type) {
+    case 'runs':
+      return `${winner} won by ${plural(m.runs, 'run')}`;
+    case 'wickets':
+      return (
+        `${winner} won by ${plural(m.wickets, 'wicket')}` +
+        (m.ballsRemaining ? ` with ${plural(m.ballsRemaining, 'ball')} left` : '')
+      );
+    case 'conceded':
+      return `${winner} won: ${roster[other(result.winner)].name} conceded`;
+    case 'superOver':
+      return `${winner} won the super over`;
+    case 'boundaryCount':
+      return `${winner} won on boundary count`;
+  }
+}

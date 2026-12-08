@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { loadEvents } from '../../lib/outbox';
 import { battingFirst, describeConditions, type Side } from './setup';
 import { useMatch } from './api';
 
@@ -6,6 +8,7 @@ import { useMatch } from './api';
 export function MatchPage() {
   const { matchId = '' } = useParams();
   const match = useMatch(matchId);
+  const scored = useScoredOnThisPhone(matchId);
 
   if (match.isPending) return <p className="text-ink-muted p-6">Loading match…</p>;
   if (!match.data) {
@@ -49,9 +52,14 @@ export function MatchPage() {
       <p className="text-ink-muted text-sm">
         {match.data.visibility === 'public'
           ? 'Anyone with the link can watch.'
-          : 'Only you can see this match.'}{' '}
-        Ball-by-ball scoring opens here in the next update.
+          : 'Only you can see this match.'}
       </p>
+      <Link
+        to={`/matches/${match.data.id}/score`}
+        className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+      >
+        {scored ? 'Continue scoring' : 'Start scoring'}
+      </Link>
       {(['home', 'away'] as const).map((side) => (
         <section key={side} aria-label={`${team[side].name} XI`} className="flex flex-col gap-2">
           <h2 className="font-semibold">{team[side].name} XI</h2>
@@ -68,4 +76,13 @@ export function MatchPage() {
       ))}
     </main>
   );
+}
+
+/** Whether this phone already holds scored events for the match. */
+function useScoredOnThisPhone(matchId: string): boolean {
+  const [scored, setScored] = useState(false);
+  useEffect(() => {
+    void loadEvents(matchId).then((events) => setScored(events.length > 0));
+  }, [matchId]);
+  return scored;
 }
