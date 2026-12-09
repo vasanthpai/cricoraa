@@ -51,6 +51,12 @@ Offline outbox (IndexedDB) ── sync ──►                                
 
 **Share summary card** (scorer, match page, live page) makes a PNG on the phone, with no server, so it works offline. `matchSummary` (`src/features/summary`, unit tested) picks the scores, result, top 2 batters and bowlers per side from the scorecard, which comes from the engine's replay, so the card and scorecard always agree. `summary-card.ts` draws it on a 1080×1350 canvas with the current theme's `--cr-*` tokens. Team names and the result wrap rather than being cut; a long player name is shortened but the figures never are. The phone's share sheet gets the image file where it accepts files; elsewhere it downloads. The link preview has no image yet (planned).
 
+### Commentary and milestones
+
+`commentary(conditions, events, roster)` (`src/features/commentary`, unit tested) writes the ball-by-ball commentary from the event log: it replays the resolved events (after undos and corrections) one at a time and compares each state with the one before. Each delivery gives a line ("Tarun to Lalit, FOUR!", with the over, the score and a free-hit prefix), and the replay adds lines for new batters and bowlers, end-of-over summaries, innings ends and the result. Like the scorecard, it needs no server and works offline, and every phone that has the same events writes the same lines.
+
+The same pass finds **milestones**: team fifties, a batter's fifty and hundred, 50-run partnerships, five wickets, a hat-trick (three wickets credited to the bowler on his consecutive legal balls; a run out or any other legal ball breaks the run, and a note after two says he is on a hat-trick), and the result. The Commentary tab (scorer, match page and live page) highlights them. `Celebration` pops a short banner on the scorer and live pages when a milestone arrives while the page is open (ones already in the match when it loaded are not shown again). It is a polite live region, and the animation runs only when the phone doesn't ask for reduced motion. Push notifications for milestones come later with #78.
+
 ## Modules
 
 | Module  | Package / folder     | Depends on                                         |

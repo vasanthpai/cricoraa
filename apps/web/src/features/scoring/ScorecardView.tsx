@@ -1,12 +1,14 @@
 import { parsePlayingConditions } from '@cricoraa/schema';
 import { useState } from 'react';
+import { CommentaryFeed } from '../commentary/CommentaryFeed';
+import type { CommentaryLine } from '../commentary/commentary';
 import type { MatchDetails } from '../matches/api';
 import { battingFirst, describeConditions } from '../matches/setup';
 import { ballStyle } from './describe-ball';
 import { extrasText, type InningsCard } from './scorecard';
 import type { DismissalPart } from './session';
 
-type Tab = 'card' | 'overs' | 'squads' | 'info';
+type Tab = 'card' | 'comms' | 'overs' | 'squads' | 'info';
 
 /**
  * The scorecard (one collapsible section per innings, the latest first and open), the overs,
@@ -17,12 +19,15 @@ export function ScorecardView({
   cards,
   onEditBall,
   match,
+  commentary,
 }: {
   cards: InningsCard[];
   /** When given, balls in the Overs tab can be tapped to edit them (by event position). */
   onEditBall?: (index: number) => void;
   /** Adds the Squads and Info tabs. */
   match?: MatchDetails;
+  /** Adds the Commentary tab. */
+  commentary?: CommentaryLine[];
 }) {
   const [tab, setTab] = useState<Tab>('card');
   // Innings the viewer opened or closed; the rest follow the default (only the latest open).
@@ -32,6 +37,7 @@ export function ScorecardView({
 
   const tabs: [Tab, string][] = [
     ['card', 'Scorecard'],
+    ...(commentary ? ([['comms', 'Commentary']] as [Tab, string][]) : []),
     ['overs', 'Overs'],
     ...(match
       ? ([
@@ -46,8 +52,7 @@ export function ScorecardView({
       <div
         role="tablist"
         aria-label="Scorecard view"
-        className="border-line grid gap-1 border-b pb-2"
-        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+        className="border-line flex gap-1 overflow-x-auto border-b pb-2"
       >
         {tabs.map(([value, label]) => (
           <button
@@ -56,7 +61,7 @@ export function ScorecardView({
             role="tab"
             aria-selected={tab === value}
             onClick={() => setTab(value)}
-            className={`rounded-tab min-h-11 border-b-[3px] px-2 text-sm font-semibold ${
+            className={`rounded-tab min-h-11 flex-1 shrink-0 border-b-[3px] px-3 text-sm whitespace-nowrap font-semibold ${
               tab === value
                 ? 'bg-tab-on text-tab-on-ink border-tab-on-line'
                 : 'text-ink-muted border-transparent'
@@ -92,6 +97,7 @@ export function ScorecardView({
           </>
         ))}
 
+      {tab === 'comms' && commentary && <CommentaryFeed lines={commentary} />}
       {tab === 'squads' && match && <Squads match={match} />}
       {tab === 'info' && match && <Info match={match} />}
     </div>
