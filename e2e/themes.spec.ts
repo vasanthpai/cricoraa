@@ -2,13 +2,15 @@ import { expect, test, type Page } from '@playwright/test';
 import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth';
 import { setUpMatch } from './support/match';
 
-const theme = (page: Page) => page.locator('html').getAttribute('data-theme');
+/** Waits for the page to show the theme (navigation and effects take a moment). */
+const expectTheme = (page: Page, theme: string) =>
+  expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
 test('a ?theme= link previews another look', async ({ page }) => {
   await page.goto('/');
-  expect(await theme(page)).toBe('floodlight');
+  await expectTheme(page, 'floodlight');
   await page.goto('/?theme=matchday');
-  expect(await theme(page)).toBe('matchday');
+  await expectTheme(page, 'matchday');
 });
 
 test.describe('with a match', () => {
@@ -20,18 +22,18 @@ test.describe('with a match', () => {
   }) => {
     await signInWithCode(page, request, uniqueEmail('themes'));
     await setUpMatch(page, { bench: ['Lakshman', 'Tilak'] });
-    expect(await theme(page)).toBe('floodlight');
+    await expectTheme(page, 'floodlight');
 
     // Sunlight mode is on by default on the scoring screen, and can be switched off.
     await page.getByRole('link', { name: 'Start scoring' }).click();
     const sunlight = page.getByRole('button', { name: 'Sunlight mode' });
     await expect(sunlight).toHaveAttribute('aria-pressed', 'true');
-    expect(await theme(page)).toBe('clubhouse');
+    await expectTheme(page, 'clubhouse');
     await sunlight.click();
     await expect(sunlight).toHaveAttribute('aria-pressed', 'false');
-    expect(await theme(page)).toBe('floodlight');
+    await expectTheme(page, 'floodlight');
     await sunlight.click();
-    expect(await theme(page)).toBe('clubhouse');
+    await expectTheme(page, 'clubhouse');
 
     await page
       .getByRole('region', { name: 'Striker', exact: true })
@@ -77,6 +79,6 @@ test.describe('with a match', () => {
     // Leaving the scorer brings the app's own theme back.
     await page.getByRole('button', { name: 'Back to scoring' }).click();
     await page.getByRole('link', { name: '← Match' }).click();
-    expect(await theme(page)).toBe('floodlight');
+    await expectTheme(page, 'floodlight');
   });
 });
