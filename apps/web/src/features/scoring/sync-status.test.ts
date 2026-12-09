@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { syncStatus } from './sync-status';
+
+describe('syncStatus', () => {
+  it('says synced, waiting or offline in a line', () => {
+    expect(syncStatus({ kind: 'synced' }, true).text).toBe('✓ Synced');
+    expect(syncStatus({ kind: 'syncing', pending: 1 }, true).text).toBe('⟳ 1 ball waiting');
+    expect(syncStatus({ kind: 'offline', pending: 3 }, false)).toMatchObject({
+      text: 'Offline · 3 balls waiting, saved on this phone',
+      tone: 'waiting',
+    });
+    expect(syncStatus(undefined, false).text).toBe('Offline · saved on this phone');
+  });
+
+  it('turns problems into "tap for details" with the reason', () => {
+    const rejected = syncStatus({ kind: 'rejected', seq: 4, message: 'Bad ball.' }, true);
+    expect(rejected).toMatchObject({ text: 'Sync problem: tap for details', tone: 'problem' });
+    expect(rejected.detail).toMatch(/^The server refused entry 5: Bad ball\./);
+  });
+
+  it('explains another phone holding the lock, with how many balls wait here', () => {
+    const held = syncStatus({ kind: 'lockHeld', pending: 2, until: null }, true);
+    expect(held.text).toBe('Another phone is scoring this match');
+    expect(held.detail).toMatch(/2 balls scored here are saved/);
+  });
+});

@@ -36,6 +36,7 @@ import {
 } from './session';
 import { ballStyle } from './describe-ball';
 import { EditBall } from './EditBall';
+import { SyncStatusLine } from './SyncStatusLine';
 import { ScorecardView } from './ScorecardView';
 import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
@@ -154,6 +155,8 @@ function Scorer({ session }: { session: ScoringSession }) {
           Scorecard
         </button>
       </div>
+
+      <SyncStatusLine matchId={match.id} onAdoptServer={session.adoptServerScoring} />
 
       <Header state={state} names={names} roster={roster} log={log} />
 

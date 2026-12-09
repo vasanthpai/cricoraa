@@ -130,3 +130,26 @@ export async function markRejected(matchId: string, seq: number, reason: string)
     .filter((row) => row.seq === seq)
     .modify({ rejection: reason });
 }
+
+/**
+ * Makes the server's events this phone's copy of the match (a new phone, or after a conflict).
+ * Only the phone's cache changes: the server's log is untouched.
+ */
+export async function replaceWithServerEvents(
+  matchId: string,
+  rows: { seq: number; clientId: string; event: MatchEvent }[],
+  at: number,
+): Promise<void> {
+  await db.transaction('rw', db.outbox, async () => {
+    await matchRange(matchId).delete();
+    await db.outbox.bulkAdd(
+      rows.map((row) => ({ ...row, matchId, createdAt: at, syncedAt: at, rejection: null })),
+    );
+  });
+}
+
+/** Matches with events on this phone. */
+export async function matchIdsOnPhone(): Promise<string[]> {
+  const keys = (await db.outbox.orderBy('[matchId+seq]').keys()) as unknown as [string, number][];
+  return [...new Set(keys.map(([matchId]) => matchId))];
+}

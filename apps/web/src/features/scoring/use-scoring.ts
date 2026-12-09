@@ -8,7 +8,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { appendEvent, db, loadEvents } from '../../lib/outbox';
-import { sync } from '../../lib/sync-client';
+import { restoreFromServer, sync } from '../../lib/sync-client';
 import { fetchMatch, type MatchDetails } from '../matches/api';
 import { battingFirst } from '../matches/setup';
 import type { Names, Roster } from './session';
@@ -71,6 +71,8 @@ export type ScoringSession = {
   replayError: string | null;
   /** Validates with the engine, saves on the phone, then updates the screen. */
   record: (event: MatchEvent) => Promise<string | null>;
+  /** Replaces this phone's scoring with the server's (after a conflict). */
+  adoptServerScoring: () => Promise<string | null>;
 };
 
 export function useScoringSession(matchId: string) {
@@ -85,12 +87,23 @@ export function useScoringSession(matchId: string) {
 
   useEffect(() => {
     let cancelled = false;
-    void loadEvents(matchId).then((loaded) => {
+    void (async () => {
+      let loaded = await loadEvents(matchId);
+      // Nothing scored on this phone: carry on from the server (a new phone, or after a reset).
+      if (loaded.length === 0) loaded = (await restoreFromServer(matchId).catch(() => null)) ?? [];
       if (!cancelled) setEvents(loaded);
-    });
+    })();
     return () => {
       cancelled = true;
     };
+  }, [matchId]);
+
+  const adoptServerScoring = useCallback(async (): Promise<string | null> => {
+    const restored = await restoreFromServer(matchId).catch(() => null);
+    if (!restored) return 'Couldn’t load the server’s scoring. Check your connection.';
+    setEvents(restored);
+    void sync.open(matchId);
+    return null;
   }, [matchId]);
 
   const conditions = useMemo(
@@ -148,8 +161,9 @@ export function useScoringSession(matchId: string) {
       state: replayed.ok ? replayed.value : createMatch(conditions),
       replayError: replayed.ok ? null : replayed.error.message,
       record,
+      adoptServerScoring,
     };
-  }, [match.data, events, replayed, conditions, record]);
+  }, [match.data, events, replayed, conditions, record, adoptServerScoring]);
 
   return { session, loading: match.isPending || events === null, failed: match.isError };
 }

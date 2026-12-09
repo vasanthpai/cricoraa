@@ -46,6 +46,15 @@ export function Account() {
           this phone and sync when you sign back in with this account.
         </p>
       )}
+      {pending !== null && pending > 0 && (
+        <button
+          type="button"
+          onClick={() => setPending(null)}
+          className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold"
+        >
+          Cancel
+        </button>
+      )}
       <button
         type="button"
         onClick={() => void signOut()}
