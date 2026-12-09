@@ -111,14 +111,14 @@ isOneToOne: true
                   ]
                 },"matches": {
                   Row: {
-                    "away_team_id": string,"conditions_version": number,"created_at": string,"created_by": string,"ground": string | null,"home_team_id": string,"id": string,"playing_conditions": NonNullable<Json>,"scheduled_at": string | null,"scorer_id": string | null,"scorer_lock_expires_at": string | null,"status": string,"toss": Json | null,"visibility": string
+                    "away_team_id": string,"conditions_version": number,"created_at": string,"created_by": string,"ground": string | null,"home_team_id": string,"id": string,"playing_conditions": NonNullable<Json>,"scheduled_at": string | null,"scorer_device_id": string | null,"scorer_id": string | null,"scorer_lock_expires_at": string | null,"status": string,"toss": Json | null,"visibility": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "away_team_id": string,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"home_team_id": string,"id"?: string,"playing_conditions": NonNullable<Json>,"scheduled_at"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"status"?: string,"toss"?: Json | null,"visibility"?: string
+                    "away_team_id": string,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"home_team_id": string,"id"?: string,"playing_conditions": NonNullable<Json>,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"status"?: string,"toss"?: Json | null,"visibility"?: string
                   }
                   Update: {
-                    "away_team_id"?: string,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"home_team_id"?: string,"id"?: string,"playing_conditions"?: NonNullable<Json>,"scheduled_at"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"status"?: string,"toss"?: Json | null,"visibility"?: string
+                    "away_team_id"?: string,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"home_team_id"?: string,"id"?: string,"playing_conditions"?: NonNullable<Json>,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"status"?: string,"toss"?: Json | null,"visibility"?: string
                   }
                   Relationships: [
                     {
@@ -220,6 +220,15 @@ isOneToOne: false
                            },
 "create_match":
 { Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
+                           },
+"release_scorer_lock":
+{ Args: { "p_device_id": string,"p_match_id": string }; Returns: boolean
+                           },
+"submit_match_events":
+{ Args: { "p_device_id": string,"p_events": Json,"p_match_id": string,"p_next_seq": number,"p_result"?: Json,"p_state": Json,"p_user_id": string }; Returns: number
+                           },
+"take_scorer_lock":
+{ Args: { "p_device_id": string,"p_match_id": string }; Returns: Json
                            }
           }
           Enums: {

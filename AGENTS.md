@@ -8,6 +8,7 @@ These rules apply to every agent (Claude Code or others) and every human contrib
 | --------------------- | -------------------------------------------------------------------- |
 | `packages/engine`     | Pure TypeScript cricket engine. `state = replay(conditions, events)` |
 | `packages/schema`     | Zod schemas: Playing Conditions, match events, presets               |
+| `packages/sync`       | Sync protocol and the `submit-events` checks (tested with Vitest)    |
 | `packages/themes`     | Design tokens (`--cr-*` CSS variables) and theme helpers             |
 | `apps/web`            | React + Vite PWA: scorer, organizer and public pages                 |
 | `supabase/migrations` | SQL migrations, one per change, never edited after merge             |
