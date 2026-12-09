@@ -21,8 +21,10 @@ export type SyncState =
   | { kind: 'rejected'; seq: number; message: string }
   /** The server holds different events: this match was scored on another phone. */
   | { kind: 'conflict'; message: string }
-  /** Another phone holds the scorer lock. */
-  | { kind: 'lockHeld' }
+  /** Another phone holds the scorer lock until `until` (ISO time; null if unknown). */
+  | { kind: 'lockHeld'; pending: number; until: string | null }
+  /** This phone handed scoring over; scoring here again takes the lock back if it is free. */
+  | { kind: 'handedOver' }
   | { kind: 'signedOut'; pending: number }
   | { kind: 'error'; pending: number; message: string };
 
@@ -30,7 +32,12 @@ export interface SyncTransport {
   /** Throws when the request didn't reach the server or its reply couldn't be read. */
   submit(request: SubmitRequest): Promise<SubmitResponse>;
   /** Takes or renews the scorer lock for this phone. Throws when offline. */
-  takeLock(matchId: string, deviceId: string): Promise<{ granted: boolean }>;
+  takeLock(
+    matchId: string,
+    deviceId: string,
+  ): Promise<{ granted: boolean; expiresAt?: string | null }>;
+  /** Gives the lock up so the creator's other phone can take it at once. Throws when offline. */
+  releaseLock(matchId: string, deviceId: string): Promise<boolean>;
 }
 
 export type SyncOptions = {
@@ -136,16 +143,19 @@ export function createSync({
           return set(matchId, { kind: 'rejected', seq, message: reply.message });
         }
         case 'notScorer': {
+          let until: string | null = null;
           if (!triedLock) {
             triedLock = true;
             try {
-              if ((await transport.takeLock(matchId, phone)).granted) continue;
+              const lock = await transport.takeLock(matchId, phone);
+              if (lock.granted) continue;
+              until = lock.expiresAt ?? null;
             } catch {
               retryLater(matchId);
               return set(matchId, { kind: 'offline', pending: rows.length });
             }
           }
-          return set(matchId, { kind: 'lockHeld' });
+          return set(matchId, { kind: 'lockHeld', pending: rows.length, until });
         }
         case 'notSignedIn':
           return set(matchId, { kind: 'signedOut', pending: rows.length });
@@ -180,8 +190,11 @@ export function createSync({
     /** Takes or renews the lock for this phone, then syncs. Offline: just tries the sync later. */
     async open(matchId: string): Promise<SyncState> {
       try {
-        const { granted } = await transport.takeLock(matchId, await deviceId());
-        if (!granted) return set(matchId, { kind: 'lockHeld' });
+        const lock = await transport.takeLock(matchId, await deviceId());
+        if (!lock.granted) {
+          const pending = (await unsyncedEvents(matchId)).length;
+          return set(matchId, { kind: 'lockHeld', pending, until: lock.expiresAt ?? null });
+        }
       } catch {
         // No signal: scoring carries on; the lock is taken on the next successful sync.
       }
@@ -195,6 +208,29 @@ export function createSync({
         attempts.delete(matchId);
         void sync(matchId);
       }
+    },
+    /**
+     * Hands scoring to the creator's other phone: sends what is waiting, then gives up the lock.
+     * Returns the problem, if any.
+     */
+    async handOver(matchId: string): Promise<string | null> {
+      const state = await sync(matchId);
+      if (state.kind !== 'synced') {
+        return 'Some balls haven’t reached the server yet. Hand over once they have synced.';
+      }
+      try {
+        await transport.releaseLock(matchId, await deviceId());
+      } catch {
+        return 'No connection. Try again when you have signal.';
+      }
+      set(matchId, { kind: 'handedOver' });
+      return null;
+    },
+    /** Forget this match's state (its events were replaced from the server). */
+    reset(matchId: string) {
+      states.delete(matchId);
+      attempts.delete(matchId);
+      listeners.forEach((listener) => listener());
     },
     state: (matchId: string): SyncState | undefined => states.get(matchId),
     subscribe(listener: () => void) {

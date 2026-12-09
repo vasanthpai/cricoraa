@@ -1,6 +1,8 @@
+import { parseMatchEvent, type MatchEvent } from '@cricoraa/schema';
 import type { SubmitResponse } from '@cricoraa/sync';
 import { useSyncExternalStore } from 'react';
 import { env } from './env';
+import { replaceWithServerEvents } from './outbox';
 import { supabase } from './supabase';
 import { createSync, type SyncState, type SyncTransport } from './sync';
 
@@ -42,7 +44,17 @@ const transport: SyncTransport = {
       if (error.code === '42501' || error.code === 'P0002') return { granted: false };
       throw error;
     }
-    return { granted: (data as { granted?: boolean } | null)?.granted === true };
+    const lock = data as { granted?: boolean; expiresAt?: string } | null;
+    return { granted: lock?.granted === true, expiresAt: lock?.expiresAt ?? null };
+  },
+  async releaseLock(matchId, deviceId) {
+    if (!supabase) throw new Error('Supabase is not configured');
+    const { data, error } = await supabase.rpc('release_scorer_lock', {
+      p_match_id: matchId,
+      p_device_id: deviceId,
+    });
+    if (error) throw error;
+    return data === true;
   },
 };
 
@@ -59,4 +71,26 @@ export function startSync(): void {
 
 export function useSyncState(matchId: string): SyncState | undefined {
   return useSyncExternalStore(sync.subscribe, () => sync.state(matchId));
+}
+
+/**
+ * Loads the server's events for a match into this phone's outbox, replacing what the phone has
+ * for it. Returns the events, or null when the server has none or can't be reached.
+ */
+export async function restoreFromServer(matchId: string): Promise<MatchEvent[] | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('match_events')
+    .select('seq, client_id, payload')
+    .eq('match_id', matchId)
+    .order('seq');
+  if (error || !data || data.length === 0) return null;
+  const rows = data.map((row) => ({
+    seq: row.seq,
+    clientId: row.client_id,
+    event: parseMatchEvent(row.payload),
+  }));
+  await replaceWithServerEvents(matchId, rows, Date.now());
+  sync.reset(matchId);
+  return rows.map((row) => row.event);
 }

@@ -54,7 +54,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 - [x] Outbox writes before any network call; sync with idempotency keys (#17)
 - [x] `submit-events` hardened: single transaction (Postgres function), tests, scorer-lock handover (#18)
-- [ ] Sync status on screen; resume after app restart
+- [x] Sync status on screen; resume after app restart (#19)
 - [ ] Playwright test: full T5 match with the network off mid-innings
 
 ### Week 5 — Share and ship

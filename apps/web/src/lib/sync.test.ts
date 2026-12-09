@@ -9,7 +9,14 @@ import {
   type SubmitRequest,
   type SubmitStore,
 } from '@cricoraa/sync';
-import { appendEvent, db, deviceId, markSynced } from './outbox';
+import {
+  appendEvent,
+  db,
+  deviceId,
+  markSynced,
+  matchIdsOnPhone,
+  replaceWithServerEvents,
+} from './outbox';
 import { backoff, createSync, type SyncTransport } from './sync';
 
 const MATCH = '30000000-0000-0000-0000-000000000001';
@@ -63,7 +70,7 @@ class FakeServer implements SubmitStore {
       this.match.scorerDeviceId !== null &&
       this.match.scorerDeviceId !== device &&
       new Date(this.match.scorerLockExpiresAt!) > NOW;
-    if (held) return { granted: false };
+    if (held) return { granted: false, expiresAt: this.match.scorerLockExpiresAt };
     this.match.scorerDeviceId = device;
     this.match.scorerLockExpiresAt = '2026-12-09T10:10:00Z';
     return { granted: true };
@@ -90,6 +97,13 @@ function network(server: FakeServer) {
       async takeLock(_matchId, device) {
         if (net.down) throw new TypeError('Failed to fetch');
         return server.takeLock(device);
+      },
+      async releaseLock(_matchId, device) {
+        if (net.down) throw new TypeError('Failed to fetch');
+        if (server.match.scorerDeviceId !== device) return false;
+        server.match.scorerDeviceId = null;
+        server.match.scorerLockExpiresAt = null;
+        return true;
       },
     } satisfies SyncTransport,
   };
@@ -239,9 +253,32 @@ describe('sync', () => {
     server.match.scorerDeviceId = OTHER_PHONE;
     server.match.scorerLockExpiresAt = '2026-12-09T10:05:00Z';
     const sync = createSync({ transport: net.transport });
-    expect(await sync.open(MATCH)).toEqual({ kind: 'lockHeld' });
-    expect(await sync.sync(MATCH)).toEqual({ kind: 'lockHeld' });
+    const held = { kind: 'lockHeld', pending: 4, until: '2026-12-09T10:05:00Z' };
+    expect(await sync.open(MATCH)).toEqual(held);
+    expect(await sync.sync(MATCH)).toEqual(held);
     expect(server.events).toHaveLength(0);
+  });
+
+  it('hands over: sends what is waiting, then frees the lock for the other phone', async () => {
+    await score();
+    const sync = createSync({ transport: net.transport });
+    await sync.open(MATCH);
+    await score([{ type: 'undo' }]);
+    expect(await sync.handOver(MATCH)).toBeNull();
+    expect(server.events).toHaveLength(5);
+    expect(server.match.scorerDeviceId).toBeNull();
+    expect(sync.state(MATCH)).toEqual({ kind: 'handedOver' });
+    expect(server.takeLock(OTHER_PHONE).granted).toBe(true);
+  });
+
+  it('does not hand over while balls are still waiting', async () => {
+    await score();
+    const sync = createSync({ transport: net.transport, schedule: () => () => undefined });
+    await sync.open(MATCH);
+    await score([{ type: 'undo' }]);
+    net.down = true;
+    expect(await sync.handOver(MATCH)).toMatch(/haven’t reached the server/);
+    expect(server.match.scorerDeviceId).toBe(await deviceId());
   });
 
   it('tells listeners when the state changes', async () => {
@@ -251,5 +288,17 @@ describe('sync', () => {
     sync.subscribe(() => seen.push(sync.state(MATCH)!.kind));
     await sync.open(MATCH);
     expect(seen).toEqual(['syncing', 'synced']);
+  });
+});
+
+describe('outbox', () => {
+  it('replaces a match’s events with the server’s, marked synced, and lists matches on the phone', async () => {
+    await score();
+    await appendEvent('other-match', parseMatchEvent({ type: 'undo' }));
+    const server = [{ seq: 0, clientId: crypto.randomUUID(), event: parseMatchEvent(inputs[0]!) }];
+    await replaceWithServerEvents(MATCH, server, 5);
+    const rows = await db.outbox.where('matchId').equals(MATCH).toArray();
+    expect(rows.map((r) => [r.seq, r.syncedAt])).toEqual([[0, 5]]);
+    expect((await matchIdsOnPhone()).sort()).toEqual([MATCH, 'other-match'].sort());
   });
 });

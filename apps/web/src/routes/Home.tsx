@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { env } from '../lib/env';
 import { useAuth } from '../features/auth/auth-context';
 import { displayName } from '../features/auth/stored-session';
+import { InProgressMatches } from '../features/matches/InProgressMatches';
 import { RecentMatches } from '../features/matches/RecentMatches';
 
 export function Home() {
@@ -19,6 +20,7 @@ export function Home() {
       </div>
       {auth.status === 'signedIn' && (
         <>
+          <InProgressMatches />
           <Link
             to="/matches/new"
             className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"

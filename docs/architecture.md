@@ -34,6 +34,9 @@ Offline outbox (IndexedDB) ── sync ──►                                
 - 409 out of order: if the server has fewer events than the phone thought, the missing ones are marked unsynced and sent again; if it holds other events at those numbers, sync stops with a conflict (another phone scored the match).
 - 422: the refused event is marked with the engine's reason and sync stops there.
 - 403: the phone tries to take the lock once; if another phone holds it, sync stops with "another phone is scoring".
+- The scoring screen shows the state under its top bar ("✓ Synced", "3 balls waiting", "Offline · … saved on this phone", "Sync problem: tap for details"). Tapping it explains and offers **Try again** / **Take over scoring**, **Hand over scoring** (sends what is waiting, then releases the lock), or after a conflict **Use the server's scoring**.
+- Opening a match to score on a phone that has no events for it loads the server's events into the outbox (marked synced), so a new phone carries on where the other stopped. After a conflict the scorer can choose the same: the server's version replaces this phone's copy (the server log is never changed by it).
+- The home screen lists **In progress on this phone**: matches with events here and no result, from the cached setup and the outbox, so a restart leads straight back.
 
 ## Modules
 

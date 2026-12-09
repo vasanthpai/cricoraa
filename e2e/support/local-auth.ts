@@ -8,13 +8,18 @@ const supabaseUrl = process.env.VITE_SUPABASE_URL ?? '';
 const mailpit = process.env.MAILPIT_URL ?? 'http://127.0.0.1:54324';
 export const localSupabase = /127\.0\.0\.1|localhost/.test(supabaseUrl) && !process.env.BASE_URL;
 
-export async function latestEmail(request: APIRequestContext, to: string) {
+async function emailsTo(request: APIRequestContext, to: string) {
+  const search = await request.get(`${mailpit}/api/v1/search`, {
+    params: { query: `to:"${to}"` },
+  });
+  return ((await search.json()) as { messages: { ID: string }[] }).messages;
+}
+
+/** The newest email to `to`, once there are more than `seen` (so a second sign-in gets its own). */
+export async function latestEmail(request: APIRequestContext, to: string, seen = 0) {
   for (let attempt = 0; attempt < 20; attempt += 1) {
-    const search = await request.get(`${mailpit}/api/v1/search`, {
-      params: { query: `to:"${to}"` },
-    });
-    const { messages } = (await search.json()) as { messages: { ID: string }[] };
-    if (messages.length > 0) {
+    const messages = await emailsTo(request, to);
+    if (messages.length > seen) {
       const message = await request.get(`${mailpit}/api/v1/message/${messages[0]!.ID}`);
       return (await message.json()) as { HTML: string };
     }
@@ -45,8 +50,9 @@ export async function requestLink(page: Page, email: string) {
 /** Signs a new user in with the emailed code and waits for the app shell. */
 export async function signInWithCode(page: Page, request: APIRequestContext, email: string) {
   await page.goto('/sign-in');
+  const seen = (await emailsTo(request, email)).length;
   await requestLink(page, email);
-  const { HTML } = await latestEmail(request, email);
+  const { HTML } = await latestEmail(request, email, seen);
   await page.getByLabel('Code').fill(codeFrom(HTML));
   await page.getByRole('button', { name: 'Sign in with code' }).click();
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();

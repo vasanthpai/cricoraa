@@ -10,8 +10,10 @@ const anonKey = process.env.VITE_SUPABASE_ANON_KEY ?? '';
 test('scored balls reach the server, and its live score matches the screen', async ({
   page,
   request,
+  browser,
 }) => {
-  await signInWithCode(page, request, uniqueEmail('sync'));
+  const email = uniqueEmail('sync');
+  await signInWithCode(page, request, email);
   await setUpMatch(page);
   await page.getByRole('link', { name: 'Start scoring' }).click();
   const matchId = /\/matches\/([^/]+)\/score/.exec(page.url())![1]!;
@@ -51,4 +53,34 @@ test('scored balls reach the server, and its live score matches the screen', asy
   )) as { last_seq: number; state: { innings: { runs: number; wickets: number }[] } }[];
   expect(snapshot!.last_seq).toBe(3);
   expect(snapshot!.state.innings[0]).toMatchObject({ runs: 5, wickets: 0 });
+  await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+
+  // After a restart the home screen leads back to the match.
+  await page.goto('/');
+  const inProgress = page.getByRole('region', { name: 'In progress on this phone' });
+  await expect(inProgress).toContainText('Lions 5/0 (0.3 ov)');
+  await inProgress.getByRole('link', { name: /Continue scoring/ }).click();
+  await expect(page.getByText('Lions 5/0')).toBeVisible();
+
+  // A second phone loads the match from the server; the first still holds scoring.
+  const phone2 = await browser.newContext();
+  const page2 = await phone2.newPage();
+  await signInWithCode(page2, request, email);
+  await page2.goto(`/matches/${matchId}/score`);
+  await expect(page2.getByText('Lions 5/0')).toBeVisible();
+  const status = page2.getByRole('button', { name: 'Sync: Another phone is scoring this match' });
+  await expect(status).toBeVisible();
+
+  // The first phone hands over; the second takes over and scores.
+  await page.getByRole('button', { name: 'Sync: ✓ Synced' }).click();
+  await page.getByRole('button', { name: 'Hand over scoring to my other phone' }).click();
+  await expect(page.getByRole('button', { name: 'Sync: Scoring handed over' })).toBeVisible();
+  await status.click();
+  await page2.getByRole('button', { name: /Try again|Take over scoring/ }).click();
+  await page2.getByRole('button', { name: '1 run', exact: true }).click();
+  await expect(page2.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+  await expect
+    .poll(async () => (await read(`match_events?match_id=eq.${matchId}&select=seq`)).length)
+    .toBe(5);
+  await phone2.close();
 });
