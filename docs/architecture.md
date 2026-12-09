@@ -38,16 +38,26 @@ Offline outbox (IndexedDB) ── sync ──►                                
 - A phone that gains the lock starts from the server's events (loaded into the outbox, marked synced); the phone that kept it continues with its own copy. After a conflict the scorer can choose the server's version (the server log is never changed by it).
 - The home screen lists **In progress on this phone**: matches with events here and no result, from the cached setup and the outbox, so a restart leads straight back.
 
+### Live page
+
+`/m/:matchId` is public (no sign-in). It reads the match and its events as the anonymous role, so Row Level Security hides private matches ("This match isn't public"). The viewer's phone replays the events with the same engine and shows the header, chase and scorecard the scorer sees.
+
+- Supabase Realtime announces each new `match_snapshots` row; the page then fetches only the events after the last `seq` it holds. A 30-second poll backs it up when Realtime drops.
+- After 2 minutes with no new balls the page says "Updated N min ago", because the scorer may be offline.
+- **Share** uses the phone's share sheet, or a `wa.me` link where there is none. The match page and the scorer's scorecard screen offer the same link for public matches.
+- **Link preview:** WhatsApp doesn't run JavaScript, so the Cloudflare Pages Function `apps/web/functions/m/[matchId].ts` adds the title and `og:` tags ("Lions 85/3 (8.2 ov) v Tigers", "Live · Tigers need 40 off 22") to `index.html` with `HTMLRewriter`. It reads the public match through the REST API using `live-config.json`, which the build writes with the public Supabase URL and anon key. The tags come from `liveHead` in `src/features/live`, which is unit tested. On any failure the plain page is served.
+
 ## Modules
 
-| Module  | Package / folder  | Depends on                                    |
-| ------- | ----------------- | --------------------------------------------- |
-| Schema  | `packages/schema` | zod                                           |
-| Engine  | `packages/engine` | schema (types only at runtime boundaries)     |
-| Sync    | `packages/sync`   | engine, schema (submit protocol and checks)   |
-| Themes  | `packages/themes` | —                                             |
-| Web app | `apps/web`        | engine, schema, sync, themes, Supabase, Dexie |
-| Backend | `supabase/`       | engine + sync bundle (`pnpm build:functions`) |
+| Module  | Package / folder     | Depends on                                         |
+| ------- | -------------------- | -------------------------------------------------- |
+| Schema  | `packages/schema`    | zod                                                |
+| Engine  | `packages/engine`    | schema (types only at runtime boundaries)          |
+| Sync    | `packages/sync`      | engine, schema (submit protocol and checks)        |
+| Themes  | `packages/themes`    | —                                                  |
+| Web app | `apps/web`           | engine, schema, sync, themes, Supabase, Dexie      |
+| Preview | `apps/web/functions` | web app's preview code (Cloudflare Pages Function) |
+| Backend | `supabase/`          | engine + sync bundle (`pnpm build:functions`)      |
 
 Dependencies only point downwards. The engine never imports UI, storage or network code (ESLint enforces it).
 

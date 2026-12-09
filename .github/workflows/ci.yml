@@ -77,7 +77,7 @@ jobs:
       # submit-events imports the engine bundle, so build it before the functions start.
       - run: pnpm build:functions
       - name: Start local Supabase (database, auth, API, Mailpit, edge functions)
-        run: supabase start -x studio,imgproxy,storage-api,logflare,vector,supavisor,postgres-meta,realtime
+        run: supabase start -x studio,imgproxy,storage-api,logflare,vector,supavisor,postgres-meta
       - name: Point the build at local Supabase
         run: |
           eval "$(supabase status -o env)"

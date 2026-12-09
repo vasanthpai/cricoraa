@@ -38,6 +38,7 @@ import { ballStyle } from './describe-ball';
 import { EditBall } from './EditBall';
 import { ScoringGate } from './ScoringGate';
 import { SyncStatusLine } from './SyncStatusLine';
+import { ShareLiveLink } from '../live/ShareLiveLink';
 import { useSyncState } from '../../lib/sync-client';
 import { ScorecardView } from './ScorecardView';
 import { scorecard } from './scorecard';
@@ -161,6 +162,12 @@ function Scorer({ session }: { session: ScoringSession }) {
             {feedback}
           </p>
         )}
+        {match.visibility === 'public' && (
+          <ShareLiveLink
+            matchId={match.id}
+            text={`${roster.home.name} v ${roster.away.name}, live`}
+          />
+        )}
         <ScorecardView
           cards={scorecard(state.conditions, events, roster)}
           onEditBall={setEditing}
@@ -270,7 +277,7 @@ function Scorer({ session }: { session: ScoringSession }) {
 const bowlingSide = (state: MatchState): TeamSide =>
   state.innings.at(-1)!.battingSide === 'home' ? 'away' : 'home';
 
-function Header({
+export function Header({
   state,
   names,
   roster,
