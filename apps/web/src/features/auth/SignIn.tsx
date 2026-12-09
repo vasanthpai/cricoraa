@@ -172,6 +172,9 @@ function Page({ children }: { children: ReactNode }) {
         <p className="text-ink-muted mt-1">Sign in to score and save your matches.</p>
       </div>
       {children}
+      <Link to="/privacy" className="text-ink-muted text-center text-sm underline">
+        Privacy
+      </Link>
     </main>
   );
 }

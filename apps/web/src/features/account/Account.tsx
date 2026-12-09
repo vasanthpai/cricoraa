@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { countUnsynced } from '../../lib/outbox';
 import { queryClient } from '../../lib/query-client';
 import { supabase } from '../../lib/supabase';
@@ -65,6 +65,9 @@ export function Account() {
       >
         {pending ? 'Sign out anyway' : 'Sign out'}
       </button>
+      <Link to="/privacy" className="text-ink-muted text-center text-sm underline">
+        Privacy: what Cricoraa collects
+      </Link>
     </main>
   );
 }

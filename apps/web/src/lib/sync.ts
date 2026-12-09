@@ -48,7 +48,11 @@ export type SyncOptions = {
   now?: () => number;
   /** Runs `retry` later; returns a cancel function. */
   schedule?: (retry: () => void, ms: number) => () => void;
+  /** Told once when a match's sync gets stuck (refused, conflict or a server error). */
+  onProblem?: (matchId: string, state: SyncState) => void;
 };
+
+const PROBLEMS: ReadonlySet<SyncState['kind']> = new Set(['rejected', 'conflict', 'error']);
 
 /** Whether this phone may open the scoring pad for a match. */
 export type Claim =
@@ -71,6 +75,7 @@ export function createSync({
     const timer = setTimeout(retry, ms);
     return () => clearTimeout(timer);
   },
+  onProblem,
 }: SyncOptions) {
   const states = new Map<string, SyncState>();
   const listeners = new Set<() => void>();
@@ -80,6 +85,8 @@ export function createSync({
   const retries = new Map<string, () => void>();
 
   const set = (matchId: string, state: SyncState) => {
+    const before = states.get(matchId);
+    if (PROBLEMS.has(state.kind) && before?.kind !== state.kind) onProblem?.(matchId, state);
     states.set(matchId, state);
     listeners.forEach((listener) => listener());
     return state;

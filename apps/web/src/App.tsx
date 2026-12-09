@@ -1,5 +1,6 @@
 import { createBrowserRouter, Outlet, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
+import { ErrorScreen } from './components/ErrorScreen';
 import { Account } from './features/account/Account';
 import { AuthCallback } from './features/auth/AuthCallback';
 import { useAuth } from './features/auth/auth-context';
@@ -10,6 +11,7 @@ import { DemoScorer } from './features/scoring/DemoScorer';
 import { ScoringScreen } from './features/scoring/ScoringScreen';
 import { MatchPage } from './features/matches/MatchPage';
 import { NewMatch } from './features/matches/NewMatch';
+import { Privacy } from './features/privacy/Privacy';
 import { TeamDetail } from './features/teams/TeamDetail';
 import { Teams } from './features/teams/Teams';
 import { Home } from './routes/Home';
@@ -21,25 +23,32 @@ function HomeLayout() {
 }
 
 const router = createBrowserRouter([
-  { element: <HomeLayout />, children: [{ path: '/', element: <Home /> }] },
-  { path: '/sign-in', element: <SignIn /> },
-  { path: '/auth/callback', element: <AuthCallback /> },
-  { path: '/demo', element: <DemoScorer /> },
-  // Public: anyone with the link follows the score, signed in or not.
-  { path: '/m/:matchId', element: <LivePage /> },
   {
-    element: <RequireAuth />,
+    // A crash on any screen shows a way back instead of a blank page, and is reported.
+    errorElement: <ErrorScreen />,
     children: [
-      // Full screen: the bottom navigation would sit where the scorer's thumb taps.
-      { path: '/matches/:matchId/score', element: <ScoringScreen /> },
+      { element: <HomeLayout />, children: [{ path: '/', element: <Home /> }] },
+      { path: '/sign-in', element: <SignIn /> },
+      { path: '/auth/callback', element: <AuthCallback /> },
+      { path: '/demo', element: <DemoScorer /> },
+      { path: '/privacy', element: <Privacy /> },
+      // Public: anyone with the link follows the score, signed in or not.
+      { path: '/m/:matchId', element: <LivePage /> },
       {
-        element: <AppShell />,
+        element: <RequireAuth />,
         children: [
-          { path: '/matches/new', element: <NewMatch /> },
-          { path: '/matches/:matchId', element: <MatchPage /> },
-          { path: '/teams', element: <Teams /> },
-          { path: '/teams/:teamId', element: <TeamDetail /> },
-          { path: '/account', element: <Account /> },
+          // Full screen: the bottom navigation would sit where the scorer's thumb taps.
+          { path: '/matches/:matchId/score', element: <ScoringScreen /> },
+          {
+            element: <AppShell />,
+            children: [
+              { path: '/matches/new', element: <NewMatch /> },
+              { path: '/matches/:matchId', element: <MatchPage /> },
+              { path: '/teams', element: <Teams /> },
+              { path: '/teams/:teamId', element: <TeamDetail /> },
+              { path: '/account', element: <Account /> },
+            ],
+          },
         ],
       },
     ],

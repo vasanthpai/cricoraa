@@ -240,6 +240,22 @@ describe('sync', () => {
     expect(net.requests).toHaveLength(0);
   });
 
+  it('reports a problem once when sync gets stuck, not on every retry', async () => {
+    await score([
+      inputs[0]!,
+      { type: 'ball', batRuns: 1, strikerId: 'h2', nonStrikerId: 'h1', bowlerId: 'a1' },
+    ]);
+    server.takeLock(await deviceId());
+    const problems: [string, string][] = [];
+    const sync = createSync({
+      transport: net.transport,
+      onProblem: (matchId, state) => problems.push([matchId, state.kind]),
+    });
+    await sync.sync(MATCH);
+    await sync.sync(MATCH);
+    expect(problems).toEqual([[MATCH, 'rejected']]);
+  });
+
   it('renews its own lock after a long offline spell', async () => {
     await score();
     server.takeLock(await deviceId());

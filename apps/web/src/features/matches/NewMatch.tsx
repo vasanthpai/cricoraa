@@ -1,6 +1,7 @@
 import { PRESETS, type PresetKey } from '@cricoraa/schema';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
+import { formatOf, track } from '../../lib/telemetry';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { saveErrorMessage, useAddPlayer, useCreateTeam, useMyTeams, useTeam } from '../teams/api';
@@ -96,7 +97,10 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
         ground,
       },
       {
-        onSuccess: (matchId) => void navigate(`/matches/${matchId}`, { replace: true }),
+        onSuccess: (matchId) => {
+          track('match_created', { format: formatOf(conditions.value) });
+          void navigate(`/matches/${matchId}`, { replace: true });
+        },
         onError: (cause) => setError(createMatchErrorMessage(cause)),
       },
     );

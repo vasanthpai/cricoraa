@@ -1,0 +1,42 @@
+import { Link } from 'react-router';
+
+/** What Cricoraa collects. Keep in step with lib/telemetry.ts and docs/environments.md. */
+export function Privacy() {
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 p-6">
+      <h1 className="text-2xl font-bold">Privacy</h1>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">What you enter</h2>
+        <p>
+          Your teams, players and matches are stored with our database provider so you can reach
+          them from any phone. Public matches can be seen by anyone with the link; private ones only
+          by you.
+        </p>
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">Error reports</h2>
+        <p>
+          When something breaks, the app sends an error report to Sentry: what went wrong, where in
+          the app, the app version, the browser, and the match ID if it happened during a match. It
+          doesn’t include your name, email, players’ names or the contents of your requests.
+        </p>
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">Usage counts</h2>
+        <p>
+          To learn which features help, the app counts a few actions with PostHog: a match created,
+          an over scored, a match finished, a share, and a sync that failed. Each count carries the
+          format (such as “5 overs, 6 a side”), never names or emails. To count returning phones, it
+          keeps a random ID in your browser’s storage that isn’t linked to your account. There are
+          no ads, no cookies and no recordings of your screen.
+        </p>
+        <p>
+          If your browser sends Do Not Track or Global Privacy Control, no usage counts are sent.
+        </p>
+      </section>
+      <Link to="/" className="text-brand font-semibold">
+        Back to Cricoraa
+      </Link>
+    </main>
+  );
+}

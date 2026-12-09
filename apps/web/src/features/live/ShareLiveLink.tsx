@@ -1,3 +1,5 @@
+import { track } from '../../lib/telemetry';
+
 /** The public address of a match's live score. */
 export const liveUrl = (matchId: string) => `${window.location.origin}/m/${matchId}`;
 
@@ -17,6 +19,7 @@ export function ShareLiveLink({
   className?: string;
 }) {
   const share = async () => {
+    track('share_clicked', { what: 'liveLink' });
     const url = liveUrl(matchId);
     if (navigator.share) {
       try {
