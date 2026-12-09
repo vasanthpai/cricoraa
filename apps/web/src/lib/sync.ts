@@ -1,6 +1,8 @@
 import { MAX_BATCH, type SubmitRequest, type SubmitResponse } from '@cricoraa/sync';
 import {
   deviceId,
+  holdsLock,
+  rememberLock,
   markRejected,
   markSynced,
   markUnsyncedAfter,
@@ -21,8 +23,8 @@ export type SyncState =
   | { kind: 'rejected'; seq: number; message: string }
   /** The server holds different events: this match was scored on another phone. */
   | { kind: 'conflict'; message: string }
-  /** Another phone holds the scorer lock until `until` (ISO time; null if unknown). */
-  | { kind: 'lockHeld'; pending: number; until: string | null }
+  /** Another phone is scoring; it was last heard from at `lastSeenAt` (ISO time, if known). */
+  | { kind: 'lockHeld'; pending: number; lastSeenAt: string | null }
   /** This phone handed scoring over; scoring here again takes the lock back if it is free. */
   | { kind: 'handedOver' }
   | { kind: 'signedOut'; pending: number }
@@ -35,7 +37,8 @@ export interface SyncTransport {
   takeLock(
     matchId: string,
     deviceId: string,
-  ): Promise<{ granted: boolean; expiresAt?: string | null }>;
+    force?: boolean,
+  ): Promise<{ granted: boolean; lastSeenAt?: string | null }>;
   /** Gives the lock up so the creator's other phone can take it at once. Throws when offline. */
   releaseLock(matchId: string, deviceId: string): Promise<boolean>;
 }
@@ -46,6 +49,17 @@ export type SyncOptions = {
   /** Runs `retry` later; returns a cancel function. */
   schedule?: (retry: () => void, ms: number) => () => void;
 };
+
+/** Whether this phone may open the scoring pad for a match. */
+export type Claim =
+  /** `continuing`: this phone was already the scoring phone, so its own copy is current. */
+  | { kind: 'granted'; continuing: boolean }
+  /** Another phone is scoring: hand over from it, or take over on purpose. */
+  | { kind: 'held'; lastSeenAt: string | null }
+  /** No signal and this phone wasn't the scoring phone: it can't know who is scoring. */
+  | { kind: 'unknown' }
+  /** Not the match creator, or no such match. */
+  | { kind: 'notAllowed' };
 
 export const MAX_BACKOFF_MS = 60_000;
 export const backoff = (attempt: number) => Math.min(1000 * 2 ** attempt, MAX_BACKOFF_MS);
@@ -143,19 +157,22 @@ export function createSync({
           return set(matchId, { kind: 'rejected', seq, message: reply.message });
         }
         case 'notScorer': {
-          let until: string | null = null;
+          // Renews this phone's own lock (it lapses after a long offline spell). Another phone
+          // that took over keeps it: this phone is then shut out.
+          let lastSeenAt: string | null = null;
           if (!triedLock) {
             triedLock = true;
             try {
               const lock = await transport.takeLock(matchId, phone);
               if (lock.granted) continue;
-              until = lock.expiresAt ?? null;
+              lastSeenAt = lock.lastSeenAt ?? null;
             } catch {
               retryLater(matchId);
               return set(matchId, { kind: 'offline', pending: rows.length });
             }
           }
-          return set(matchId, { kind: 'lockHeld', pending: rows.length, until });
+          await rememberLock(matchId, false);
+          return set(matchId, { kind: 'lockHeld', pending: rows.length, lastSeenAt });
         }
         case 'notSignedIn':
           return set(matchId, { kind: 'signedOut', pending: rows.length });
@@ -187,18 +204,24 @@ export function createSync({
 
   return {
     sync,
-    /** Takes or renews the lock for this phone, then syncs. Offline: just tries the sync later. */
-    async open(matchId: string): Promise<SyncState> {
+    /**
+     * Asks to be the scoring phone. `force` takes scoring over from another phone (only when
+     * the scorer has confirmed that phone is off or lost). Offline, only the phone that was
+     * scoring may carry on.
+     */
+    async claim(matchId: string, force = false): Promise<Claim> {
+      const continuing = await holdsLock(matchId);
+      let lock: { granted: boolean; lastSeenAt?: string | null };
       try {
-        const lock = await transport.takeLock(matchId, await deviceId());
-        if (!lock.granted) {
-          const pending = (await unsyncedEvents(matchId)).length;
-          return set(matchId, { kind: 'lockHeld', pending, until: lock.expiresAt ?? null });
-        }
-      } catch {
-        // No signal: scoring carries on; the lock is taken on the next successful sync.
+        lock = await transport.takeLock(matchId, await deviceId(), force);
+      } catch (error) {
+        if (isNotAllowed(error)) return { kind: 'notAllowed' };
+        return continuing ? { kind: 'granted', continuing } : { kind: 'unknown' };
       }
-      return sync(matchId);
+      await rememberLock(matchId, lock.granted);
+      if (!lock.granted) return { kind: 'held', lastSeenAt: lock.lastSeenAt ?? null };
+      states.delete(matchId);
+      return { kind: 'granted', continuing };
     },
     /** Every match with events waiting (app start, back online). Retries start now. */
     async syncAll(): Promise<void> {
@@ -223,6 +246,7 @@ export function createSync({
       } catch {
         return 'No connection. Try again when you have signal.';
       }
+      await rememberLock(matchId, false);
       set(matchId, { kind: 'handedOver' });
       return null;
     },
@@ -241,3 +265,7 @@ export function createSync({
 }
 
 export type Sync = ReturnType<typeof createSync>;
+
+/** The transport's way of saying "never yours": not the creator, or no such match. */
+export class NotAllowedError extends Error {}
+const isNotAllowed = (error: unknown) => error instanceof NotAllowedError;
