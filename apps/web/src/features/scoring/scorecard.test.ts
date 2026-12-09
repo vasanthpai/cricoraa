@@ -168,7 +168,7 @@ describe('scorecard', () => {
       { type: 'bowlerChange', playerId: 'a2' },
       ball(1),
     ]);
-    expect(inn!.overList).toEqual([
+    expect(inn!.overList).toMatchObject([
       {
         number: 1,
         bowler: 'Tarun',

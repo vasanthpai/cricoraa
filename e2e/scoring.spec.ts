@@ -263,3 +263,70 @@ test('wickets: free-hit rules, a catch with undo, a run out with crossing, all o
     }),
   ).toContainText('3/2');
 });
+
+test('edit an earlier ball: a four that was a six, a dot that was a catch, then undo', async ({
+  page,
+  request,
+}) => {
+  await signInWithCode(page, request, uniqueEmail('editor'));
+  await setUpMatch(page);
+  await page.getByRole('link', { name: 'Start scoring' }).click();
+  await page
+    .getByRole('region', { name: 'Striker', exact: true })
+    .getByRole('button', { name: 'Lalit' })
+    .click();
+  await page
+    .getByRole('region', { name: 'Non-striker' })
+    .getByRole('button', { name: 'Lokesh' })
+    .click();
+  await page
+    .getByRole('region', { name: 'Opening bowler' })
+    .getByRole('button', { name: 'Tarun' })
+    .click();
+  await page.getByRole('button', { name: 'Start innings' }).click();
+
+  // Over 1: a four and five dots by Lalit. Over 2 starts with a single by Lokesh.
+  await page.getByRole('button', { name: 'Four' }).click();
+  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: '0 runs' }).click();
+  await page
+    .getByRole('region', { name: 'Who bowls the next over?' })
+    .getByRole('button', { name: /^Tejas/ })
+    .click();
+  await page.getByRole('button', { name: '1 run', exact: true }).click();
+  await expect(page.getByText('Lions 5/0')).toBeVisible();
+
+  // The four was a six: one tap on the ball, score it again, check, save.
+  await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
+  await page.getByRole('tab', { name: 'Overs' }).click();
+  await page.getByRole('button', { name: 'Edit over 1 delivery 1: 4' }).click();
+  await expect(page.getByText('Scored as 4.')).toBeVisible();
+  await page.getByRole('button', { name: 'Six' }).click();
+  const preview = page.getByRole('region', { name: 'Preview' });
+  await expect(preview).toContainText('Ball 0.1: 4 → 6');
+  await expect(preview).toContainText('Lions innings: 5/0 (1.1 ov) → 7/0 (1.1 ov)');
+  await preview.getByRole('button', { name: 'Save change' }).click();
+  await expect(page.getByText('Ball 0.1 changed')).toBeVisible();
+
+  // The second ball was a catch: the app asks who came in, and gives them the later balls.
+  await page.getByRole('tab', { name: 'Overs' }).click();
+  await page.getByRole('button', { name: 'Edit over 1 delivery 2: •' }).click();
+  await page.getByRole('button', { name: 'WICKET', exact: true }).click();
+  const sheet = page.getByRole('region', { name: 'Wicket' });
+  await sheet.getByRole('radio', { name: /^Caught/ }).click();
+  await sheet
+    .getByRole('radiogroup', { name: 'Fielder' })
+    .getByRole('radio', { name: 'Tejas' })
+    .click();
+  await sheet.getByRole('button', { name: 'OUT — Lalit c Tejas b Tarun' }).click();
+  await page.getByRole('button', { name: 'Liyakat' }).click();
+  await expect(preview).toContainText('Lalit 6* (6) → 6 (2), c Tejas b Tarun');
+  await expect(preview).toContainText('Liyakat — → 0* (4)');
+  await preview.getByRole('button', { name: 'Save change' }).click();
+  await expect(page.getByText('Ball 0.2 changed')).toBeVisible();
+
+  // Back on the scoring screen the score has the wicket; Undo takes the whole edit back.
+  await page.getByRole('button', { name: 'Back to scoring' }).click();
+  await expect(page.getByText('Lions 7/1')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo edit' }).click();
+  await expect(page.getByText('Lions 7/0')).toBeVisible();
+});

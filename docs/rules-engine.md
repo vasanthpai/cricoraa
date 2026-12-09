@@ -46,6 +46,20 @@ Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs, or 
 
 Balls record what the scorer saw: `strikerId`, `nonStrikerId` and `bowlerId`. Bowler changes record `overStart` (a new over, or a mid-over replacement). All are optional, so older events still replay, but the app always sends them. Replay rejects a ball or bowler change that disagrees with the engine (`strikerMismatch`, `nonStrikerMismatch`, `bowlerMismatch`, `overStartMismatch`). This means a correction that changes the strike (2 runs → 1), the wickets (not out ↔ out) or where an over ends (legal ↔ wide) can't silently move later balls to another player. The app has to repair the tail first, asking the scorer what it can't know. See [ADR 0009](adr/0009-corrections-with-recorded-names.md).
 
+How the app repairs the tail (`apps/web/src/features/scoring/edit-ball.ts`). Later balls keep their runs, extras and wickets; only who faced and who bowled them can move:
+
+| The edit                                                   | Repair                                                                                                                                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Same batters at the same ends (4 → 6, runs → leg byes)     | None; the later balls replay unchanged.                                                                                                                      |
+| The batters end up at the other ends                       | Asks "Who faced the next ball?" **Follow the change** gives later balls to the batter now on strike; **as scored** adds a `swapStrike` before the next ball. |
+| Adds a wicket                                              | Asks who came in; the dismissed batter's later balls go to them.                                                                                             |
+| Removes a wicket                                           | Drops the replacement's `batterIn`; their later balls go back to the batter who stayed in.                                                                   |
+| Moves the end of an over (legal ↔ wide/no-ball, or remove) | Moves each bowler change to the new end of the over; asks who bowled an over that has no bowler change.                                                      |
+| Ends the innings or match sooner                           | Leaves out the later balls of that innings (they stay in the log) and says how many.                                                                         |
+| Anything the engine still rejects                          | Nothing is saved; the scorer is told to undo back to that ball and score it again.                                                                           |
+
+The scorer sees a before → after preview of every total and figure that changed, then saves one `correction`. The app's Undo label reads "Undo edit" while the correction is the latest step.
+
 ## Super overs
 
 When the match is tied and `superOverOnTie` is on, the result waits for a super over. The side that batted second bats first; in each repeat the side that batted second in the previous super over bats first. A super-over innings ends after `superOver.wickets` wickets, its overs, or when the target (first super-over score + 1) is reached. If it is tied again the organizer's `ifTiedAgain` applies: `repeat` (up to `maxSuperOvers`), `tie`, or `boundaryCount` (fours and sixes by batters across the whole match, super overs included; level is a tie). Unless `sameBowlerAgain` is on, whoever bowled the previous super over for a side can't bowl the next one. Rain revisions don't apply to super overs. The result is `win` with margin `{ type: 'superOver', round }` or `{ type: 'boundaryCount' }`.

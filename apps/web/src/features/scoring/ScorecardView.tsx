@@ -5,7 +5,14 @@ import { extrasText, type InningsCard } from './scorecard';
 type Tab = 'card' | 'overs';
 
 /** Full scorecard and over-by-over list, one section per innings, the latest first. */
-export function ScorecardView({ cards }: { cards: InningsCard[] }) {
+export function ScorecardView({
+  cards,
+  onEditBall,
+}: {
+  cards: InningsCard[];
+  /** When given, balls in the Overs tab can be tapped to edit them (by event position). */
+  onEditBall?: (index: number) => void;
+}) {
   const [tab, setTab] = useState<Tab>('card');
   if (cards.length === 0) {
     return <p className="text-ink-muted">No balls scored yet.</p>;
@@ -33,6 +40,9 @@ export function ScorecardView({ cards }: { cards: InningsCard[] }) {
           </button>
         ))}
       </div>
+      {tab === 'overs' && onEditBall && (
+        <p className="text-ink-muted text-sm">Tap a ball to change or remove it.</p>
+      )}
       {[...cards].reverse().map((card) => (
         <section
           key={card.title}
@@ -46,7 +56,7 @@ export function ScorecardView({ cards }: { cards: InningsCard[] }) {
               <span className="text-ink-muted text-sm font-normal">({card.overs} ov)</span>
             </p>
           </header>
-          {tab === 'card' ? <Card card={card} /> : <Overs card={card} />}
+          {tab === 'card' ? <Card card={card} /> : <Overs card={card} onEditBall={onEditBall} />}
         </section>
       ))}
     </div>
@@ -153,7 +163,13 @@ function Card({ card }: { card: InningsCard }) {
   );
 }
 
-function Overs({ card }: { card: InningsCard }) {
+function Overs({
+  card,
+  onEditBall,
+}: {
+  card: InningsCard;
+  onEditBall?: ((index: number) => void) | undefined;
+}) {
   if (card.overList.length === 0) return <p className="text-ink-muted text-sm">No balls yet.</p>;
   return (
     <ol className="flex flex-col" aria-label={`${card.title} overs`}>
@@ -174,14 +190,26 @@ function Overs({ card }: { card: InningsCard }) {
             </span>
           </p>
           <ol className="flex flex-wrap gap-1.5">
-            {over.balls.map((label, i) => (
-              <li
-                key={i}
-                className={`rounded-button flex h-8 min-w-8 items-center justify-center border-2 px-1 text-xs font-bold ${ballStyle(label)}`}
-              >
-                {label}
-              </li>
-            ))}
+            {over.balls.map((label, i) => {
+              const style = `rounded-button flex h-8 min-w-8 items-center justify-center border-2 px-1 text-xs font-bold ${ballStyle(label)}`;
+              const index = over.ballIndexes[i];
+              return (
+                <li key={i}>
+                  {onEditBall && index !== undefined ? (
+                    <button
+                      type="button"
+                      onClick={() => onEditBall(index)}
+                      aria-label={`Edit over ${over.number} delivery ${i + 1}: ${label}`}
+                      className={`${style} min-h-11 min-w-11`}
+                    >
+                      {label}
+                    </button>
+                  ) : (
+                    <span className={style}>{label}</span>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </li>
       ))}

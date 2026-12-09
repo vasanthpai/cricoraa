@@ -35,6 +35,7 @@ import {
   type Names,
 } from './session';
 import { ballStyle } from './describe-ball';
+import { EditBall } from './EditBall';
 import { ScorecardView } from './ScorecardView';
 import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
@@ -77,6 +78,7 @@ function Scorer({ session }: { session: ScoringSession }) {
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [showCard, setShowCard] = useState(false);
+  const [editing, setEditing] = useState<number | null>(null);
   const step = nextStep(state, session.battingFirst);
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
   const undoLabel = lastEventLabel(events, names);
@@ -86,6 +88,26 @@ function Scorer({ session }: { session: ScoringSession }) {
     setError(problem);
     setFeedback(problem ? null : message);
   };
+
+  if (editing !== null) {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 p-4">
+        <EditBall
+          session={session}
+          index={editing}
+          onClose={() => setEditing(null)}
+          onSave={async (correction, ball) => {
+            const problem = await session.record(correction);
+            if (problem) return problem;
+            setEditing(null);
+            setError(null);
+            setFeedback(`Ball ${ball} changed`);
+            return null;
+          }}
+        />
+      </main>
+    );
+  }
 
   if (showCard) {
     return (
@@ -102,7 +124,15 @@ function Scorer({ session }: { session: ScoringSession }) {
             Back to scoring
           </button>
         </div>
-        <ScorecardView cards={scorecard(state.conditions, events, roster)} />
+        {feedback && (
+          <p className="text-ink-muted text-sm" aria-live="polite">
+            {feedback}
+          </p>
+        )}
+        <ScorecardView
+          cards={scorecard(state.conditions, events, roster)}
+          onEditBall={setEditing}
+        />
       </main>
     );
   }
@@ -321,7 +351,7 @@ const EXTRA_BUTTONS: Record<ExtraChoice['kind'], string> = {
 };
 
 /** Runs, extras and (in 3.6) the wicket: the scorer's main pad. */
-function BallPad({
+export function BallPad({
   state,
   roster,
   onRuns,
@@ -329,6 +359,7 @@ function BallPad({
   onPenalty,
   names,
   onEvent,
+  editing = false,
 }: {
   state: MatchState;
   roster: ScoringSession['roster'];
@@ -337,6 +368,8 @@ function BallPad({
   onPenalty: (side: TeamSide, runs: number) => void;
   names: Names;
   onEvent: (event: MatchEvent, message: string) => void;
+  /** Editing an earlier ball: only ways to score a ball, no penalties, retirements or swaps. */
+  editing?: boolean;
 }) {
   const [extra, setExtra] = useState<ExtraKind | 'wicket' | 'retire' | null>(null);
   const inn = state.innings.at(-1)!;
@@ -386,9 +419,13 @@ function BallPad({
       )}
       <RunPad
         onRuns={onRuns}
-        onPenalty={() => setExtra('penalty')}
-        onRetire={() => setExtra('retire')}
-        onSwap={inn.nonStrikerId ? () => onEvent(swapStrikeEvent(), 'Strike swapped') : undefined}
+        onPenalty={editing ? undefined : () => setExtra('penalty')}
+        onRetire={editing ? undefined : () => setExtra('retire')}
+        onSwap={
+          !editing && inn.nonStrikerId
+            ? () => onEvent(swapStrikeEvent(), 'Strike swapped')
+            : undefined
+        }
       />
       <div className="grid grid-cols-4 gap-2" aria-label="Extras">
         {(['wide', 'noBall', 'bye', 'legBye'] as const).map((kind) => (
@@ -811,8 +848,8 @@ function RunPad({
   onSwap,
 }: {
   onRuns: (runs: number, boundary: boolean) => void;
-  onPenalty: () => void;
-  onRetire: () => void;
+  onPenalty?: () => void;
+  onRetire?: () => void;
   /** Missing when only one batter is in (last man standing). */
   onSwap?: () => void;
 }) {
@@ -857,20 +894,24 @@ function RunPad({
           >
             4 run (not a boundary)
           </button>
-          <button
-            type="button"
-            onClick={onPenalty}
-            className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
-          >
-            Penalty runs
-          </button>
-          <button
-            type="button"
-            onClick={onRetire}
-            className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
-          >
-            Retire batter
-          </button>
+          {onPenalty && (
+            <button
+              type="button"
+              onClick={onPenalty}
+              className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
+            >
+              Penalty runs
+            </button>
+          )}
+          {onRetire && (
+            <button
+              type="button"
+              onClick={onRetire}
+              className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
+            >
+              Retire batter
+            </button>
+          )}
           {onSwap && (
             <button
               type="button"
@@ -886,7 +927,7 @@ function RunPad({
   );
 }
 
-function PlayerPicker({
+export function PlayerPicker({
   title,
   choices,
   onPick,
