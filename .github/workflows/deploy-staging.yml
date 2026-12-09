@@ -53,6 +53,8 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
           VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          VITE_DEFAULT_THEME: ${{ vars.DEFAULT_THEME }}
+          VITE_THEME_PICKER: ${{ vars.THEME_PICKER }}
 
       # Run from apps/web so wrangler also deploys the Pages Functions in apps/web/functions.
       - name: Deploy to Cloudflare Pages (staging branch)

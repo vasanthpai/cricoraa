@@ -1,77 +1,182 @@
+import { parsePlayingConditions } from '@cricoraa/schema';
 import { useState } from 'react';
+import type { MatchDetails } from '../matches/api';
+import { battingFirst, describeConditions } from '../matches/setup';
 import { ballStyle } from './describe-ball';
 import { extrasText, type InningsCard } from './scorecard';
+import type { DismissalPart } from './session';
 
-type Tab = 'card' | 'overs';
+type Tab = 'card' | 'overs' | 'squads' | 'info';
 
-/** Full scorecard and over-by-over list, one section per innings, the latest first. */
+/**
+ * The scorecard (one collapsible section per innings, the latest first and open), the overs,
+ * and, when the match is given, both squads and the match details. Every number comes from
+ * `scorecard()`; this file only lays it out, in the active theme.
+ */
 export function ScorecardView({
   cards,
   onEditBall,
+  match,
 }: {
   cards: InningsCard[];
   /** When given, balls in the Overs tab can be tapped to edit them (by event position). */
   onEditBall?: (index: number) => void;
+  /** Adds the Squads and Info tabs. */
+  match?: MatchDetails;
 }) {
   const [tab, setTab] = useState<Tab>('card');
-  if (cards.length === 0) {
-    return <p className="text-ink-muted">No balls scored yet.</p>;
-  }
+  // Innings the viewer opened or closed; the rest follow the default (only the latest open).
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  const latest = cards.at(-1)?.title;
+  const isOpen = (title: string) => toggled[title] ?? title === latest;
+
+  const tabs: [Tab, string][] = [
+    ['card', 'Scorecard'],
+    ['overs', 'Overs'],
+    ...(match
+      ? ([
+          ['squads', 'Squads'],
+          ['info', 'Info'],
+        ] as [Tab, string][])
+      : []),
+  ];
+
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label="Scorecard view" className="grid grid-cols-2 gap-2">
-        {(
-          [
-            ['card', 'Scorecard'],
-            ['overs', 'Overs'],
-          ] as const
-        ).map(([value, label]) => (
+      <div
+        role="tablist"
+        aria-label="Scorecard view"
+        className="border-line grid gap-1 border-b pb-2"
+        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+      >
+        {tabs.map(([value, label]) => (
           <button
             key={value}
             type="button"
             role="tab"
             aria-selected={tab === value}
             onClick={() => setTab(value)}
-            className={`rounded-button min-h-11 border font-semibold ${
-              tab === value ? 'bg-brand text-brand-ink border-brand' : 'bg-surface border-line'
+            className={`rounded-tab min-h-11 border-b-[3px] px-2 text-sm font-semibold ${
+              tab === value
+                ? 'bg-tab-on text-tab-on-ink border-tab-on-line'
+                : 'text-ink-muted border-transparent'
             }`}
           >
             {label}
           </button>
         ))}
       </div>
-      {tab === 'overs' && onEditBall && (
-        <p className="text-ink-muted text-sm">Tap a ball to change or remove it.</p>
-      )}
-      {[...cards].reverse().map((card) => (
-        <section
-          key={card.title}
-          aria-label={card.title}
-          className="bg-surface border-line rounded-card flex flex-col gap-3 border p-3"
-        >
-          <header className="flex items-baseline justify-between">
-            <h2 className="font-bold">{card.title}</h2>
-            <p className="font-score text-score font-bold">
-              {card.runs}/{card.wickets}{' '}
-              <span className="text-ink-muted text-sm font-normal">({card.overs} ov)</span>
-            </p>
-          </header>
-          {tab === 'card' ? <Card card={card} /> : <Overs card={card} onEditBall={onEditBall} />}
-        </section>
-      ))}
+
+      {(tab === 'card' || tab === 'overs') &&
+        (cards.length === 0 ? (
+          <p className="text-ink-muted">No balls scored yet.</p>
+        ) : (
+          <>
+            {tab === 'overs' && onEditBall && (
+              <p className="text-ink-muted text-sm">Tap a ball to change or remove it.</p>
+            )}
+            {[...cards].reverse().map((card) => (
+              <InningsSection
+                key={card.title}
+                card={card}
+                open={isOpen(card.title)}
+                onToggle={() => setToggled({ ...toggled, [card.title]: !isOpen(card.title) })}
+              >
+                {tab === 'card' ? (
+                  <Card card={card} />
+                ) : (
+                  <Overs card={card} onEditBall={onEditBall} />
+                )}
+              </InningsSection>
+            ))}
+          </>
+        ))}
+
+      {tab === 'squads' && match && <Squads match={match} />}
+      {tab === 'info' && match && <Info match={match} />}
     </div>
   );
 }
 
-const th = 'text-ink-muted px-1 py-1 text-right text-xs font-semibold';
-const td = 'px-1 py-1 text-right tabular-nums';
+function InningsSection({
+  card,
+  open,
+  onToggle,
+  children,
+}: {
+  card: InningsCard;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      aria-label={card.title}
+      className="bg-surface border-line rounded-card overflow-hidden border"
+    >
+      <h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={onToggle}
+          className="bg-surface-muted flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left"
+        >
+          <span className="font-display text-lg font-bold">{card.title}</span>
+          <span className="flex items-center gap-2">
+            <span className="font-score text-score text-xl font-bold">
+              {card.runs}/{card.wickets}
+            </span>
+            <span className="text-ink-muted text-sm">({card.overs})</span>
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              className={`transition-transform ${open ? 'rotate-180' : ''}`}
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </span>
+        </button>
+      </h2>
+      {open && <div className="flex flex-col gap-3 px-3 pt-1 pb-4">{children}</div>}
+    </section>
+  );
+}
+
+const th = 'text-ink-muted px-1 py-2 text-right text-xs font-semibold uppercase tracking-wide';
+const td = 'px-1 py-2 text-right font-score';
+
+function HowOut({ parts }: { parts: DismissalPart[] }) {
+  return (
+    <span className="block text-xs">
+      {parts.map((part, i) => (
+        <span
+          key={i}
+          className={
+            part.role === 'fielder'
+              ? 'text-fielder font-semibold'
+              : part.role === 'bowler'
+                ? 'text-bowler font-semibold'
+                : 'text-ink-muted'
+          }
+        >
+          {part.text}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 function Card({ card }: { card: InningsCard }) {
   return (
     <>
       <table className="w-full text-sm" aria-label={`${card.title} batting`}>
         <thead>
-          <tr className="border-line border-b">
+          <tr>
             <th className={`${th} text-left`}>Batter</th>
             <th className={th}>R</th>
             <th className={th}>B</th>
@@ -82,43 +187,48 @@ function Card({ card }: { card: InningsCard }) {
         </thead>
         <tbody>
           {card.batting.map((b) => (
-            <tr key={b.playerId} className="border-line border-b last:border-0">
-              <td className="px-1 py-1">
+            <tr key={b.playerId} className="border-line border-t">
+              <td className="px-1 py-2 align-top">
                 <span className="font-semibold">{b.name}</span>
-                <span className="text-ink-muted block text-xs">{b.howOut}</span>
+                <HowOut parts={b.howOutParts} />
               </td>
-              <td className={`${td} font-bold`}>
+              <td className={`${td} text-base font-bold`}>
                 {b.runs}
                 {b.notOut ? '*' : ''}
               </td>
               <td className={td}>{b.balls}</td>
               <td className={td}>{b.fours}</td>
               <td className={td}>{b.sixes}</td>
-              <td className={td}>{b.strikeRate}</td>
+              <td className={`${td} text-ink-muted`}>{b.strikeRate}</td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <dl className="flex flex-col gap-1 text-sm">
-        <div className="flex justify-between gap-2">
-          <dt className="font-semibold">Extras</dt>
-          <dd>{extrasText(card)}</dd>
+      <dl className="flex flex-col text-sm">
+        <div className="border-line flex justify-between gap-2 border-t px-1 py-2">
+          <dt className="text-extra font-semibold">Extras</dt>
+          <dd className="text-extra font-score">{extrasText(card)}</dd>
         </div>
-        <div className="flex justify-between gap-2">
-          <dt className="font-semibold">Total</dt>
-          <dd className="font-bold">
-            {card.runs}/{card.wickets} ({card.overs} ov)
+        <div className="bg-surface-muted rounded-button flex items-baseline justify-between gap-2 px-2 py-2">
+          <dt className="font-display text-base font-bold">Total</dt>
+          <dd>
+            <span className="font-score text-base font-bold">
+              {card.runs}/{card.wickets}
+            </span>{' '}
+            <span className="text-ink-muted text-xs">
+              ({card.overs} ov, RR {card.runRate})
+            </span>
           </dd>
         </div>
         {card.didNotBat.length > 0 && (
-          <div>
+          <div className="px-1 pt-3">
             <dt className="inline font-semibold">{card.closed ? 'Did not bat' : 'Yet to bat'}: </dt>
             <dd className="text-ink-muted inline">{card.didNotBat.join(', ')}</dd>
           </div>
         )}
         {card.fallOfWickets.length > 0 && (
-          <div>
+          <div className="px-1 pt-2">
             <dt className="inline font-semibold">Fall of wickets: </dt>
             <dd className="text-ink-muted inline">
               {card.fallOfWickets
@@ -130,9 +240,9 @@ function Card({ card }: { card: InningsCard }) {
       </dl>
 
       {card.bowling.length > 0 && (
-        <table className="w-full text-sm" aria-label={`${card.title} bowling`}>
+        <table className="mt-1 w-full text-sm" aria-label={`${card.title} bowling`}>
           <thead>
-            <tr className="border-line border-b">
+            <tr>
               <th className={`${th} text-left`}>Bowler</th>
               <th className={th}>O</th>
               <th className={th}>M</th>
@@ -145,15 +255,15 @@ function Card({ card }: { card: InningsCard }) {
           </thead>
           <tbody>
             {card.bowling.map((b) => (
-              <tr key={b.playerId} className="border-line border-b last:border-0">
-                <td className="px-1 py-1 font-semibold">{b.name}</td>
+              <tr key={b.playerId} className="border-line border-t">
+                <td className="text-bowler px-1 py-2 font-semibold">{b.name}</td>
                 <td className={td}>{b.overs}</td>
                 <td className={td}>{b.maidens}</td>
                 <td className={td}>{b.runs}</td>
-                <td className={`${td} font-bold`}>{b.wickets}</td>
-                <td className={td}>{b.economy}</td>
-                <td className={td}>{b.wides}</td>
-                <td className={td}>{b.noBalls}</td>
+                <td className={`${td} text-wicket font-bold`}>{b.wickets}</td>
+                <td className={`${td} text-ink-muted`}>{b.economy}</td>
+                <td className={`${td} text-ink-muted`}>{b.wides}</td>
+                <td className={`${td} text-ink-muted`}>{b.noBalls}</td>
               </tr>
             ))}
           </tbody>
@@ -177,16 +287,16 @@ function Overs({
         <li
           key={over.number}
           aria-label={`Over ${over.number}`}
-          className="border-line flex flex-col gap-1 border-b py-2 last:border-0"
+          className="border-line flex flex-col gap-2 border-t py-3 first:border-0"
         >
           <p className="flex justify-between text-sm">
             <span>
-              <strong>Over {over.number}</strong>{' '}
-              <span className="text-ink-muted">{over.bowler}</span>
+              <strong className="font-display">Over {over.number}</strong>{' '}
+              <span className="text-bowler font-semibold">{over.bowler}</span>
             </span>
             <span>
-              <strong>{over.runs}</strong> run{over.runs === 1 ? '' : 's'} ·{' '}
-              <span className="font-score">{over.score}</span>
+              <strong className="font-score">{over.runs}</strong> run{over.runs === 1 ? '' : 's'} ·{' '}
+              <span className="font-score text-ink-muted">{over.score}</span>
             </span>
           </p>
           <ol className="flex flex-wrap gap-1.5">
@@ -214,5 +324,116 @@ function Overs({
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Playing XI (as scored) and the rest of the squad on the bench, for each team. */
+function Squads({ match }: { match: MatchDetails }) {
+  const sides = [match.home, match.away].map((team) => {
+    const xi = match.match_players
+      .filter((entry) => entry.team_id === team.id)
+      .sort((a, b) => a.players.name.localeCompare(b.players.name));
+    const inXi = new Set(xi.map((entry) => entry.players.id));
+    // Older saved copies of a match have no squad: the bench is then simply not shown.
+    const squad = 'team_players' in team ? (team.team_players ?? []) : [];
+    const bench = squad
+      .map((entry) => entry.players)
+      .filter((player): player is { id: string; name: string } => !!player && !inXi.has(player.id))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return { team, xi, bench };
+  });
+  return (
+    <>
+      {sides.map(({ team, xi, bench }) => (
+        <section
+          key={team.id}
+          aria-label={`${team.name} squad`}
+          className="bg-surface border-line rounded-card flex flex-col gap-2 border p-4"
+        >
+          <h2 className="font-display text-lg font-bold">{team.name}</h2>
+          <table className="w-full text-sm" aria-label={`${team.name} playing XI`}>
+            <thead>
+              <tr>
+                <th className={`${th} w-8 text-left`}>#</th>
+                <th className={`${th} text-left`}>Playing XI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {xi.map((entry, i) => (
+                <tr key={entry.players.id} className="border-line border-t">
+                  <td className="text-ink-muted font-score px-1 py-2">{i + 1}</td>
+                  <td className="px-1 py-2 font-medium">
+                    {entry.players.name}
+                    {entry.is_captain && <span className="text-ink-muted"> (c)</span>}
+                    {entry.is_keeper && <span className="text-ink-muted"> (wk)</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {bench.length > 0 && (
+            <>
+              <h3 className="text-ink-muted mt-2 text-xs font-semibold tracking-wide uppercase">
+                Bench
+              </h3>
+              <ul className="flex flex-wrap gap-2" aria-label={`${team.name} bench`}>
+                {bench.map((player) => (
+                  <li
+                    key={player.id}
+                    className="bg-surface-muted rounded-tab px-3 py-1.5 text-sm font-semibold"
+                  >
+                    {player.name}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      ))}
+    </>
+  );
+}
+
+/** Format, local rules, toss, ground and date. */
+function Info({ match }: { match: MatchDetails }) {
+  const conditions = parsePlayingConditions(match.playing_conditions);
+  const team = { home: match.home, away: match.away };
+  const rows: [string, string][] = [
+    ['Format', conditions.name],
+    ['Rules', describeConditions(conditions)],
+    ...(match.toss
+      ? ([
+          [
+            'Toss',
+            `${team[match.toss.winner].name} won and chose to ${match.toss.choice}; ${team[battingFirst(match.toss)].name} batted first`,
+          ],
+        ] as [string, string][])
+      : []),
+    ...(match.ground ? ([['Ground', match.ground]] as [string, string][]) : []),
+    [
+      'Date',
+      new Date(match.created_at).toLocaleDateString('en-IN', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }),
+    ],
+  ];
+  return (
+    <section
+      aria-label="Match info"
+      className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4"
+    >
+      <h2 className="font-display text-lg font-bold">Match info</h2>
+      <dl className="grid grid-cols-[6rem_1fr] gap-x-3 gap-y-2 text-sm">
+        {rows.map(([label, value]) => (
+          <div key={label} className="contents">
+            <dt className="text-ink-muted">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

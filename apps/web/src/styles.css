@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './fonts.css';
 @import '@cricoraa/themes/tokens.css';
 
 /*
@@ -18,13 +19,48 @@
   --color-boundary: var(--cr-boundary);
   --color-wicket: var(--cr-wicket);
   --color-extra: var(--cr-extra);
+  --color-fielder: var(--cr-fielder);
+  --color-bowler: var(--cr-bowler);
+  --color-hero: var(--cr-hero);
+  --color-hero-ink: var(--cr-hero-ink);
+  --color-hero-muted: var(--cr-hero-muted);
+  --color-hero-score: var(--cr-hero-score);
+  --color-tab-on: var(--cr-tab-on);
+  --color-tab-on-ink: var(--cr-tab-on-ink);
+  --color-tab-on-line: var(--cr-tab-on-line);
   --radius-card: var(--cr-radius-card);
   --radius-button: var(--cr-radius-button);
+  --radius-tab: var(--cr-radius-tab);
   --font-sans: var(--cr-font-sans);
-  --font-score: var(--cr-font-score);
 }
 
 html,
 body {
   @apply bg-bg text-ink font-sans antialiased;
+}
+
+/* Headings in the theme's display font and case: Floodlight and Matchday shout, Clubhouse doesn't. */
+@utility font-display {
+  font-family: var(--cr-font-score);
+  text-transform: var(--cr-heading-case);
+  letter-spacing: var(--cr-heading-tracking);
+}
+
+/* Scores and figures line up: every digit the same width. */
+@utility font-score {
+  font-family: var(--cr-font-score);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Every screen speaks the theme: page titles in its display face and case, section titles in
+   its display face (sentence case, so long dialog questions stay easy to read). */
+@layer base {
+  h1 {
+    font-family: var(--cr-font-score);
+    text-transform: var(--cr-heading-case);
+    letter-spacing: var(--cr-heading-tracking);
+  }
+  h2 {
+    font-family: var(--cr-font-score);
+  }
 }

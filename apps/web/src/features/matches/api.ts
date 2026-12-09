@@ -16,6 +16,10 @@ export const matchKeys = {
 const TEAMS =
   'home:teams!matches_home_team_id_fkey(id, name, short_name), away:teams!matches_away_team_id_fkey(id, name, short_name)';
 
+/** The teams with their whole squads, so a match can show who is on the bench. */
+const TEAMS_WITH_SQUADS =
+  'home:teams!matches_home_team_id_fkey(id, name, short_name, team_players(players(id, name))), away:teams!matches_away_team_id_fkey(id, name, short_name, team_players(players(id, name)))';
+
 /** Matches the user created, newest first. */
 export function useMyMatches(userId: string) {
   return useQuery({
@@ -38,7 +42,7 @@ export async function fetchMatch(matchId: string) {
   const { data, error } = await client()
     .from('matches')
     .select(
-      `id, status, visibility, ground, toss, playing_conditions, created_at, ${TEAMS},
+      `id, status, visibility, ground, toss, playing_conditions, created_at, ${TEAMS_WITH_SQUADS},
        match_players(team_id, is_captain, is_keeper, players(id, name, nickname))`,
     )
     .eq('id', matchId)

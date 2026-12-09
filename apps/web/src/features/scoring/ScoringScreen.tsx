@@ -1,7 +1,6 @@
-import { applyTheme } from '@cricoraa/themes';
 import { applyEvent, type MatchState } from '@cricoraa/engine';
 import type { BallEvent, DismissalKind, MatchEvent, TeamSide } from '@cricoraa/schema';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import {
   ballEvent,
@@ -40,26 +39,15 @@ import { ScoringGate } from './ScoringGate';
 import { SyncStatusLine } from './SyncStatusLine';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
+import { setSunlight, useScorerTheme, useSunlight } from '../../lib/theme';
 import { useSyncState } from '../../lib/sync-client';
 import { ScorecardView } from './ScorecardView';
 import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
 
-/** Bright sun washes out dark screens: the scorer always gets the light theme. */
-function useLightTheme() {
-  useEffect(() => {
-    const root = document.documentElement;
-    applyTheme(root, 'classic', 'light');
-    return () => {
-      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(root, 'classic', dark ? 'dark' : 'light');
-    };
-  }, []);
-}
-
 export function ScoringScreen() {
   const { matchId = '' } = useParams();
-  useLightTheme();
+  useScorerTheme();
   return (
     <ScoringGate matchId={matchId}>
       {(continuing) => <ScoringSessionView matchId={matchId} continuing={continuing} />}
@@ -175,6 +163,7 @@ function Scorer({ session }: { session: ScoringSession }) {
         <ScorecardView
           cards={scorecard(state.conditions, events, roster)}
           onEditBall={setEditing}
+          match={match}
         />
       </main>
     );
@@ -189,13 +178,16 @@ function Scorer({ session }: { session: ScoringSession }) {
         <span className="text-ink-muted truncate">
           {roster.home.name} v {roster.away.name}
         </span>
-        <button
-          type="button"
-          onClick={() => setShowCard(true)}
-          className="text-brand font-semibold"
-        >
-          Scorecard
-        </button>
+        <span className="flex items-center gap-1">
+          <SunlightToggle />
+          <button
+            type="button"
+            onClick={() => setShowCard(true)}
+            className="text-brand min-h-11 font-semibold"
+          >
+            Scorecard
+          </button>
+        </span>
       </div>
 
       <SyncStatusLine matchId={match.id} onAdoptServer={session.adoptServerScoring} />
@@ -1075,5 +1067,43 @@ function OpenersPicker({
       </button>
       {problem && striker && <p className="text-ink-muted text-sm">{problem}</p>}
     </div>
+  );
+}
+
+/**
+ * Sunlight mode (on by default): a light screen that stays readable in bright sun. Turned off,
+ * the scorer gets the app's own theme, which suits a floodlit evening match.
+ */
+function SunlightToggle() {
+  const on = useSunlight();
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      aria-label="Sunlight mode"
+      title={on ? 'Sunlight mode on' : 'Sunlight mode off'}
+      onClick={() => setSunlight(!on)}
+      className={`rounded-button flex size-11 items-center justify-center ${on ? 'text-brand' : 'text-ink-muted'}`}
+    >
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      >
+        {on ? (
+          <>
+            <circle cx="12" cy="12" r="4" fill="currentColor" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </>
+        ) : (
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        )}
+      </svg>
+    </button>
   );
 }

@@ -477,30 +477,50 @@ export function dismissalOptions(
 }
 
 /** As a scorecard writes it: "c Tejas b Tarun", "st †Tanmay b Tarun", "run out (Tanmay)". */
-export function dismissalText(wicket: Wicket, bowlerId: string | undefined, names: Names): string {
+/** A piece of a dismissal; the fielder and bowler are marked so the scorecard can colour them. */
+export type DismissalPart = { text: string; role: 'fielder' | 'bowler' | null };
+
+export function dismissalParts(
+  wicket: Wicket,
+  bowlerId: string | undefined,
+  names: Names,
+): DismissalPart[] {
   const bowler = bowlerId ? (names[bowlerId] ?? bowlerId) : '';
   const fielder = wicket.fielderId ? (names[wicket.fielderId] ?? wicket.fielderId) : null;
+  const plain = (text: string): DismissalPart => ({ text, role: null });
+  const by = (text: string): DismissalPart => ({ text, role: 'bowler' });
+  const field = (text: string): DismissalPart => ({ text, role: 'fielder' });
   switch (wicket.kind) {
     case 'bowled':
-      return `b ${bowler}`;
+      return [plain('b '), by(bowler)];
     case 'caught':
-      if (!fielder) return `caught b ${bowler}`;
-      return wicket.fielderId === bowlerId ? `c & b ${bowler}` : `c ${fielder} b ${bowler}`;
+      if (!fielder) return [plain('caught b '), by(bowler)];
+      return wicket.fielderId === bowlerId
+        ? [plain('c & b '), by(bowler)]
+        : [plain('c '), field(fielder), plain(' b '), by(bowler)];
     case 'lbw':
-      return `lbw b ${bowler}`;
+      return [plain('lbw b '), by(bowler)];
     case 'runOut':
-      return fielder ? `run out (${fielder})` : 'run out';
+      return fielder ? [plain('run out ('), field(fielder), plain(')')] : [plain('run out')];
     case 'stumped':
-      return fielder ? `st †${fielder} b ${bowler}` : `stumped b ${bowler}`;
+      return fielder
+        ? [plain('st '), field(`†${fielder}`), plain(' b '), by(bowler)]
+        : [plain('stumped b '), by(bowler)];
     case 'hitWicket':
-      return `hit wicket b ${bowler}`;
+      return [plain('hit wicket b '), by(bowler)];
     case 'obstructingTheField':
-      return 'obstructing the field';
+      return [plain('obstructing the field')];
     case 'hitTheBallTwice':
-      return 'hit the ball twice';
+      return [plain('hit the ball twice')];
     case 'timedOut':
-      return 'timed out';
+      return [plain('timed out')];
   }
+}
+
+export function dismissalText(wicket: Wicket, bowlerId: string | undefined, names: Names): string {
+  return dismissalParts(wicket, bowlerId, names)
+    .map((part) => part.text)
+    .join('');
 }
 
 export function wicketFeedback(event: BallEvent, names: Names): string {

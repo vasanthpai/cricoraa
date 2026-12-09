@@ -1,6 +1,6 @@
 # Themes and design tokens
 
-Cricoraa ships one theme now and is built so more themes and screen skins can be added without touching components.
+Cricoraa ships three themes (looks) built on one set of design tokens: **Floodlight** (dark, the default), **Clubhouse** (classic scorebook, light) and **Matchday** (bold and bright, light). Every screen uses the tokens, so a theme changes the whole app: colours, fonts, corner shapes, heading case and tab style ([ADR 0014](adr/0014-three-themes-behind-flags.md)).
 
 ## The rule
 
@@ -8,22 +8,41 @@ Cricoraa ships one theme now and is built so more themes and screen skins can be
 
 ## How it fits together
 
-1. `packages/themes/src/tokens.css` defines `--cr-*` variables per theme (`[data-theme='classic']`, `[data-theme='stadium-night']`) and per mode (`data-mode='dark'`).
-2. `apps/web/src/styles.css` maps them to Tailwind utilities in `@theme inline`.
-3. Components use utilities: `bg-surface`, `bg-surface-muted`, `text-ink`, `text-ink-muted`, `border-line`, `bg-brand`, `text-brand-ink`, `text-score`, `text-boundary`, `text-wicket`, `text-extra`, `rounded-card`, `rounded-button`, `font-score`.
-4. `applyTheme(document.documentElement, theme, mode)` switches theme and mode.
+1. `packages/themes/src/tokens.css` defines the `--cr-*` variables for each theme in a `[data-theme='…']` block. Colours are `#rrggbb`; shape and type tokens are `radius-card`, `radius-button`, `radius-tab`, `font-sans`, `font-score`, `heading-case`, `heading-tracking`.
+2. `apps/web/src/styles.css` maps them to Tailwind utilities in `@theme inline`, adds `font-display` (display face and case) and `font-score` (display face with equal-width digits), and gives every `h1` the display face and case and every `h2` the display face.
+3. Components use utilities only: `bg-surface`, `bg-surface-muted`, `text-ink`, `text-ink-muted`, `border-line`, `bg-brand`, `text-brand-ink`, `text-score`, `text-boundary`, `text-wicket`, `text-extra`, `text-fielder`, `text-bowler`, `bg-hero`, `text-hero-ink`, `text-hero-muted`, `text-hero-score`, `bg-tab-on`, `text-tab-on-ink`, `border-tab-on-line`, `rounded-card`, `rounded-button`, `rounded-tab`, `font-display`, `font-score`.
+4. `applyTheme(root, theme)` sets `data-theme` and `data-mode` (each theme is light or dark).
+5. Fonts are self-hosted from `@fontsource` (latin only, in `src/fonts.css`), so they work offline; a browser downloads only the active theme's files.
 
-A test checks that every theme defines every token.
+| Theme        | Mode  | Display / text fonts    | Feel                                           |
+| ------------ | ----- | ----------------------- | ---------------------------------------------- |
+| `floodlight` | dark  | Saira Condensed / Saira | Night match, lime scores, pill tabs, capitals  |
+| `clubhouse`  | light | Fraunces / Public Sans  | Scorebook paper, cricket green, underline tabs |
+| `matchday`   | light | Oswald / Sora           | Blue header, bold black tabs, capitals         |
+
+## Choosing the theme (feature flags)
+
+- `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `floodlight`.
+- `VITE_THEME_PICKER=on` (GitHub variable `THEME_PICKER`): shows the Theme picker in Account; the choice is saved on the phone. Off by default.
+- `?theme=clubhouse` on any link previews a theme for that visit, even with the picker off.
+- After Sentry/PostHog (#23) these can become remote feature flags.
+
+**Sunlight mode:** the scoring screen uses `clubhouse` (light) while Sunlight mode is on, which is the default, because dark screens wash out in bright sun. The sun button in the scorer's top bar switches it off for floodlit evening matches. Leaving the scorer brings back the app's theme.
+
+## Rules a test checks
+
+- Every theme defines every colour, shape and type token.
+- Text stays readable: each text-on-background pair in `CONTRAST_PAIRS` meets WCAG AA (4.5:1, or 3:1 for large score text) in every theme.
 
 ## Adding a theme
 
-Add a `[data-theme='<id>']` block to `tokens.css` with every `--cr-*` colour token, add the id to `THEMES` in `packages/themes/src/index.ts`, and run `pnpm test`.
+Add a `[data-theme='<id>']` block to `tokens.css` with every token, add the id and its `THEME_INFO` to `packages/themes/src/index.ts`, and run `pnpm test` (it checks completeness and contrast).
 
 ## Plan
 
 | Release | Theme work                                                                        |
 | ------- | --------------------------------------------------------------------------------- |
-| v0.1    | Token system, one theme, light and dark                                           |
+| v0.1    | Token system; Floodlight, Clubhouse and Matchday behind flags; Sunlight mode      |
 | v0.3    | Organizer branding: logo and colours on tournament pages, scoreboards and posters |
 | v1.0    | Premium themes and scoreboard skins (Pro), managed in a `themes` catalogue table  |
 | Later   | Transparent scoreboard overlay for phone live streams                             |

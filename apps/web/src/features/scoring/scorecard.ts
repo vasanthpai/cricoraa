@@ -1,6 +1,7 @@
 import {
   applyEvent,
   formatOvers,
+  runRate,
   resolveEvents,
   type BatterStats,
   type Extras,
@@ -9,7 +10,7 @@ import {
 } from '@cricoraa/engine';
 import type { MatchEvent, PlayingConditions, TeamSide } from '@cricoraa/schema';
 import { describeBall } from './describe-ball';
-import { dismissalText, type Names, type Roster } from './session';
+import { dismissalParts, type DismissalPart, type Names, type Roster } from './session';
 
 /**
  * The full scorecard, worked out by replaying the saved events on the phone. Every total comes
@@ -20,6 +21,8 @@ export type BattingLine = {
   playerId: string;
   name: string;
   howOut: string;
+  /** The same, with the fielder and bowler marked for colouring. */
+  howOutParts: DismissalPart[];
   runs: number;
   balls: number;
   fours: number;
@@ -63,6 +66,8 @@ export type InningsCard = {
   runs: number;
   wickets: number;
   overs: string;
+  /** Runs per over so far. */
+  runRate: string;
   closed: boolean;
   batting: BattingLine[];
   didNotBat: string[];
@@ -187,6 +192,7 @@ function inningsCard(
     runs: inn.runs,
     wickets: inn.wickets,
     overs: formatOvers(inn.legalBalls, bpo),
+    runRate: runRate(inn.runs, inn.legalBalls, bpo).toFixed(2),
     closed: inn.closed !== null,
     batting: inn.battingOrder.map((id) => battingLine(inn.batters[id]!, names)),
     didNotBat: roster[inn.battingSide].players
@@ -224,7 +230,10 @@ function battingLine(b: BatterStats, names: Names): BattingLine {
   return {
     playerId: b.playerId,
     name: names[b.playerId] ?? b.playerId,
-    howOut: howOut(b, names),
+    howOut: howOutParts(b, names)
+      .map((part) => part.text)
+      .join(''),
+    howOutParts: howOutParts(b, names),
     runs: b.runs,
     balls: b.balls,
     fours: b.fours,
@@ -234,19 +243,20 @@ function battingLine(b: BatterStats, names: Names): BattingLine {
   };
 }
 
-function howOut(b: BatterStats, names: Names): string {
+function howOutParts(b: BatterStats, names: Names): DismissalPart[] {
+  const plain = (text: string): DismissalPart[] => [{ text, role: null }];
   switch (b.status) {
     case 'notOut':
-      return 'not out';
+      return plain('not out');
     case 'retiredHurt':
-      return 'retired hurt';
+      return plain('retired hurt');
     case 'retiredNotOut':
-      return 'retired not out';
+      return plain('retired not out');
     case 'retiredOut':
-      return 'retired out';
+      return plain('retired out');
     case 'out':
       return b.dismissal
-        ? dismissalText(
+        ? dismissalParts(
             {
               kind: b.dismissal.kind,
               playerOutId: b.playerId,
@@ -255,7 +265,7 @@ function howOut(b: BatterStats, names: Names): string {
             b.dismissal.bowlerId,
             names,
           )
-        : 'out';
+        : plain('out');
   }
 }
 

@@ -63,8 +63,8 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 - [x] Public live match page via Realtime, WhatsApp link preview (Pages Function) (#21)
 - [x] Shareable match summary card (#22)
-- [ ] Design mockup: 2–3 directions for fonts and the scorecard; one chosen (#65)
-- [ ] Fonts and scorecard redesign: dismissal colours, extras, total, yet to bat, collapsible innings, Playing XI and bench, overs, match info (#66)
+- [x] Design mockup: 2–3 directions for fonts and the scorecard; all three kept as themes (#65)
+- [x] Fonts and scorecard redesign: dismissal colours, extras, total, yet to bat, collapsible innings, Playing XI and bench, overs, match info; three themes behind flags, Floodlight default, Sunlight mode for the scorer (#66)
 - [ ] Automatic commentary and milestone celebrations (#67)
 - [ ] Sentry and PostHog wired in (#23)
 - [ ] Release v0.1.0; three friends' teams score their weekend matches (#24)
