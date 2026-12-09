@@ -8,6 +8,7 @@ import { scorecard } from '../scoring/scorecard';
 import { ballLog, resultText, type Roster } from '../scoring/session';
 import { rosterOf } from '../scoring/use-scoring';
 import { preview } from './preview';
+import { ShareSummary } from '../summary/ShareSummary';
 import { ShareLiveLink } from './ShareLiveLink';
 import { useLiveMatch } from './use-live-match';
 
@@ -59,7 +60,8 @@ export function LivePage() {
         <p className="text-ink-muted px-4">The match hasn’t started yet.</p>
       )}
       {state && state.innings.length > 0 && (
-        <div className="px-4">
+        <div className="flex flex-col gap-3 px-4">
+          <ShareSummary match={match} events={events} result={state.result} />
           <ScorecardView cards={scorecard(state.conditions, events, roster)} />
         </div>
       )}

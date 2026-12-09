@@ -103,6 +103,26 @@ test('a full T5 match with the network off mid-innings', async ({
   await expect(page.getByText('Tigers won by 2 wickets with 25 balls left')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 
+  // The summary card is made on the phone, so it works without signal at the ground.
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'Share summary card' }).click();
+  const card = page.getByRole('dialog', { name: 'Match summary card' });
+  const image = card.getByRole('img', {
+    name: 'Lions v Tigers. Tigers won by 2 wickets with 25 balls left.',
+  });
+  await expect(image).toBeVisible();
+  expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1080);
+  // Headless Chromium can't share files, so it downloads; a phone shares (or downloads).
+  const downloading = page.waitForEvent('download');
+  await card.getByRole('link', { name: /^Download/ }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe('lions-v-tigers-cricoraa.png');
+  const stream = await download.createReadStream();
+  const [header] = (await stream.toArray()) as Buffer[];
+  expect([...header!.subarray(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]); // PNG signature
+  await card.getByRole('button', { name: 'Close' }).click();
+  await context.setOffline(false);
+
   // The server holds exactly the phone's events, and its live score and result match.
   const localEvents = await page.evaluate(
     () =>
