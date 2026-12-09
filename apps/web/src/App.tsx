@@ -5,6 +5,7 @@ import { AuthCallback } from './features/auth/AuthCallback';
 import { useAuth } from './features/auth/auth-context';
 import { RequireAuth } from './features/auth/RequireAuth';
 import { SignIn } from './features/auth/SignIn';
+import { LivePage } from './features/live/LivePage';
 import { DemoScorer } from './features/scoring/DemoScorer';
 import { ScoringScreen } from './features/scoring/ScoringScreen';
 import { MatchPage } from './features/matches/MatchPage';
@@ -24,6 +25,8 @@ const router = createBrowserRouter([
   { path: '/sign-in', element: <SignIn /> },
   { path: '/auth/callback', element: <AuthCallback /> },
   { path: '/demo', element: <DemoScorer /> },
+  // Public: anyone with the link follows the score, signed in or not.
+  { path: '/m/:matchId', element: <LivePage /> },
   {
     element: <RequireAuth />,
     children: [

@@ -54,12 +54,13 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
 
+      # Run from apps/web so wrangler also deploys the Pages Functions in apps/web/functions.
       - name: Deploy to Cloudflare Pages (staging branch)
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/web/dist --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=staging
+        working-directory: apps/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm dlx wrangler@4 pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=staging
 
       - name: Smoke tests against staging
         run: |

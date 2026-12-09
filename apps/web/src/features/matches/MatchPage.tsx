@@ -2,6 +2,7 @@ import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { loadEvents } from '../../lib/outbox';
+import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
@@ -54,11 +55,14 @@ export function MatchPage() {
           <strong className="text-score">{team[battingFirst(toss)].name} bat first.</strong>
         </p>
       )}
-      <p className="text-ink-muted text-sm">
-        {match.data.visibility === 'public'
-          ? 'Anyone with the link can watch.'
-          : 'Only you can see this match.'}
-      </p>
+      {match.data.visibility === 'public' ? (
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-ink-muted text-sm">Anyone with the link can watch live.</p>
+          <ShareLiveLink matchId={match.data.id} text={`${home.name} v ${away.name}, live`} />
+        </div>
+      ) : (
+        <p className="text-ink-muted text-sm">Only you can see this match.</p>
+      )}
       <Link
         to={`/matches/${match.data.id}/score`}
         className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
