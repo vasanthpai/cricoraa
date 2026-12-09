@@ -1,526 +1,358 @@
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  graphql_public: {
-    Tables: {
-      [_ in never]: never;
-    };
-    Views: {
-      [_ in never]: never;
-    };
-    Functions: {
-      graphql: {
-        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
-        Returns: Json;
-      };
-    };
-    Enums: {
-      [_ in never]: never;
-    };
-    CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-  public: {
-    Tables: {
-      format_presets: {
-        Row: {
-          conditions: NonNullable<Json>;
-          key: string;
-          name: string;
-          schema_version: number;
-          sort_order: number;
-          status: string;
-          updated_at: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          conditions: NonNullable<Json>;
-          key: string;
-          name: string;
-          schema_version?: number;
-          sort_order?: number;
-          status?: string;
-          updated_at?: string;
-        };
-        Update: {
-          conditions?: NonNullable<Json>;
-          key?: string;
-          name?: string;
-          schema_version?: number;
-          sort_order?: number;
-          status?: string;
-          updated_at?: string;
-        };
-        Relationships: [];
-      };
-      match_events: {
-        Row: {
-          client_id: string;
-          created_at: string;
-          created_by: string;
-          id: number;
-          match_id: string;
-          payload: NonNullable<Json>;
-          seq: number;
-          type: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          client_id: string;
-          created_at?: string;
-          created_by: string;
-          id?: never;
-          match_id: string;
-          payload: NonNullable<Json>;
-          seq: number;
-          type: string;
-        };
-        Update: {
-          client_id?: string;
-          created_at?: string;
-          created_by?: string;
-          id?: never;
-          match_id?: string;
-          payload?: NonNullable<Json>;
-          seq?: number;
-          type?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'match_events_match_id_fkey';
-            columns: ['match_id'];
-            isOneToOne: false;
-            referencedRelation: 'matches';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
-      match_players: {
-        Row: {
-          is_captain: boolean;
-          is_keeper: boolean;
-          match_id: string;
-          player_id: string;
-          team_id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          is_captain?: boolean;
-          is_keeper?: boolean;
-          match_id: string;
-          player_id: string;
-          team_id: string;
-        };
-        Update: {
-          is_captain?: boolean;
-          is_keeper?: boolean;
-          match_id?: string;
-          player_id?: string;
-          team_id?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'match_players_match_id_fkey';
-            columns: ['match_id'];
-            isOneToOne: false;
-            referencedRelation: 'matches';
-            referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'match_players_player_id_fkey';
-            columns: ['player_id'];
-            isOneToOne: false;
-            referencedRelation: 'players';
-            referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'match_players_team_id_fkey';
-            columns: ['team_id'];
-            isOneToOne: false;
-            referencedRelation: 'teams';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
-      match_snapshots: {
-        Row: {
-          last_seq: number;
-          match_id: string;
-          result: Json | null;
-          state: NonNullable<Json>;
-          updated_at: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          last_seq: number;
-          match_id: string;
-          result?: Json | null;
-          state: NonNullable<Json>;
-          updated_at?: string;
-        };
-        Update: {
-          last_seq?: number;
-          match_id?: string;
-          result?: Json | null;
-          state?: NonNullable<Json>;
-          updated_at?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'match_snapshots_match_id_fkey';
-            columns: ['match_id'];
-            isOneToOne: true;
-            referencedRelation: 'matches';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
-      matches: {
-        Row: {
-          away_team_id: string;
-          conditions_version: number;
-          created_at: string;
-          created_by: string;
-          ground: string | null;
-          home_team_id: string;
-          id: string;
-          playing_conditions: NonNullable<Json>;
-          scheduled_at: string | null;
-          scorer_device_id: string | null;
-          scorer_id: string | null;
-          scorer_lock_expires_at: string | null;
-          status: string;
-          toss: Json | null;
-          visibility: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          away_team_id: string;
-          conditions_version?: number;
-          created_at?: string;
-          created_by?: string;
-          ground?: string | null;
-          home_team_id: string;
-          id?: string;
-          playing_conditions: NonNullable<Json>;
-          scheduled_at?: string | null;
-          scorer_device_id?: string | null;
-          scorer_id?: string | null;
-          scorer_lock_expires_at?: string | null;
-          status?: string;
-          toss?: Json | null;
-          visibility?: string;
-        };
-        Update: {
-          away_team_id?: string;
-          conditions_version?: number;
-          created_at?: string;
-          created_by?: string;
-          ground?: string | null;
-          home_team_id?: string;
-          id?: string;
-          playing_conditions?: NonNullable<Json>;
-          scheduled_at?: string | null;
-          scorer_device_id?: string | null;
-          scorer_id?: string | null;
-          scorer_lock_expires_at?: string | null;
-          status?: string;
-          toss?: Json | null;
-          visibility?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'matches_away_team_id_fkey';
-            columns: ['away_team_id'];
-            isOneToOne: false;
-            referencedRelation: 'teams';
-            referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'matches_home_team_id_fkey';
-            columns: ['home_team_id'];
-            isOneToOne: false;
-            referencedRelation: 'teams';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
-      players: {
-        Row: {
-          batting_style: string | null;
-          bowling_style: string | null;
-          created_at: string;
-          id: string;
-          name: string;
-          nickname: string | null;
-          owner_id: string;
-          profile_id: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          batting_style?: string | null;
-          bowling_style?: string | null;
-          created_at?: string;
-          id?: string;
-          name: string;
-          nickname?: string | null;
-          owner_id?: string;
-          profile_id?: string | null;
-        };
-        Update: {
-          batting_style?: string | null;
-          bowling_style?: string | null;
-          created_at?: string;
-          id?: string;
-          name?: string;
-          nickname?: string | null;
-          owner_id?: string;
-          profile_id?: string | null;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'players_profile_id_fkey';
-            columns: ['profile_id'];
-            isOneToOne: false;
-            referencedRelation: 'profiles';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
-      profiles: {
-        Row: {
-          avatar_url: string | null;
-          created_at: string;
-          display_name: string;
-          id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          avatar_url?: string | null;
-          created_at?: string;
-          display_name?: string;
-          id: string;
-        };
-        Update: {
-          avatar_url?: string | null;
-          created_at?: string;
-          display_name?: string;
-          id?: string;
-        };
-        Relationships: [];
-      };
-      team_players: {
-        Row: {
-          added_at: string;
-          player_id: string;
-          team_id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          added_at?: string;
-          player_id: string;
-          team_id: string;
-        };
-        Update: {
-          added_at?: string;
-          player_id?: string;
-          team_id?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: 'team_players_player_id_fkey';
-            columns: ['player_id'];
-            isOneToOne: false;
-            referencedRelation: 'players';
-            referencedColumns: ['id'];
-          },
-          {
-            foreignKeyName: 'team_players_team_id_fkey';
-            columns: ['team_id'];
-            isOneToOne: false;
-            referencedRelation: 'teams';
-            referencedColumns: ['id'];
-          },
-        ];
-      };
-      teams: {
-        Row: {
-          created_at: string;
-          id: string;
-          logo_url: string | null;
-          name: string;
-          owner_id: string;
-          short_name: string | null;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string;
-          id?: string;
-          logo_url?: string | null;
-          name: string;
-          owner_id?: string;
-          short_name?: string | null;
-        };
-        Update: {
-          created_at?: string;
-          id?: string;
-          logo_url?: string | null;
-          name?: string;
-          owner_id?: string;
-          short_name?: string | null;
-        };
-        Relationships: [];
-      };
-    };
-    Views: {
-      [_ in never]: never;
-    };
-    Functions: {
-      can_read_match: { Args: { p_match_id: string }; Returns: boolean };
-      create_match: {
-        Args: {
-          p_away_team_id: string;
-          p_away_xi: Json;
-          p_ground?: string;
-          p_home_team_id: string;
-          p_home_xi: Json;
-          p_playing_conditions: Json;
-          p_toss: Json;
-          p_visibility?: string;
-        };
-        Returns: string;
-      };
-      release_scorer_lock: { Args: { p_device_id: string; p_match_id: string }; Returns: boolean };
-      submit_match_events: {
-        Args: {
-          p_device_id: string;
-          p_events: Json;
-          p_match_id: string;
-          p_next_seq: number;
-          p_result?: Json;
-          p_state: Json;
-          p_user_id: string;
-        };
-        Returns: number;
-      };
-      take_scorer_lock: { Args: { p_device_id: string; p_match_id: string }; Returns: Json };
-    };
-    Enums: {
-      [_ in never]: never;
-    };
-    CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-};
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "format_presets": {
+                  Row: {
+                    "conditions": NonNullable<Json>,"key": string,"name": string,"schema_version": number,"sort_order": number,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "conditions": NonNullable<Json>,"key": string,"name": string,"schema_version"?: number,"sort_order"?: number,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "conditions"?: NonNullable<Json>,"key"?: string,"name"?: string,"schema_version"?: number,"sort_order"?: number,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"match_events": {
+                  Row: {
+                    "client_id": string,"created_at": string,"created_by": string,"id": number,"match_id": string,"payload": NonNullable<Json>,"seq": number,"type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"created_at"?: string,"created_by": string,"id"?: never,"match_id": string,"payload": NonNullable<Json>,"seq": number,"type": string
+                  }
+                  Update: {
+                    "client_id"?: string,"created_at"?: string,"created_by"?: string,"id"?: never,"match_id"?: string,"payload"?: NonNullable<Json>,"seq"?: number,"type"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "match_events_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: false
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"match_players": {
+                  Row: {
+                    "is_captain": boolean,"is_keeper": boolean,"match_id": string,"player_id": string,"team_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "is_captain"?: boolean,"is_keeper"?: boolean,"match_id": string,"player_id": string,"team_id": string
+                  }
+                  Update: {
+                    "is_captain"?: boolean,"is_keeper"?: boolean,"match_id"?: string,"player_id"?: string,"team_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "match_players_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: false
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "match_players_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "match_players_team_id_fkey"
+      columns: ["team_id"]
+isOneToOne: false
+      referencedRelation: "teams"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"match_snapshots": {
+                  Row: {
+                    "last_seq": number,"match_id": string,"result": Json | null,"state": NonNullable<Json>,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "last_seq": number,"match_id": string,"result"?: Json | null,"state": NonNullable<Json>,"updated_at"?: string
+                  }
+                  Update: {
+                    "last_seq"?: number,"match_id"?: string,"result"?: Json | null,"state"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "match_snapshots_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: true
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"matches": {
+                  Row: {
+                    "away_team_id": string,"conditions_version": number,"created_at": string,"created_by": string,"ground": string | null,"home_team_id": string,"id": string,"playing_conditions": NonNullable<Json>,"scheduled_at": string | null,"scorer_device_id": string | null,"scorer_id": string | null,"scorer_lock_expires_at": string | null,"status": string,"toss": Json | null,"visibility": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "away_team_id": string,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"home_team_id": string,"id"?: string,"playing_conditions": NonNullable<Json>,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"status"?: string,"toss"?: Json | null,"visibility"?: string
+                  }
+                  Update: {
+                    "away_team_id"?: string,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"home_team_id"?: string,"id"?: string,"playing_conditions"?: NonNullable<Json>,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"status"?: string,"toss"?: Json | null,"visibility"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "matches_away_team_id_fkey"
+      columns: ["away_team_id"]
+isOneToOne: false
+      referencedRelation: "teams"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "matches_home_team_id_fkey"
+      columns: ["home_team_id"]
+isOneToOne: false
+      referencedRelation: "teams"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"players": {
+                  Row: {
+                    "batting_style": string | null,"bowling_style": string | null,"created_at": string,"id": string,"name": string,"nickname": string | null,"owner_id": string,"profile_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "batting_style"?: string | null,"bowling_style"?: string | null,"created_at"?: string,"id"?: string,"name": string,"nickname"?: string | null,"owner_id"?: string,"profile_id"?: string | null
+                  }
+                  Update: {
+                    "batting_style"?: string | null,"bowling_style"?: string | null,"created_at"?: string,"id"?: string,"name"?: string,"nickname"?: string | null,"owner_id"?: string,"profile_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "players_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "avatar_url": string | null,"created_at": string,"display_name": string,"id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id": string
+                  }
+                  Update: {
+                    "avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"team_players": {
+                  Row: {
+                    "added_at": string,"player_id": string,"team_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_at"?: string,"player_id": string,"team_id": string
+                  }
+                  Update: {
+                    "added_at"?: string,"player_id"?: string,"team_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "team_players_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "team_players_team_id_fkey"
+      columns: ["team_id"]
+isOneToOne: false
+      referencedRelation: "teams"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"teams": {
+                  Row: {
+                    "created_at": string,"id": string,"logo_url": string | null,"name": string,"owner_id": string,"short_name": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"logo_url"?: string | null,"name": string,"owner_id"?: string,"short_name"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"logo_url"?: string | null,"name"?: string,"owner_id"?: string,"short_name"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "can_read_match":
+{ Args: { "p_match_id": string }; Returns: boolean
+                           },
+"create_match":
+{ Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
+                           },
+"release_scorer_lock":
+{ Args: { "p_device_id": string,"p_match_id": string }; Returns: boolean
+                           },
+"submit_match_events":
+{ Args: { "p_device_id": string,"p_events": Json,"p_match_id": string,"p_next_seq": number,"p_result"?: Json,"p_state": Json,"p_user_id": string }; Returns: number
+                           },
+"take_scorer_lock":
+{ Args: { "p_device_id": string,"p_match_id": string }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
 
-type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>;
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
-    : never) = never,
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
-      Row: infer R;
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
-    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R;
-      }
-      ? R
-      : never
-    : never;
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never) = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
-      Insert: infer I;
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
     }
     ? I
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I;
-      }
-      ? I
-      : never
-    : never;
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never) = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
-      Update: infer U;
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
     }
     ? U
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U;
-      }
-      ? U
-      : never
-    : never;
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    keyof DefaultSchema['Enums'] | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
-    : never) = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
 > = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
-  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
-    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
-    : never;
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    keyof DefaultSchema['CompositeTypes'] | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
-    : never) = never,
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
 > = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
-  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
-    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
-    : never;
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
-  public: {
-    Enums: {},
-  },
-} as const;
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
+          Enums: {
+            
+          }
+        }
+} as const
