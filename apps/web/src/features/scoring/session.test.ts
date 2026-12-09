@@ -245,6 +245,33 @@ describe('scoreboard', () => {
       requiredRate: '2.28',
     });
   });
+
+  it('stops showing the chase once the innings is over', () => {
+    const chaseOpen: MatchEventInput = {
+      type: 'inningsStart',
+      battingSide: 'away',
+      strikerId: 'a1',
+      nonStrikerId: 'a2',
+      bowlerId: 'h1',
+    };
+    const inputs = [
+      open,
+      ball(6),
+      ball(6),
+      ...Array.from({ length: 4 }, () => ball()),
+      ...over('a2'),
+      ...over('a3'),
+      ...over('a2'),
+      ...over('a3'),
+      chaseOpen,
+      ball(6),
+      ball(6),
+      ball(1),
+    ];
+    const state = stateOf(inputs);
+    expect(state.result).not.toBeNull();
+    expect(scoreboard(state)).toMatchObject({ runs: 13, chase: null, finished: true });
+  });
 });
 
 describe('ballLog and thisOver', () => {

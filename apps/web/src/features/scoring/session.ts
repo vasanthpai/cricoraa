@@ -237,6 +237,8 @@ export type Scoreboard = {
   overs: string;
   runRate: string;
   freeHit: boolean;
+  /** The innings is closed: show the result, not a chase or free hit. */
+  finished: boolean;
   chase: { target: number; need: number; ballsLeft: number | null; requiredRate: string } | null;
 };
 
@@ -246,15 +248,17 @@ export function scoreboard(state: MatchState): Scoreboard | null {
   const bpo = state.conditions.ballsPerOver;
   const ballsLeft = inn.ballsLimit === null ? null : inn.ballsLimit - inn.legalBalls;
   const need = inn.target === null ? null : Math.max(0, inn.target - inn.runs);
+  const finished = inn.closed !== null;
   return {
     battingSide: inn.battingSide,
     runs: inn.runs,
     wickets: inn.wickets,
     overs: formatOvers(inn.legalBalls, bpo),
     runRate: runRate(inn.runs, inn.legalBalls, bpo).toFixed(2),
-    freeHit: inn.freeHit,
+    freeHit: inn.freeHit && !finished,
+    finished,
     chase:
-      inn.target === null || need === null
+      finished || inn.target === null || need === null
         ? null
         : {
             target: inn.target,
