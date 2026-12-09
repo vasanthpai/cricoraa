@@ -228,7 +228,7 @@ isOneToOne: false
 { Args: { "p_device_id": string,"p_events": Json,"p_match_id": string,"p_next_seq": number,"p_result"?: Json,"p_state": Json,"p_user_id": string }; Returns: number
                            },
 "take_scorer_lock":
-{ Args: { "p_device_id": string,"p_match_id": string }; Returns: Json
+{ Args: { "p_device_id": string,"p_force"?: boolean,"p_match_id": string }; Returns: Json
                            }
           }
           Enums: {
