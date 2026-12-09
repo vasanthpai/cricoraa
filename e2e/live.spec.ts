@@ -37,8 +37,9 @@ test('a viewer without an account follows the live score as balls are scored', a
   await page.getByRole('button', { name: 'Four' }).click();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 
-  // Realtime brings the ball well before the 30-second backup poll would.
-  await expect(viewer.getByText('Lions 4/0')).toBeVisible({ timeout: 10_000 });
+  // The first ball can wait for Realtime's first join on a cold server; after that, each ball
+  // arrives well before the 30-second backup poll would.
+  await expect(viewer.getByText('Lions 4/0')).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: '1 run', exact: true }).click();
   await expect(viewer.getByText('Lions 5/0')).toBeVisible({ timeout: 10_000 });
 

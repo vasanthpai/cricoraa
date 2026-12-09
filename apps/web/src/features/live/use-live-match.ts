@@ -94,7 +94,11 @@ export function useLiveMatch(matchId: string): LiveMatch {
         },
         () => void fetchNew(),
       )
-      .subscribe();
+      // Balls that arrived while the channel was joining (or reconnecting after the viewer's
+      // network dropped) sent no notice to this page: catch up once it is listening.
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') void fetchNew();
+      });
     const timer = setInterval(() => void fetchNew(), POLL_MS);
 
     return () => {
