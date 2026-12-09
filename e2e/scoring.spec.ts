@@ -254,6 +254,15 @@ test('wickets: free-hit rules, a catch with undo, a run out with crossing, all o
   await expect(firstOver).toContainText('3 runs · 3/2');
   await expect(firstOver.getByRole('listitem')).toHaveText(['wd', 'nb', '•', 'W', 'W']);
 
+  // Commentary, newest first: the innings end above the catch.
+  await page.getByRole('tab', { name: 'Commentary' }).click();
+  const comms = page.getByRole('list', { name: 'Commentary' });
+  await expect(comms.getByRole('listitem').first()).toHaveText(
+    'Lions innings ends: 3/2 (0.3 ov), all out.',
+  );
+  await expect(comms).toContainText('Tarun to Lalit, OUT! Lalit c Tejas b Tarun');
+  await expect(comms).toContainText('Lions innings begins: Lalit and Lokesh open, Tarun to bowl.');
+
   // Back to scoring, and the match page shows the same card.
   await page.getByRole('button', { name: 'Back to scoring' }).click();
   await page.getByRole('link', { name: '← Match' }).click();

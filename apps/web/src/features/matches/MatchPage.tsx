@@ -5,6 +5,7 @@ import { loadEvents } from '../../lib/outbox';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
+import { commentary } from '../commentary/commentary';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
@@ -84,6 +85,11 @@ export function MatchPage() {
           <ScorecardView
             cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}
             match={match.data}
+            commentary={commentary(
+              parsePlayingConditions(conditions),
+              events,
+              rosterOf(match.data),
+            )}
           />
         </section>
       )}

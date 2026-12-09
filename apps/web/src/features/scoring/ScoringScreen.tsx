@@ -42,6 +42,8 @@ import { ShareSummary } from '../summary/ShareSummary';
 import { setSunlight, useScorerTheme, useSunlight } from '../../lib/theme';
 import { useSyncState } from '../../lib/sync-client';
 import { ScorecardView } from './ScorecardView';
+import { Celebration } from '../commentary/Celebration';
+import { commentary } from '../commentary/commentary';
 import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
 
@@ -80,6 +82,10 @@ function Scorer({ session }: { session: ScoringSession }) {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [showCard, setShowCard] = useState(false);
   const syncState = useSyncState(match.id);
+  const comms = useMemo(
+    () => commentary(state.conditions, events, roster),
+    [state.conditions, events, roster],
+  );
   const [editing, setEditing] = useState<number | null>(null);
   const step = nextStep(state, session.battingFirst);
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
@@ -164,7 +170,9 @@ function Scorer({ session }: { session: ScoringSession }) {
           cards={scorecard(state.conditions, events, roster)}
           onEditBall={setEditing}
           match={match}
+          commentary={comms}
         />
+        <Celebration lines={comms} />
       </main>
     );
   }
@@ -191,6 +199,7 @@ function Scorer({ session }: { session: ScoringSession }) {
       </div>
 
       <SyncStatusLine matchId={match.id} onAdoptServer={session.adoptServerScoring} />
+      <Celebration lines={comms} />
 
       <Header state={state} names={names} roster={roster} log={log} />
 

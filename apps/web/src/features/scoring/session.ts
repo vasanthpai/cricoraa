@@ -298,7 +298,7 @@ export function ballLog(
   return balls;
 }
 
-function replayStart(conditions: PlayingConditions): MatchState {
+export function replayStart(conditions: PlayingConditions): MatchState {
   return {
     conditions,
     innings: [],

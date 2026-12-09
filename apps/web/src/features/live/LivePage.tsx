@@ -2,6 +2,8 @@ import type { MatchState } from '@cricoraa/engine';
 import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { Celebration } from '../commentary/Celebration';
+import { commentary } from '../commentary/commentary';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { Header } from '../scoring/ScoringScreen';
 import { scorecard } from '../scoring/scorecard';
@@ -40,6 +42,7 @@ export function LivePage() {
   const names = Object.fromEntries(
     [...roster.home.players, ...roster.away.players].map((p) => [p.id, p.name]),
   );
+  const comms = state ? commentary(state.conditions, events, roster) : [];
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8">
@@ -60,6 +63,7 @@ export function LivePage() {
           {match.ground && ` · ${match.ground}`}
         </p>
       </header>
+      <Celebration lines={comms} />
       <Freshness updatedAt={updatedAt} finished={!!state?.result} />
       {state ? (
         <LiveScore state={state} events={events} roster={roster} names={names} />
@@ -69,7 +73,11 @@ export function LivePage() {
       {state && state.innings.length > 0 && (
         <div className="flex flex-col gap-3 px-4">
           <ShareSummary match={match} events={events} result={state.result} />
-          <ScorecardView cards={scorecard(state.conditions, events, roster)} match={match} />
+          <ScorecardView
+            cards={scorecard(state.conditions, events, roster)}
+            match={match}
+            commentary={comms}
+          />
         </div>
       )}
       <p className="text-ink-muted px-4 text-center text-xs">

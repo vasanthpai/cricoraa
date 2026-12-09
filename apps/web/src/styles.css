@@ -32,6 +32,28 @@
   --radius-button: var(--cr-radius-button);
   --radius-tab: var(--cr-radius-tab);
   --font-sans: var(--cr-font-sans);
+  --animate-celebrate: cr-celebrate 4.5s ease-out both;
+}
+
+/* A milestone banner pops in, holds, then fades away (only when motion is welcome). */
+@keyframes cr-celebrate {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.92);
+  }
+  8% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  14%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 html,
