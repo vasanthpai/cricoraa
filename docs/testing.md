@@ -66,3 +66,5 @@ pnpm exec vitest --project @cricoraa/engine   # one package, watch mode
 pnpm build && pnpm test:e2e        # Playwright against the built app
 BASE_URL=https://staging… pnpm test:e2e       # smoke-test a deployed environment
 ```
+
+The e2e job runs against a local Supabase with the edge functions, so sync is tested for real. `e2e/offline-match.spec.ts` plays a whole T5 match on a phone viewport: extras, a wicket, two overs with the network off (`context.setOffline`), a reload while offline (the app comes from its service worker), the chase to a result. It then checks that the server's `match_events`, snapshot, result and match status equal the phone's.
