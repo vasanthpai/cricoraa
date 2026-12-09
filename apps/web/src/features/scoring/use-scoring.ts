@@ -14,22 +14,25 @@ import { battingFirst } from '../matches/setup';
 import type { Names, Roster } from './session';
 
 /**
- * The match setup for scoring: from the server when online (and saved on the phone), otherwise
- * the copy saved the last time it was opened.
+ * The match setup for scoring. Its rules, teams and XIs never change after the match is
+ * created, so a copy saved on the phone opens at once (no waiting on a slow or absent network)
+ * and is refreshed from the server in the background. The first open needs the server.
  */
 function useScoringMatch(matchId: string) {
   return useQuery({
     queryKey: ['scoring', 'match', matchId],
     queryFn: async (): Promise<MatchDetails | null> => {
-      try {
+      const refresh = async () => {
         const match = await fetchMatch(matchId);
         if (match) await db.matches.put({ matchId, match, savedAt: Date.now() });
         return match;
-      } catch (error) {
-        const saved = await db.matches.get(matchId);
-        if (saved) return saved.match as MatchDetails;
-        throw error;
+      };
+      const saved = await db.matches.get(matchId);
+      if (saved) {
+        void refresh().catch(() => undefined);
+        return saved.match as MatchDetails;
       }
+      return refresh();
     },
     networkMode: 'always',
     staleTime: Infinity,
