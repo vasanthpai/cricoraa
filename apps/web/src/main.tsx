@@ -6,10 +6,11 @@ import { App } from './App';
 import { AuthProvider } from './features/auth/AuthProvider';
 import { queryClient } from './lib/query-client';
 import { startSync } from './lib/sync-client';
+import { appTheme, rememberLinkTheme } from './lib/theme';
 import './styles.css';
 
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-applyTheme(document.documentElement, 'classic', prefersDark ? 'dark' : 'light');
+rememberLinkTheme(window.location.search);
+applyTheme(document.documentElement, appTheme());
 
 startSync();
 

@@ -42,11 +42,11 @@ export function MatchPage() {
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
-      <header className="flex flex-col gap-1">
+      <header className="bg-hero text-hero-ink rounded-card flex flex-col gap-1 p-5">
         <h1 className="text-2xl font-bold">
           {home.name} v {away.name}
         </h1>
-        <p className="text-ink-muted text-sm">
+        <p className="text-hero-muted text-sm">
           {conditions.name} · {describeConditions(conditions)}
           {match.data.ground && ` · ${match.data.ground}`}
         </p>
@@ -83,23 +83,26 @@ export function MatchPage() {
           </div>
           <ScorecardView
             cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}
+            match={match.data}
           />
         </section>
       )}
-      {(['home', 'away'] as const).map((side) => (
-        <section key={side} aria-label={`${team[side].name} XI`} className="flex flex-col gap-2">
-          <h2 className="font-semibold">{team[side].name} XI</h2>
-          <ol className="bg-surface border-line rounded-card flex flex-col gap-1 border p-4">
-            {xi(side).map((entry) => (
-              <li key={entry.players.id}>
-                {entry.players.name}
-                {entry.is_captain && <span className="text-ink-muted"> (c)</span>}
-                {entry.is_keeper && <span className="text-ink-muted"> (wk)</span>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+      {/* Before the first ball, the XIs; after it, the scorecard's Squads tab shows them. */}
+      {!scored &&
+        (['home', 'away'] as const).map((side) => (
+          <section key={side} aria-label={`${team[side].name} XI`} className="flex flex-col gap-2">
+            <h2 className="font-semibold">{team[side].name} XI</h2>
+            <ol className="bg-surface border-line rounded-card flex flex-col gap-1 border p-4">
+              {xi(side).map((entry) => (
+                <li key={entry.players.id}>
+                  {entry.players.name}
+                  {entry.is_captain && <span className="text-ink-muted"> (c)</span>}
+                  {entry.is_keeper && <span className="text-ink-muted"> (wk)</span>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
     </main>
   );
 }

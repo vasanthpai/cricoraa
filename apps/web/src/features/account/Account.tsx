@@ -5,6 +5,7 @@ import { queryClient } from '../../lib/query-client';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../auth/auth-context';
 import { displayName } from '../auth/stored-session';
+import { ThemePicker } from './ThemePicker';
 
 export function Account() {
   const auth = useAuth();
@@ -40,6 +41,7 @@ export function Account() {
         <dt className="text-ink-muted">Email</dt>
         <dd className="break-all">{auth.user.email}</dd>
       </dl>
+      <ThemePicker />
       {pending !== null && pending > 0 && (
         <p role="alert" className="text-wicket text-sm">
           {pending} scored {pending === 1 ? 'ball has' : 'balls have'} not synced yet. They stay on

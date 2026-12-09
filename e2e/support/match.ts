@@ -5,9 +5,10 @@ const choose = (page: Page, name: string) =>
 
 /**
  * Sets up a T5 match through the app: Lions v Tigers, 3 a side, no bowling limit. Lions win
- * the toss and bat. Leaves the browser on the match page.
+ * the toss and bat. Leaves the browser on the match page. `bench` adds one more squad player
+ * per team who is left out of the XI.
  */
-export async function setUpMatch(page: Page) {
+export async function setUpMatch(page: Page, { bench }: { bench?: [string, string] } = {}) {
   await page.goto('/matches/new');
   for (const team of ['Lions', 'Tigers']) {
     await page.getByLabel('New team name').fill(team);
@@ -22,14 +23,20 @@ export async function setUpMatch(page: Page) {
   await page.getByRole('checkbox', { name: 'Limit how many overs a bowler can bowl' }).uncheck();
   await page.getByRole('button', { name: 'Next' }).click();
 
-  for (const players of [
+  for (const [side, players] of [
     ['Lalit', 'Lokesh', 'Liyakat'],
     ['Tarun', 'Tejas', 'Tanmay'],
-  ]) {
+  ].entries()) {
     for (const name of players) {
       await page.getByLabel('Add a player to the squad').fill(name);
       await page.getByRole('button', { name: '+ Add player' }).click();
       await expect(page.getByRole('checkbox', { name })).toBeChecked();
+    }
+    const extra = bench?.[side];
+    if (extra) {
+      await page.getByLabel('Add a player to the squad').fill(extra);
+      await page.getByRole('button', { name: '+ Add player' }).click();
+      await page.getByRole('checkbox', { name: extra }).uncheck();
     }
     await page.getByLabel('Captain').selectOption({ label: players[0]! });
     await page.getByRole('button', { name: 'Next' }).click();

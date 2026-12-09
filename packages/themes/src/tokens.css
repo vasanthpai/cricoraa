@@ -1,57 +1,111 @@
 /*
- * Cricoraa design tokens.
+ * Cricoraa design tokens (ADR 0014).
  *
- * Every theme defines the same variables. Tailwind maps these --cr-* variables to utilities in apps/web/src/styles.css. Components reference tokens through Tailwind
- * utilities (bg-surface, text-score, border-line…) and never use raw colour values.
- * A new theme = a new [data-theme='…'] block here (and later, a row in the themes catalogue).
+ * Every theme defines the same variables. Tailwind maps these --cr-* variables to utilities in
+ * apps/web/src/styles.css. Components reference tokens through Tailwind utilities (bg-surface,
+ * text-score, border-line…) and never use raw colour values.
+ * Colours are #rrggbb so a test can check their contrast. A new theme = a new block here.
  */
 
+/* Floodlight: dark, like a night match. The default. */
 :root,
-[data-theme='classic'] {
-  --cr-bg: oklch(98.5% 0.005 150);
-  --cr-surface: oklch(100% 0 0);
-  --cr-surface-muted: oklch(96% 0.01 150);
-  --cr-line: oklch(90% 0.01 150);
-  --cr-ink: oklch(22% 0.02 150);
-  --cr-ink-muted: oklch(48% 0.02 150);
-  --cr-brand: oklch(52% 0.14 150);
-  --cr-brand-ink: oklch(99% 0 0);
-  --cr-score: oklch(22% 0.02 150);
-  --cr-boundary: oklch(58% 0.16 250);
-  --cr-wicket: oklch(55% 0.2 27);
-  --cr-extra: oklch(70% 0.15 80);
+[data-theme='floodlight'] {
+  color-scheme: dark;
+  --cr-bg: #0b1220;
+  --cr-surface: #111a2c;
+  --cr-surface-muted: #182540;
+  --cr-line: #26344f;
+  --cr-ink: #e9eef6;
+  --cr-ink-muted: #9ba7bd;
+  --cr-brand: #c8f53b;
+  --cr-brand-ink: #0b1220;
+  --cr-score: #c8f53b;
+  --cr-boundary: #4fd1c5;
+  --cr-wicket: #ff7a7a;
+  --cr-extra: #e8c547;
+  --cr-fielder: #5cc8ff;
+  --cr-bowler: #ffb36b;
+  --cr-hero: #0b1220;
+  --cr-hero-ink: #e9eef6;
+  --cr-hero-muted: #9ba7bd;
+  --cr-hero-score: #c8f53b;
+  --cr-tab-on: #c8f53b;
+  --cr-tab-on-ink: #0b1220;
+  --cr-tab-on-line: transparent;
 
-  --cr-radius-card: 0.75rem;
+  --cr-radius-card: 1rem;
+  --cr-radius-button: 0.75rem;
+  --cr-radius-tab: 999px;
+  --cr-font-sans: 'Saira', system-ui, sans-serif;
+  --cr-font-score: 'Saira Condensed', 'Saira', system-ui, sans-serif;
+  --cr-heading-case: uppercase;
+  --cr-heading-tracking: 0.02em;
+}
+
+/* Clubhouse: a classic scorebook. Also the scorer's sunlight theme. */
+[data-theme='clubhouse'] {
+  color-scheme: light;
+  --cr-bg: #f5efe3;
+  --cr-surface: #fffcf6;
+  --cr-surface-muted: #f1e9d8;
+  --cr-line: #e0d5bf;
+  --cr-ink: #1d2a22;
+  --cr-ink-muted: #59625a;
+  --cr-brand: #1f5e3b;
+  --cr-brand-ink: #fffcf6;
+  --cr-score: #1f5e3b;
+  --cr-boundary: #2f5d8a;
+  --cr-wicket: #8e2a2a;
+  --cr-extra: #7d5200;
+  --cr-fielder: #2f5d8a;
+  --cr-bowler: #8e2a2a;
+  --cr-hero: #1f5e3b;
+  --cr-hero-ink: #fffcf6;
+  --cr-hero-muted: #cfe3d5;
+  --cr-hero-score: #fffcf6;
+  --cr-tab-on: transparent;
+  --cr-tab-on-ink: #1f5e3b;
+  --cr-tab-on-line: #1f5e3b;
+
+  --cr-radius-card: 0.625rem;
   --cr-radius-button: 0.5rem;
-  --cr-font-sans: 'Inter', system-ui, sans-serif;
-  --cr-font-score: 'Inter', system-ui, sans-serif;
+  --cr-radius-tab: 0;
+  --cr-font-sans: 'Public Sans', system-ui, sans-serif;
+  --cr-font-score: 'Fraunces', Georgia, serif;
+  --cr-heading-case: none;
+  --cr-heading-tracking: 0;
 }
 
-[data-theme='classic'][data-mode='dark'],
-:root[data-mode='dark'] {
-  --cr-bg: oklch(18% 0.015 150);
-  --cr-surface: oklch(22% 0.015 150);
-  --cr-surface-muted: oklch(26% 0.015 150);
-  --cr-line: oklch(32% 0.015 150);
-  --cr-ink: oklch(95% 0.01 150);
-  --cr-ink-muted: oklch(72% 0.01 150);
-  --cr-brand: oklch(68% 0.14 150);
-  --cr-brand-ink: oklch(15% 0.01 150);
-  --cr-score: oklch(97% 0.01 150);
-}
+/* Matchday: bold and bright. */
+[data-theme='matchday'] {
+  color-scheme: light;
+  --cr-bg: #f3f4f7;
+  --cr-surface: #ffffff;
+  --cr-surface-muted: #eef0f4;
+  --cr-line: #e2e5eb;
+  --cr-ink: #111318;
+  --cr-ink-muted: #565b66;
+  --cr-brand: #1f4fe0;
+  --cr-brand-ink: #ffffff;
+  --cr-score: #111318;
+  --cr-boundary: #1f4fe0;
+  --cr-wicket: #c62828;
+  --cr-extra: #a54b08;
+  --cr-fielder: #1f4fe0;
+  --cr-bowler: #b83c0b;
+  --cr-hero: #1f4fe0;
+  --cr-hero-ink: #ffffff;
+  --cr-hero-muted: #dce5ff;
+  --cr-hero-score: #ffffff;
+  --cr-tab-on: #111318;
+  --cr-tab-on-ink: #ffffff;
+  --cr-tab-on-line: transparent;
 
-/* Example second theme — proves the token system works. Not exposed in the UI until v1.0. */
-[data-theme='stadium-night'] {
-  --cr-bg: oklch(15% 0.03 265);
-  --cr-surface: oklch(20% 0.04 265);
-  --cr-surface-muted: oklch(25% 0.04 265);
-  --cr-line: oklch(32% 0.04 265);
-  --cr-ink: oklch(96% 0.01 265);
-  --cr-ink-muted: oklch(75% 0.02 265);
-  --cr-brand: oklch(80% 0.17 95);
-  --cr-brand-ink: oklch(15% 0.03 265);
-  --cr-score: oklch(85% 0.17 95);
-  --cr-boundary: oklch(75% 0.15 210);
-  --cr-wicket: oklch(65% 0.22 27);
-  --cr-extra: oklch(80% 0.14 60);
+  --cr-radius-card: 1.25rem;
+  --cr-radius-button: 0.75rem;
+  --cr-radius-tab: 0.75rem;
+  --cr-font-sans: 'Sora', system-ui, sans-serif;
+  --cr-font-score: 'Oswald', 'Sora', system-ui, sans-serif;
+  --cr-heading-case: uppercase;
+  --cr-heading-tracking: 0.01em;
 }

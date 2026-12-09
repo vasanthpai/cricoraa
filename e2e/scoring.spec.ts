@@ -240,7 +240,7 @@ test('wickets: free-hit rules, a catch with undo, a run out with crossing, all o
   await expect(batting.getByRole('row', { name: /^Lokesh/ })).toContainText('run out (Tanmay)');
   await expect(batting.getByRole('row', { name: /^Liyakat/ })).toContainText('not out');
   await expect(innings).toContainText('Extras2 (wd 1, nb 1, b 0, lb 0)');
-  await expect(innings).toContainText('Total3/2 (0.3 ov)');
+  await expect(innings).toContainText('Total3/2 (0.3 ov, RR 6.00)');
   await expect(innings).toContainText('Fall of wickets: 1-2 (Lalit, 0.2), 2-3 (Lokesh, 0.3)');
   await expect(
     innings

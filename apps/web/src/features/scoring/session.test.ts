@@ -16,6 +16,7 @@ import {
   bowlerChangeEvent,
   bowlerChoices,
   dismissalOptions,
+  dismissalParts,
   dismissalText,
   extraBallEvent,
   extraFeedback,
@@ -504,6 +505,33 @@ describe('wickets', () => {
     expect(text('hitWicket')).toBe('hit wicket b Tarun');
     expect(text('obstructingTheField')).toBe('obstructing the field');
     expect(text('hitTheBallTwice')).toBe('hit the ball twice');
+  });
+
+  it('marks the fielder and the bowler in a dismissal, for colouring', () => {
+    const parts = (kind: DismissalKind, fielderId?: string) =>
+      dismissalParts({ kind, playerOutId: 'h1', fielderId }, 'a1', names);
+    expect(parts('caught', 'a2')).toEqual([
+      { text: 'c ', role: null },
+      { text: 'Tejas', role: 'fielder' },
+      { text: ' b ', role: null },
+      { text: 'Tarun', role: 'bowler' },
+    ]);
+    expect(parts('caught', 'a1')).toEqual([
+      { text: 'c & b ', role: null },
+      { text: 'Tarun', role: 'bowler' },
+    ]);
+    expect(parts('stumped', 'a3')).toEqual([
+      { text: 'st ', role: null },
+      { text: '†Tanmay', role: 'fielder' },
+      { text: ' b ', role: null },
+      { text: 'Tarun', role: 'bowler' },
+    ]);
+    expect(parts('runOut', 'a2')).toEqual([
+      { text: 'run out (', role: null },
+      { text: 'Tejas', role: 'fielder' },
+      { text: ')', role: null },
+    ]);
+    expect(parts('timedOut')).toEqual([{ text: 'timed out', role: null }]);
   });
 });
 

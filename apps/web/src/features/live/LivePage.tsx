@@ -1,5 +1,5 @@
 import type { MatchState } from '@cricoraa/engine';
-import type { MatchEvent } from '@cricoraa/schema';
+import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ScorecardView } from '../scoring/ScorecardView';
@@ -43,16 +43,23 @@ export function LivePage() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8">
-      <div className="flex items-center justify-between gap-2 px-4 pt-3">
-        <h1 className="font-semibold">
-          {match.home.name} v {match.away.name}
-        </h1>
-        <ShareLiveLink
-          matchId={match.id}
-          text={preview({ home: match.home.name, away: match.away.name, state }).title}
-          label="Share"
-        />
-      </div>
+      <header className="bg-hero text-hero-ink flex flex-col gap-1 px-4 pt-4 pb-5">
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="text-2xl font-bold">
+            {match.home.name} v {match.away.name}
+          </h1>
+          <ShareLiveLink
+            matchId={match.id}
+            text={preview({ home: match.home.name, away: match.away.name, state }).title}
+            label="Share"
+            className="bg-hero-ink text-hero rounded-button shrink-0 px-4 py-2 text-sm font-semibold"
+          />
+        </div>
+        <p className="text-hero-muted text-xs font-semibold tracking-wide uppercase">
+          {parsePlayingConditions(match.playing_conditions).name}
+          {match.ground && ` · ${match.ground}`}
+        </p>
+      </header>
       <Freshness updatedAt={updatedAt} finished={!!state?.result} />
       {state ? (
         <LiveScore state={state} events={events} roster={roster} names={names} />
@@ -62,7 +69,7 @@ export function LivePage() {
       {state && state.innings.length > 0 && (
         <div className="flex flex-col gap-3 px-4">
           <ShareSummary match={match} events={events} result={state.result} />
-          <ScorecardView cards={scorecard(state.conditions, events, roster)} />
+          <ScorecardView cards={scorecard(state.conditions, events, roster)} match={match} />
         </div>
       )}
       <p className="text-ink-muted px-4 text-center text-xs">
