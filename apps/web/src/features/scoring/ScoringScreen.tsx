@@ -334,6 +334,7 @@ export function Header({
       </div>
       <p className="text-ink-muted text-sm">
         RR {board.runRate}
+        {state.result && ` · Match over: ${resultText(state.result, roster)}`}
         {board.chase &&
           ` · Need ${board.chase.need}${board.chase.ballsLeft !== null ? ` off ${board.chase.ballsLeft}` : ''} · RRR ${board.chase.requiredRate}`}
         {board.freeHit && <strong className="text-extra"> · FREE HIT</strong>}
