@@ -18,21 +18,22 @@ Offline outbox (IndexedDB) ── sync ──►                                
 
 1. The scorer taps a button. The engine applies the event locally and the score updates instantly, with or without signal.
 2. The event is written to the outbox (IndexedDB) with a `clientId` idempotency key and a sequence number.
-3. When online, the outbox sends events to `submit-events`, which checks the scorer lock, replays the full log with the engine and rejects anything invalid.
-4. Accepted events are appended to `match_events`, and the replayed state is written to `match_snapshots`.
+3. When online, the outbox sends events to `submit-events`, which checks the scorer lock, skips events it already has (same `clientId`), replays the full log with the engine and rejects anything invalid. The checks are `handleSubmit` in `packages/sync`, shared with the phone's sync code and tested with Vitest.
+4. Accepted events are appended to `match_events` and the replayed state is written to `match_snapshots` in one transaction (`submit_match_events`), so the log and the live score can never disagree.
 5. Viewers subscribe to the snapshot row through Supabase Realtime. Public pages can be cached at the CDN for a few seconds.
 
 **Offline behaviour:** the scorer always sees their own live score. Opening a match to score saves its setup (rules, teams, XIs) in IndexedDB (`matches` table), so scoring keeps working without signal after the first open. Scoring writes each event to the outbox before the screen updates; the screen state is `replay(conditions, events)` of that log. The scorecard and over-by-over view are worked out from the same log on the phone (maidens, fall of wickets and the over list come from the order of the balls; every total comes from the engine), so they also work offline. Until sync lands (v0.1 week 4), events stay on the scoring phone. Viewers see the last synced score with an "updated N min ago" label until the scorer reconnects; then queued balls sync in order.
 
 ## Modules
 
-| Module  | Package / folder  | Depends on                                |
-| ------- | ----------------- | ----------------------------------------- |
-| Schema  | `packages/schema` | zod                                       |
-| Engine  | `packages/engine` | schema (types only at runtime boundaries) |
-| Themes  | `packages/themes` | —                                         |
-| Web app | `apps/web`        | engine, schema, themes, Supabase, Dexie   |
-| Backend | `supabase/`       | engine bundle (`pnpm build:functions`)    |
+| Module  | Package / folder  | Depends on                                    |
+| ------- | ----------------- | --------------------------------------------- |
+| Schema  | `packages/schema` | zod                                           |
+| Engine  | `packages/engine` | schema (types only at runtime boundaries)     |
+| Sync    | `packages/sync`   | engine, schema (submit protocol and checks)   |
+| Themes  | `packages/themes` | —                                             |
+| Web app | `apps/web`        | engine, schema, sync, themes, Supabase, Dexie |
+| Backend | `supabase/`       | engine + sync bundle (`pnpm build:functions`) |
 
 Dependencies only point downwards. The engine never imports UI, storage or network code (ESLint enforces it).
 

@@ -1,0 +1,149 @@
+import { replay, type MatchState } from '@cricoraa/engine';
+import { parseMatchEvent, parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
+import {
+  STATUS,
+  SubmitRequestSchema,
+  type OutgoingEvent,
+  type SubmitErrorCode,
+  type SubmitResponse,
+} from './protocol';
+
+/** The match as the submit logic needs it. */
+export type StoredMatch = {
+  playingConditions: unknown;
+  createdBy: string;
+  scorerId: string | null;
+  scorerDeviceId: string | null;
+  /** ISO time. */
+  scorerLockExpiresAt: string | null;
+};
+
+export type StoredEvent = { seq: number; clientId: string; event: unknown };
+
+export type SaveOutcome =
+  | { ok: true; lastSeq: number }
+  | { ok: false; reason: 'outOfOrder'; expectedSeq: number }
+  | { ok: false; reason: 'notScorer' | 'notFound' | 'duplicate' }
+  | { ok: false; reason: 'error'; message: string };
+
+/** The database, as `submit-events` uses it (Supabase in Deno, a fake in tests). */
+export interface SubmitStore {
+  loadMatch(matchId: string): Promise<StoredMatch | null>;
+  loadEvents(matchId: string): Promise<StoredEvent[]>;
+  /** One transaction: the events, the snapshot and the lock renewal (submit_match_events). */
+  save(args: {
+    matchId: string;
+    userId: string;
+    deviceId: string;
+    nextSeq: number;
+    events: OutgoingEvent[];
+    state: MatchState;
+  }): Promise<SaveOutcome>;
+}
+
+export type SubmitReply = { status: number; body: SubmitResponse };
+
+const reply = (body: SubmitResponse): SubmitReply => ({
+  status: body.ok ? 200 : STATUS[body.code],
+  body,
+});
+const failure = (
+  code: SubmitErrorCode,
+  message: string,
+  extra: { lastSeq?: number; seq?: number } = {},
+) => reply({ ok: false, code, message, ...extra });
+
+/**
+ * Checks and stores a batch of events: the caller must be the match creator on the phone that
+ * holds the scorer lock; events already stored (same clientId) are skipped; the rest must follow
+ * the stored ones without a gap; the whole match must replay with the SAME engine the phone runs.
+ */
+export async function handleSubmit(
+  body: unknown,
+  userId: string | null,
+  store: SubmitStore,
+  now: Date,
+): Promise<SubmitReply> {
+  if (!userId) return failure('notSignedIn', 'Sign in to score.');
+  const parsed = SubmitRequestSchema.safeParse(body);
+  if (!parsed.success)
+    return failure('badRequest', parsed.error.issues[0]?.message ?? 'Bad request');
+  const { matchId, deviceId, events } = parsed.data;
+
+  const match = await store.loadMatch(matchId);
+  if (!match) return failure('notFound', 'Match not found.');
+  if (match.createdBy !== userId) {
+    return failure('notScorer', 'Only the person who created this match can score it.');
+  }
+  const lockHeld =
+    match.scorerId === userId &&
+    match.scorerDeviceId === deviceId &&
+    match.scorerLockExpiresAt !== null &&
+    new Date(match.scorerLockExpiresAt) > now;
+  if (!lockHeld) return failure('notScorer', 'This phone does not hold the scorer lock.');
+
+  const stored = await store.loadEvents(matchId);
+  const lastSeq = stored.at(-1)?.seq ?? -1;
+  const known = new Set(stored.map((e) => e.clientId));
+  const fresh = events.filter((e) => !known.has(e.clientId)).sort((a, b) => a.seq - b.seq);
+  if (fresh.length === 0) return reply({ ok: true, lastSeq, duplicate: true });
+  if (fresh[0]!.seq !== lastSeq + 1) {
+    return failure('outOfOrder', `Expected seq ${lastSeq + 1}, got ${fresh[0]!.seq}.`, { lastSeq });
+  }
+  for (const [i, e] of fresh.entries()) {
+    if (e.seq !== fresh[0]!.seq + i)
+      return failure('badRequest', 'Events must have consecutive seq numbers.');
+  }
+
+  let conditions;
+  try {
+    conditions = parsePlayingConditions(match.playingConditions);
+  } catch {
+    return failure('serverError', 'The match rules can’t be read.');
+  }
+  const previous = stored.map((e) => parseMatchEvent(e.event));
+  const incoming: MatchEvent[] = [];
+  for (const e of fresh) {
+    try {
+      incoming.push(parseMatchEvent(e.event));
+    } catch {
+      return failure('rejected', `Event ${e.seq} is not a valid event.`, { seq: e.seq });
+    }
+  }
+
+  const result = replay(conditions, [...previous, ...incoming]);
+  if (!result.ok) {
+    // Find the first new event the engine refuses, so the phone can show which one.
+    for (let k = 1; k <= incoming.length; k++) {
+      const partial = replay(conditions, [...previous, ...incoming.slice(0, k)]);
+      if (!partial.ok) {
+        return failure('rejected', partial.error.message, { seq: fresh[k - 1]!.seq });
+      }
+    }
+    return failure('rejected', result.error.message);
+  }
+
+  const saved = await store.save({
+    matchId,
+    userId,
+    deviceId,
+    nextSeq: lastSeq + 1,
+    events: fresh.map((e, i) => ({ ...e, event: incoming[i] })),
+    state: result.value,
+  });
+  if (saved.ok) return reply({ ok: true, lastSeq: saved.lastSeq });
+  switch (saved.reason) {
+    case 'outOfOrder':
+      return failure('outOfOrder', 'Another submission got there first.', {
+        lastSeq: saved.expectedSeq - 1,
+      });
+    case 'notScorer':
+      return failure('notScorer', 'This phone does not hold the scorer lock.');
+    case 'notFound':
+      return failure('notFound', 'Match not found.');
+    case 'duplicate':
+      return failure('outOfOrder', 'Another submission got there first.', { lastSeq });
+    case 'error':
+      return failure('serverError', saved.message);
+  }
+}

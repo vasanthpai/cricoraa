@@ -1,0 +1,23 @@
+{
+  "name": "@cricoraa/sync",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The sync protocol between the scorer's phone and submit-events, and the server-side submit logic.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@cricoraa/engine": "workspace:*",
+    "@cricoraa/schema": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

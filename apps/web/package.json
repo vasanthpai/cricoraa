@@ -12,6 +12,7 @@
   "dependencies": {
     "@cricoraa/engine": "workspace:*",
     "@cricoraa/schema": "workspace:*",
+    "@cricoraa/sync": "workspace:*",
     "@cricoraa/themes": "workspace:*",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.6",

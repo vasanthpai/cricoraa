@@ -53,7 +53,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 ### Week 4 — Offline and sync
 
 - [ ] Outbox writes before any network call; sync with idempotency keys
-- [ ] `submit-events` hardened: single transaction (Postgres function), tests, scorer-lock handover
+- [x] `submit-events` hardened: single transaction (Postgres function), tests, scorer-lock handover (#18)
 - [ ] Sync status on screen; resume after app restart
 - [ ] Playwright test: full T5 match with the network off mid-innings
 
