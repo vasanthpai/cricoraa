@@ -74,8 +74,10 @@ jobs:
         with:
           version: 3.5.0
       # Auth tests sign in against a local Supabase and read the emails from Mailpit.
-      - name: Start local Supabase (database, auth, API, Mailpit)
-        run: supabase start -x studio,imgproxy,storage-api,edge-runtime,logflare,vector,supavisor,postgres-meta,realtime
+      # submit-events imports the engine bundle, so build it before the functions start.
+      - run: pnpm build:functions
+      - name: Start local Supabase (database, auth, API, Mailpit, edge functions)
+        run: supabase start -x studio,imgproxy,storage-api,logflare,vector,supavisor,postgres-meta,realtime
       - name: Point the build at local Supabase
         run: |
           eval "$(supabase status -o env)"

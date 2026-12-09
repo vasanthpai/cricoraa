@@ -3,8 +3,8 @@ import type { MatchEvent } from '@cricoraa/schema';
 
 /**
  * Offline outbox: every scored event is written here FIRST, then synced to the
- * `submit-events` edge function. `clientId` is the idempotency key.
- * Sync logic arrives in v0.1 week 4 (see docs/roadmap.md).
+ * `submit-events` edge function (lib/sync.ts). `clientId` is the idempotency key; `seq` numbers
+ * a match's events from 0 in the order they were scored, as the server stores them.
  */
 export interface OutboxEvent {
   clientId: string;
@@ -13,6 +13,14 @@ export interface OutboxEvent {
   event: MatchEvent;
   createdAt: number;
   syncedAt: number | null;
+  /** The server refused this event (the engine's reason); sync stops at it. */
+  rejection?: string | null;
+}
+
+/** Small values kept on the phone, such as this phone's id for the scorer lock. */
+export interface Setting {
+  key: string;
+  value: string;
 }
 
 /** A match's setup (rules, teams, XIs) kept on the phone, so scoring works without signal. */
@@ -25,6 +33,7 @@ export interface CachedMatch {
 class CricoraaDb extends Dexie {
   outbox!: Table<OutboxEvent, string>;
   matches!: Table<CachedMatch, string>;
+  settings!: Table<Setting, string>;
 
   constructor() {
     super('cricoraa');
@@ -33,6 +42,9 @@ class CricoraaDb extends Dexie {
     });
     this.version(2).stores({
       matches: 'matchId',
+    });
+    this.version(3).stores({
+      settings: 'key',
     });
   }
 }
@@ -72,4 +84,49 @@ export async function appendEvent(matchId: string, event: MatchEvent): Promise<v
       syncedAt: null,
     });
   });
+}
+
+/** This phone's id for the scorer lock: made once, kept with the outbox. */
+export async function deviceId(): Promise<string> {
+  return db.transaction('rw', db.settings, async () => {
+    const saved = await db.settings.get('deviceId');
+    if (saved) return saved.value;
+    const value = crypto.randomUUID();
+    await db.settings.put({ key: 'deviceId', value });
+    return value;
+  });
+}
+
+const matchRange = (matchId: string) =>
+  db.outbox.where('[matchId+seq]').between([matchId, Dexie.minKey], [matchId, Dexie.maxKey]);
+
+/** A match's events the server hasn't accepted yet, in order. */
+export async function unsyncedEvents(matchId: string): Promise<OutboxEvent[]> {
+  return (await matchRange(matchId).toArray()).filter((row) => row.syncedAt === null);
+}
+
+/** Matches with events still to send. */
+export async function matchesWithUnsynced(): Promise<string[]> {
+  const rows = await db.outbox.filter((row) => row.syncedAt === null).toArray();
+  return [...new Set(rows.map((row) => row.matchId))];
+}
+
+/** The server holds every event up to `lastSeq`. */
+export async function markSynced(matchId: string, lastSeq: number, at: number): Promise<void> {
+  await matchRange(matchId)
+    .filter((row) => row.seq <= lastSeq && row.syncedAt === null)
+    .modify({ syncedAt: at });
+}
+
+/** The server has nothing after `lastSeq`: send those events again. */
+export async function markUnsyncedAfter(matchId: string, lastSeq: number): Promise<void> {
+  await matchRange(matchId)
+    .filter((row) => row.seq > lastSeq)
+    .modify({ syncedAt: null });
+}
+
+export async function markRejected(matchId: string, seq: number, reason: string): Promise<void> {
+  await matchRange(matchId)
+    .filter((row) => row.seq === seq)
+    .modify({ rejection: reason });
 }

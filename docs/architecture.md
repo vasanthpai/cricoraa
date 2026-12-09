@@ -22,7 +22,18 @@ Offline outbox (IndexedDB) ── sync ──►                                
 4. Accepted events are appended to `match_events` and the replayed state is written to `match_snapshots` in one transaction (`submit_match_events`), so the log and the live score can never disagree.
 5. Viewers subscribe to the snapshot row through Supabase Realtime. Public pages can be cached at the CDN for a few seconds.
 
-**Offline behaviour:** the scorer always sees their own live score. Opening a match to score saves its setup (rules, teams, XIs) in IndexedDB (`matches` table), so scoring keeps working without signal after the first open. Scoring writes each event to the outbox before the screen updates; the screen state is `replay(conditions, events)` of that log. The scorecard and over-by-over view are worked out from the same log on the phone (maidens, fall of wickets and the over list come from the order of the balls; every total comes from the engine), so they also work offline. Until sync lands (v0.1 week 4), events stay on the scoring phone. Viewers see the last synced score with an "updated N min ago" label until the scorer reconnects; then queued balls sync in order.
+**Offline behaviour:** the scorer always sees their own live score. Opening a match to score saves its setup (rules, teams, XIs) in IndexedDB (`matches` table), so scoring keeps working without signal after the first open. Scoring writes each event to the outbox before the screen updates; the screen state is `replay(conditions, events)` of that log. The scorecard and over-by-over view are worked out from the same log on the phone (maidens, fall of wickets and the over list come from the order of the balls; every total comes from the engine), so they also work offline. Viewers see the last synced score with an "updated N min ago" label until the scorer reconnects; then queued balls sync in order.
+
+### Sync
+
+`apps/web/src/lib/sync.ts` sends the outbox to `submit-events`; `packages/sync` defines the request and reply both sides use.
+
+- Each phone has a random id (Dexie `settings`), used for the scorer lock ([ADR 0012](adr/0012-scorer-lock.md)). Opening the scoring screen takes or renews the lock.
+- After every saved event, at start-up, after signing in and when the phone comes back online, unsynced events are sent in `seq` order, at most 200 per request. An event is marked synced only after the server accepts it (or reports it already has it).
+- No reply or a server error: retry after 1 s, 2 s, 4 s… up to 1 minute, and at once when the `online` event fires.
+- 409 out of order: if the server has fewer events than the phone thought, the missing ones are marked unsynced and sent again; if it holds other events at those numbers, sync stops with a conflict (another phone scored the match).
+- 422: the refused event is marked with the engine's reason and sync stops there.
+- 403: the phone tries to take the lock once; if another phone holds it, sync stops with "another phone is scoring".
 
 ## Modules
 

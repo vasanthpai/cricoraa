@@ -8,6 +8,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { appendEvent, db, loadEvents } from '../../lib/outbox';
+import { sync } from '../../lib/sync-client';
 import { fetchMatch, type MatchDetails } from '../matches/api';
 import { battingFirst } from '../matches/setup';
 import type { Names, Roster } from './session';
@@ -77,6 +78,11 @@ export function useScoringSession(matchId: string) {
   const [events, setEvents] = useState<MatchEvent[] | null>(null);
   const saving = useRef(false);
 
+  // Take the scorer lock for this phone and send anything waiting (works offline: retried).
+  useEffect(() => {
+    void sync.open(matchId);
+  }, [matchId]);
+
   useEffect(() => {
     let cancelled = false;
     void loadEvents(matchId).then((loaded) => {
@@ -113,6 +119,8 @@ export function useScoringSession(matchId: string) {
       try {
         await appendEvent(matchId, parsed);
         setEvents(next);
+        // Saved on the phone first; the server gets it when there's signal.
+        void sync.sync(matchId);
         return null;
       } catch {
         return 'Couldn’t save on this phone. Check the storage space and try again.';
