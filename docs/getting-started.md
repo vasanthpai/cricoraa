@@ -70,18 +70,21 @@ Create a Cloudflare account and a Pages project named `cricoraa` using **Direct 
 
 In GitHub **Settings → Environments**, add to **both** `staging` and `production` (with that environment's values):
 
-| Kind     | Name                        | Value                                     |
-| -------- | --------------------------- | ----------------------------------------- |
-| Secret   | `SUPABASE_ACCESS_TOKEN`     | Supabase access token                     |
-| Secret   | `SUPABASE_DB_PASSWORD`      | That project's database password          |
-| Secret   | `CLOUDFLARE_API_TOKEN`      | Cloudflare token                          |
-| Secret   | `CLOUDFLARE_ACCOUNT_ID`     | Cloudflare account ID                     |
-| Variable | `SUPABASE_PROJECT_REF`      | Project ref                               |
-| Variable | `SUPABASE_URL`              | Project URL                               |
-| Variable | `SUPABASE_ANON_KEY`         | Anon (public) key                         |
-| Variable | `CLOUDFLARE_PROJECT`        | `cricoraa`                                |
-| Variable | `APP_URL`                   | e.g. `https://staging.cricoraa.pages.dev` |
-| Variable | `SENTRY_DSN`, `POSTHOG_KEY` | Optional, once those accounts exist       |
+| Kind     | Name                           | Value                                     |
+| -------- | ------------------------------ | ----------------------------------------- |
+| Secret   | `SUPABASE_ACCESS_TOKEN`        | Supabase access token                     |
+| Secret   | `SUPABASE_DB_PASSWORD`         | That project's database password          |
+| Secret   | `CLOUDFLARE_API_TOKEN`         | Cloudflare token                          |
+| Secret   | `CLOUDFLARE_ACCOUNT_ID`        | Cloudflare account ID                     |
+| Variable | `SUPABASE_PROJECT_REF`         | Project ref                               |
+| Variable | `SUPABASE_URL`                 | Project URL                               |
+| Variable | `SUPABASE_ANON_KEY`            | Anon (public) key                         |
+| Variable | `CLOUDFLARE_PROJECT`           | `cricoraa`                                |
+| Variable | `APP_URL`                      | e.g. `https://staging.cricoraa.pages.dev` |
+| Variable | `SENTRY_DSN`, `POSTHOG_KEY`    | Optional, once those accounts exist       |
+| Variable | `POSTHOG_HOST`                 | PostHog region; EU if not set             |
+| Variable | `SENTRY_ORG`, `SENTRY_PROJECT` | For source map upload                     |
+| Secret   | `SENTRY_AUTH_TOKEN`            | Sentry auth token (source maps only)      |
 
 ## 8. First deploy
 
@@ -91,5 +94,5 @@ The **Release** workflow keeps a release PR open. When v0.1 is ready, merge it: 
 
 ## Monitoring (optional until v0.1 ships)
 
-- **Sentry** (errors): create a project and set `SENTRY_DSN`. The SDK is added in v0.1 week 5.
-- **PostHog** (product analytics): create a project and set `POSTHOG_KEY`.
+- **Sentry** (errors): create a React project; set `SENTRY_DSN`, `SENTRY_ORG` and `SENTRY_PROJECT`, and an auth token with release and source map rights as the secret `SENTRY_AUTH_TOKEN`.
+- **PostHog** (product analytics): create a project; set `POSTHOG_KEY` and `POSTHOG_HOST`, and turn on "Discard client IP data". What each sends: [environments.md](environments.md#monitoring-sentry-and-posthog).

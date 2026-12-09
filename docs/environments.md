@@ -18,6 +18,15 @@ The web app reads build-time variables (see `apps/web/.env.example`):
 | `VITE_APP_ENV`                                | `local`, `preview`, `staging` or `production`                       |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Public Supabase connection (safe in the browser; RLS protects data) |
 | `VITE_SENTRY_DSN`, `VITE_POSTHOG_KEY`         | Monitoring (staging and production)                                 |
+| `VITE_POSTHOG_HOST`                           | PostHog region, e.g. `https://eu.i.posthog.com` (the default)       |
+
+## Monitoring (Sentry and PostHog)
+
+`src/lib/telemetry.ts` turns each on only when `VITE_APP_ENV` is `staging` or `production` **and** its key is set, so local dev, previews and e2e send nothing. Neither library is loaded until it is turned on.
+
+- **Sentry** gets errors: screen crashes (the route error screen), scoring the engine refused, and sync that got stuck (refused, conflict, server error), tagged with `where` and `match_id`. Nothing about the person is collected (`dataCollection` turns off user info, cookies, headers, bodies and query params), and links lose their query and fragment, where sign-in tokens travel. The release is the app version, plus the commit on staging. When the build has `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT`, the deploy uploads hidden source maps and deletes them from `dist`, so readable code is never served.
+- **PostHog** gets five events and nothing else (no autocapture, page views, session recording or surveys): `match_created`, `ball_scored` (once per completed over), `match_completed` (result kind), `sync_failed` (reason) and `share_clicked` (live link or summary card). Properties are the format by its shape ("5 overs, 6 a side") and never names or emails. No person profiles; an anonymous id in localStorage, no cookies. Do Not Track or Global Privacy Control turns PostHog off; Sentry still reports errors, which carry nothing personal. In the PostHog project settings, turn on "Discard client IP data".
+- The in-app **Privacy** page (`/privacy`, linked from sign-in and Account) says the same in plain words. Change it whenever the list above changes.
 
 Edge functions get `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` from Supabase automatically. The service role key never leaves Supabase.
 

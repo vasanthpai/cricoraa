@@ -6,12 +6,14 @@ import { App } from './App';
 import { AuthProvider } from './features/auth/AuthProvider';
 import { queryClient } from './lib/query-client';
 import { startSync } from './lib/sync-client';
+import { startTelemetry } from './lib/telemetry';
 import { appTheme, rememberLinkTheme } from './lib/theme';
 import './styles.css';
 
 rememberLinkTheme(window.location.search);
 applyTheme(document.documentElement, appTheme());
 
+void startTelemetry();
 startSync();
 
 createRoot(document.getElementById('root')!).render(

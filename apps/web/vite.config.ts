@@ -3,6 +3,24 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
+import { readFileSync } from 'node:fs';
+
+/**
+ * The release name Sentry groups errors by: the app version (release-please bumps the root
+ * package.json), plus the commit on staging, where the version doesn't change between deploys.
+ */
+const version = (
+  JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
+    version: string;
+  }
+).version;
+const commit = process.env.GITHUB_SHA?.slice(0, 7);
+const release = process.env.VITE_APP_ENV === 'staging' && commit ? `${version}+${commit}` : version;
+
+// Source maps go to Sentry only from the deploy workflows, which have the token; they are
+// deleted after the upload so readable code is never served.
+const uploadSourceMaps = !!process.env.SENTRY_AUTH_TOKEN;
 
 /**
  * Writes live-config.json for the link-preview Pages Function (functions/m). It holds only the
@@ -30,6 +48,8 @@ function liveConfig(): Plugin {
 }
 
 export default defineConfig({
+  define: { __APP_RELEASE__: JSON.stringify(release) },
+  build: { sourcemap: uploadSourceMaps ? 'hidden' : false },
   plugins: [
     react(),
     liveConfig(),
@@ -52,6 +72,15 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
       },
     }),
+    uploadSourceMaps &&
+      sentryVitePlugin({
+        org: process.env.SENTRY_ORG,
+        project: process.env.SENTRY_PROJECT,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        release: { name: release },
+        sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+        telemetry: false,
+      }),
   ],
   server: { port: 5173 },
   test: {

@@ -6,6 +6,7 @@ import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
 import { matchSummary, type MatchSummary } from './summary';
 import { summaryCardPng } from './summary-card';
+import { track } from '../../lib/telemetry';
 
 /**
  * "Share summary card": makes the match card as an image on this phone (works offline), shows
@@ -77,6 +78,7 @@ function SummarySheet({ summary, onClose }: { summary: MatchSummary; onClose: ()
 
   const share = async () => {
     if (!file) return;
+    track('share_clicked', { what: 'summaryCard' });
     try {
       await navigator.share({ files: [file], text: `${summary.heading}: ${summary.status}` });
     } catch (error) {
@@ -130,6 +132,7 @@ function SummarySheet({ summary, onClose }: { summary: MatchSummary; onClose: ()
               href={image?.url}
               download={fileName}
               aria-disabled={!image}
+              onClick={() => track('share_clicked', { what: 'summaryCard' })}
               className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold aria-disabled:opacity-40"
             >
               Download image

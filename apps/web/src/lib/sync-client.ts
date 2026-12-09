@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { env } from './env';
 import { replaceWithServerEvents } from './outbox';
 import { supabase } from './supabase';
+import { reportError, track } from './telemetry';
 import { createSync, NotAllowedError, type SyncState, type SyncTransport } from './sync';
 
 /** The app's sync, talking to the real `submit-events` and scorer lock. */
@@ -60,7 +61,14 @@ const transport: SyncTransport = {
   },
 };
 
-export const sync = createSync({ transport });
+export const sync = createSync({
+  transport,
+  onProblem(matchId, state) {
+    track('sync_failed', { reason: state.kind });
+    const detail = 'message' in state ? `: ${state.message}` : '';
+    reportError(`Sync ${state.kind}${detail}`, { where: 'sync', matchId });
+  },
+});
 
 /** Sends whatever is waiting at start-up, when signal returns, and after signing in. */
 export function startSync(): void {

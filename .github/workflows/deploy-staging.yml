@@ -53,6 +53,11 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
           VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          VITE_POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          # Source maps go to Sentry (and are then deleted) only when the token is set.
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
           VITE_DEFAULT_THEME: ${{ vars.DEFAULT_THEME }}
           VITE_THEME_PICKER: ${{ vars.THEME_PICKER }}
 

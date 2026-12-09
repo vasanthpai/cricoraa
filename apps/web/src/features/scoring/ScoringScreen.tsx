@@ -44,6 +44,8 @@ import { useSyncState } from '../../lib/sync-client';
 import { ScorecardView } from './ScorecardView';
 import { Celebration } from '../commentary/Celebration';
 import { commentary } from '../commentary/commentary';
+import { reportError } from '../../lib/telemetry';
+import { useScoringTelemetry } from './use-scoring-telemetry';
 import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
 
@@ -82,6 +84,7 @@ function Scorer({ session }: { session: ScoringSession }) {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [showCard, setShowCard] = useState(false);
   const syncState = useSyncState(match.id);
+  useScoringTelemetry(state);
   const comms = useMemo(
     () => commentary(state.conditions, events, roster),
     [state.conditions, events, roster],
@@ -93,6 +96,9 @@ function Scorer({ session }: { session: ScoringSession }) {
 
   const record = async (event: MatchEvent, message: string | null = null) => {
     const problem = await session.record(event);
+    // The pads only offer what the rules allow, so a refusal here is a bug worth knowing about.
+    if (problem)
+      reportError(`Scoring refused: ${problem}`, { where: 'scoring', matchId: match.id });
     setError(problem);
     setFeedback(problem ? null : message);
   };
