@@ -102,10 +102,10 @@ test('a full T5 match with the network off mid-innings', async ({
   await runs(6, 6, 6, 6, 6);
   await expect(page.getByText('Tigers won by 2 wickets with 25 balls left').last()).toBeVisible();
   // After the result the header says so, with no chase left to show.
-  const header = page.getByRole('region', { name: 'Score' });
-  await expect(header).toContainText('Match over: Tigers won by 2 wickets with 25 balls left');
-  await expect(header).not.toContainText('Need');
-  await expect(header).not.toContainText('RRR');
+  const scoreHeader = page.getByRole('region', { name: 'Score' });
+  await expect(scoreHeader).toContainText('Match over: Tigers won by 2 wickets with 25 balls left');
+  await expect(scoreHeader).not.toContainText('Need');
+  await expect(scoreHeader).not.toContainText('RRR');
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 
   // The summary card is made on the phone, so it works without signal at the ground.
