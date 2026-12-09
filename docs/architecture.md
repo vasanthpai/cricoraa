@@ -47,6 +47,10 @@ Offline outbox (IndexedDB) ── sync ──►                                
 - **Share** uses the phone's share sheet, or a `wa.me` link where there is none. The match page and the scorer's scorecard screen offer the same link for public matches.
 - **Link preview:** WhatsApp doesn't run JavaScript, so the Cloudflare Pages Function `apps/web/functions/m/[matchId].ts` adds the title and `og:` tags ("Lions 85/3 (8.2 ov) v Tigers", "Live · Tigers need 40 off 22") to `index.html` with `HTMLRewriter`. It reads the public match through the REST API using `live-config.json`, which the build writes with the public Supabase URL and anon key. The tags come from `liveHead` in `src/features/live`, which is unit tested. On any failure the plain page is served.
 
+### Summary card
+
+**Share summary card** (scorer, match page, live page) makes a PNG on the phone, with no server, so it works offline. `matchSummary` (`src/features/summary`, unit tested) picks the scores, result, top 2 batters and bowlers per side from the scorecard, which comes from the engine's replay, so the card and scorecard always agree. `summary-card.ts` draws it on a 1080×1350 canvas with the current theme's `--cr-*` tokens. Team names and the result wrap rather than being cut; a long player name is shortened but the figures never are. The phone's share sheet gets the image file where it accepts files; elsewhere it downloads. The link preview has no image yet (planned).
+
 ## Modules
 
 | Module  | Package / folder     | Depends on                                         |

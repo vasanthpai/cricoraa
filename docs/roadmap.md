@@ -60,6 +60,6 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 ### Week 5 — Share and ship
 
 - [x] Public live match page via Realtime, WhatsApp link preview (Pages Function) (#21)
-- [ ] Shareable match summary card
+- [x] Shareable match summary card (#22)
 - [ ] Sentry and PostHog wired in
 - [ ] Release v0.1.0; three friends' teams score their weekend matches

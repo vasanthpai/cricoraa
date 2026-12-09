@@ -1,8 +1,10 @@
-import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
+import { parsePlayingConditions, type MatchEvent, type PlayingConditions } from '@cricoraa/schema';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { loadEvents } from '../../lib/outbox';
 import { ShareLiveLink } from '../live/ShareLiveLink';
+import { ShareSummary } from '../summary/ShareSummary';
+import { replay } from '@cricoraa/engine';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
@@ -71,7 +73,14 @@ export function MatchPage() {
       </Link>
       {scored && (
         <section aria-label="Scorecard so far" className="flex flex-col gap-2">
-          <h2 className="font-semibold">Scorecard</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-semibold">Scorecard</h2>
+            <ShareSummary
+              match={match.data}
+              events={events}
+              result={resultOf(conditions, events)}
+            />
+          </div>
           <ScorecardView
             cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}
           />
@@ -103,3 +112,8 @@ function useEventsOnThisPhone(matchId: string): MatchEvent[] {
   }, [matchId]);
   return events;
 }
+
+const resultOf = (conditions: PlayingConditions, events: MatchEvent[]) => {
+  const replayed = replay(parsePlayingConditions(conditions), events);
+  return replayed.ok ? replayed.value.result : null;
+};

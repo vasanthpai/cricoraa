@@ -57,6 +57,8 @@ export type OverSummary = {
 
 export type InningsCard = {
   battingSide: TeamSide;
+  /** Null for the main innings; 1, 2… for super overs. */
+  superOver: number | null;
   title: string;
   runs: number;
   wickets: number;
@@ -177,6 +179,7 @@ function inningsCard(
   const extrasTotal = Object.values(inn.extras).reduce((sum, n) => sum + n, 0);
   return {
     battingSide: inn.battingSide,
+    superOver: inn.superOver,
     title:
       inn.superOver === null
         ? `${team} innings`

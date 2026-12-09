@@ -39,6 +39,7 @@ import { EditBall } from './EditBall';
 import { ScoringGate } from './ScoringGate';
 import { SyncStatusLine } from './SyncStatusLine';
 import { ShareLiveLink } from '../live/ShareLiveLink';
+import { ShareSummary } from '../summary/ShareSummary';
 import { useSyncState } from '../../lib/sync-client';
 import { ScorecardView } from './ScorecardView';
 import { scorecard } from './scorecard';
@@ -162,12 +163,15 @@ function Scorer({ session }: { session: ScoringSession }) {
             {feedback}
           </p>
         )}
-        {match.visibility === 'public' && (
-          <ShareLiveLink
-            matchId={match.id}
-            text={`${roster.home.name} v ${roster.away.name}, live`}
-          />
-        )}
+        <div className="flex flex-wrap gap-2">
+          <ShareSummary match={match} events={events} result={state.result} />
+          {match.visibility === 'public' && (
+            <ShareLiveLink
+              matchId={match.id}
+              text={`${roster.home.name} v ${roster.away.name}, live`}
+            />
+          )}
+        </div>
         <ScorecardView
           cards={scorecard(state.conditions, events, roster)}
           onEditBall={setEditing}
@@ -250,6 +254,12 @@ function Scorer({ session }: { session: ScoringSession }) {
         {step.kind === 'finished' && (
           <div className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4 text-center">
             <p className="text-score text-xl font-bold">{resultText(step.result, roster)}</p>
+            <ShareSummary
+              match={match}
+              events={events}
+              result={step.result}
+              className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold"
+            />
             <Link to={`/matches/${match.id}`} className="text-brand font-semibold">
               Back to the match
             </Link>
