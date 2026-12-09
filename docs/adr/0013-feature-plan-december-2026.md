@@ -11,10 +11,11 @@ Weeks 1–5 of v0.1 are built. Before friends score their first real matches, th
 
 - **v0.1** gains a design mockup (2–3 directions, one chosen), the fonts and scorecard redesign, and automatic commentary with milestone celebrations, before Sentry/PostHog and the release. All are screen work worked out from the events; no engine changes.
 - **v0.1.x** adds charts, player of the match (suggested by an impact score; the scorer accepts or picks, saved as a match event) and the translation setup.
-- **v0.2** adds team roles (owner, captain), invite links to join a squad with confirmation and record claiming, the tournament rule "a player plays for one team only" (a Playing Conditions-style setting, on by default, enforced by the database for players with accounts), player pages with career stats, and admin panel v1.
+- **v0.2** adds team roles (owner, captain), invite links to join a squad with confirmation and record claiming, the tournament rule "a player plays for one team only" (a Playing Conditions-style setting, on by default, enforced by the database for players with accounts), player pages with career stats, admin panel v1, and a blog with match stories and stats articles that embed live data from our matches (written in the admin panel).
 - **The auction moves from v0.5 to v0.3**, with the roles it needs and player profile claiming and photos. It needs tournaments, squads and player pages from v0.2. Purses are virtual points; no money moves through the app.
 - **Organizer becomes v0.4** and gains push notifications; **CricketIQ becomes v0.5** and gains AI commentary. Wagon wheel and a public stats page go to v1.x.
-- The admin panel, auction, roles and player sign-in, push notifications and the player of the match event each get a planning document or ADR before code.
+- Live professional match data from outside APIs is not planned: free plans forbid commercial use and allow few requests, and pro scores don't serve our grassroots users. Cricsheet's open data stays for engine tests.
+- The admin panel, blog, auction, roles and player sign-in, push notifications and the player of the match event each get a planning document or ADR before code.
 
 ## Consequences
 
