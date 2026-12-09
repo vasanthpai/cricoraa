@@ -48,6 +48,8 @@ export type OverSummary = {
   number: number;
   bowler: string;
   balls: string[];
+  /** Each ball's position in the effective event list, for editing it. */
+  ballIndexes: number[];
   runs: number;
   /** Score when the over ended, or now if it is still being bowled. */
   score: string;
@@ -101,7 +103,7 @@ export function scorecard(
   };
   const tallies: Tally[] = [];
 
-  for (const event of resolved.value) {
+  for (const [eventIndex, event] of resolved.value.entries()) {
     const r = applyEvent(state, event);
     if (!r.ok) break;
     const index = r.value.innings.length - 1;
@@ -121,6 +123,7 @@ export function scorecard(
           number: overIndex + 1,
           bowler: name(bowlerId),
           balls: [],
+          ballIndexes: [],
           runs: 0,
           score: '',
           legalBalls: 0,
@@ -131,6 +134,7 @@ export function scorecard(
       }
       over.bowlers.add(bowlerId);
       over.balls.push(describeBall(event));
+      over.ballIndexes.push(eventIndex);
       over.runs += after.runs - before.runs;
       over.legalBalls += after.legalBalls - before.legalBalls;
       over.bowlerRuns +=
@@ -200,13 +204,16 @@ function inningsCard(
       wides: b.wides,
       noBalls: b.noBalls,
     })),
-    overList: [...(tally?.overs.values() ?? [])].map(({ number, bowler, balls, runs, score }) => ({
-      number,
-      bowler,
-      balls,
-      runs,
-      score,
-    })),
+    overList: [...(tally?.overs.values() ?? [])].map(
+      ({ number, bowler, balls, ballIndexes, runs, score }) => ({
+        number,
+        bowler,
+        balls,
+        ballIndexes,
+        runs,
+        score,
+      }),
+    ),
   };
 }
 

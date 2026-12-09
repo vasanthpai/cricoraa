@@ -323,6 +323,13 @@ export function thisOver(state: MatchState, log: LoggedBall[]): LoggedBall[] {
 export function lastEventLabel(events: readonly MatchEvent[], names: Names): string | null {
   const resolved = resolveEvents(events);
   if (!resolved.ok) return null;
+  // Undo reverses the latest step; when that step is an edit, it brings the old balls back.
+  const steps: MatchEvent['type'][] = [];
+  for (const e of events) {
+    if (e.type === 'undo') steps.pop();
+    else steps.push(e.type);
+  }
+  if (steps.at(-1) === 'correction') return 'edit';
   const last = resolved.value.at(-1);
   if (!last) return null;
   const name = (id: string | null | undefined) => (id ? (names[id] ?? 'batter') : 'batter');
