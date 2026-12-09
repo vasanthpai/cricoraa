@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { env } from './env';
 import { replaceWithServerEvents } from './outbox';
 import { supabase } from './supabase';
-import { createSync, type SyncState, type SyncTransport } from './sync';
+import { createSync, NotAllowedError, type SyncState, type SyncTransport } from './sync';
 
 /** The app's sync, talking to the real `submit-events` and scorer lock. */
 const transport: SyncTransport = {
@@ -33,19 +33,21 @@ const transport: SyncTransport = {
     if (typeof body?.ok !== 'boolean') throw new Error(`Unexpected reply (${response.status})`);
     return body;
   },
-  async takeLock(matchId, deviceId) {
+  async takeLock(matchId, deviceId, force = false) {
     if (!supabase) throw new Error('Supabase is not configured');
     const { data, error } = await supabase.rpc('take_scorer_lock', {
       p_match_id: matchId,
       p_device_id: deviceId,
+      p_force: force,
     });
     if (error) {
       // Not the creator, or no such match: the lock will never be ours.
-      if (error.code === '42501' || error.code === 'P0002') return { granted: false };
+      if (error.code === '42501' || error.code === 'P0002')
+        throw new NotAllowedError(error.message);
       throw error;
     }
-    const lock = data as { granted?: boolean; expiresAt?: string } | null;
-    return { granted: lock?.granted === true, expiresAt: lock?.expiresAt ?? null };
+    const lock = data as { granted?: boolean; lastSeenAt?: string } | null;
+    return { granted: lock?.granted === true, lastSeenAt: lock?.lastSeenAt ?? null };
   },
   async releaseLock(matchId, deviceId) {
     if (!supabase) throw new Error('Supabase is not configured');

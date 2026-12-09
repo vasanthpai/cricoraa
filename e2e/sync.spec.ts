@@ -62,23 +62,45 @@ test('scored balls reach the server, and its live score matches the screen', asy
   await inProgress.getByRole('link', { name: /Continue scoring/ }).click();
   await expect(page.getByText('Lions 5/0')).toBeVisible();
 
-  // A second phone loads the match from the server; the first still holds scoring.
+  // A second phone can't score while the first one is scoring: it waits, showing the score.
   const phone2 = await browser.newContext();
   const page2 = await phone2.newPage();
   await signInWithCode(page2, request, email);
   await page2.goto(`/matches/${matchId}/score`);
-  await expect(page2.getByText('Lions 5/0')).toBeVisible();
-  const status = page2.getByRole('button', { name: 'Sync: Another phone is scoring this match' });
-  await expect(status).toBeVisible();
+  const waiting = page2.getByRole('region', { name: 'Another phone is scoring' });
+  await expect(waiting).toContainText('Score now: 5/0 (0.3 ov)');
+  await expect(page2.getByRole('button', { name: '1 run', exact: true })).toBeHidden();
 
-  // The first phone hands over; the second takes over and scores.
+  // Phone 1 hands over after confirming and leaves scoring; phone 2 goes in by itself.
   await page.getByRole('button', { name: 'Sync: ✓ Synced' }).click();
   await page.getByRole('button', { name: 'Hand over scoring to my other phone' }).click();
-  await expect(page.getByRole('button', { name: 'Sync: Scoring handed over' })).toBeVisible();
-  await status.click();
-  await page2.getByRole('button', { name: /Try again|Take over scoring/ }).click();
+  await page
+    .getByRole('alertdialog', { name: 'Hand over scoring?' })
+    .getByRole('button', { name: 'Hand over' })
+    .click();
+  await expect(page).toHaveURL(new RegExp(`/matches/${matchId}$`));
+  await expect(page2.getByText('Lions 5/0')).toBeVisible({ timeout: 20_000 });
   await page2.getByRole('button', { name: '1 run', exact: true }).click();
   await expect(page2.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+  await expect
+    .poll(async () => (await read(`match_events?match_id=eq.${matchId}&select=seq`)).length)
+    .toBe(5);
+
+  // Phone 2 "dies": phone 1 takes over on purpose, starting from the server's balls.
+  await page.goto(`/matches/${matchId}/score`);
+  await page.getByRole('button', { name: 'Other phone off or lost? Take over scoring' }).click();
+  await page
+    .getByRole('alertdialog', { name: 'Take over scoring?' })
+    .getByRole('button', { name: 'Take over' })
+    .click();
+  await expect(page.getByText('Lions 6/0')).toBeVisible();
+
+  // Phone 2 comes back: it can't add balls any more.
+  await page2.getByRole('button', { name: '1 run', exact: true }).click();
+  await expect(
+    page2.getByRole('heading', { name: 'Scoring moved to your other phone' }),
+  ).toBeVisible();
+  await expect(page2.getByRole('alert')).toContainText('1 ball scored here wasn’t sent');
   await expect
     .poll(async () => (await read(`match_events?match_id=eq.${matchId}&select=seq`)).length)
     .toBe(5);

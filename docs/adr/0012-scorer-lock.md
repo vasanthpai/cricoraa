@@ -19,3 +19,15 @@ Balls reach the server only through `submit-events`. Something must decide who m
 - A phone that lost signal for more than 10 minutes can be overtaken by the creator's other phone. When it comes back, its submits are refused (403) and the app must offer to take the lock back or hand over. This is handled with the sync status (#19).
 - Letting another person score needs roles (v0.3): the lock functions will then check a role instead of `created_by`.
 - The `seq` check doubles as a guarantee that the snapshot was computed from exactly the events stored.
+
+## Revision (2026-12-10): switching phones is always deliberate
+
+Letting a second phone score while the first held the lock, or take the lock once it had been quiet for 10 minutes, could still put two versions of a match on two phones (a phone scoring offline for a long over looks quiet). Now:
+
+- The scoring screen opens only on the phone holding the lock. Any other phone waits on a screen showing the server's score and checks every 15 seconds.
+- **Hand over** on the scoring phone asks for confirmation, sends every waiting ball, releases the lock and leaves the scoring screen. The waiting phone then opens scoring by itself.
+- **Take over** on the waiting phone is for a phone that is off, lost or broken. It works at once, with no waiting, behind a warning showing when that phone last sent balls. Both phones are the creator's own, so the scorer knows which one is dead. `take_scorer_lock(…, p_force => true)` takes the lock.
+- A phone that was taken over is shut out ("Scoring moved to your other phone"). Balls it never sent are not added.
+- An expired lock no longer passes to another phone by itself. The scoring phone renews its own lock after any offline spell.
+- Offline, only the phone that last held the lock may open scoring. The app remembers this in its local settings.
+- A phone that gains the lock starts from the server's events. The phone that kept it continues with its own copy, including balls not yet sent.

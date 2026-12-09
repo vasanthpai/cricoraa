@@ -52,20 +52,19 @@ export function syncStatus(state: SyncState | undefined, online: boolean): SyncS
       };
     case 'lockHeld':
       return {
-        text: 'Another phone is scoring this match',
+        text: 'Scoring moved to your other phone',
         tone: 'problem',
         detail:
-          `Your other phone holds scoring${state.until ? ` until ${clock(state.until)}` : ''}. ` +
-          'Tap Hand over on that phone, or take over here once that time has passed. ' +
+          'Your other phone is scoring this match now. ' +
           (state.pending > 0
-            ? `${balls(state.pending)} scored here are saved and wait until this phone scores.`
+            ? `${balls(state.pending)} scored here ${state.pending === 1 ? 'wasn’t' : 'weren’t'} sent and can’t be added.`
             : ''),
       };
     case 'handedOver':
       return {
         text: 'Scoring handed over',
         tone: 'waiting',
-        detail: 'Your other phone can score now. Scoring a ball here takes it back if it is free.',
+        detail: 'Your other phone can score now.',
       };
     case 'rejected':
       return {

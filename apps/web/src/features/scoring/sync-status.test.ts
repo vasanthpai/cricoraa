@@ -18,9 +18,9 @@ describe('syncStatus', () => {
     expect(rejected.detail).toMatch(/^The server refused entry 5: Bad ball\./);
   });
 
-  it('explains another phone holding the lock, with how many balls wait here', () => {
-    const held = syncStatus({ kind: 'lockHeld', pending: 2, until: null }, true);
-    expect(held.text).toBe('Another phone is scoring this match');
-    expect(held.detail).toMatch(/2 balls scored here are saved/);
+  it('says scoring moved to the other phone, with the balls that can’t be added', () => {
+    const held = syncStatus({ kind: 'lockHeld', pending: 2, lastSeenAt: null }, true);
+    expect(held.text).toBe('Scoring moved to your other phone');
+    expect(held.detail).toMatch(/2 balls scored here weren’t sent/);
   });
 });

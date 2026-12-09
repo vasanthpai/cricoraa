@@ -65,12 +65,10 @@ class FakeServer implements SubmitStore {
     this.snapshot = args.state;
     return { ok: true, lastSeq: this.events.length - 1 };
   }
-  takeLock(device: string) {
-    const held =
-      this.match.scorerDeviceId !== null &&
-      this.match.scorerDeviceId !== device &&
-      new Date(this.match.scorerLockExpiresAt!) > NOW;
-    if (held) return { granted: false, expiresAt: this.match.scorerLockExpiresAt };
+  /** Like take_scorer_lock: free, already this phone's, or taken over on purpose. */
+  takeLock(device: string, force = false) {
+    const held = this.match.scorerDeviceId !== null && this.match.scorerDeviceId !== device;
+    if (held && !force) return { granted: false, lastSeenAt: '2026-12-09T09:55:00Z' };
     this.match.scorerDeviceId = device;
     this.match.scorerLockExpiresAt = '2026-12-09T10:10:00Z';
     return { granted: true };
@@ -94,9 +92,9 @@ function network(server: FakeServer) {
         }
         return reply.body;
       },
-      async takeLock(_matchId, device) {
+      async takeLock(_matchId, device, force) {
         if (net.down) throw new TypeError('Failed to fetch');
-        return server.takeLock(device);
+        return server.takeLock(device, force);
       },
       async releaseLock(_matchId, device) {
         if (net.down) throw new TypeError('Failed to fetch');
@@ -140,7 +138,8 @@ describe('sync', () => {
   it('takes the lock, sends the outbox in order and marks it synced after the server accepts', async () => {
     await score();
     const sync = createSync({ transport: net.transport });
-    expect(await sync.open(MATCH)).toEqual({ kind: 'synced' });
+    expect(await sync.claim(MATCH)).toEqual({ kind: 'granted', continuing: false });
+    expect(await sync.sync(MATCH)).toEqual({ kind: 'synced' });
     expect(server.match.scorerDeviceId).toBe(await deviceId());
     expect(server.events.map((e) => e.seq)).toEqual([0, 1, 2, 3]);
     expect(server.snapshot).toMatchObject({ innings: [{ runs: 5 }] });
@@ -155,8 +154,9 @@ describe('sync', () => {
     await score();
     const { timers, schedule } = manualTimers();
     const sync = createSync({ transport: net.transport, schedule });
+    server.takeLock(await deviceId());
     net.down = true;
-    expect(await sync.open(MATCH)).toEqual({ kind: 'offline', pending: 4 });
+    expect(await sync.sync(MATCH)).toEqual({ kind: 'offline', pending: 4 });
     timers.pending.shift()!();
     await vi.waitFor(() => expect(timers.delays).toEqual([1000, 2000]));
     expect(await unsynced()).toBe(4);
@@ -240,29 +240,59 @@ describe('sync', () => {
     expect(net.requests).toHaveLength(0);
   });
 
-  it('takes the lock back when it has expired', async () => {
+  it('renews its own lock after a long offline spell', async () => {
     await score();
-    server.match.scorerDeviceId = OTHER_PHONE;
+    server.takeLock(await deviceId());
     server.match.scorerLockExpiresAt = '2026-12-09T09:00:00Z';
     const sync = createSync({ transport: net.transport });
     expect(await sync.sync(MATCH)).toEqual({ kind: 'synced' });
   });
 
-  it('says so when another phone holds the lock', async () => {
-    await score();
+  it('keeps another phone out while one is scoring, even when it has gone quiet', async () => {
     server.match.scorerDeviceId = OTHER_PHONE;
-    server.match.scorerLockExpiresAt = '2026-12-09T10:05:00Z';
+    server.match.scorerLockExpiresAt = '2026-12-09T09:00:00Z';
     const sync = createSync({ transport: net.transport });
-    const held = { kind: 'lockHeld', pending: 4, until: '2026-12-09T10:05:00Z' };
-    expect(await sync.open(MATCH)).toEqual(held);
-    expect(await sync.sync(MATCH)).toEqual(held);
-    expect(server.events).toHaveLength(0);
+    expect(await sync.claim(MATCH)).toEqual({ kind: 'held', lastSeenAt: '2026-12-09T09:55:00Z' });
+    expect(server.match.scorerDeviceId).toBe(OTHER_PHONE);
+  });
+
+  it('takes over on purpose, starting from the server’s events', async () => {
+    server.match.scorerDeviceId = OTHER_PHONE;
+    const sync = createSync({ transport: net.transport });
+    expect(await sync.claim(MATCH, true)).toEqual({ kind: 'granted', continuing: false });
+    expect(server.match.scorerDeviceId).toBe(await deviceId());
+    // Next time this phone opens the match it is the scoring phone already.
+    expect(await sync.claim(MATCH)).toEqual({ kind: 'granted', continuing: true });
+  });
+
+  it('a phone that was taken over is shut out and forgets it was scoring', async () => {
+    await score();
+    const sync = createSync({ transport: net.transport });
+    await sync.claim(MATCH);
+    server.match.scorerDeviceId = OTHER_PHONE;
+    expect(await sync.sync(MATCH)).toEqual({
+      kind: 'lockHeld',
+      pending: 4,
+      lastSeenAt: '2026-12-09T09:55:00Z',
+    });
+    net.down = true;
+    expect(await sync.claim(MATCH)).toEqual({ kind: 'unknown' });
+  });
+
+  it('offline: only the phone that was scoring may carry on', async () => {
+    const sync = createSync({ transport: net.transport });
+    net.down = true;
+    expect(await sync.claim(MATCH)).toEqual({ kind: 'unknown' });
+    net.down = false;
+    await sync.claim(MATCH);
+    net.down = true;
+    expect(await sync.claim(MATCH)).toEqual({ kind: 'granted', continuing: true });
   });
 
   it('hands over: sends what is waiting, then frees the lock for the other phone', async () => {
     await score();
     const sync = createSync({ transport: net.transport });
-    await sync.open(MATCH);
+    await sync.claim(MATCH);
     await score([{ type: 'undo' }]);
     expect(await sync.handOver(MATCH)).toBeNull();
     expect(server.events).toHaveLength(5);
@@ -274,7 +304,8 @@ describe('sync', () => {
   it('does not hand over while balls are still waiting', async () => {
     await score();
     const sync = createSync({ transport: net.transport, schedule: () => () => undefined });
-    await sync.open(MATCH);
+    await sync.claim(MATCH);
+    await sync.sync(MATCH);
     await score([{ type: 'undo' }]);
     net.down = true;
     expect(await sync.handOver(MATCH)).toMatch(/haven’t reached the server/);
@@ -285,8 +316,9 @@ describe('sync', () => {
     await score();
     const sync = createSync({ transport: net.transport });
     const seen: string[] = [];
+    await sync.claim(MATCH);
     sync.subscribe(() => seen.push(sync.state(MATCH)!.kind));
-    await sync.open(MATCH);
+    await sync.sync(MATCH);
     expect(seen).toEqual(['syncing', 'synced']);
   });
 });

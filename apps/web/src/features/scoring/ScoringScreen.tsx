@@ -36,7 +36,9 @@ import {
 } from './session';
 import { ballStyle } from './describe-ball';
 import { EditBall } from './EditBall';
+import { ScoringGate } from './ScoringGate';
 import { SyncStatusLine } from './SyncStatusLine';
+import { useSyncState } from '../../lib/sync-client';
 import { ScorecardView } from './ScorecardView';
 import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
@@ -55,8 +57,16 @@ function useLightTheme() {
 
 export function ScoringScreen() {
   const { matchId = '' } = useParams();
-  const { session, loading, failed } = useScoringSession(matchId);
   useLightTheme();
+  return (
+    <ScoringGate matchId={matchId}>
+      {(continuing) => <ScoringSessionView matchId={matchId} continuing={continuing} />}
+    </ScoringGate>
+  );
+}
+
+function ScoringSessionView({ matchId, continuing }: { matchId: string; continuing: boolean }) {
+  const { session, loading, failed } = useScoringSession(matchId, continuing);
 
   if (loading) return <p className="text-ink-muted p-6">Loading match…</p>;
   if (failed || !session) {
@@ -79,6 +89,7 @@ function Scorer({ session }: { session: ScoringSession }) {
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [showCard, setShowCard] = useState(false);
+  const syncState = useSyncState(match.id);
   const [editing, setEditing] = useState<number | null>(null);
   const step = nextStep(state, session.battingFirst);
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
@@ -89,6 +100,26 @@ function Scorer({ session }: { session: ScoringSession }) {
     setError(problem);
     setFeedback(problem ? null : message);
   };
+
+  // Another phone took scoring over: this one can't add balls any more.
+  if (syncState?.kind === 'lockHeld') {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 p-6">
+        <h1 className="text-xl font-bold">Scoring moved to your other phone</h1>
+        <p>This phone can’t score this match any more.</p>
+        {syncState.pending > 0 && (
+          <p role="alert" className="text-wicket font-semibold">
+            {syncState.pending === 1
+              ? '1 ball scored here wasn’t sent and can’t be added.'
+              : `${syncState.pending} balls scored here weren’t sent and can’t be added.`}
+          </p>
+        )}
+        <Link to={`/matches/${match.id}`} className="text-brand font-semibold">
+          ← Back to the match
+        </Link>
+      </main>
+    );
+  }
 
   if (editing !== null) {
     return (

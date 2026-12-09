@@ -75,34 +75,41 @@ export type ScoringSession = {
   adoptServerScoring: () => Promise<string | null>;
 };
 
-export function useScoringSession(matchId: string) {
+/**
+ * `continuing`: this phone was already the scoring phone, so its own events are current. Any
+ * other phone starts from the server's events (scoring was handed or taken over to it).
+ */
+export function useScoringSession(matchId: string, continuing: boolean) {
   const match = useScoringMatch(matchId);
   const [events, setEvents] = useState<MatchEvent[] | null>(null);
   const saving = useRef(false);
 
-  // Take the scorer lock for this phone and send anything waiting (works offline: retried).
+  // Send anything waiting (the lock was taken by the scoring gate; offline: retried).
   useEffect(() => {
-    void sync.open(matchId);
+    void sync.sync(matchId);
   }, [matchId]);
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
       let loaded = await loadEvents(matchId);
-      // Nothing scored on this phone: carry on from the server (a new phone, or after a reset).
-      if (loaded.length === 0) loaded = (await restoreFromServer(matchId).catch(() => null)) ?? [];
+      // Scoring just came to this phone (or it has nothing yet): the server's events are the
+      // match. Offline, carry on with this phone's copy.
+      if (!continuing || loaded.length === 0) {
+        loaded = (await restoreFromServer(matchId).catch(() => null)) ?? loaded;
+      }
       if (!cancelled) setEvents(loaded);
     })();
     return () => {
       cancelled = true;
     };
-  }, [matchId]);
+  }, [matchId, continuing]);
 
   const adoptServerScoring = useCallback(async (): Promise<string | null> => {
     const restored = await restoreFromServer(matchId).catch(() => null);
     if (!restored) return 'Couldn’t load the server’s scoring. Check your connection.';
     setEvents(restored);
-    void sync.open(matchId);
+    void sync.sync(matchId);
     return null;
   }, [matchId]);
 

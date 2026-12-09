@@ -1,7 +1,7 @@
 -- Scorer lock and submit_match_events. Run with `supabase test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(22);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'scorer@example.com'),
@@ -57,13 +57,27 @@ select is(
   'phone B takes it straight after the handover'
 );
 
--- An expired lock can be taken by the creator's other phone.
+-- A quiet phone keeps the lock: switching is a hand-over or a deliberate take-over.
 reset role;
 update public.matches set scorer_lock_expires_at = now() - interval '1 minute';
 set local role authenticated;
 select is(
-  pg_temp.take('40000000-0000-0000-0000-00000000000a') ->> 'granted', 'true',
-  'phone A takes over after phone B went silent'
+  pg_temp.take('40000000-0000-0000-0000-00000000000a') ->> 'granted', 'false',
+  'phone A does not get the lock just because phone B went quiet'
+);
+select is(
+  pg_temp.take('40000000-0000-0000-0000-00000000000a') ->> 'lastSeenAt',
+  to_jsonb(now() - interval '11 minutes') #>> '{}',
+  'it is told when phone B was last heard from'
+);
+select is(
+  public.take_scorer_lock('30000000-0000-0000-0000-000000000001',
+                          '40000000-0000-0000-0000-00000000000a', true) ->> 'granted', 'true',
+  'phone A takes over on purpose'
+);
+select is(
+  pg_temp.take('40000000-0000-0000-0000-00000000000b') ->> 'granted', 'false',
+  'phone B is then shut out until it is handed scoring back'
 );
 
 select throws_ok(

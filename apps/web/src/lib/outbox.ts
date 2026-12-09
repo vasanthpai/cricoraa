@@ -153,3 +153,13 @@ export async function matchIdsOnPhone(): Promise<string[]> {
   const keys = (await db.outbox.orderBy('[matchId+seq]').keys()) as unknown as [string, number][];
   return [...new Set(keys.map(([matchId]) => matchId))];
 }
+
+/** Whether this phone was the scoring phone for a match when it last heard from the server. */
+const lockKey = (matchId: string) => `lock:${matchId}`;
+export async function holdsLock(matchId: string): Promise<boolean> {
+  return (await db.settings.get(lockKey(matchId)))?.value === 'held';
+}
+export async function rememberLock(matchId: string, held: boolean): Promise<void> {
+  if (held) await db.settings.put({ key: lockKey(matchId), value: 'held' });
+  else await db.settings.delete(lockKey(matchId));
+}
