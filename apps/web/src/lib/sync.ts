@@ -8,6 +8,8 @@ import {
   markUnsyncedAfter,
   matchesWithUnsynced,
   unsyncedEvents,
+  isGone,
+  rememberGone,
 } from './outbox';
 
 /**
@@ -28,6 +30,8 @@ export type SyncState =
   /** This phone handed scoring over; scoring here again takes the lock back if it is free. */
   | { kind: 'handedOver' }
   | { kind: 'signedOut'; pending: number }
+  /** The server has no such match (deleted or reset). The balls stay on this phone. */
+  | { kind: 'gone'; pending: number }
   | { kind: 'error'; pending: number; message: string };
 
 export interface SyncTransport {
@@ -48,11 +52,12 @@ export type SyncOptions = {
   now?: () => number;
   /** Runs `retry` later; returns a cancel function. */
   schedule?: (retry: () => void, ms: number) => () => void;
-  /** Told once when a match's sync gets stuck (refused, conflict or a server error). */
+  /**
+   * Told when the server's reply leaves a match stuck (refused, conflict, gone or an error).
+   * Not told again for a problem the phone already knew about, such as at the next app start.
+   */
   onProblem?: (matchId: string, state: SyncState) => void;
 };
-
-const PROBLEMS: ReadonlySet<SyncState['kind']> = new Set(['rejected', 'conflict', 'error']);
 
 /** Whether this phone may open the scoring pad for a match. */
 export type Claim =
@@ -85,8 +90,6 @@ export function createSync({
   const retries = new Map<string, () => void>();
 
   const set = (matchId: string, state: SyncState) => {
-    const before = states.get(matchId);
-    if (PROBLEMS.has(state.kind) && before?.kind !== state.kind) onProblem?.(matchId, state);
     states.set(matchId, state);
     listeners.forEach((listener) => listener());
     return state;
@@ -105,12 +108,21 @@ export function createSync({
     );
   };
 
+  /** A problem the server just told us about, reported once per change. */
+  const problem = (matchId: string, state: SyncState) => {
+    if (states.get(matchId)?.kind !== state.kind) onProblem?.(matchId, state);
+    return set(matchId, state);
+  };
+
   async function run(matchId: string): Promise<SyncState> {
     const phone = await deviceId();
     let triedLock = false;
     let resends = 0;
     for (;;) {
       const rows = await unsyncedEvents(matchId);
+      if (rows.length > 0 && (await isGone(matchId))) {
+        return set(matchId, { kind: 'gone', pending: rows.length });
+      }
       const rejected = rows.find((row) => row.rejection);
       if (rejected) {
         return set(matchId, {
@@ -153,7 +165,7 @@ export function createSync({
             await markUnsyncedAfter(matchId, serverLast);
             continue;
           }
-          return set(matchId, {
+          return problem(matchId, {
             kind: 'conflict',
             message: 'This match was scored on another phone. Its balls differ from this one’s.',
           });
@@ -161,7 +173,7 @@ export function createSync({
         case 'rejected': {
           const seq = reply.seq ?? batch[0]!.seq;
           await markRejected(matchId, seq, reply.message);
-          return set(matchId, { kind: 'rejected', seq, message: reply.message });
+          return problem(matchId, { kind: 'rejected', seq, message: reply.message });
         }
         case 'notScorer': {
           // Renews this phone's own lock (it lapses after a long offline spell). Another phone
@@ -184,8 +196,10 @@ export function createSync({
         case 'notSignedIn':
           return set(matchId, { kind: 'signedOut', pending: rows.length });
         case 'notFound':
+          await rememberGone(matchId);
+          return problem(matchId, { kind: 'gone', pending: rows.length });
         case 'badRequest':
-          return set(matchId, { kind: 'error', pending: rows.length, message: reply.message });
+          return problem(matchId, { kind: 'error', pending: rows.length, message: reply.message });
         case 'serverError':
           retryLater(matchId);
           return set(matchId, { kind: 'offline', pending: rows.length });

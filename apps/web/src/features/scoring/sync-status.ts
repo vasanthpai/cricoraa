@@ -74,6 +74,12 @@ export function syncStatus(state: SyncState | undefined, online: boolean): SyncS
       };
     case 'conflict':
       return { text: 'Sync problem: tap for details', tone: 'problem', detail: state.message };
+    case 'gone':
+      return {
+        text: 'Not on the server: tap for details',
+        tone: 'problem',
+        detail: `This match isn’t on the server any more, so it can’t sync or be shared. Its ${balls(state.pending)} ${state.pending === 1 ? 'is' : 'are'} kept on this phone.`,
+      };
     case 'error':
       return {
         text: 'Sync problem: tap for details',

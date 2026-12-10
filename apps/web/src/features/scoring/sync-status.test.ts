@@ -18,6 +18,12 @@ describe('syncStatus', () => {
     expect(rejected.detail).toMatch(/^The server refused entry 5: Bad ball\./);
   });
 
+  it('says when the match is gone from the server, and that the balls are kept', () => {
+    const gone = syncStatus({ kind: 'gone', pending: 6 }, true);
+    expect(gone).toMatchObject({ text: 'Not on the server: tap for details', tone: 'problem' });
+    expect(gone.detail).toMatch(/isn’t on the server any more.*6 balls are kept on this phone/);
+  });
+
   it('says scoring moved to the other phone, with the balls that can’t be added', () => {
     const held = syncStatus({ kind: 'lockHeld', pending: 2, lastSeenAt: null }, true);
     expect(held.text).toBe('Scoring moved to your other phone');

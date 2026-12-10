@@ -51,7 +51,7 @@ class FakeServer implements SubmitStore {
   };
   events: StoredEvent[] = [];
   snapshot: unknown = null;
-  async loadMatch() {
+  async loadMatch(): Promise<StoredMatch | null> {
     return this.match;
   }
   async loadEvents() {
@@ -254,6 +254,40 @@ describe('sync', () => {
     await sync.sync(MATCH);
     await sync.sync(MATCH);
     expect(problems).toEqual([[MATCH, 'rejected']]);
+  });
+
+  it('a match the server no longer has: keeps the balls, stops asking, reports it once', async () => {
+    await score();
+    server.loadMatch = async () => null;
+    const problems: string[] = [];
+    const onProblem = (_: string, state: { kind: string }) => problems.push(state.kind);
+    const sync = createSync({ transport: net.transport, onProblem });
+    expect(await sync.sync(MATCH)).toEqual({ kind: 'gone', pending: inputs.length });
+    expect(problems).toEqual(['gone']);
+
+    // Later, and after the app is opened again: no more requests and no more reports.
+    net.requests = [];
+    expect((await sync.sync(MATCH)).kind).toBe('gone');
+    const reopened = createSync({ transport: net.transport, onProblem });
+    await reopened.syncAll();
+    expect((await reopened.sync(MATCH)).kind).toBe('gone');
+    expect(net.requests).toHaveLength(0);
+    expect(problems).toEqual(['gone']);
+    expect(await db.outbox.count()).toBe(inputs.length);
+  });
+
+  it('a refused ball is reported when the server refuses it, not again at every app start', async () => {
+    await score([
+      inputs[0]!,
+      { type: 'ball', batRuns: 1, strikerId: 'h2', nonStrikerId: 'h1', bowlerId: 'a1' },
+    ]);
+    server.takeLock(await deviceId());
+    const problems: string[] = [];
+    const onProblem = (_: string, state: { kind: string }) => problems.push(state.kind);
+    await createSync({ transport: net.transport, onProblem }).sync(MATCH);
+    const reopened = createSync({ transport: net.transport, onProblem });
+    expect((await reopened.sync(MATCH)).kind).toBe('rejected');
+    expect(problems).toEqual(['rejected']);
   });
 
   it('renews its own lock after a long offline spell', async () => {
