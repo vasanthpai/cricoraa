@@ -1,4 +1,4 @@
-import type { DismissalKind, PlayingConditions, TeamSide } from '@cricoraa/schema';
+import type { AwardReason, DismissalKind, PlayingConditions, TeamSide } from '@cricoraa/schema';
 
 export type BatterStatus = 'notOut' | 'out' | 'retiredHurt' | 'retiredNotOut' | 'retiredOut';
 
@@ -66,13 +66,18 @@ export type ResultMargin =
   /** Decided by a super over; `round` is which one (a tied super over can be repeated). */
   | { type: 'superOver'; round: number }
   /** Super over tied; decided by most boundaries (fours and sixes) in the whole match. */
-  | { type: 'boundaryCount' };
+  | { type: 'boundaryCount' }
+  /** Decided off the field: walkover, forfeit or awarded (`matchAwarded`). */
+  | { type: 'awarded'; reason: AwardReason };
 
 /** `revisedTarget`: decided against a target the umpires revised (rain), not the plain scores. */
 export type MatchResult =
   | { kind: 'win'; winner: TeamSide; margin: ResultMargin; revisedTarget?: true }
   | { kind: 'tie'; revisedTarget?: true }
   | { kind: 'noResult' };
+
+export type MatchDecision =
+  { type: 'abandoned' } | { type: 'awarded'; winner: TeamSide; reason: AwardReason };
 
 export interface MatchState {
   conditions: PlayingConditions;
@@ -83,6 +88,11 @@ export interface MatchState {
   revisedOvers: number | null;
   /** Revised target announced between innings, applied when the chase starts. */
   pendingTarget: number | null;
+  /**
+   * The match was ended by a decision rather than by play: abandoned with no innings in progress,
+   * or awarded to a side. Optional so snapshots stored before it existed still read.
+   */
+  decision?: MatchDecision | null;
   result: MatchResult | null;
 }
 

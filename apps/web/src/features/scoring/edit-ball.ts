@@ -134,7 +134,12 @@ export function planEdit(request: EditRequest): EditPlan {
     const inn = state.innings.at(-1)!;
 
     // The edit ended the match or this innings sooner: what followed is no longer needed.
-    const innEvent = event.type !== 'inningsStart' && event.type !== 'reviseInnings';
+    // Match-level events don't need an open innings.
+    const innEvent =
+      event.type !== 'inningsStart' &&
+      event.type !== 'reviseInnings' &&
+      event.type !== 'matchAwarded' &&
+      !(event.type === 'inningsEnd' && event.reason === 'abandoned' && inn.closed !== null);
     if (state.result !== null || (innEvent && inn.closed !== null)) {
       if (event.type === 'ball') removed += 1;
       continue;

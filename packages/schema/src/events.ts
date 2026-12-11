@@ -103,6 +103,8 @@ export const InningsEndEventSchema = z.object({
   /**
    * `allOut`: no batter is left to come in, but a retired-hurt batter can't return (the engine
    * would otherwise wait for them). Only accepted when that is the case.
+   * `abandoned` is also accepted with no innings in progress (before the first ball, or between
+   * innings): the match ends with no result.
    */
   reason: z.enum(['declared', 'conceded', 'abandoned', 'allOut']),
 });
@@ -117,6 +119,18 @@ export const ReviseInningsEventSchema = z.object({
   overs: z.number().int().min(1).max(50),
   target: z.number().int().min(1).optional(),
 });
+
+/**
+ * A result decided off the field: a walkover (the other side didn't turn up), a forfeit, or a
+ * match awarded by the umpires or organizer (Law 16.3, e.g. a side refuses to play on). Accepted
+ * before the first ball or during play; it ends the match.
+ */
+export const MatchAwardedEventSchema = z.object({
+  type: z.literal('matchAwarded'),
+  winner: TeamSideSchema,
+  reason: z.enum(['walkover', 'forfeit', 'awarded']),
+});
+export type AwardReason = z.infer<typeof MatchAwardedEventSchema>['reason'];
 
 /**
  * The umpire says the other batter is facing (a scorer can't see every crossing): swap the
@@ -138,6 +152,7 @@ export const ScoringEventSchema = z.discriminatedUnion('type', [
   InningsEndEventSchema,
   ReviseInningsEventSchema,
   SwapStrikeEventSchema,
+  MatchAwardedEventSchema,
 ]);
 export type ScoringEvent = z.infer<typeof ScoringEventSchema>;
 export type ScoringEventInput = z.input<typeof ScoringEventSchema>;

@@ -23,6 +23,7 @@ export function createMatch(conditions: PlayingConditions): MatchState {
     pendingPenalties: { home: 0, away: 0 },
     revisedOvers: null,
     pendingTarget: null,
+    decision: null,
     result: null,
   };
 }
@@ -94,7 +95,17 @@ export function applyEvent(state: MatchState, event: ScoringEvent): EngineResult
         swapStrike(inn);
         return ok(next);
       });
+    case 'matchAwarded':
+      next.decision = { type: 'awarded', winner: event.winner, reason: event.reason };
+      next.result = computeResult(next);
+      return ok(next);
     case 'inningsEnd':
+      if (event.reason === 'abandoned' && !hasOpenInnings(next)) {
+        // Before the first ball or between innings: rain, bad light, ground unfit.
+        next.decision = { type: 'abandoned' };
+        next.result = computeResult(next);
+        return ok(next);
+      }
       return withOpenInnings(next, (inn) => {
         if (event.reason === 'allOut') {
           const vacancy = inn.strikerId === null || inn.nonStrikerId === null;
@@ -212,6 +223,11 @@ function barredFromSuperOver(state: MatchState, round: number, battingSide: Team
     (i) => i.superOver === round - 1 && i.battingSide === battingSide,
   );
   return new Set(Object.keys(previous?.bowlers ?? {}));
+}
+
+function hasOpenInnings(state: MatchState): boolean {
+  const inn = state.innings.at(-1);
+  return inn !== undefined && inn.closed === null;
 }
 
 function withOpenInnings(

@@ -201,3 +201,29 @@ describe('milestones', () => {
     expect(fifth.milestones).toEqual([{ kind: 'fiveFor', text: 'Five wickets for Tarun!' }]);
   });
 });
+
+describe('results decided off the field', () => {
+  it('a walkover before a ball is bowled still gets a result line', () => {
+    const feed = lines(t5(6), [{ type: 'matchAwarded', winner: 'away', reason: 'walkover' }]);
+    expect(feed.map((l) => l.text)).toEqual(['Tigers won: walkover (Lions did not play)']);
+    expect(feed[0]!.kind).toBe('result');
+  });
+
+  it('names forfeits and awarded matches', () => {
+    const forfeit = resultText(
+      { kind: 'win', winner: 'home', margin: { type: 'awarded', reason: 'forfeit' } },
+      roster,
+    );
+    expect(forfeit).toBe('Lions won: Tigers forfeited');
+    const awarded = resultText(
+      { kind: 'win', winner: 'home', margin: { type: 'awarded', reason: 'awarded' } },
+      roster,
+    );
+    expect(awarded).toBe('Lions were awarded the match');
+  });
+
+  it('an abandonment before the toss is no result', () => {
+    const feed = lines(t5(6), [{ type: 'inningsEnd', reason: 'abandoned' }]);
+    expect(feed.map((l) => l.text)).toEqual(['No result']);
+  });
+});

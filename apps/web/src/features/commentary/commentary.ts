@@ -89,7 +89,23 @@ export function commentary(
     const inningsNo = after.innings.length - 1;
     const prev = before.innings[inningsNo];
     const inn = after.innings[inningsNo];
-    if (!inn) continue;
+    if (!inn) {
+      // Decided before a ball was bowled: a walkover, forfeit or abandonment.
+      if (after.result) {
+        const text = resultText(after.result, roster);
+        lines.push({
+          id: `${index}-0`,
+          innings: 0,
+          over: null,
+          score: null,
+          note: null,
+          kind: 'result',
+          text,
+          milestones: [{ kind: 'result', text }],
+        });
+      }
+      continue;
+    }
     const team = roster[inn.battingSide].name;
     const score = `${team} ${inn.runs}/${inn.wickets}`;
     let n = 0;

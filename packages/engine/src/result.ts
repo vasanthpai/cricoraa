@@ -6,6 +6,15 @@ const other = (side: TeamSide): TeamSide => (side === 'home' ? 'away' : 'home');
 /** The match result, or `null` while the match is still in progress (or waiting for a super over). */
 export function computeResult(state: MatchState): MatchResult | null {
   const c = state.conditions;
+  const decision = state.decision ?? null;
+  if (decision?.type === 'abandoned') return { kind: 'noResult' };
+  if (decision?.type === 'awarded') {
+    return {
+      kind: 'win',
+      winner: decision.winner,
+      margin: { type: 'awarded', reason: decision.reason },
+    };
+  }
   const [first, second] = state.innings.filter((i) => i.superOver === null);
   if (!first) return null;
 

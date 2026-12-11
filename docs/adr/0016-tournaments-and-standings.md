@@ -11,7 +11,7 @@ v0.2 needs tournaments, fixtures and a points table that organizers trust. Argum
 
 - **Points and tie-breakers are a versioned Zod schema (`TournamentRules`) with presets.** It follows Playing Conditions. The tie-breaker catalogue lives in code, not in database tables: each tie-breaker needs engine code anyway, and the tournament stores its chosen list as jsonb.
 - **Standings are never stored.** `standings(rules, teams, matches)` in the pure engine computes them from match snapshots, in the browser, for both the organizer and the public page. Every tie-break comes with a written explanation. A cache can come later if needed, but it must always be rebuildable.
-- **Results that aren't played are events.** `matchAwarded { winner, reason }` covers walkover, forfeit and awarded. An abandonment before the first ball reuses the existing abandon event. Undo, audit and sync work unchanged.
+- **Results that aren't played are events.** `matchAwarded { winner, reason }` covers walkover, forfeit and awarded. An abandonment before the first ball or between innings reuses the existing abandon event. Undo, audit and sync work unchanged.
 - **The engine never draws lots.** Teams still level after the list are marked as needing the organizer's draw, and the recorded outcome is an input.
 - **Fixtures are `matches` rows.** They have nullable tournament, stage and group columns, so quick matches don't change. `stages` and `groups` exist from the start so knockouts (v0.4) need no reshaping.
 - **Real seasons are our golden tests.** Each Cricsheet season replayed through `standings` must match the published final table.
