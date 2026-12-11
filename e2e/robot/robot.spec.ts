@@ -174,6 +174,19 @@ async function openMore(page: Page) {
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
 }
 
+/** The same value with object keys in alphabetical order, at every level. */
+function sortKeys<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(sortKeys) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => [k, sortKeys(v)]),
+    ) as T;
+  }
+  return value;
+}
+
 /** Offline for a stretch of taps now and then, as at a ground with patchy signal. */
 const offlineAt = (index: number) => index % 150 >= 100 && index % 150 < 130;
 
@@ -221,7 +234,11 @@ for (const plan of chosen()) {
       innings.batters = byName(innings.batters);
       innings.bowlers = byName(innings.bowlers);
     }
-    expect(diffGolden(state, plan.expected)).toBeNull();
+    // Postgres stores the result as jsonb, which reorders its keys: compare in one order.
+    state.result = sortKeys(state.result);
+    expect(
+      diffGolden(state, { ...plan.expected, result: sortKeys(plan.expected.result) }),
+    ).toBeNull();
 
     // No wrong totals on the screen either.
     await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
