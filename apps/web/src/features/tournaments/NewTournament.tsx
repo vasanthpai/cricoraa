@@ -1,0 +1,386 @@
+import {
+  getTournamentRulesPreset,
+  TOURNAMENT_RULES_PRESETS,
+  type PresetKey,
+  type TournamentRulesPresetKey,
+} from '@cricoraa/schema';
+import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router';
+import { useOnline } from '../../lib/use-online';
+import { useAuth } from '../auth/auth-context';
+import { bowlingPlan, conditionsFrom, describeConditions, rulesFormFor } from '../matches/setup';
+import { Choice, FormatStep } from '../matches/setup-steps';
+import { saveErrorMessage, useCreateTeam, useMyTeams } from '../teams/api';
+import { FormError, OfflineNotice, PrimaryButton, TextField } from '../teams/fields';
+import { suggestShortName, validateTeam } from '../teams/team-form';
+import {
+  fetchTeamSquads,
+  fetchTournament,
+  tournamentErrorMessage,
+  useAddTeams,
+  useCreateTournament,
+} from './api';
+import { RULES_PRESET_LABEL } from './labels';
+import {
+  detailsProblems,
+  randomSuffix,
+  slugFor,
+  squadPlan,
+  type DetailsForm,
+} from './tournament-form';
+
+const STEPS = ['Details', 'Format', 'Points', 'Teams'] as const;
+const RULES_KEYS = Object.keys(TOURNAMENT_RULES_PRESETS) as TournamentRulesPresetKey[];
+
+export function NewTournament() {
+  const auth = useAuth();
+  if (auth.status !== 'signedIn') return null;
+  return <NewTournamentFor ownerId={auth.user.id} />;
+}
+
+function NewTournamentFor({ ownerId }: { ownerId: string }) {
+  const navigate = useNavigate();
+  const online = useOnline();
+  const createTournament = useCreateTournament();
+  const addTeams = useAddTeams();
+  const [suffix] = useState(() => randomSuffix());
+
+  const [step, setStep] = useState(0);
+  const [details, setDetails] = useState<DetailsForm>({
+    name: '',
+    slug: '',
+    startsOn: '',
+    endsOn: '',
+    ground: '',
+    visibility: 'public',
+  });
+  // The link follows the name until the organizer edits it.
+  const [slugEdited, setSlugEdited] = useState(false);
+  const slug = slugEdited ? details.slug : slugFor(details.name, suffix);
+  const [presetKey, setPresetKey] = useState<PresetKey>('t8TennisBall');
+  const [rules, setRules] = useState(() => rulesFormFor('t8TennisBall'));
+  const [rulesKey, setRulesKey] = useState<TournamentRulesPresetKey>('standard');
+  const [rounds, setRounds] = useState<1 | 2>(1);
+  const [oneTeamPerPlayer, setOneTeamPerPlayer] = useState(true);
+  const [teamIds, setTeamIds] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  const conditions = conditionsFrom(presetKey, rules);
+  const plan = conditions.ok ? bowlingPlan(conditions.value) : null;
+  const playersPerSide = conditions.ok ? conditions.value.playersPerSide : 0;
+  const problems = detailsProblems({ ...details, slug });
+
+  const stepProblem = (): string | null => {
+    switch (step) {
+      case 0:
+        return Object.values(problems)[0] ?? null;
+      case 1:
+        if (!conditions.ok) return 'Fix the rules marked below.';
+        return plan && plan.bowlersNeeded > playersPerSide
+          ? 'Not enough players to bowl all the overs. Change the bowling limit.'
+          : null;
+      case 2:
+        return null;
+      default:
+        return teamIds.length < 2 ? 'Pick at least two teams.' : null;
+    }
+  };
+
+  const create = async () => {
+    if (!conditions.ok) return;
+    setSaving(true);
+    try {
+      const tournamentId = await createTournament.mutateAsync({
+        name: details.name.trim(),
+        slug,
+        conditions: conditions.value,
+        rules: { ...getTournamentRulesPreset(rulesKey), oneTeamPerPlayer },
+        rounds,
+        visibility: details.visibility,
+        startsOn: details.startsOn,
+        endsOn: details.endsOn,
+        ground: details.ground.trim(),
+      });
+      // Teams join with their whole squads; the organizer trims them on the tournament page.
+      const [tournament, squads] = await Promise.all([
+        fetchTournament(tournamentId),
+        fetchTeamSquads(teamIds),
+      ]);
+      const squad = squadPlan(squads, oneTeamPerPlayer);
+      await addTeams.mutateAsync({
+        tournamentId,
+        teamIds,
+        groupId: tournament?.stage?.groupId ?? null,
+        squad: squad.rows,
+      });
+      void navigate(`/tournaments/${tournamentId}`, {
+        replace: true,
+        state: { skipped: squad.skipped.length },
+      });
+    } catch (cause) {
+      setError(tournamentErrorMessage(cause, 'create the tournament'));
+      setSaving(false);
+    }
+  };
+  const next = (event: FormEvent) => {
+    event.preventDefault();
+    const problem = stepProblem();
+    if (problem) return setError(problem);
+    setError(null);
+    if (step < STEPS.length - 1) return setStep(step + 1);
+    void create();
+  };
+
+  return (
+    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+      <header className="flex flex-col gap-1">
+        <p className="text-ink-muted text-sm">
+          New tournament · step {step + 1} of {STEPS.length}
+        </p>
+        <h1 className="text-2xl font-bold">{STEPS[step]}</h1>
+      </header>
+      <OfflineNotice />
+
+      {step === 3 && <TeamsPicker ownerId={ownerId} picked={teamIds} onPicked={setTeamIds} />}
+
+      <form onSubmit={next} aria-label={STEPS[step]} className="flex flex-col gap-6" noValidate>
+        {step === 0 && (
+          <div className="flex flex-col gap-4">
+            <TextField
+              label="Tournament name"
+              value={details.name}
+              onChange={(event) => setDetails({ ...details, name: event.target.value })}
+              autoComplete="off"
+            />
+            <div className="flex flex-col gap-1">
+              <TextField
+                label="Link"
+                value={slug}
+                onChange={(event) => {
+                  setSlugEdited(true);
+                  setDetails({ ...details, slug: event.target.value.toLowerCase() });
+                }}
+                autoComplete="off"
+                autoCapitalize="off"
+                aria-describedby="slug-help"
+              />
+              <p id="slug-help" className="text-ink-muted text-sm">
+                The public page will be at /t/{slug || '…'}
+              </p>
+              {details.name && <FormError message={problems.slug ?? null} />}
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <TextField
+                label="Starts (optional)"
+                type="date"
+                value={details.startsOn}
+                onChange={(event) => setDetails({ ...details, startsOn: event.target.value })}
+              />
+              <TextField
+                label="Ends (optional)"
+                type="date"
+                value={details.endsOn}
+                onChange={(event) => setDetails({ ...details, endsOn: event.target.value })}
+              />
+            </div>
+            <TextField
+              label="Ground (optional)"
+              value={details.ground}
+              onChange={(event) => setDetails({ ...details, ground: event.target.value })}
+              autoComplete="off"
+            />
+            <fieldset className="grid grid-cols-2 gap-2">
+              <legend className="mb-2 text-sm font-semibold">Who can see it?</legend>
+              <Choice
+                name="visibility"
+                checked={details.visibility === 'public'}
+                onChange={() => setDetails({ ...details, visibility: 'public' })}
+              >
+                Anyone with the link
+              </Choice>
+              <Choice
+                name="visibility"
+                checked={details.visibility === 'private'}
+                onChange={() => setDetails({ ...details, visibility: 'private' })}
+              >
+                Only me
+              </Choice>
+            </fieldset>
+          </div>
+        )}
+
+        {step === 1 && (
+          <FormatStep
+            presetKey={presetKey}
+            rules={rules}
+            errors={conditions.ok ? {} : conditions.errors}
+            summary={conditions.ok ? describeConditions(conditions.value) : null}
+            plan={plan}
+            onPreset={(key) => {
+              setPresetKey(key);
+              setRules(rulesFormFor(key));
+            }}
+            onRules={setRules}
+          />
+        )}
+
+        {step === 2 && (
+          <div className="flex flex-col gap-5">
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 text-sm font-semibold">Points and tie-breakers</legend>
+              {RULES_KEYS.map((key) => (
+                <label
+                  key={key}
+                  className={`rounded-card flex gap-3 border p-3 ${
+                    rulesKey === key ? 'border-brand' : 'border-line'
+                  } bg-surface`}
+                >
+                  <input
+                    type="radio"
+                    name="rules"
+                    checked={rulesKey === key}
+                    onChange={() => setRulesKey(key)}
+                    className="mt-1 size-5"
+                  />
+                  <span className="flex flex-col gap-1">
+                    <span className="font-semibold">{RULES_PRESET_LABEL[key].title}</span>
+                    <span className="text-ink-muted text-sm">{RULES_PRESET_LABEL[key].detail}</span>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <fieldset className="grid grid-cols-2 gap-2">
+              <legend className="mb-2 text-sm font-semibold">Each pair of teams plays</legend>
+              <Choice name="rounds" checked={rounds === 1} onChange={() => setRounds(1)}>
+                Once
+              </Choice>
+              <Choice name="rounds" checked={rounds === 2} onChange={() => setRounds(2)}>
+                Twice
+              </Choice>
+            </fieldset>
+            <label className="flex items-center gap-3">
+              <input
+                type="checkbox"
+                checked={oneTeamPerPlayer}
+                onChange={(event) => setOneTeamPerPlayer(event.target.checked)}
+                className="size-5"
+              />
+              A player can play for one team only
+            </label>
+          </div>
+        )}
+
+        <FormError message={error} />
+        <div className="flex gap-3">
+          {step > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setError(null);
+                setStep(step - 1);
+              }}
+              className="border-line rounded-button border px-4 py-3 font-semibold"
+            >
+              Back
+            </button>
+          )}
+          <div className="flex flex-1 flex-col">
+            {step < STEPS.length - 1 ? (
+              <PrimaryButton type="submit">Next</PrimaryButton>
+            ) : (
+              <PrimaryButton type="submit" disabled={!online || saving}>
+                {saving ? 'Creating…' : 'Create tournament'}
+              </PrimaryButton>
+            )}
+          </div>
+        </div>
+      </form>
+    </main>
+  );
+}
+
+/** Pick teams to enter, creating new ones on the way. */
+function TeamsPicker({
+  ownerId,
+  picked,
+  onPicked,
+}: {
+  ownerId: string;
+  picked: string[];
+  onPicked: (ids: string[]) => void;
+}) {
+  const teams = useMyTeams(ownerId);
+  const createTeam = useCreateTeam(ownerId);
+  const online = useOnline();
+  const [name, setName] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const toggle = (id: string) =>
+    onPicked(picked.includes(id) ? picked.filter((other) => other !== id) : [...picked, id]);
+
+  const add = (event: FormEvent) => {
+    event.preventDefault();
+    const team = validateTeam({ name, shortName: suggestShortName(name) });
+    if (!team.ok) return setError(team.error);
+    setError(null);
+    createTeam.mutate(team.value, {
+      onSuccess: (created) => {
+        setName('');
+        onPicked([...picked, created.id]);
+      },
+      onError: () => setError(saveErrorMessage()),
+    });
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-ink-muted text-sm" aria-live="polite">
+        {picked.length} {picked.length === 1 ? 'team' : 'teams'} picked. Each joins with its whole
+        squad; you can change squads later.
+      </p>
+      {teams.isPending && <p className="text-ink-muted">Loading teams…</p>}
+      <fieldset className="flex flex-col gap-2">
+        <legend className="sr-only">Your teams</legend>
+        {teams.data?.map((team) => (
+          <label
+            key={team.id}
+            className="bg-surface border-line rounded-card flex items-center gap-3 border p-3"
+          >
+            <input
+              type="checkbox"
+              checked={picked.includes(team.id)}
+              onChange={() => toggle(team.id)}
+              className="size-5"
+            />
+            <span className="flex-1">{team.name}</span>
+            <span className="text-ink-muted text-sm">
+              {team.squadSize} {team.squadSize === 1 ? 'player' : 'players'}
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <form
+        onSubmit={add}
+        aria-label="Add a team"
+        className="bg-surface-muted rounded-card flex flex-col gap-3 p-4"
+        noValidate
+      >
+        <TextField
+          label="New team name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          autoComplete="off"
+        />
+        <FormError message={error} />
+        <button
+          type="submit"
+          disabled={!online || createTeam.isPending}
+          className="text-brand self-start font-semibold disabled:opacity-60"
+        >
+          + Add team
+        </button>
+      </form>
+    </div>
+  );
+}

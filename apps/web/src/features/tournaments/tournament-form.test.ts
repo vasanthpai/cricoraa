@@ -1,0 +1,129 @@
+import { describe, expect, it } from 'vitest';
+import {
+  byRound,
+  detailsProblems,
+  isoFromLocal,
+  leagueFixtures,
+  localFromIso,
+  randomSuffix,
+  slugFor,
+  squadPlan,
+  SLUG_PATTERN,
+} from './tournament-form';
+
+describe('tournament links', () => {
+  it('makes a readable link with a suffix', () => {
+    expect(slugFor('Sunday League 2027', 'k3fz')).toBe('sunday-league-2027-k3fz');
+    expect(slugFor('  Gully Cup!! ', 'ab12')).toBe('gully-cup-ab12');
+    expect(slugFor('ಕನ್ನಡ ಕಪ್', 'ab12')).toBe('tournament-ab12');
+    expect(SLUG_PATTERN.test(slugFor('x'.repeat(100), 'ab12'))).toBe(true);
+  });
+
+  it('suffixes are four safe characters', () => {
+    let n = 0;
+    const suffix = randomSuffix(() => (n++ % 10) / 10);
+    expect(suffix).toMatch(/^[a-z2-9]{4}$/);
+  });
+});
+
+describe('details', () => {
+  const ok = {
+    name: 'Sunday League',
+    slug: 'sunday-league-k3fz',
+    startsOn: '2027-01-03',
+    endsOn: '2027-02-28',
+    ground: '',
+    visibility: 'public' as const,
+  };
+
+  it('accepts good details', () => {
+    expect(detailsProblems(ok)).toEqual({});
+  });
+
+  it('names what is wrong', () => {
+    expect(detailsProblems({ ...ok, name: ' ', slug: 'Bad Link', endsOn: '2027-01-01' })).toEqual({
+      name: 'Enter a name.',
+      slug: 'Use 3 to 60 lowercase letters, digits and dashes.',
+      endsOn: 'The tournament can’t end before it starts.',
+    });
+  });
+});
+
+describe('league fixtures', () => {
+  it('numbers every match and plays everyone once or twice', () => {
+    const once = leagueFixtures(['A', 'B', 'C', 'D'], 1);
+    expect(once).toHaveLength(6);
+    expect(once.map((f) => f.matchNumber)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(leagueFixtures(['A', 'B', 'C', 'D'], 2, 10)).toHaveLength(12);
+    expect(leagueFixtures(['A', 'B', 'C', 'D'], 2, 10)[0]!.matchNumber).toBe(10);
+  });
+
+  it('groups by round', () => {
+    const rounds = byRound(leagueFixtures(['A', 'B', 'C', 'D'], 1));
+    expect(rounds.map(([round, list]) => [round, list.length])).toEqual([
+      [1, 2],
+      [2, 2],
+      [3, 2],
+    ]);
+  });
+});
+
+describe('squad plan', () => {
+  it('takes every squad player', () => {
+    const plan = squadPlan(
+      [
+        { teamId: 'L', playerIds: ['p1', 'p2'] },
+        { teamId: 'T', playerIds: ['p3'] },
+      ],
+      true,
+    );
+    expect(plan.rows).toEqual([
+      { team_id: 'L', player_id: 'p1' },
+      { team_id: 'L', player_id: 'p2' },
+      { team_id: 'T', player_id: 'p3' },
+    ]);
+    expect(plan.skipped).toEqual([]);
+  });
+
+  it('one team per player: a shared player stays with the first team', () => {
+    const plan = squadPlan(
+      [
+        { teamId: 'L', playerIds: ['p1', 'both'] },
+        { teamId: 'T', playerIds: ['both', 'p3'] },
+      ],
+      true,
+    );
+    expect(plan.rows.map((r) => `${r.team_id}:${r.player_id}`)).toEqual(['L:p1', 'L:both', 'T:p3']);
+    expect(plan.skipped).toEqual([{ playerId: 'both', teamId: 'T', keptIn: 'L' }]);
+  });
+
+  it('respects players already registered, and skips ones already in this squad', () => {
+    const plan = squadPlan([{ teamId: 'T', playerIds: ['both', 'p3'] }], true, [
+      { teamId: 'L', playerId: 'both' },
+      { teamId: 'T', playerId: 'p3' },
+    ]);
+    expect(plan.rows).toEqual([]);
+    expect(plan.skipped).toEqual([{ playerId: 'both', teamId: 'T', keptIn: 'L' }]);
+  });
+
+  it('with the rule off a player can be in both squads', () => {
+    const plan = squadPlan(
+      [
+        { teamId: 'L', playerIds: ['both'] },
+        { teamId: 'T', playerIds: ['both'] },
+      ],
+      false,
+    );
+    expect(plan.rows).toHaveLength(2);
+  });
+});
+
+describe('fixture times', () => {
+  it('round-trips a local date and time', () => {
+    const iso = isoFromLocal('2027-01-03T09:30');
+    expect(iso).not.toBeNull();
+    expect(localFromIso(iso)).toBe('2027-01-03T09:30');
+    expect(isoFromLocal('')).toBeNull();
+    expect(localFromIso(null)).toBe('');
+  });
+});
