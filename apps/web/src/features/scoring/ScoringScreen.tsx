@@ -184,7 +184,8 @@ function Scorer({ session }: { session: ScoringSession }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col">
+    // The event count lets the robot scorer (e2e/robot) wait for each tap to be saved.
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col" data-event-count={events.length}>
       <div className="flex items-center justify-between gap-2 px-4 pt-3 text-sm">
         <Link to={`/matches/${match.id}`} className="text-brand font-semibold">
           ← Match

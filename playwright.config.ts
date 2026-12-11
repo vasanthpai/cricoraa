@@ -8,6 +8,8 @@ const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
 
 export default defineConfig({
   testDir: './e2e',
+  // The robot scorer is slow and has its own config: pnpm test:robot.
+  testIgnore: 'robot/**',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

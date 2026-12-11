@@ -1,0 +1,75 @@
+name: Robot scorer
+
+# Real matches (the golden cases from Cricsheet) tapped ball by ball into the scoring screen, with
+# the network dropping in and out, then checked against the official scorecards. See docs/testing.md.
+on:
+  schedule:
+    - cron: '30 20 * * *' # 02:00 in India
+  workflow_dispatch:
+    inputs:
+      matches:
+        description: 'all, a number (the shortest N), or sources such as cricsheet:1514528'
+        default: all
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  robot:
+    name: Robot scorer
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      # Auth tests sign in against a local Supabase and read the emails from Mailpit.
+      # submit-events imports the engine bundle, so build it before the functions start.
+      - run: pnpm build:functions
+      - name: Start local Supabase (database, auth, API, Mailpit, edge functions)
+        run: supabase start -x studio,imgproxy,storage-api,logflare,vector,supavisor,postgres-meta
+      - name: Point the build at local Supabase
+        run: |
+          eval "$(supabase status -o env)"
+          echo "VITE_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "VITE_SUPABASE_ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}" >> "$GITHUB_ENV"
+      # Auth loads the custom email templates shortly after it starts and sends its default
+      # email (without the code) until then. Wait until a probe email uses ours.
+      - name: Wait for the sign-in email template
+        run: |
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null -X POST "$VITE_SUPABASE_URL/auth/v1/otp" \
+              -H "apikey: $VITE_SUPABASE_ANON_KEY" -H "Content-Type: application/json" \
+              -d "{\"email\":\"probe-$i@example.com\"}"
+            sleep 2
+            if curl -s -G http://127.0.0.1:54324/api/v1/search \
+              --data-urlencode "query=to:probe-$i@example.com subject:\"Your Cricoraa sign-in link\"" \
+              | grep -q '"messages_count":[1-9]'; then
+              echo "Template ready after $i probe(s)"
+              exit 0
+            fi
+          done
+          echo "Auth never used the custom email template"
+          exit 1
+      - run: pnpm build
+      - run: pnpm test:robot
+        env:
+          ROBOT_MATCHES: ${{ inputs.matches || 'all' }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: robot-report
+          path: playwright-report
+          retention-days: 14
