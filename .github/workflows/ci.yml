@@ -103,10 +103,11 @@ jobs:
           exit 1
       - run: pnpm build
       - run: pnpm test:e2e
-      # One real match tapped in by the robot scorer; the nightly Robot scorer workflow runs them all.
+      # The two shortest matches (a hand-written one and a real one) tapped in by the robot scorer;
+      # the nightly Robot scorer workflow runs them all.
       - run: pnpm test:robot
         env:
-          ROBOT_MATCHES: '1'
+          ROBOT_MATCHES: '2'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

@@ -66,7 +66,7 @@ The golden matches check the engine. The robot scorer checks the **app** with th
 2. `e2e/robot/robot.spec.ts` signs in, creates the teams and match through the API, then makes every tap on a phone-sized browser, waiting for each ball to be saved. The network goes off for 30 taps in every 150.
 3. At the end it checks that the server has every event (no lost balls), that the server's snapshot matches the official scorecard (every innings total, batter and bowler figure, and the result, with the golden test's `diffGolden`), and that the screen shows the right totals.
 
-Where it runs: one match (the shortest) in the CI e2e job on every PR, and all of them nightly in the **Robot scorer** workflow (also runnable by hand from the Actions tab). Locally, with `pnpm db:start` and a build: `pnpm test:robot`, choosing matches with `ROBOT_MATCHES` (`all`, a number for the shortest N, or sources such as `cricsheet:1514528`).
+Where it runs: the two shortest matches (one hand-written, one real) in the CI e2e job on every PR, and all of them nightly in the **Robot scorer** workflow (also runnable by hand from the Actions tab). Locally, with `pnpm db:start` and a build: `pnpm test:robot`, choosing matches with `ROBOT_MATCHES` (`all`, a number for the shortest N, or sources such as `cricsheet:1514528`).
 
 Matches the screen can't express are skipped with the reason: rain revisions, ending an innings early, a mid-over bowler change, and retiring or penalty runs between overs (#87). New golden matches are picked up automatically.
 
