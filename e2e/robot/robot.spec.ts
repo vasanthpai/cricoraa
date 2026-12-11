@@ -218,11 +218,18 @@ for (const plan of chosen()) {
     await page.context().setOffline(false);
 
     // No lost balls: the server has every one, and its score matches the official scorecard.
-    await expect(page.getByText('✓ Synced')).toBeVisible({ timeout: 120_000 });
-    const saved = await rest.get<{ seq: number }[]>(
-      `match_events?match_id=eq.${matchId}&select=seq&order=seq&limit=5000`,
-    );
-    expect(saved.map((row) => row.seq)).toEqual(plan.taps.map((_, i) => i));
+    // The status line can still say "Synced" for a moment before the last ball is sent, so ask
+    // the server until every ball is there; a ball that never arrives fails after 2 minutes.
+    const savedSeqs = async () =>
+      (
+        await rest.get<{ seq: number }[]>(
+          `match_events?match_id=eq.${matchId}&select=seq&order=seq&limit=5000`,
+        )
+      ).map((row) => row.seq);
+    await expect
+      .poll(savedSeqs, { timeout: 120_000, intervals: [1_000, 2_000, 5_000] })
+      .toEqual(plan.taps.map((_, i) => i));
+    await expect(page.getByText('✓ Synced')).toBeVisible();
     const [snapshot] = await rest.get<{ state: Parameters<typeof diffGolden>[0] }[]>(
       `match_snapshots?match_id=eq.${matchId}&select=state`,
     );
@@ -243,11 +250,14 @@ for (const plan of chosen()) {
     // No wrong totals on the screen either.
     await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
     for (const [i, innings] of plan.expected.innings.entries()) {
-      const team =
-        plan.teams[
-          i % 2 === 0 ? plan.battingFirst : plan.battingFirst === 'home' ? 'away' : 'home'
-        ];
-      await expect(page.getByRole('region', { name: `${team.name} innings` })).toContainText(
+      // Titled as the scorecard titles it: "Namibia innings", "Namibia super over 2".
+      const { battingSide, superOver } = state.innings[i]!;
+      const team = plan.teams[battingSide].name;
+      const title =
+        superOver === null
+          ? `${team} innings`
+          : `${team} super over${superOver > 1 ? ` ${superOver}` : ''}`;
+      await expect(page.getByRole('region', { name: title, exact: true })).toContainText(
         `${innings.runs}/${innings.wickets}`,
       );
     }
