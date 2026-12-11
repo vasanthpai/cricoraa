@@ -1,6 +1,6 @@
 # 0016. Compute standings from match events, and keep points rules as data
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-11
 
 ## Context
