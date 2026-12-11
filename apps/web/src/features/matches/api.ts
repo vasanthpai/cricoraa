@@ -29,6 +29,8 @@ export function useMyMatches(userId: string) {
         .from('matches')
         .select(`id, status, created_at, ${TEAMS}`)
         .eq('created_by', userId)
+        // Tournament fixtures without a toss aren't matches yet: the tournament lists them.
+        .not('toss', 'is', null)
         .order('created_at', { ascending: false })
         .limit(10);
       if (error) throw error;
@@ -42,7 +44,7 @@ export async function fetchMatch(matchId: string) {
   const { data, error } = await client()
     .from('matches')
     .select(
-      `id, status, visibility, ground, toss, playing_conditions, created_at, ${TEAMS_WITH_SQUADS},
+      `id, status, visibility, ground, toss, playing_conditions, created_at, tournament_id, ${TEAMS_WITH_SQUADS},
        match_players(team_id, is_captain, is_keeper, players(id, name, nickname))`,
     )
     .eq('id', matchId)

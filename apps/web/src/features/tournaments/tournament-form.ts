@@ -1,0 +1,122 @@
+import { roundRobin } from '@cricoraa/engine';
+
+/** The public link part: "Sunday League 2027" → "sunday-league-2027-k3fz". */
+export function slugFor(name: string, suffix: string): string {
+  const base = name
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48)
+    .replace(/-+$/, '');
+  return [base || 'tournament', suffix].join('-');
+}
+
+/** Four random lowercase letters and digits, so two "Sunday League"s get different links. */
+export function randomSuffix(random: () => number = Math.random): string {
+  const chars = 'abcdefghijkmnpqrstuvwxyz23456789';
+  return Array.from({ length: 4 }, () => chars[Math.floor(random() * chars.length)]).join('');
+}
+
+export const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$/;
+
+export type DetailsForm = {
+  name: string;
+  slug: string;
+  startsOn: string;
+  endsOn: string;
+  ground: string;
+  visibility: 'public' | 'private';
+};
+
+/** Why the details can't be saved yet, by field. Empty when they can. */
+export function detailsProblems(d: DetailsForm): Partial<Record<keyof DetailsForm, string>> {
+  const problems: Partial<Record<keyof DetailsForm, string>> = {};
+  const name = d.name.trim();
+  if (!name) problems.name = 'Enter a name.';
+  else if (name.length > 80) problems.name = 'Keep the name to 80 characters.';
+  if (!SLUG_PATTERN.test(d.slug)) {
+    problems.slug = 'Use 3 to 60 lowercase letters, digits and dashes.';
+  }
+  if (d.startsOn && d.endsOn && d.endsOn < d.startsOn) {
+    problems.endsOn = 'The tournament can’t end before it starts.';
+  }
+  if (d.ground.trim().length > 120) problems.ground = 'Keep the ground to 120 characters.';
+  return problems;
+}
+
+export type FixtureRow = { home: string; away: string; round: number; matchNumber: number };
+
+/** League fixtures for these teams, numbered on from the fixtures that already exist. */
+export function leagueFixtures(
+  teamIds: readonly string[],
+  rounds: 1 | 2,
+  firstNumber = 1,
+): FixtureRow[] {
+  return roundRobin(teamIds, { rounds }).map((f, i) => ({
+    home: f.home,
+    away: f.away,
+    round: f.round,
+    matchNumber: firstNumber + i,
+  }));
+}
+
+export type SquadEntry = { teamId: string; playerIds: readonly string[] };
+export type SquadPlan = {
+  rows: { team_id: string; player_id: string }[];
+  /** Players left out because they are already in another team's squad. */
+  skipped: { playerId: string; teamId: string; keptIn: string }[];
+};
+
+/**
+ * Tournament squad rows from the teams' squads. With one team per player, a player already
+ * registered (`existing`) or in an earlier team of the list stays with that team.
+ */
+export function squadPlan(
+  teams: readonly SquadEntry[],
+  oneTeamPerPlayer: boolean,
+  existing: readonly { teamId: string; playerId: string }[] = [],
+): SquadPlan {
+  const teamOf = new Map(existing.map((e) => [e.playerId, e.teamId]));
+  const plan: SquadPlan = { rows: [], skipped: [] };
+  for (const { teamId, playerIds } of teams) {
+    for (const playerId of playerIds) {
+      const keptIn = teamOf.get(playerId);
+      if (oneTeamPerPlayer && keptIn !== undefined && keptIn !== teamId) {
+        plan.skipped.push({ playerId, teamId, keptIn });
+        continue;
+      }
+      if (keptIn === teamId) continue;
+      plan.rows.push({ team_id: teamId, player_id: playerId });
+      if (!teamOf.has(playerId)) teamOf.set(playerId, teamId);
+    }
+  }
+  return plan;
+}
+
+/** Fixtures grouped by round, in order. */
+export function byRound<T extends { round: number | null }>(
+  fixtures: readonly T[],
+): [number, T[]][] {
+  const rounds = new Map<number, T[]>();
+  for (const f of fixtures) {
+    const round = f.round ?? 0;
+    rounds.set(round, [...(rounds.get(round) ?? []), f]);
+  }
+  return [...rounds].sort(([a], [b]) => a - b);
+}
+
+/** A `datetime-local` value (local time) as an ISO string, or `null` when empty. */
+export function isoFromLocal(value: string): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+/** An ISO timestamp as a `datetime-local` value in the phone's time zone. */
+export function localFromIso(iso: string | null): string {
+  if (!iso) return '';
+  const date = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}

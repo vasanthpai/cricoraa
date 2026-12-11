@@ -81,6 +81,15 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 Tournaments, fixtures, the points table, the match calculator ("win by X runs or chase in Y overs to finish above them"), and tournament leaderboards, awards (MVP, best batter, bowler, fielder…) and the end-of-tournament summary: [plan](plans/v0.2-league.md), [ADR 0016](adr/0016-tournaments-and-standings.md).
 
+- [x] Tournament rules, walkover/forfeit/awarded results, match NRR figures (#94)
+- [x] Points table with tie-breakers and round-robin fixtures; 10 real seasons as golden tables (#95)
+- [x] Tournaments database: stages, groups, squads, fixtures, start a fixture (#96)
+- [x] Organizer screens: create a tournament, squads, make and edit fixtures, start a match
+- [ ] Points table and public tournament page with link preview; walkover screen
+- [ ] Rain revision and ending an innings early on the scoring screen (#87, first half)
+- [ ] Match calculator: what a team needs to finish above another
+- [ ] Tournament stats engine, impact score and award suggestions
+- [ ] Leaderboards, awards and the end-of-tournament summary
 - [ ] Team roles: owner and captain (#71)
 - [ ] Invite link to join a squad, with confirmation; claim an existing player record (#72)
 - [ ] Tournament rule: a player plays for one team only (on by default) (#73)

@@ -66,12 +66,22 @@ export function MatchPage() {
       ) : (
         <p className="text-ink-muted text-sm">Only you can see this match.</p>
       )}
-      <Link
-        to={`/matches/${match.data.id}/score`}
-        className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
-      >
-        {scored ? 'Continue scoring' : 'Start scoring'}
-      </Link>
+      {match.data.tournament_id && !toss ? (
+        // A tournament fixture nobody has started: the XIs and toss come first.
+        <Link
+          to={`/tournaments/${match.data.tournament_id}/fixtures/${match.data.id}/start`}
+          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+        >
+          Pick the XIs and toss
+        </Link>
+      ) : (
+        <Link
+          to={`/matches/${match.data.id}/score`}
+          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+        >
+          {scored ? 'Continue scoring' : 'Start scoring'}
+        </Link>
+      )}
       {scored && (
         <section aria-label="Scorecard so far" className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
@@ -95,6 +105,7 @@ export function MatchPage() {
       )}
       {/* Before the first ball, the XIs; after it, the scorecard's Squads tab shows them. */}
       {!scored &&
+        toss &&
         (['home', 'away'] as const).map((side) => (
           <section key={side} aria-label={`${team[side].name} XI`} className="flex flex-col gap-2">
             <h2 className="font-semibold">{team[side].name} XI</h2>
