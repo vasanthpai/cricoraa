@@ -67,10 +67,12 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 - [x] Fonts and scorecard redesign: dismissal colours, extras, total, yet to bat, collapsible innings, Playing XI and bench, overs, match info; three themes behind flags, Floodlight default, Sunlight mode for the scorer (#66)
 - [x] Automatic commentary and milestone celebrations (#67)
 - [x] Sentry and PostHog wired in (#23)
-- [ ] Release v0.1.0; three friends' teams score their weekend matches (#24)
+- [ ] Release v0.1.0 as the foundation; friends join with v0.2/v0.3, and the real-match gate is met by the robot scorer ([ADR 0015](adr/0015-release-v0-1-without-friends.md)) (#24)
+- [x] Robot scorer: real Cricsheet matches tapped into the scoring screen, every PR and nightly ([testing.md](testing.md#robot-scorer)) (#88)
 
 ## v0.1.x — while friends use it
 
+- [ ] Scoring screen gaps found by the robot: rain revision, end an innings early, mid-over bowler change, retire and penalty between overs (#87)
 - [ ] Charts: worm, Manhattan, partnerships, run rate, phase splits (#68)
 - [ ] Player of the match: impact score suggestion, scorer accepts or picks (#69)
 - [ ] Kannada and Hindi: translation setup and first strings (#70)

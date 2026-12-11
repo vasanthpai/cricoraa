@@ -58,6 +58,18 @@ pnpm golden:import add <folder>/<id>.json ...   # write golden cases to packages
 
 The converter (`packages/engine/test/golden/cricsheet.ts`) replays each delivery through the engine as it converts, so problems are reported at the exact ball. Expected values come from the Cricsheet data alone: innings totals, wickets and balls, plus every batter's runs and balls and every bowler's balls, runs and wickets. Rain revisions are recorded before the chase (DLS targets) or where the data cuts the first innings short on a completed over. Matches the engine can't represent yet are skipped with a reason (before October 2022, bowl-outs, revisions to part of an over, absent-hurt batters, miscounted overs). `survey` is the quickest way to find engine bugs against thousands of real matches.
 
+## Robot scorer
+
+The golden matches check the engine. The robot scorer checks the **app** with the same real matches: the scoring screen, the outbox, sync and the scorecard.
+
+1. `apps/web/src/test-support/robot-plan.ts` turns a golden case into the taps a scorer makes (openers, runs pad, extras sheets, wicket sheet, new batter, next bowler, retire, penalty). Each tap is checked with the app's own event builders to give exactly the real delivery. Its unit test runs on every PR and fails if a match is skipped for a reason that isn't a known gap.
+2. `e2e/robot/robot.spec.ts` signs in, creates the teams and match through the API, then makes every tap on a phone-sized browser, waiting for each ball to be saved. The network goes off for 30 taps in every 150.
+3. At the end it checks that the server has every event (no lost balls), that the server's snapshot matches the official scorecard (every innings total, batter and bowler figure, and the result, with the golden test's `diffGolden`), and that the screen shows the right totals.
+
+Where it runs: one match (the shortest) in the CI e2e job on every PR, and all of them nightly in the **Robot scorer** workflow (also runnable by hand from the Actions tab). Locally, with `pnpm db:start` and a build: `pnpm test:robot`, choosing matches with `ROBOT_MATCHES` (`all`, a number for the shortest N, or sources such as `cricsheet:1514528`).
+
+Matches the screen can't express are skipped with the reason: rain revisions, ending an innings early, a mid-over bowler change, and retiring or penalty runs between overs (#87). New golden matches are picked up automatically.
+
 ## Commands
 
 ```bash
