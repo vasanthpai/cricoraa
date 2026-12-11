@@ -79,6 +79,8 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 ## v0.2 League — additions
 
+Tournaments, fixtures, the points table and the match calculator ("win by X runs or chase in Y overs to finish above them"): [plan](plans/v0.2-league.md), [ADR 0016](adr/0016-tournaments-and-standings.md).
+
 - [ ] Team roles: owner and captain (#71)
 - [ ] Invite link to join a squad, with confirmation; claim an existing player record (#72)
 - [ ] Tournament rule: a player plays for one team only (on by default) (#73)

@@ -18,12 +18,12 @@
 
 ## Planned
 
-| Release | Tables                                                                                     |
-| ------- | ------------------------------------------------------------------------------------------ |
-| v0.2    | `tournaments`, `stages`, `groups`, `tournament_teams`, points/tie-break catalogue tables   |
-| v0.3    | `organizations`, `organization_members`, `registrations`, `payments`, `sponsors`, `themes` |
-| v0.5    | `auctions`, `auction_lots`, `bids`                                                         |
-| v1.x    | `clubs`, `memberships`, `training_sessions`, `attendance`, `coach_reviews`, `player_goals` |
+| Release | Tables                                                                                                     |
+| ------- | ---------------------------------------------------------------------------------------------------------- |
+| v0.2    | `tournaments`, `stages`, `groups`, `tournament_teams`, `tournament_players` ([plan](plans/v0.2-league.md)) |
+| v0.3    | `organizations`, `organization_members`, `registrations`, `payments`, `sponsors`, `themes`                 |
+| v0.5    | `auctions`, `auction_lots`, `bids`                                                                         |
+| v1.x    | `clubs`, `memberships`, `training_sessions`, `attendance`, `coach_reviews`, `player_goals`                 |
 
 ## Row Level Security
 
