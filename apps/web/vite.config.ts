@@ -78,7 +78,7 @@ export default defineConfig({
         project: process.env.SENTRY_PROJECT,
         authToken: process.env.SENTRY_AUTH_TOKEN,
         release: { name: release },
-        sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+        sourcemaps: { delete: true },
         telemetry: false,
       }),
   ],

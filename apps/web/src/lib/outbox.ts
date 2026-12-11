@@ -163,3 +163,15 @@ export async function rememberLock(matchId: string, held: boolean): Promise<void
   if (held) await db.settings.put({ key: lockKey(matchId), value: 'held' });
   else await db.settings.delete(lockKey(matchId));
 }
+
+/**
+ * The server said it has no such match (deleted, or from a database that was reset). Its balls
+ * stay on the phone, but there is nowhere to send them, so sync stops asking.
+ */
+const goneKey = (matchId: string) => `gone:${matchId}`;
+export async function isGone(matchId: string): Promise<boolean> {
+  return (await db.settings.get(goneKey(matchId))) !== undefined;
+}
+export async function rememberGone(matchId: string): Promise<void> {
+  await db.settings.put({ key: goneKey(matchId), value: 'notFound' });
+}
