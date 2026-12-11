@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/vasanthpai/cricoraa/compare/v0.1.0...v0.2.0) (2026-12-11)
+
+
+### Features
+
+* **db:** tournaments, stages, groups, squads and fixtures ([#96](https://github.com/vasanthpai/cricoraa/issues/96)) ([eeaacc4](https://github.com/vasanthpai/cricoraa/commit/eeaacc4602599b1bfb7ddd6de50bbf0fa183ec20))
+* **engine:** points table with tie-breakers and round-robin fixtures ([#95](https://github.com/vasanthpai/cricoraa/issues/95)) ([ce1987d](https://github.com/vasanthpai/cricoraa/commit/ce1987d5ce0330fe5467236d72f91acb54163f30))
+* **engine:** tournament rules, awarded results and match NRR figures ([#94](https://github.com/vasanthpai/cricoraa/issues/94)) ([57df3ed](https://github.com/vasanthpai/cricoraa/commit/57df3edb507ab8adf7c6ca54730d1f7b0a92f80b))
+* **web:** create tournaments, manage squads and fixtures, start a match ([#97](https://github.com/vasanthpai/cricoraa/issues/97)) ([c6ad9b7](https://github.com/vasanthpai/cricoraa/commit/c6ad9b7ffdae485445c5465f332592f16232a714))
+
+
+### Bug fixes
+
+* **deps:** override glob and minimatch to patched versions ([#91](https://github.com/vasanthpai/cricoraa/issues/91)) ([042f6dd](https://github.com/vasanthpai/cricoraa/commit/042f6dd2480cafe24b0b3ee26cdef8b8662311ce))
+
 ## 0.1.0 (2026-12-11)
 
 
