@@ -2,11 +2,14 @@
 //
 //   pnpm golden:import survey <dir>             convert + replay every match, summarise results
 //   pnpm golden:import add <file.json> [...]    write golden cases to packages/engine/test/golden
+//   pnpm golden:import season <dir> <season> <name>
+//                                               league matches of one season → golden/seasons/<name>.json
+//                                               (keeps the file's published table and added matches)
 //
 // The converter is TypeScript (packages/engine/test/golden/cricsheet.ts); esbuild bundles it in
 // memory so this script runs on plain Node.
 /* eslint-disable no-console -- command-line tool: printing is its output */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -18,6 +21,8 @@ const bundle = await build({
   stdin: {
     contents: `
       export { convertCricsheet, diffGolden } from './cricsheet';
+      export { summariseMatch } from './seasons';
+      export { nrrOf } from '../../src/nrr';
       export { replay } from '../../src/replay';
       export { parseMatchEvent, parsePlayingConditions } from '@cricoraa/schema';
     `,
@@ -112,7 +117,67 @@ if (command === 'survey') {
     writeFileSync(out, formatCase(c.golden));
     console.log(`wrote ${basename(out)}`);
   }
+} else if (command === 'season') {
+  const [dir, season, name] = args;
+  const out = join(goldenDir, 'seasons', `${name}.json`);
+  const existing = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  const matches = [];
+  let crossChecked = 0;
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const { id, match } = load(join(dir, f));
+    if (String(match.info.season) !== season) continue;
+    const summary = mod.summariseMatch(match, id);
+    if (!summary) continue;
+    matches.push(summary);
+    // Where the engine can replay the match, its NRR figures must agree with the summary.
+    const c = mod.convertCricsheet(match, id);
+    if (!c.ok) continue;
+    const r = mod.replay(
+      mod.parsePlayingConditions(c.golden.conditions),
+      c.golden.events.map(mod.parseMatchEvent),
+    );
+    if (!r.ok) continue;
+    const [first, second] = match.innings.map((i) => i.team);
+    for (const [side, team] of [
+      ['home', first],
+      ['away', second],
+    ]) {
+      const ours = mod.nrrOf(r.value, side);
+      const theirs = summary.nrr[team];
+      const strip = (x) =>
+        x && { batting: { ...x.batting, quotaBalls: x.batting.quotaBalls }, bowling: x.bowling };
+      if (
+        JSON.stringify(ours && { batting: ours.batting, bowling: ours.bowling }) !==
+        JSON.stringify(strip(theirs) ?? null)
+      ) {
+        console.error(
+          `nrrOf disagrees for ${id} ${team}:`,
+          JSON.stringify(ours),
+          JSON.stringify(theirs),
+        );
+        process.exitCode = 1;
+      }
+    }
+    crossChecked += 1;
+  }
+  const added = (existing?.matches ?? []).filter((m) => m.source === 'added');
+  matches.push(...added);
+  matches.sort((a, b) => a.date.localeCompare(b.date) || a.source.localeCompare(b.source));
+  const data = {
+    name: existing?.name ?? name,
+    published: existing?.published ?? { source: 'TODO', table: [] },
+    ballsPerOver: 6,
+    matches: '@@MATCHES@@',
+  };
+  const lines = matches.map((m) => `    ${JSON.stringify(m)}`).join(',\n');
+  const pretty = JSON.stringify(data, null, 2).replace('"@@MATCHES@@"', `[\n${lines}\n  ]`);
+  writeFileSync(out, `${pretty}\n`);
+  console.log(
+    `wrote ${basename(out)}: ${matches.length} matches (${added.length} added by hand), nrrOf cross-checked on ${crossChecked}`,
+  );
 } else {
-  console.error('usage: golden-import.mjs survey <dir> | add <file.json> [...]');
+  console.error(
+    'usage: golden-import.mjs survey <dir> | add <file.json> [...] | season <dir> <season> <name>',
+  );
   process.exitCode = 2;
 }

@@ -8,3 +8,5 @@ supabase/.temp
 supabase/.branches
 apps/web/src/lib/database.types.ts
 CHANGELOG.md
+# Generated golden seasons: one match per line keeps diffs readable
+packages/engine/test/golden/seasons

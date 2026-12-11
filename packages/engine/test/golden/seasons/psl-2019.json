@@ -1,0 +1,95 @@
+{
+  "name": "Pakistan Super League 2019",
+  "published": {
+    "source": "https://en.wikipedia.org/wiki/2019_Pakistan_Super_League (league stage, retrieved 2026-12-11)",
+    "table": [
+      {
+        "team": "Peshawar Zalmi",
+        "played": 10,
+        "won": 7,
+        "lost": 3,
+        "noResult": 0,
+        "points": 14,
+        "nrr": 0.828
+      },
+      {
+        "team": "Quetta Gladiators",
+        "played": 10,
+        "won": 7,
+        "lost": 3,
+        "noResult": 0,
+        "points": 14,
+        "nrr": 0.376
+      },
+      {
+        "team": "Islamabad United",
+        "played": 10,
+        "won": 5,
+        "lost": 5,
+        "noResult": 0,
+        "points": 10,
+        "nrr": 0.127
+      },
+      {
+        "team": "Karachi Kings",
+        "played": 10,
+        "won": 5,
+        "lost": 5,
+        "noResult": 0,
+        "points": 10,
+        "nrr": -0.673
+      },
+      {
+        "team": "Multan Sultans",
+        "played": 10,
+        "won": 3,
+        "lost": 7,
+        "noResult": 0,
+        "points": 6,
+        "nrr": 0.173
+      },
+      {
+        "team": "Lahore Qalandars",
+        "played": 10,
+        "won": 3,
+        "lost": 7,
+        "noResult": 0,
+        "points": 6,
+        "nrr": -0.837
+      }
+    ]
+  },
+  "ballsPerOver": 6,
+  "matches": [
+    {"source":"1168820","date":"2019-02-14","home":"Islamabad United","away":"Lahore Qalandars","result":{"winner":"Islamabad United"},"nrr":{"Lahore Qalandars":{"batting":{"runs":171,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":177,"legalBalls":116,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":177,"legalBalls":116,"allOut":false,"quotaBalls":120},"bowling":{"runs":171,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":23,"Lahore Qalandars":20}},
+    {"source":"1168821","date":"2019-02-15","home":"Karachi Kings","away":"Multan Sultans","result":{"winner":"Karachi Kings"},"nrr":{"Karachi Kings":{"batting":{"runs":183,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":176,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":176,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":183,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":20,"Multan Sultans":23}},
+    {"source":"1168822","date":"2019-02-15","home":"Peshawar Zalmi","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":155,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":161,"legalBalls":118,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":161,"legalBalls":118,"allOut":false,"quotaBalls":120},"bowling":{"runs":155,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":19,"Quetta Gladiators":22}},
+    {"source":"1168823","date":"2019-02-16","home":"Islamabad United","away":"Multan Sultans","result":{"winner":"Multan Sultans"},"nrr":{"Islamabad United":{"batting":{"runs":125,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":126,"legalBalls":112,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":126,"legalBalls":112,"allOut":false,"quotaBalls":120},"bowling":{"runs":125,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":10,"Multan Sultans":12}},
+    {"source":"1168824","date":"2019-02-16","home":"Karachi Kings","away":"Lahore Qalandars","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":138,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":116,"legalBalls":119,"allOut":true,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":116,"legalBalls":119,"allOut":true,"quotaBalls":120},"bowling":{"runs":138,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":9,"Lahore Qalandars":12}},
+    {"source":"1168825","date":"2019-02-17","home":"Islamabad United","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Islamabad United":{"batting":{"runs":157,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":161,"legalBalls":110,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":161,"legalBalls":110,"allOut":false,"quotaBalls":120},"bowling":{"runs":157,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":21,"Quetta Gladiators":19}},
+    {"source":"1168826","date":"2019-02-17","home":"Lahore Qalandars","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Lahore Qalandars":{"batting":{"runs":78,"legalBalls":91,"allOut":true,"quotaBalls":120},"bowling":{"runs":81,"legalBalls":61,"allOut":false,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":81,"legalBalls":61,"allOut":false,"quotaBalls":120},"bowling":{"runs":78,"legalBalls":91,"allOut":true,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":10,"Peshawar Zalmi":12}},
+    {"source":"1168827","date":"2019-02-20","home":"Multan Sultans","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Multan Sultans":{"batting":{"runs":160,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":161,"legalBalls":111,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":161,"legalBalls":111,"allOut":false,"quotaBalls":120},"bowling":{"runs":160,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Multan Sultans":19,"Quetta Gladiators":24}},
+    {"source":"1168828","date":"2019-02-21","home":"Karachi Kings","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":153,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":109,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":109,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":153,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":10,"Peshawar Zalmi":16}},
+    {"source":"1168829","date":"2019-02-22","home":"Lahore Qalandars","away":"Multan Sultans","result":{"winner":"Lahore Qalandars"},"nrr":{"Multan Sultans":{"batting":{"runs":200,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":204,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Lahore Qalandars":{"batting":{"runs":204,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":200,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":23,"Multan Sultans":25}},
+    {"source":"1168830","date":"2019-02-22","home":"Islamabad United","away":"Peshawar Zalmi","result":{"winner":"Islamabad United"},"nrr":{"Islamabad United":{"batting":{"runs":158,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":146,"legalBalls":118,"allOut":true,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":146,"legalBalls":118,"allOut":true,"quotaBalls":120},"bowling":{"runs":158,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":16,"Peshawar Zalmi":18}},
+    {"source":"1168831","date":"2019-02-23","home":"Lahore Qalandars","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Lahore Qalandars":{"batting":{"runs":143,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":148,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":148,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":143,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":8,"Quetta Gladiators":14}},
+    {"source":"1168832","date":"2019-02-23","home":"Islamabad United","away":"Karachi Kings","result":{"winner":"Islamabad United"},"nrr":{"Karachi Kings":{"batting":{"runs":143,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":147,"legalBalls":97,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":147,"legalBalls":97,"allOut":false,"quotaBalls":120},"bowling":{"runs":143,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":22,"Karachi Kings":15}},
+    {"source":"1168833","date":"2019-02-24","home":"Multan Sultans","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Multan Sultans":{"batting":{"runs":145,"legalBalls":120,"allOut":true,"quotaBalls":120},"bowling":{"runs":146,"legalBalls":118,"allOut":false,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":146,"legalBalls":118,"allOut":false,"quotaBalls":120},"bowling":{"runs":145,"legalBalls":120,"allOut":true,"quotaBalls":120}}},"boundaries":{"Multan Sultans":13,"Peshawar Zalmi":17}},
+    {"source":"1168834","date":"2019-02-24","home":"Karachi Kings","away":"Quetta Gladiators","result":{"winner":"Karachi Kings"},"nrr":{"Quetta Gladiators":{"batting":{"runs":186,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":188,"legalBalls":112,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":188,"legalBalls":112,"allOut":false,"quotaBalls":120},"bowling":{"runs":186,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":25,"Quetta Gladiators":19}},
+    {"source":"1168835","date":"2019-02-26","home":"Islamabad United","away":"Multan Sultans","result":{"winner":"Multan Sultans"},"nrr":{"Islamabad United":{"batting":{"runs":121,"legalBalls":106,"allOut":true,"quotaBalls":120},"bowling":{"runs":122,"legalBalls":109,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":122,"legalBalls":109,"allOut":false,"quotaBalls":120},"bowling":{"runs":121,"legalBalls":106,"allOut":true,"quotaBalls":120}}},"boundaries":{"Islamabad United":17,"Multan Sultans":16}},
+    {"source":"1168836","date":"2019-02-27","home":"Lahore Qalandars","away":"Quetta Gladiators","result":{"winner":"Lahore Qalandars"},"nrr":{"Quetta Gladiators":{"batting":{"runs":106,"legalBalls":115,"allOut":true,"quotaBalls":120},"bowling":{"runs":107,"legalBalls":99,"allOut":false,"quotaBalls":120}},"Lahore Qalandars":{"batting":{"runs":107,"legalBalls":99,"allOut":false,"quotaBalls":120},"bowling":{"runs":106,"legalBalls":115,"allOut":true,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":14,"Quetta Gladiators":9}},
+    {"source":"1168837","date":"2019-02-27","home":"Islamabad United","away":"Karachi Kings","result":{"winner":"Islamabad United"},"nrr":{"Karachi Kings":{"batting":{"runs":168,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":169,"legalBalls":116,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":169,"legalBalls":116,"allOut":false,"quotaBalls":120},"bowling":{"runs":168,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":23,"Karachi Kings":22}},
+    {"source":"1168838","date":"2019-02-28","home":"Multan Sultans","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Multan Sultans":{"batting":{"runs":172,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":176,"legalBalls":116,"allOut":false,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":176,"legalBalls":116,"allOut":false,"quotaBalls":120},"bowling":{"runs":172,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Multan Sultans":21,"Peshawar Zalmi":20}},
+    {"source":"1168839","date":"2019-02-28","home":"Karachi Kings","away":"Lahore Qalandars","result":{"winner":"Karachi Kings"},"nrr":{"Lahore Qalandars":{"batting":{"runs":133,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":134,"legalBalls":115,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":134,"legalBalls":115,"allOut":false,"quotaBalls":120},"bowling":{"runs":133,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":16,"Lahore Qalandars":15}},
+    {"source":"1168840","date":"2019-03-01","home":"Islamabad United","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Islamabad United":{"batting":{"runs":176,"legalBalls":120,"allOut":true,"quotaBalls":120},"bowling":{"runs":177,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":177,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":176,"legalBalls":120,"allOut":true,"quotaBalls":120}}},"boundaries":{"Islamabad United":23,"Peshawar Zalmi":18}},
+    {"source":"1168841","date":"2019-03-01","home":"Multan Sultans","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Multan Sultans":{"batting":{"runs":121,"legalBalls":120,"allOut":true,"quotaBalls":120},"bowling":{"runs":122,"legalBalls":114,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":122,"legalBalls":114,"allOut":false,"quotaBalls":120},"bowling":{"runs":121,"legalBalls":120,"allOut":true,"quotaBalls":120}}},"boundaries":{"Multan Sultans":11,"Quetta Gladiators":14}},
+    {"source":"1168842","date":"2019-03-04","home":"Peshawar Zalmi","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":165,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":166,"legalBalls":106,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":166,"legalBalls":106,"allOut":false,"quotaBalls":120},"bowling":{"runs":165,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":23,"Quetta Gladiators":19}},
+    {"source":"1168843","date":"2019-03-04","home":"Karachi Kings","away":"Multan Sultans","result":{"winner":"Karachi Kings"},"nrr":{"Multan Sultans":{"batting":{"runs":118,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":120,"legalBalls":116,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":120,"legalBalls":116,"allOut":false,"quotaBalls":120},"bowling":{"runs":118,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":13,"Multan Sultans":11}},
+    {"source":"1168844","date":"2019-03-05","home":"Lahore Qalandars","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Lahore Qalandars":{"batting":{"runs":124,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":125,"legalBalls":119,"allOut":false,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":125,"legalBalls":119,"allOut":false,"quotaBalls":120},"bowling":{"runs":124,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":15,"Peshawar Zalmi":12}},
+    {"source":"1168845","date":"2019-03-05","home":"Islamabad United","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Quetta Gladiators":{"batting":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":137,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":137,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":17,"Quetta Gladiators":23}},
+    {"source":"1168847","date":"2019-03-09","home":"Lahore Qalandars","away":"Islamabad United","result":{"winner":"Islamabad United"},"nrr":{"Islamabad United":{"batting":{"runs":238,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":189,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Lahore Qalandars":{"batting":{"runs":189,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":238,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":28,"Islamabad United":36}},
+    {"source":"1168848","date":"2019-03-10","home":"Karachi Kings","away":"Quetta Gladiators","result":{"winner":"Karachi Kings"},"nrr":{"Karachi Kings":{"batting":{"runs":190,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":189,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":189,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":190,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":23,"Quetta Gladiators":21}},
+    {"source":"1168846","date":"2019-03-11","home":"Karachi Kings","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":203,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":142,"legalBalls":98,"allOut":true,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":142,"legalBalls":98,"allOut":true,"quotaBalls":120},"bowling":{"runs":203,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":18,"Peshawar Zalmi":29}},
+    {"source":"1168849","date":"2019-03-11","home":"Lahore Qalandars","away":"Multan Sultans","result":{"winner":"Multan Sultans"},"nrr":{"Lahore Qalandars":{"batting":{"runs":140,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":141,"legalBalls":75,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":141,"legalBalls":75,"allOut":false,"quotaBalls":120},"bowling":{"runs":140,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":18,"Multan Sultans":22}}
+  ]
+}
