@@ -80,11 +80,34 @@ A `swapStrike` event swaps the striker and non-striker without a delivery, for w
 
 An innings closes automatically when the side is all out, the overs are complete or the target is reached. If a retired-hurt batter can't return and nobody else is left to bat, the scorer ends the innings with `inningsEnd { reason: 'allOut' }`; the engine accepts it only in that situation.
 
-Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result).
+Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result) · awarded.
+
+`inningsEnd { reason: 'abandoned' }` is also accepted with no innings in progress, before the first ball or between innings, and gives no result. `matchAwarded { winner, reason }` records a result decided off the field: `walkover` (the other side didn't turn up), `forfeit`, or `awarded` by the umpires or organizer (Law 16.3, e.g. a side refuses to play on). It is accepted before the first ball or during play, and the result is a win with margin `{ type: 'awarded', reason }`.
 
 ## Points and NRR
 
-`netRunRate()` works in balls, treats an all-out innings as the full quota, and aggregates across matches before dividing. Points systems and tie-breaker chains arrive with tournaments in v0.2.
+`netRunRate()` works in balls, treats an all-out innings as the full quota, and aggregates across matches before dividing.
+
+`nrrOf(state, side)` gives one finished match's figures from one side's point of view:
+
+- Only the main innings count; super overs are left out.
+- The quota is each innings' balls limit, so rain-revised overs are used.
+- Against a revised target, the side batting first is counted as scoring `target − 1` off the chase's revised overs (ICC playing regulations).
+- A side that concedes is counted as facing its full quota.
+- Unfinished, no-result and awarded matches return `null`: they don't count.
+
+## Tournament rules
+
+A tournament's **Tournament Rules** (`packages/schema/src/tournament-rules.ts`) turn results into a table. Like Playing Conditions they are versioned JSON with presets ([ADR 0016](adr/0016-tournaments-and-standings.md), [plan](plans/v0.2-league.md)).
+
+| Setting                                                      | Values                                                                                                                                                                 |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `points.win`, `points.tie`, `points.noResult`, `points.loss` | −5 to 10; defaults 2, 1, 1, 0. A tie scores only when it stands after any super over                                                                                   |
+| `points.awardedWin`, `points.awardedLoss`                    | walkover, forfeit or awarded match; defaults 2 and 0                                                                                                                   |
+| `tieBreakers`                                                | after points, an ordered list from `wins`, `nrr`, `headToHead`, `boundaryCount`, `drawOfLots`; each once, draw of lots last. Default `nrr`, `headToHead`, `drawOfLots` |
+| `oneTeamPerPlayer`                                           | a player can be in only one squad in the tournament (default on)                                                                                                       |
+
+Presets: `standard`, `icc` (wins before NRR) and `noShowPenalty` (awarded loss −1). The engine never draws lots: teams still level are marked for the organizer's draw.
 
 ## Planned rule modules
 
@@ -92,7 +115,7 @@ Win by runs · win by wickets (with balls remaining) · tie · conceded · aband
 | ------------------------------------------------------------------------------------ | --------------------------- |
 | Rain: run-rate par (result when a chase is abandoned)                                | v0.2                        |
 | Timed out as its own event; retired out by rule                                      | v0.2                        |
-| Walkover, forfeit, awarded match, void/replay                                        | v0.2                        |
+| Void/replay (walkover, forfeit and awarded are done)                                 | v0.2                        |
 | Points systems, bonus points, tie-breaker chains                                     | v0.2                        |
 | Boundary-count and bowl-out tie-breakers                                             | v0.2                        |
 | Batter crossing on a catch (pre-2022 local rule)                                     | v0.2                        |

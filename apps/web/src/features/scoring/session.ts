@@ -357,6 +357,8 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
       return `${name(last.playerId)} retired ${last.kind}`;
     case 'swapStrike':
       return 'strike swap';
+    case 'matchAwarded':
+      return 'match awarded';
     default:
       return 'last entry';
   }
@@ -390,6 +392,12 @@ export function resultText(result: MatchResult | null, roster: Roster): string {
       return `${winner} won the super over`;
     case 'boundaryCount':
       return `${winner} won on boundary count`;
+    case 'awarded': {
+      const loser = roster[other(result.winner)].name;
+      if (m.reason === 'walkover') return `${winner} won: walkover (${loser} did not play)`;
+      if (m.reason === 'forfeit') return `${winner} won: ${loser} forfeited`;
+      return `${winner} were awarded the match`;
+    }
   }
 }
 
