@@ -1,0 +1,76 @@
+{
+  "name": "Women's Premier League 2025",
+  "published": {
+    "source": "https://en.wikipedia.org/wiki/2025_Women%27s_Premier_League_(cricket) (league stage, retrieved 2026-12-11)",
+    "table": [
+      {
+        "team": "Delhi Capitals",
+        "played": 8,
+        "won": 5,
+        "lost": 3,
+        "noResult": 0,
+        "points": 10,
+        "nrr": 0.396
+      },
+      {
+        "team": "Mumbai Indians",
+        "played": 8,
+        "won": 5,
+        "lost": 3,
+        "noResult": 0,
+        "points": 10,
+        "nrr": 0.192
+      },
+      {
+        "team": "Gujarat Giants",
+        "played": 8,
+        "won": 4,
+        "lost": 4,
+        "noResult": 0,
+        "points": 8,
+        "nrr": 0.228
+      },
+      {
+        "team": "Royal Challengers Bengaluru",
+        "played": 8,
+        "won": 3,
+        "lost": 5,
+        "noResult": 0,
+        "points": 6,
+        "nrr": -0.196
+      },
+      {
+        "team": "UP Warriorz",
+        "played": 8,
+        "won": 3,
+        "lost": 5,
+        "noResult": 0,
+        "points": 6,
+        "nrr": -0.624
+      }
+    ]
+  },
+  "ballsPerOver": 6,
+  "matches": [
+    {"source":"1469298","date":"2025-02-14","home":"Gujarat Giants","away":"Royal Challengers Bengaluru","result":{"winner":"Royal Challengers Bengaluru"},"nrr":{"Gujarat Giants":{"batting":{"runs":201,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":202,"legalBalls":111,"allOut":false,"quotaBalls":120}},"Royal Challengers Bengaluru":{"batting":{"runs":202,"legalBalls":111,"allOut":false,"quotaBalls":120},"bowling":{"runs":201,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":28,"Royal Challengers Bengaluru":29}},
+    {"source":"1469299","date":"2025-02-15","home":"Mumbai Indians","away":"Delhi Capitals","result":{"winner":"Delhi Capitals"},"nrr":{"Mumbai Indians":{"batting":{"runs":164,"legalBalls":115,"allOut":true,"quotaBalls":120},"bowling":{"runs":165,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":165,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":164,"legalBalls":115,"allOut":true,"quotaBalls":120}}},"boundaries":{"Mumbai Indians":24,"Delhi Capitals":23}},
+    {"source":"1469300","date":"2025-02-16","home":"UP Warriorz","away":"Gujarat Giants","result":{"winner":"Gujarat Giants"},"nrr":{"UP Warriorz":{"batting":{"runs":143,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":144,"legalBalls":108,"allOut":false,"quotaBalls":120}},"Gujarat Giants":{"batting":{"runs":144,"legalBalls":108,"allOut":false,"quotaBalls":120},"bowling":{"runs":143,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":22,"Gujarat Giants":20}},
+    {"source":"1469301","date":"2025-02-17","home":"Delhi Capitals","away":"Royal Challengers Bengaluru","result":{"winner":"Royal Challengers Bengaluru"},"nrr":{"Delhi Capitals":{"batting":{"runs":141,"legalBalls":117,"allOut":true,"quotaBalls":120},"bowling":{"runs":146,"legalBalls":98,"allOut":false,"quotaBalls":120}},"Royal Challengers Bengaluru":{"batting":{"runs":146,"legalBalls":98,"allOut":false,"quotaBalls":120},"bowling":{"runs":141,"legalBalls":117,"allOut":true,"quotaBalls":120}}},"boundaries":{"Delhi Capitals":14,"Royal Challengers Bengaluru":22}},
+    {"source":"1469302","date":"2025-02-18","home":"Gujarat Giants","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"Gujarat Giants":{"batting":{"runs":120,"legalBalls":120,"allOut":true,"quotaBalls":120},"bowling":{"runs":122,"legalBalls":97,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":122,"legalBalls":97,"allOut":false,"quotaBalls":120},"bowling":{"runs":120,"legalBalls":120,"allOut":true,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":16,"Mumbai Indians":21}},
+    {"source":"1469303","date":"2025-02-19","home":"UP Warriorz","away":"Delhi Capitals","result":{"winner":"Delhi Capitals"},"nrr":{"UP Warriorz":{"batting":{"runs":166,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":167,"legalBalls":119,"allOut":false,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":167,"legalBalls":119,"allOut":false,"quotaBalls":120},"bowling":{"runs":166,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":24,"Delhi Capitals":24}},
+    {"source":"1469304","date":"2025-02-21","home":"Royal Challengers Bengaluru","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"Royal Challengers Bengaluru":{"batting":{"runs":167,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":170,"legalBalls":119,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":170,"legalBalls":119,"allOut":false,"quotaBalls":120},"bowling":{"runs":167,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bengaluru":24,"Mumbai Indians":28}},
+    {"source":"1469305","date":"2025-02-22","home":"UP Warriorz","away":"Delhi Capitals","result":{"winner":"UP Warriorz"},"nrr":{"UP Warriorz":{"batting":{"runs":177,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":144,"legalBalls":117,"allOut":true,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":144,"legalBalls":117,"allOut":true,"quotaBalls":120},"bowling":{"runs":177,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":24,"Delhi Capitals":22}},
+    {"source":"1469306","date":"2025-02-24","home":"Royal Challengers Bengaluru","away":"UP Warriorz","result":{"winner":"UP Warriorz"},"nrr":{"Royal Challengers Bengaluru":{"batting":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":180,"legalBalls":120,"allOut":true,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":180,"legalBalls":120,"allOut":true,"quotaBalls":120},"bowling":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bengaluru":24,"UP Warriorz":27}},
+    {"source":"1469307","date":"2025-02-25","home":"Gujarat Giants","away":"Delhi Capitals","result":{"winner":"Delhi Capitals"},"nrr":{"Gujarat Giants":{"batting":{"runs":127,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":131,"legalBalls":91,"allOut":false,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":131,"legalBalls":91,"allOut":false,"quotaBalls":120},"bowling":{"runs":127,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":16,"Delhi Capitals":20}},
+    {"source":"1469308","date":"2025-02-26","home":"UP Warriorz","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"UP Warriorz":{"batting":{"runs":142,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":143,"legalBalls":102,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":143,"legalBalls":102,"allOut":false,"quotaBalls":120},"bowling":{"runs":142,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":18,"Mumbai Indians":23}},
+    {"source":"1469309","date":"2025-02-27","home":"Royal Challengers Bengaluru","away":"Gujarat Giants","result":{"winner":"Gujarat Giants"},"nrr":{"Royal Challengers Bengaluru":{"batting":{"runs":125,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":126,"legalBalls":99,"allOut":false,"quotaBalls":120}},"Gujarat Giants":{"batting":{"runs":126,"legalBalls":99,"allOut":false,"quotaBalls":120},"bowling":{"runs":125,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bengaluru":10,"Gujarat Giants":17}},
+    {"source":"1469310","date":"2025-02-28","home":"Mumbai Indians","away":"Delhi Capitals","result":{"winner":"Delhi Capitals"},"nrr":{"Mumbai Indians":{"batting":{"runs":123,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":124,"legalBalls":87,"allOut":false,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":124,"legalBalls":87,"allOut":false,"quotaBalls":120},"bowling":{"runs":123,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Mumbai Indians":15,"Delhi Capitals":18}},
+    {"source":"1469311","date":"2025-03-01","home":"Royal Challengers Bengaluru","away":"Delhi Capitals","result":{"winner":"Delhi Capitals"},"nrr":{"Royal Challengers Bengaluru":{"batting":{"runs":147,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":151,"legalBalls":93,"allOut":false,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":151,"legalBalls":93,"allOut":false,"quotaBalls":120},"bowling":{"runs":147,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bengaluru":14,"Delhi Capitals":22}},
+    {"source":"1469312","date":"2025-03-03","home":"Gujarat Giants","away":"UP Warriorz","result":{"winner":"Gujarat Giants"},"nrr":{"Gujarat Giants":{"batting":{"runs":186,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":105,"legalBalls":103,"allOut":true,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":105,"legalBalls":103,"allOut":true,"quotaBalls":120},"bowling":{"runs":186,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":28,"UP Warriorz":10}},
+    {"source":"1469313","date":"2025-03-06","home":"UP Warriorz","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"UP Warriorz":{"batting":{"runs":150,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":153,"legalBalls":111,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":153,"legalBalls":111,"allOut":false,"quotaBalls":120},"bowling":{"runs":150,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":23,"Mumbai Indians":22}},
+    {"source":"1469314","date":"2025-03-07","home":"Delhi Capitals","away":"Gujarat Giants","result":{"winner":"Gujarat Giants"},"nrr":{"Delhi Capitals":{"batting":{"runs":177,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":178,"legalBalls":117,"allOut":false,"quotaBalls":120}},"Gujarat Giants":{"batting":{"runs":178,"legalBalls":117,"allOut":false,"quotaBalls":120},"bowling":{"runs":177,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Delhi Capitals":27,"Gujarat Giants":24}},
+    {"source":"1469315","date":"2025-03-08","home":"UP Warriorz","away":"Royal Challengers Bengaluru","result":{"winner":"UP Warriorz"},"nrr":{"UP Warriorz":{"batting":{"runs":225,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":213,"legalBalls":117,"allOut":true,"quotaBalls":120}},"Royal Challengers Bengaluru":{"batting":{"runs":213,"legalBalls":117,"allOut":true,"quotaBalls":120},"bowling":{"runs":225,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":39,"Royal Challengers Bengaluru":32}},
+    {"source":"1469316","date":"2025-03-10","home":"Mumbai Indians","away":"Gujarat Giants","result":{"winner":"Mumbai Indians"},"nrr":{"Mumbai Indians":{"batting":{"runs":179,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":170,"legalBalls":120,"allOut":true,"quotaBalls":120}},"Gujarat Giants":{"batting":{"runs":170,"legalBalls":120,"allOut":true,"quotaBalls":120},"bowling":{"runs":179,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Mumbai Indians":29,"Gujarat Giants":29}},
+    {"source":"1469317","date":"2025-03-11","home":"Royal Challengers Bengaluru","away":"Mumbai Indians","result":{"winner":"Royal Challengers Bengaluru"},"nrr":{"Royal Challengers Bengaluru":{"batting":{"runs":199,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":188,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":188,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":199,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bengaluru":32,"Mumbai Indians":27}}
+  ]
+}

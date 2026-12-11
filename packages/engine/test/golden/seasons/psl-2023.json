@@ -1,0 +1,95 @@
+{
+  "name": "Pakistan Super League 2023",
+  "published": {
+    "source": "https://en.wikipedia.org/wiki/2023_Pakistan_Super_League (league stage, retrieved 2026-12-11)",
+    "table": [
+      {
+        "team": "Lahore Qalandars",
+        "played": 10,
+        "won": 7,
+        "lost": 3,
+        "noResult": 0,
+        "points": 14,
+        "nrr": 0.915
+      },
+      {
+        "team": "Multan Sultans",
+        "played": 10,
+        "won": 6,
+        "lost": 4,
+        "noResult": 0,
+        "points": 12,
+        "nrr": 0.5
+      },
+      {
+        "team": "Islamabad United",
+        "played": 10,
+        "won": 6,
+        "lost": 4,
+        "noResult": 0,
+        "points": 12,
+        "nrr": -0.708
+      },
+      {
+        "team": "Peshawar Zalmi",
+        "played": 10,
+        "won": 5,
+        "lost": 5,
+        "noResult": 0,
+        "points": 10,
+        "nrr": -0.452
+      },
+      {
+        "team": "Karachi Kings",
+        "played": 10,
+        "won": 3,
+        "lost": 7,
+        "noResult": 0,
+        "points": 6,
+        "nrr": 0.756
+      },
+      {
+        "team": "Quetta Gladiators",
+        "played": 10,
+        "won": 3,
+        "lost": 7,
+        "noResult": 0,
+        "points": 6,
+        "nrr": -1.066
+      }
+    ]
+  },
+  "ballsPerOver": 6,
+  "matches": [
+    {"source":"1354924","date":"2023-02-13","home":"Lahore Qalandars","away":"Multan Sultans","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":175,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":174,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":174,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":175,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":20,"Multan Sultans":20}},
+    {"source":"1354925","date":"2023-02-14","home":"Peshawar Zalmi","away":"Karachi Kings","result":{"winner":"Peshawar Zalmi"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":199,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":197,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":197,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":199,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":24,"Karachi Kings":24}},
+    {"source":"1354926","date":"2023-02-15","home":"Quetta Gladiators","away":"Multan Sultans","result":{"winner":"Multan Sultans"},"nrr":{"Quetta Gladiators":{"batting":{"runs":110,"legalBalls":113,"allOut":true,"quotaBalls":120},"bowling":{"runs":111,"legalBalls":81,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":111,"legalBalls":81,"allOut":false,"quotaBalls":120},"bowling":{"runs":110,"legalBalls":113,"allOut":true,"quotaBalls":120}}},"boundaries":{"Quetta Gladiators":13,"Multan Sultans":14}},
+    {"source":"1354927","date":"2023-02-16","home":"Karachi Kings","away":"Islamabad United","result":{"winner":"Islamabad United"},"nrr":{"Karachi Kings":{"batting":{"runs":173,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":178,"legalBalls":110,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":178,"legalBalls":110,"allOut":false,"quotaBalls":120},"bowling":{"runs":173,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":24,"Islamabad United":26}},
+    {"source":"1354928","date":"2023-02-17","home":"Multan Sultans","away":"Peshawar Zalmi","result":{"winner":"Multan Sultans"},"nrr":{"Multan Sultans":{"batting":{"runs":210,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":154,"legalBalls":113,"allOut":true,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":154,"legalBalls":113,"allOut":true,"quotaBalls":120},"bowling":{"runs":210,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Multan Sultans":31,"Peshawar Zalmi":17}},
+    {"source":"1354929","date":"2023-02-18","home":"Quetta Gladiators","away":"Karachi Kings","result":{"winner":"Quetta Gladiators"},"nrr":{"Quetta Gladiators":{"batting":{"runs":168,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":162,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":162,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":168,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Quetta Gladiators":21,"Karachi Kings":21}},
+    {"source":"1354930","date":"2023-02-19","home":"Multan Sultans","away":"Islamabad United","result":{"winner":"Multan Sultans"},"nrr":{"Multan Sultans":{"batting":{"runs":190,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":138,"legalBalls":107,"allOut":true,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":138,"legalBalls":107,"allOut":true,"quotaBalls":120},"bowling":{"runs":190,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Multan Sultans":22,"Islamabad United":17}},
+    {"source":"1354931","date":"2023-02-19","home":"Karachi Kings","away":"Lahore Qalandars","result":{"winner":"Karachi Kings"},"nrr":{"Karachi Kings":{"batting":{"runs":185,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":118,"legalBalls":105,"allOut":true,"quotaBalls":120}},"Lahore Qalandars":{"batting":{"runs":118,"legalBalls":105,"allOut":true,"quotaBalls":120},"bowling":{"runs":185,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":20,"Lahore Qalandars":13}},
+    {"source":"1354932","date":"2023-02-20","home":"Quetta Gladiators","away":"Peshawar Zalmi","result":{"winner":"Peshawar Zalmi"},"nrr":{"Quetta Gladiators":{"batting":{"runs":154,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":157,"legalBalls":111,"allOut":false,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":157,"legalBalls":111,"allOut":false,"quotaBalls":120},"bowling":{"runs":154,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Quetta Gladiators":20,"Peshawar Zalmi":23}},
+    {"source":"1354933","date":"2023-02-21","home":"Lahore Qalandars","away":"Quetta Gladiators","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":198,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":135,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":135,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":198,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":24,"Quetta Gladiators":13}},
+    {"source":"1354934","date":"2023-02-22","home":"Multan Sultans","away":"Karachi Kings","result":{"winner":"Multan Sultans"},"nrr":{"Multan Sultans":{"batting":{"runs":196,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":193,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":193,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":196,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Multan Sultans":25,"Karachi Kings":24}},
+    {"source":"1354935","date":"2023-02-23","home":"Peshawar Zalmi","away":"Islamabad United","result":{"winner":"Islamabad United"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":156,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":159,"legalBalls":89,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":159,"legalBalls":89,"allOut":false,"quotaBalls":120},"bowling":{"runs":156,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":16,"Islamabad United":23}},
+    {"source":"1354936","date":"2023-02-24","home":"Islamabad United","away":"Quetta Gladiators","result":{"winner":"Islamabad United"},"nrr":{"Islamabad United":{"batting":{"runs":220,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":157,"legalBalls":115,"allOut":true,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":157,"legalBalls":115,"allOut":true,"quotaBalls":120},"bowling":{"runs":220,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Islamabad United":33,"Quetta Gladiators":19}},
+    {"source":"1354937","date":"2023-02-26","home":"Karachi Kings","away":"Multan Sultans","result":{"winner":"Karachi Kings"},"nrr":{"Karachi Kings":{"batting":{"runs":167,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":101,"legalBalls":99,"allOut":true,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":101,"legalBalls":99,"allOut":true,"quotaBalls":120},"bowling":{"runs":167,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":20,"Multan Sultans":11}},
+    {"source":"1354938","date":"2023-02-26","home":"Lahore Qalandars","away":"Peshawar Zalmi","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":241,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":201,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Peshawar Zalmi":{"batting":{"runs":201,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":241,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":33,"Peshawar Zalmi":29}},
+    {"source":"1354939","date":"2023-02-27","home":"Lahore Qalandars","away":"Islamabad United","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":200,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":90,"legalBalls":83,"allOut":true,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":90,"legalBalls":83,"allOut":true,"quotaBalls":120},"bowling":{"runs":200,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":29,"Islamabad United":6}},
+    {"source":"1354940","date":"2023-03-01","home":"Peshawar Zalmi","away":"Karachi Kings","result":{"winner":"Peshawar Zalmi"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":197,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":173,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Karachi Kings":{"batting":{"runs":173,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":197,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":27,"Karachi Kings":28}},
+    {"source":"1354941","date":"2023-03-02","home":"Lahore Qalandars","away":"Quetta Gladiators","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":148,"legalBalls":116,"allOut":true,"quotaBalls":120},"bowling":{"runs":131,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":131,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":148,"legalBalls":116,"allOut":true,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":19,"Quetta Gladiators":13}},
+    {"source":"1354942","date":"2023-03-03","home":"Karachi Kings","away":"Islamabad United","result":{"winner":"Islamabad United"},"nrr":{"Karachi Kings":{"batting":{"runs":201,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":204,"legalBalls":116,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":204,"legalBalls":116,"allOut":false,"quotaBalls":120},"bowling":{"runs":201,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":28,"Islamabad United":26}},
+    {"source":"1354943","date":"2023-03-04","home":"Lahore Qalandars","away":"Multan Sultans","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":159,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":159,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":25,"Multan Sultans":17}},
+    {"source":"1354944","date":"2023-03-05","home":"Quetta Gladiators","away":"Islamabad United","result":{"winner":"Islamabad United"},"nrr":{"Quetta Gladiators":{"batting":{"runs":179,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":183,"legalBalls":117,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":183,"legalBalls":117,"allOut":false,"quotaBalls":120},"bowling":{"runs":179,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Quetta Gladiators":22,"Islamabad United":24}},
+    {"source":"1354945","date":"2023-03-06","home":"Karachi Kings","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Karachi Kings":{"batting":{"runs":164,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":168,"legalBalls":119,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":168,"legalBalls":119,"allOut":false,"quotaBalls":120},"bowling":{"runs":164,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":21,"Quetta Gladiators":21}},
+    {"source":"1354946","date":"2023-03-07","home":"Peshawar Zalmi","away":"Lahore Qalandars","result":{"winner":"Peshawar Zalmi"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":207,"legalBalls":117,"allOut":true,"quotaBalls":120},"bowling":{"runs":172,"legalBalls":118,"allOut":true,"quotaBalls":120}},"Lahore Qalandars":{"batting":{"runs":172,"legalBalls":118,"allOut":true,"quotaBalls":120},"bowling":{"runs":207,"legalBalls":117,"allOut":true,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":27,"Lahore Qalandars":25}},
+    {"source":"1354947","date":"2023-03-07","home":"Multan Sultans","away":"Islamabad United","result":{"winner":"Islamabad United"},"nrr":{"Multan Sultans":{"batting":{"runs":205,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":209,"legalBalls":119,"allOut":false,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":209,"legalBalls":119,"allOut":false,"quotaBalls":120},"bowling":{"runs":205,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Multan Sultans":27,"Islamabad United":29}},
+    {"source":"1354948","date":"2023-03-08","home":"Peshawar Zalmi","away":"Quetta Gladiators","result":{"winner":"Quetta Gladiators"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":240,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":243,"legalBalls":110,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":243,"legalBalls":110,"allOut":false,"quotaBalls":120},"bowling":{"runs":240,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":35,"Quetta Gladiators":40}},
+    {"source":"1354949","date":"2023-03-09","home":"Lahore Qalandars","away":"Islamabad United","result":{"winner":"Lahore Qalandars"},"nrr":{"Lahore Qalandars":{"batting":{"runs":226,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":107,"legalBalls":91,"allOut":true,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":107,"legalBalls":91,"allOut":true,"quotaBalls":120},"bowling":{"runs":226,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Lahore Qalandars":30,"Islamabad United":11}},
+    {"source":"1354950","date":"2023-03-10","home":"Peshawar Zalmi","away":"Multan Sultans","result":{"winner":"Multan Sultans"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":242,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":244,"legalBalls":115,"allOut":false,"quotaBalls":120}},"Multan Sultans":{"batting":{"runs":244,"legalBalls":115,"allOut":false,"quotaBalls":120},"bowling":{"runs":242,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":35,"Multan Sultans":38}},
+    {"source":"1354951","date":"2023-03-11","home":"Multan Sultans","away":"Quetta Gladiators","result":{"winner":"Multan Sultans"},"nrr":{"Multan Sultans":{"batting":{"runs":262,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":253,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Quetta Gladiators":{"batting":{"runs":253,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":262,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Multan Sultans":39,"Quetta Gladiators":39}},
+    {"source":"1354952","date":"2023-03-12","home":"Peshawar Zalmi","away":"Islamabad United","result":{"winner":"Peshawar Zalmi"},"nrr":{"Peshawar Zalmi":{"batting":{"runs":179,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":166,"legalBalls":118,"allOut":true,"quotaBalls":120}},"Islamabad United":{"batting":{"runs":166,"legalBalls":118,"allOut":true,"quotaBalls":120},"bowling":{"runs":179,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Peshawar Zalmi":23,"Islamabad United":25}},
+    {"source":"1354953","date":"2023-03-12","home":"Karachi Kings","away":"Lahore Qalandars","result":{"winner":"Karachi Kings"},"nrr":{"Karachi Kings":{"batting":{"runs":196,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":110,"legalBalls":113,"allOut":true,"quotaBalls":120}},"Lahore Qalandars":{"batting":{"runs":110,"legalBalls":113,"allOut":true,"quotaBalls":120},"bowling":{"runs":196,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Karachi Kings":26,"Lahore Qalandars":12}}
+  ]
+}

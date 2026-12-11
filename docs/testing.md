@@ -58,6 +58,21 @@ pnpm golden:import add <folder>/<id>.json ...   # write golden cases to packages
 
 The converter (`packages/engine/test/golden/cricsheet.ts`) replays each delivery through the engine as it converts, so problems are reported at the exact ball. Expected values come from the Cricsheet data alone: innings totals, wickets and balls, plus every batter's runs and balls and every bowler's balls, runs and wickets. Rain revisions are recorded before the chase (DLS targets) or where the data cuts the first innings short on a completed over. Matches the engine can't represent yet are skipped with a reason (before October 2022, bowl-outs, revisions to part of an over, absent-hurt batters, miscounted overs). `survey` is the quickest way to find engine bugs against thousands of real matches.
 
+### Golden points tables (seasons)
+
+`packages/engine/test/golden/seasons/*.json` hold every league match of a real season (IPL 2017, 2020, 2021, 2022, 2024; WPL 2023–2025; PSL 2019, 2023) and the table published at the end of the league stage. `seasons.test.ts` feeds the matches to `standings` and expects the published positions, results, points and NRR to 3 decimals.
+
+- Match results and NRR figures come from the Cricsheet data alone (`test/golden/seasons.ts`), following the ICC rules: balls not decimal overs, an all-out side counts its full quota (including a side whose last batter is absent or retired hurt), super overs left out, a miscounted over still one over, and in a shorter chase the side batting first counted as target − 1 off the chase's overs.
+- Matches abandoned without a ball aren't in Cricsheet; they are added by hand (`"source": "added"`).
+- Published tables are copied from the source named in each file. A figure we had to correct is explained in `published.corrections` (WPL 2023: a missing minus sign on Wikipedia).
+- Choose seasons with no matches decided by DLS part-way through the chase: the par score at the stop isn't in the data.
+
+```bash
+pnpm golden:import season <folder> <season> <name>   # e.g. season ~/cricsheet/ipl 2024 ipl-2024
+```
+
+The import also replays each match the engine can convert and checks `nrrOf` against the Cricsheet figures (153 matches across these seasons).
+
 ## Robot scorer
 
 The golden matches check the engine. The robot scorer checks the **app** with the same real matches: the scoring screen, the outbox, sync and the scorecard.

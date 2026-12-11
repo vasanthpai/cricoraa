@@ -1,0 +1,76 @@
+{
+  "name": "Women's Premier League 2024",
+  "published": {
+    "source": "https://en.wikipedia.org/wiki/2024_Women%27s_Premier_League_(cricket) (league stage, retrieved 2026-12-11)",
+    "table": [
+      {
+        "team": "Delhi Capitals",
+        "played": 8,
+        "won": 6,
+        "lost": 2,
+        "noResult": 0,
+        "points": 12,
+        "nrr": 1.198
+      },
+      {
+        "team": "Mumbai Indians",
+        "played": 8,
+        "won": 5,
+        "lost": 3,
+        "noResult": 0,
+        "points": 10,
+        "nrr": 0.024
+      },
+      {
+        "team": "Royal Challengers Bangalore",
+        "played": 8,
+        "won": 4,
+        "lost": 4,
+        "noResult": 0,
+        "points": 8,
+        "nrr": 0.306
+      },
+      {
+        "team": "UP Warriorz",
+        "played": 8,
+        "won": 3,
+        "lost": 5,
+        "noResult": 0,
+        "points": 6,
+        "nrr": -0.371
+      },
+      {
+        "team": "Gujarat Giants",
+        "played": 8,
+        "won": 2,
+        "lost": 6,
+        "noResult": 0,
+        "points": 4,
+        "nrr": -1.158
+      }
+    ]
+  },
+  "ballsPerOver": 6,
+  "matches": [
+    {"source":"1417716","date":"2024-02-23","home":"Delhi Capitals","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"Delhi Capitals":{"batting":{"runs":171,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":173,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":173,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":171,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Delhi Capitals":25,"Mumbai Indians":25}},
+    {"source":"1417717","date":"2024-02-24","home":"Royal Challengers Bangalore","away":"UP Warriorz","result":{"winner":"Royal Challengers Bangalore"},"nrr":{"Royal Challengers Bangalore":{"batting":{"runs":157,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":155,"legalBalls":120,"allOut":false,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":155,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":157,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bangalore":25,"UP Warriorz":21}},
+    {"source":"1417718","date":"2024-02-25","home":"Gujarat Giants","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"Gujarat Giants":{"batting":{"runs":126,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":129,"legalBalls":109,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":129,"legalBalls":109,"allOut":false,"quotaBalls":120},"bowling":{"runs":126,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":12,"Mumbai Indians":15}},
+    {"source":"1417719","date":"2024-02-26","home":"UP Warriorz","away":"Delhi Capitals","result":{"winner":"Delhi Capitals"},"nrr":{"UP Warriorz":{"batting":{"runs":119,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":123,"legalBalls":87,"allOut":false,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":123,"legalBalls":87,"allOut":false,"quotaBalls":120},"bowling":{"runs":119,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":13,"Delhi Capitals":17}},
+    {"source":"1417720","date":"2024-02-27","home":"Gujarat Giants","away":"Royal Challengers Bangalore","result":{"winner":"Royal Challengers Bangalore"},"nrr":{"Gujarat Giants":{"batting":{"runs":107,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":110,"legalBalls":75,"allOut":false,"quotaBalls":120}},"Royal Challengers Bangalore":{"batting":{"runs":110,"legalBalls":75,"allOut":false,"quotaBalls":120},"bowling":{"runs":107,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":12,"Royal Challengers Bangalore":20}},
+    {"source":"1417721","date":"2024-02-28","home":"Mumbai Indians","away":"UP Warriorz","result":{"winner":"UP Warriorz"},"nrr":{"Mumbai Indians":{"batting":{"runs":161,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":163,"legalBalls":99,"allOut":false,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":163,"legalBalls":99,"allOut":false,"quotaBalls":120},"bowling":{"runs":161,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Mumbai Indians":21,"UP Warriorz":26}},
+    {"source":"1417722","date":"2024-02-29","home":"Delhi Capitals","away":"Royal Challengers Bangalore","result":{"winner":"Delhi Capitals"},"nrr":{"Delhi Capitals":{"batting":{"runs":194,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":169,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Royal Challengers Bangalore":{"batting":{"runs":169,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":194,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Delhi Capitals":28,"Royal Challengers Bangalore":21}},
+    {"source":"1417723","date":"2024-03-01","home":"Gujarat Giants","away":"UP Warriorz","result":{"winner":"UP Warriorz"},"nrr":{"Gujarat Giants":{"batting":{"runs":142,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":143,"legalBalls":94,"allOut":false,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":143,"legalBalls":94,"allOut":false,"quotaBalls":120},"bowling":{"runs":142,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":17,"UP Warriorz":27}},
+    {"source":"1417724","date":"2024-03-02","home":"Royal Challengers Bangalore","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"Royal Challengers Bangalore":{"batting":{"runs":131,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":133,"legalBalls":91,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":133,"legalBalls":91,"allOut":false,"quotaBalls":120},"bowling":{"runs":131,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bangalore":14,"Mumbai Indians":22}},
+    {"source":"1417725","date":"2024-03-03","home":"Delhi Capitals","away":"Gujarat Giants","result":{"winner":"Delhi Capitals"},"nrr":{"Delhi Capitals":{"batting":{"runs":163,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":138,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Gujarat Giants":{"batting":{"runs":138,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":163,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Delhi Capitals":20,"Gujarat Giants":15}},
+    {"source":"1417726","date":"2024-03-04","home":"Royal Challengers Bangalore","away":"UP Warriorz","result":{"winner":"Royal Challengers Bangalore"},"nrr":{"Royal Challengers Bangalore":{"batting":{"runs":198,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":175,"legalBalls":120,"allOut":false,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":175,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":198,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Royal Challengers Bangalore":29,"UP Warriorz":27}},
+    {"source":"1417727","date":"2024-03-05","home":"Delhi Capitals","away":"Mumbai Indians","result":{"winner":"Delhi Capitals"},"nrr":{"Delhi Capitals":{"batting":{"runs":192,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":163,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":163,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":192,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Delhi Capitals":28,"Mumbai Indians":23}},
+    {"source":"1417728","date":"2024-03-06","home":"Gujarat Giants","away":"Royal Challengers Bangalore","result":{"winner":"Gujarat Giants"},"nrr":{"Gujarat Giants":{"batting":{"runs":199,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Royal Challengers Bangalore":{"batting":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":199,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":27,"Royal Challengers Bangalore":25}},
+    {"source":"1417729","date":"2024-03-07","home":"Mumbai Indians","away":"UP Warriorz","result":{"winner":"Mumbai Indians"},"nrr":{"Mumbai Indians":{"batting":{"runs":160,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":118,"legalBalls":120,"allOut":false,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":118,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":160,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Mumbai Indians":25,"UP Warriorz":16}},
+    {"source":"1417730","date":"2024-03-08","home":"UP Warriorz","away":"Delhi Capitals","result":{"winner":"UP Warriorz"},"nrr":{"UP Warriorz":{"batting":{"runs":138,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":137,"legalBalls":119,"allOut":true,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":137,"legalBalls":119,"allOut":true,"quotaBalls":120},"bowling":{"runs":138,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"UP Warriorz":16,"Delhi Capitals":22}},
+    {"source":"1417731","date":"2024-03-09","home":"Gujarat Giants","away":"Mumbai Indians","result":{"winner":"Mumbai Indians"},"nrr":{"Gujarat Giants":{"batting":{"runs":190,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":191,"legalBalls":119,"allOut":false,"quotaBalls":120}},"Mumbai Indians":{"batting":{"runs":191,"legalBalls":119,"allOut":false,"quotaBalls":120},"bowling":{"runs":190,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":28,"Mumbai Indians":29}},
+    {"source":"1417732","date":"2024-03-10","home":"Delhi Capitals","away":"Royal Challengers Bangalore","result":{"winner":"Delhi Capitals"},"nrr":{"Delhi Capitals":{"batting":{"runs":181,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120}},"Royal Challengers Bangalore":{"batting":{"runs":180,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":181,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Delhi Capitals":27,"Royal Challengers Bangalore":26}},
+    {"source":"1417733","date":"2024-03-11","home":"Gujarat Giants","away":"UP Warriorz","result":{"winner":"Gujarat Giants"},"nrr":{"Gujarat Giants":{"batting":{"runs":152,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":144,"legalBalls":120,"allOut":false,"quotaBalls":120}},"UP Warriorz":{"batting":{"runs":144,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":152,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":24,"UP Warriorz":20}},
+    {"source":"1417734","date":"2024-03-12","home":"Mumbai Indians","away":"Royal Challengers Bangalore","result":{"winner":"Royal Challengers Bangalore"},"nrr":{"Mumbai Indians":{"batting":{"runs":113,"legalBalls":114,"allOut":true,"quotaBalls":120},"bowling":{"runs":115,"legalBalls":90,"allOut":false,"quotaBalls":120}},"Royal Challengers Bangalore":{"batting":{"runs":115,"legalBalls":90,"allOut":false,"quotaBalls":120},"bowling":{"runs":113,"legalBalls":114,"allOut":true,"quotaBalls":120}}},"boundaries":{"Mumbai Indians":16,"Royal Challengers Bangalore":17}},
+    {"source":"1417735","date":"2024-03-13","home":"Gujarat Giants","away":"Delhi Capitals","result":{"winner":"Delhi Capitals"},"nrr":{"Gujarat Giants":{"batting":{"runs":126,"legalBalls":120,"allOut":false,"quotaBalls":120},"bowling":{"runs":129,"legalBalls":79,"allOut":false,"quotaBalls":120}},"Delhi Capitals":{"batting":{"runs":129,"legalBalls":79,"allOut":false,"quotaBalls":120},"bowling":{"runs":126,"legalBalls":120,"allOut":false,"quotaBalls":120}}},"boundaries":{"Gujarat Giants":18,"Delhi Capitals":21}}
+  ]
+}

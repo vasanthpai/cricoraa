@@ -96,6 +96,22 @@ Win by runs · win by wickets (with balls remaining) · tie · conceded · aband
 - A side that concedes is counted as facing its full quota.
 - Unfinished, no-result and awarded matches return `null`: they don't count.
 
+`standings(rules, teamIds, matches, { draws })` builds the points table:
+
+- Points rank first, then the rules' `tieBreakers` in order. Each tie-breaker splits a level group into smaller groups, and each smaller group goes on to the next tie-breaker.
+- `headToHead` is a mini-table of the matches between the level teams only. If it separates nobody, the next tie-breaker decides.
+- Every row says why it is above the next team when they are level on points (`aboveNext: { by, value, nextValue }`).
+- Teams still level after every tie-breaker share a position (`levelWithNext`) until the organizer records a draw of lots, passed in as `draws`.
+- A super-over win is a full win; a tie that stands is a tie.
+
+Checked against the published tables of 10 real seasons ([testing.md](testing.md#golden-points-tables-seasons)).
+
+`roundRobin(teamIds, { rounds: 1 | 2 })` makes league fixtures by the circle method:
+
+- One team sits out each round when the number is odd.
+- Every team is at home within one game of its away count (exactly even with an odd number of teams); the second round swaps home and away.
+- Rounds are ordered so nobody plays two matches in a row where there are enough teams (6 or more).
+
 ## Tournament rules
 
 A tournament's **Tournament Rules** (`packages/schema/src/tournament-rules.ts`) turn results into a table. Like Playing Conditions they are versioned JSON with presets ([ADR 0016](adr/0016-tournaments-and-standings.md), [plan](plans/v0.2-league.md)).
