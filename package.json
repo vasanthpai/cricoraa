@@ -56,5 +56,11 @@
     "*.{json,md,yml,yaml,css,sql}": [
       "prettier --write --ignore-unknown"
     ]
+  },
+  "pnpm": {
+    "overrides": {
+      "glob@<14.0.6": "^14.0.9",
+      "minimatch@>=7.0.0 <11.0.8": "^11.0.10"
+    }
   }
 }
