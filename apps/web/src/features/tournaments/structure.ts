@@ -43,6 +43,9 @@ export type StageForm = {
   bestNext: number;
   format: 'bracket' | 'playoffs';
   thirdPlace: boolean;
+  ifTied: KnockoutSettings['ifTied'];
+  ifNoResult: KnockoutSettings['ifNoResult'];
+  carryOver: boolean;
   /** The stage's own format as form values; `null` = the tournament's format. */
   conditions: { presetKey: PresetKey; rules: RulesForm } | null;
 };
@@ -61,6 +64,9 @@ const blank = (): StageForm => ({
   bestNext: 0,
   format: 'bracket',
   thirdPlace: false,
+  ifTied: 'superOver',
+  ifNoResult: 'higherPlaced',
+  carryOver: false,
   conditions: null,
 });
 
@@ -87,7 +93,11 @@ export function formFromStages(stages: readonly SavedStage[]): StageForm[] {
     name: stage.name,
     rounds: stage.rounds,
     ...(stage.kind === 'league'
-      ? { groups: stage.groups.map(({ id, name }) => ({ id, name })), ...stage.settings.through }
+      ? {
+          groups: stage.groups.map(({ id, name }) => ({ id, name })),
+          carryOver: stage.settings.carryOver,
+          ...stage.settings.through,
+        }
       : stage.settings),
     conditions: stage.ownConditions && {
       presetKey: presetKeyOf(stage.ownConditions),
@@ -183,6 +193,7 @@ export function structureFrom(form: readonly StageForm[]): StructureResult {
                 perGroup: last ? 0 : stage.perGroup,
                 bestNext: last ? 0 : stage.bestNext,
               },
+              carryOver: i > 0 && stage.carryOver,
             },
           }
         : {
@@ -191,6 +202,9 @@ export function structureFrom(form: readonly StageForm[]): StructureResult {
             settings: {
               format: stage.format,
               thirdPlace: stage.format === 'bracket' && stage.thirdPlace,
+              // Nobody was placed higher before a straight knockout: the organizer decides.
+              ifTied: i === 0 && stage.ifTied === 'higherPlaced' ? 'organizer' : stage.ifTied,
+              ifNoResult: i === 0 ? 'organizer' : stage.ifNoResult,
             },
           };
     }),
@@ -220,7 +234,10 @@ export function structureFrom(form: readonly StageForm[]): StructureResult {
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** "Quarter-finals, semi-finals and final", with the match for third place if there is one. */
-export function knockoutRounds(teams: number, settings: KnockoutSettings): string {
+export function knockoutRounds(
+  teams: number,
+  settings: Pick<KnockoutSettings, 'format' | 'thirdPlace'>,
+): string {
   if (settings.format === 'playoffs') return 'Qualifier 1, Eliminator, Qualifier 2 and final';
   const rounds = [
     ...(teams > 8 ? ['round of 16'] : []),
@@ -257,7 +274,9 @@ export function stageSummary(form: readonly StageForm[], index: number, teamCoun
       (byes > 0 ? ` (${plural(byes, 'team skips', 'teams skip')} the first round)` : '')
     );
   }
-  return leagueText(stage.groups.length, stage.rounds, teams);
+  return index > 0 && stage.carryOver
+    ? `${plural(teams, 'team', 'teams')}; those that met before don’t meet again`
+    : leagueText(stage.groups.length, stage.rounds, teams);
 }
 
 const nextPowerOfTwo = (n: number) => 2 ** Math.ceil(Math.log2(n));
@@ -265,7 +284,13 @@ const nextPowerOfTwo = (n: number) => 2 ** Math.ceil(Math.log2(n));
 /** A warning when the teams entered so far don't fit. Not an error: more teams can join. */
 export function teamCountWarning(form: readonly StageForm[], teamCount: number): string | null {
   const [first] = form;
-  if (!first || first.kind === 'knockout') return null;
+  if (!first) return null;
+  if (first.kind === 'knockout') {
+    if (first.format === 'playoffs') {
+      return teamCount === 4 ? null : `Playoffs need exactly 4 teams. You have ${teamCount}.`;
+    }
+    return teamCount > 16 ? `A knockout takes up to 16 teams. You have ${teamCount}.` : null;
+  }
   const groups = first.groups.length;
   const smallest = Math.floor(teamCount / groups);
   if (smallest < 2) {
@@ -311,19 +336,25 @@ export function teamsInto(stages: readonly SavedStage[], index: number, teamCoun
 /** Which group each team is in; `''` while it isn't in one. */
 export type Placement = Record<string, string>;
 
+/** The teams in a random order, every order equally likely. */
+export function shuffle(teamIds: readonly string[], random: () => number = Math.random): string[] {
+  const shuffled = [...teamIds];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!];
+  }
+  return shuffled;
+}
+
 /** A random draw: the teams shuffled, then dealt so the groups differ by at most one team. */
 export function drawGroups(
   teamIds: readonly string[],
   groupIds: readonly string[],
   random: () => number = Math.random,
 ): Placement {
-  const shuffled = [...teamIds];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!];
-  }
   const placement: Placement = {};
-  for (const [g, teams] of dealIntoGroups(shuffled, groupIds.length).entries()) {
+  const dealt = dealIntoGroups(shuffle(teamIds, random), groupIds.length);
+  for (const [g, teams] of dealt.entries()) {
     for (const teamId of teams) placement[teamId] = groupIds[g]!;
   }
   return placement;

@@ -39,6 +39,10 @@ export const STRUCTURE_LABEL: Record<StructurePresetKey, { title: string; detail
     title: 'League and playoffs (IPL style)',
     detail: 'A league, then four teams. The top two get a second chance.',
   },
+  straightKnockout: {
+    title: 'Straight knockout',
+    detail: 'Lose and you are out. You set the pairs, or draw them.',
+  },
 };
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' });

@@ -48,16 +48,23 @@ export function detailsProblems(d: DetailsForm): Partial<Record<keyof DetailsFor
 
 export type FixtureRow = { home: string; away: string; round: number; matchNumber: number };
 
-/** Every group's fixtures, side by side, numbered on from the fixtures that already exist. */
+/**
+ * Every group's fixtures, side by side, numbered on from the fixtures that already exist. Teams
+ * that have `met` in a stage whose results carry over don't meet again.
+ */
 export function leagueFixtures(
   groups: readonly { id: string; teamIds: readonly string[] }[],
   rounds: 1 | 2,
   firstNumber = 1,
+  met: (a: string, b: string) => boolean = () => false,
 ): FixtureRow[] {
-  return groupFixtures(groups, { rounds }).map((f, i) => ({
+  const fixtures = groupFixtures(groups, { rounds }).filter((f) => !met(f.home, f.away));
+  // Rounds left empty by teams that don't meet again close up.
+  const played = [...new Set(fixtures.map((f) => f.round))].sort((x, y) => x - y);
+  return fixtures.map((f, i) => ({
     home: f.home,
     away: f.away,
-    round: f.round,
+    round: played.indexOf(f.round) + 1,
     matchNumber: firstNumber + i,
   }));
 }

@@ -131,15 +131,28 @@ Presets: `standard`, `icc` (wins before NRR) and `noShowPenalty` (awarded loss �
 
 A tournament is an ordered list of **stages** (`packages/schema/src/tournament-structure.ts`, [ADR 0017](adr/0017-tournament-structure.md)), up to five.
 
-| Setting                                | Stage    | Values                                                                                          |
-| -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------- |
-| `playingConditions`                    | any      | the stage's own format, or `null` for the tournament's                                          |
-| `groups`, `rounds`                     | league   | 1 to 8 named groups, each with its own table; everyone in a group meets once or twice           |
-| `through.perGroup`, `through.bestNext` | league   | the top teams of each group that go on, and the best of the next-placed teams across the groups |
-| `format`                               | knockout | `bracket` (up to 16 teams, byes when needed) or `playoffs` (exactly 4 teams, IPL style)         |
-| `thirdPlace`                           | knockout | a match for third place (brackets with at least 4 teams)                                        |
+| Setting                                | Stage        | Values                                                                                                             |
+| -------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `playingConditions`                    | any          | the stage's own format, or `null` for the tournament's                                                             |
+| `groups`, `rounds`                     | league       | 1 to 8 named groups, each with its own table; everyone in a group meets once or twice                              |
+| `through.perGroup`, `through.bestNext` | league       | the top teams of each group that go on, and the best of the next-placed teams across the groups                    |
+| `format`                               | knockout     | `bracket` (up to 16 teams, byes when needed) or `playoffs` (exactly 4 teams, IPL style)                            |
+| `thirdPlace`                           | knockout     | a match for third place (brackets with at least 4 teams)                                                           |
+| `carryOver`                            | later league | teams that met in the stage before keep that result (points and net run rate) and don’t meet again; off by default |
+| `ifTied`                               | knockout     | `superOver` (default), `higherPlaced` or `organizer`                                                               |
+| `ifNoResult`                           | knockout     | `higherPlaced` (default) or `organizer`                                                                            |
 
-A knockout is always the last stage. Ready-made structures: `league`, `leagueFinals`, `groupsKnockouts`, `secondRound` and `playoffs`. The structure is stored and shown now; filling later stages and playing knockouts is the next step of the [plan](plans/v0.2-league.md#order-of-work-each-one-pr-each-one-merged-before-the-next).
+A knockout is always the last stage. Ready-made structures: `league`, `leagueFinals`, `groupsKnockouts`, `secondRound`, `playoffs` and `straightKnockout`. Before a straight knockout nobody is placed higher, so a match without a winner is always the organizer’s decision.
+
+### Going through and knockouts
+
+`packages/engine/src/knockout.ts`, all pure. The app shows what it works out; the organizer confirms or changes every step.
+
+- **Who goes through** (`throughPlaces`, `qualifiers`): all the group winners, then the runners-up, and so on, then the best next-placed teams. Teams from different groups are compared per match played (points, wins, boundaries) and on net run rate, without head-to-head, because groups can differ in size. Teams that share a place leave it open: lots are drawn, or the organizer picks.
+- **The bracket** (`knockoutMatches`): entrant 1 meets the last one, and 1 and 2 can only meet in the final. When the teams aren’t 2, 4, 8 or 16, the first entrants skip the first round. `knockoutEntrants` swaps entrants so two teams from one group don’t meet in the first match where that can be avoided.
+- **Playoffs:** Qualifier 1 (1st v 2nd), Eliminator (3rd v 4th), Qualifier 2 (loser of Qualifier 1 v winner of the Eliminator), Final.
+- **Who goes on from a match** (`knockoutOutcome`): the winner; for a tie that stands or no result, the team placed higher in the stage before, or nobody yet when the organizer decides. Teams placed equally high also leave it to the organizer.
+- **A second group round** (`spreadIntoGroups`): spreads the teams evenly, winners first, keeping teams from one old group apart where there is room.
 
 ## Planned rule modules
 

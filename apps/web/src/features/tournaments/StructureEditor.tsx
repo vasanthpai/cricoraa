@@ -178,13 +178,20 @@ function StageCard({
       {stage.kind === 'league' ? (
         <LeagueFields
           stage={stage}
+          isFirst={number === 1}
           isLast={isLast}
           through={through}
           locked={locked}
           onChange={onChange}
         />
       ) : (
-        <KnockoutFields stage={stage} teamsIn={teamsIn} onChange={onChange} />
+        <KnockoutFields
+          stage={stage}
+          isFirst={number === 1}
+          teamsIn={teamsIn}
+          locked={locked}
+          onChange={onChange}
+        />
       )}
       <p className="text-ink-muted text-sm">{summary}</p>
       <StageFormat stage={stage} defaultPreset={defaultPreset} onChange={onChange} />
@@ -195,12 +202,14 @@ function StageCard({
 
 function LeagueFields({
   stage,
+  isFirst,
   isLast,
   through,
   locked,
   onChange,
 }: {
   stage: StageForm;
+  isFirst: boolean;
   isLast: boolean;
   through: number;
   locked: boolean;
@@ -238,6 +247,19 @@ function LeagueFields({
               Twice
             </Choice>
           </fieldset>
+          {!isFirst && (
+            <Check
+              checked={stage.carryOver}
+              onChange={(carryOver) => onChange({ ...stage, carryOver })}
+            >
+              <span>
+                Carry results over
+                <span className="text-ink-muted block text-sm">
+                  Teams that met in the stage before keep that result and don’t meet again.
+                </span>
+              </span>
+            </Check>
+          )}
         </>
       )}
       {groups > 1 && (
@@ -291,41 +313,80 @@ function LeagueFields({
   );
 }
 
+const NO_WINNER: Record<StageForm['ifTied'], string> = {
+  superOver: 'Super over',
+  higherPlaced: 'The team placed higher goes through',
+  organizer: 'I decide who goes through',
+};
+
 function KnockoutFields({
   stage,
+  isFirst,
   teamsIn,
+  locked,
   onChange,
 }: {
   stage: StageForm;
+  isFirst: boolean;
   teamsIn: number;
+  locked: boolean;
   onChange: (stage: StageForm) => void;
 }) {
   return (
     <>
-      <fieldset className="grid grid-cols-2 gap-2">
-        <legend className="mb-2 text-sm font-semibold">Type</legend>
-        <Choice
-          name={`format-${stage.key}`}
-          checked={stage.format === 'bracket'}
-          onChange={() => onChange({ ...stage, format: 'bracket' })}
-        >
-          Lose and out
-        </Choice>
-        <Choice
-          name={`format-${stage.key}`}
-          checked={stage.format === 'playoffs'}
-          onChange={() => onChange({ ...stage, format: 'playoffs' })}
-        >
-          Playoffs (IPL style)
-        </Choice>
-      </fieldset>
-      {stage.format === 'bracket' && (teamsIn >= 4 || stage.thirdPlace) && (
-        <Check
-          checked={stage.thirdPlace}
-          onChange={(thirdPlace) => onChange({ ...stage, thirdPlace })}
-        >
-          Match for third place
-        </Check>
+      {locked ? (
+        <p className="text-ink-muted text-sm">
+          This knockout has matches, so its type can’t change. Remove the matches first.
+        </p>
+      ) : (
+        <>
+          <fieldset className="grid grid-cols-2 gap-2">
+            <legend className="mb-2 text-sm font-semibold">Type</legend>
+            <Choice
+              name={`format-${stage.key}`}
+              checked={stage.format === 'bracket'}
+              onChange={() => onChange({ ...stage, format: 'bracket' })}
+            >
+              Lose and out
+            </Choice>
+            <Choice
+              name={`format-${stage.key}`}
+              checked={stage.format === 'playoffs'}
+              onChange={() => onChange({ ...stage, format: 'playoffs' })}
+            >
+              Playoffs (IPL style)
+            </Choice>
+          </fieldset>
+          {stage.format === 'bracket' && (teamsIn >= 4 || stage.thirdPlace) && (
+            <Check
+              checked={stage.thirdPlace}
+              onChange={(thirdPlace) => onChange({ ...stage, thirdPlace })}
+            >
+              Match for third place
+            </Check>
+          )}
+        </>
+      )}
+      <Select
+        label="If a match is tied"
+        value={isFirst && stage.ifTied === 'higherPlaced' ? 'organizer' : stage.ifTied}
+        onChange={(ifTied) => onChange({ ...stage, ifTied })}
+        options={(['superOver', 'higherPlaced', 'organizer'] as const)
+          // Nobody is placed higher before a straight knockout.
+          .filter((key) => !isFirst || key !== 'higherPlaced')
+          .map((key) => [key, NO_WINNER[key]])}
+      />
+      {isFirst ? (
+        <p className="text-ink-muted text-sm">
+          If rain leaves a match without a result, you decide who goes through.
+        </p>
+      ) : (
+        <Select
+          label="If there is no result (rain)"
+          value={stage.ifNoResult}
+          onChange={(ifNoResult) => onChange({ ...stage, ifNoResult })}
+          options={(['higherPlaced', 'organizer'] as const).map((key) => [key, NO_WINNER[key]])}
+        />
       )}
     </>
   );
@@ -378,23 +439,23 @@ function StageFormat({
 const range = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
-function Select({
+function Select<T extends string | number>({
   label,
   value,
   options,
   onChange,
 }: {
   label: string;
-  value: number;
-  options: [number, string][];
-  onChange: (value: number) => void;
+  value: T;
+  options: [T, string][];
+  onChange: (value: T) => void;
 }) {
   return (
     <label className="flex flex-col gap-1 text-sm font-semibold">
       {label}
       <select
         value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
+        onChange={(event) => onChange(options[event.target.selectedIndex]![0])}
         className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
       >
         {options.map(([n, text]) => (

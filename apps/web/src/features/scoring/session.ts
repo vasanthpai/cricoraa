@@ -76,6 +76,32 @@ export function nextStep(state: MatchState, battingFirst: TeamSide): Step {
   return { kind: 'ball' };
 }
 
+/**
+ * What the side about to bat has to do, in words. Asked of the engine, which knows that a super
+ * over starts level: "need N to win" would be wrong there.
+ */
+export function inningsAim(
+  state: MatchState,
+  battingSide: TeamSide,
+  roster: Roster,
+): string | null {
+  const previous = state.innings.at(-1);
+  if (!previous) return null;
+  const r = tryEvent(state, {
+    type: 'inningsStart',
+    battingSide,
+    strikerId: '?striker',
+    nonStrikerId: '?nonStriker',
+    bowlerId: '?bowler',
+  });
+  const inn = r.ok ? r.value.innings.at(-1)! : null;
+  if (!inn) return null;
+  const { name } = roster[battingSide];
+  if (inn.target !== null) return `${name} need ${inn.target} to win.`;
+  const again = (inn.superOver ?? 1) > 1 ? 'another super over' : 'a super over';
+  return `Scores level: ${again}. ${name} bat first.`;
+}
+
 export function openersProblem(
   state: MatchState,
   battingSide: TeamSide,
@@ -232,6 +258,7 @@ export function bowlerChangeEvent(state: MatchState, playerId: string): ScoringE
 
 export type Scoreboard = {
   battingSide: TeamSide;
+  superOver: boolean;
   runs: number;
   wickets: number;
   overs: string;
@@ -251,6 +278,7 @@ export function scoreboard(state: MatchState): Scoreboard | null {
   const finished = inn.closed !== null;
   return {
     battingSide: inn.battingSide,
+    superOver: inn.superOver !== null,
     runs: inn.runs,
     wickets: inn.wickets,
     overs: formatOvers(inn.legalBalls, bpo),

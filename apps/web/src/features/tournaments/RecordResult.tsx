@@ -15,6 +15,17 @@ const KINDS: { kind: OffFieldKind; label: string; detail: string }[] = [
   { kind: 'abandoned', label: 'Abandoned', detail: 'Rain or an unfit ground. No winner.' },
 ];
 
+function pointsText(kind: OffFieldKind, knockout: boolean): string {
+  if (knockout) {
+    return kind === 'abandoned'
+      ? 'Who goes through follows the stage’s rule for a match with no result.'
+      : 'They win the knockout match.';
+  }
+  return kind === 'abandoned'
+    ? 'Both teams get the points for no result. It doesn’t change net run rate.'
+    : 'Points follow the tournament’s rules. It doesn’t change net run rate.';
+}
+
 /** Saves an event and refreshes the tournament; tells the form what to show. */
 function useRecord(matchId: string) {
   const queryClient = useQueryClient();
@@ -58,10 +69,12 @@ function useRecord(matchId: string) {
 export function RecordResult({
   fixture: f,
   names,
+  knockout = false,
   onClose,
 }: {
   fixture: Fixture;
   names: Record<TeamSide, string>;
+  knockout?: boolean;
   onClose: () => void;
 }) {
   const online = useOnline();
@@ -125,13 +138,7 @@ export function RecordResult({
           </div>
         </fieldset>
       )}
-      {kind && (
-        <p className="text-ink-muted text-sm">
-          {kind === 'abandoned'
-            ? 'Both teams get the points for no result. It doesn’t change net run rate.'
-            : 'Points follow the tournament’s rules. It doesn’t change net run rate.'}
-        </p>
-      )}
+      {kind && <p className="text-ink-muted text-sm">{pointsText(kind, knockout)}</p>}
       <FormError message={message} />
       <div className="flex gap-3">
         <button

@@ -60,6 +60,19 @@ describe('league fixtures', () => {
     expect(leagueFixtures([four], 2, 10)[0]!.matchNumber).toBe(10);
   });
 
+  it('leaves out teams that met before, when results carry over', () => {
+    const met = (a: string, b: string) => [a, b].sort().join() === 'A,B';
+    const fixtures = leagueFixtures([four], 1, 1, met);
+    expect(fixtures).toHaveLength(5);
+    expect(fixtures.map((f) => f.matchNumber)).toEqual([1, 2, 3, 4, 5]);
+    expect(fixtures.some((f) => met(f.home, f.away))).toBe(false);
+    // A whole round of teams that met before leaves no gap.
+    const [round1] = byRound(leagueFixtures([four], 1));
+    const together = (a: string, b: string) =>
+      round1![1].some((f) => [f.home, f.away].sort().join() === [a, b].sort().join());
+    expect(byRound(leagueFixtures([four], 1, 1, together)).map(([n]) => n)).toEqual([1, 2]);
+  });
+
   it('groups by round', () => {
     const rounds = byRound(leagueFixtures([four], 1));
     expect(rounds.map(([round, list]) => [round, list.length])).toEqual([

@@ -166,13 +166,8 @@ export function standings(
         }
         return values;
       }
-      case 'drawOfLots': {
-        const draw = options.draws?.find((d) => group.every((id) => d.includes(id)));
-        if (!draw) return null;
-        // Earlier in the draw is higher, so a larger value.
-        for (const id of group) values.set(id, -draw.indexOf(id));
-        return values;
-      }
+      case 'drawOfLots':
+        return drawValues(group, options);
     }
   };
 
@@ -182,12 +177,63 @@ export function standings(
     ordered.push(...rank(group, rules.tieBreakers, value, rows));
   }
 
-  const table = ordered.map((id) => rows.get(id)!);
+  return positioned(ordered.map((id) => rows.get(id)!));
+}
+
+/**
+ * Ranks teams from different groups, such as the third-placed ones. They haven't met, so
+ * head-to-head is left out. Points, wins and boundaries count per match, so a team from a
+ * bigger group gains nothing from playing more. Returns copies with the new positions.
+ */
+export function rankAcross(
+  rules: TournamentRules,
+  rows: readonly StandingsRow[],
+  options: StandingsOptions = {},
+): StandingsRow[] {
+  const copies = new Map(
+    rows.map((row) => [row.teamId, { ...row, aboveNext: null, levelWithNext: false }]),
+  );
+  const perMatch = (id: string, key: 'points' | 'won' | 'boundaries') => {
+    const row = copies.get(id)!;
+    return row.played === 0 ? 0 : row[key] / row.played;
+  };
+  const value = (breaker: TieBreaker, group: readonly string[]): Map<string, number> | null => {
+    if (breaker === 'headToHead') return null;
+    if (breaker === 'drawOfLots') return drawValues(group, options);
+    return new Map(
+      group.map((id) => [
+        id,
+        breaker === 'nrr'
+          ? copies.get(id)!.nrr
+          : perMatch(id, breaker === 'wins' ? 'won' : 'boundaries'),
+      ]),
+    );
+  };
+  const points = (id: string) => perMatch(id, 'points');
+  const ordered: string[] = [];
+  const byPoints = [...copies.keys()].sort((a, b) => points(b) - points(a));
+  for (const group of splitBy(byPoints, points)) {
+    ordered.push(...rank(group, rules.tieBreakers, value, copies));
+  }
+  return positioned(ordered.map((id) => copies.get(id)!));
+}
+
+/** Numbers the rows; teams still level share a position. */
+function positioned(table: StandingsRow[]): StandingsRow[] {
   table.forEach((row, i) => {
     const prev = table[i - 1];
     row.position = prev?.levelWithNext ? prev.position : i + 1;
   });
   return table;
+}
+
+/** The recorded draw of lots between these teams as values (higher = drawn earlier). */
+function drawValues(
+  group: readonly string[],
+  options: StandingsOptions,
+): Map<string, number> | null {
+  const draw = options.draws?.find((d) => group.every((id) => d.includes(id)));
+  return draw ? new Map(group.map((id) => [id, -draw.indexOf(id)])) : null;
 }
 
 /** Order a group level on points, recording why each place was decided. */

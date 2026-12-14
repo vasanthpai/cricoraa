@@ -13,6 +13,7 @@ import {
   extraFeedback,
   lastEventLabel,
   nextStep,
+  inningsAim,
   openersProblem,
   penaltyEvent,
   dismissalOptions,
@@ -341,6 +342,7 @@ export function Header({
         <p className="font-score text-xl">{board.overs} ov</p>
       </div>
       <p className="text-ink-muted text-sm">
+        {board.superOver && <strong className="text-ink">Super over · </strong>}
         RR {board.runRate}
         {state.result && ` · Match over: ${resultText(state.result, roster)}`}
         {board.chase &&
@@ -1051,9 +1053,7 @@ function OpenersPicker({
       {previous && (
         <p className="bg-surface border-line rounded-card border p-3">
           {roster[previous.battingSide].name} {previous.runs}/{previous.wickets}.{' '}
-          <strong>
-            {roster[battingSide].name} need {previous.runs + 1} to win.
-          </strong>
+          <strong>{inningsAim(state, battingSide, roster)}</strong>
         </p>
       )}
       <p className="text-lg font-bold">{roster[battingSide].name} bat</p>

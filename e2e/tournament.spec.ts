@@ -1,29 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth';
+import { choose, makeTeam } from './support/tournament';
 
 test.skip(!localSupabase, 'needs a local Supabase with Mailpit');
-
-/** Taps the label: the radio itself is hidden, and can sit under the bottom navigation. */
-const choose = (page: Page, name: string) =>
-  page
-    .locator('label')
-    .filter({ has: page.getByRole('radio', { name, exact: true }) })
-    .click();
-
-/** A team with its squad, made on the Teams page. */
-async function makeTeam(page: Page, name: string, players: string[]) {
-  await page.goto('/teams');
-  const newTeam = page.getByRole('form', { name: 'New team' });
-  await newTeam.getByLabel('Team name').fill(name);
-  await newTeam.getByRole('button', { name: 'Add team' }).click();
-  await expect(page.getByRole('heading', { name: new RegExp(name) })).toBeVisible();
-  const addPlayer = page.getByRole('form', { name: 'Add player' });
-  for (const player of players) {
-    await addPlayer.getByLabel('Player name').fill(player);
-    await addPlayer.getByRole('button', { name: 'Add player' }).click();
-    await expect(page.getByRole('region', { name: 'Squad' }).getByText(player)).toBeVisible();
-  }
-}
 
 test('create a tournament, make fixtures, trim a squad and start a match', async ({
   page,

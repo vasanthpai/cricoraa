@@ -27,6 +27,11 @@ export const LeagueSettingsSchema = z
         bestNext: z.number().int().min(0).max(7).default(0),
       })
       .prefault({}),
+    /**
+     * Teams that met in the stage before bring that result with them, points and net run rate,
+     * and don't meet again (a "Super Six"). Off: everyone starts from zero.
+     */
+    carryOver: z.boolean().default(false),
   })
   .prefault({});
 export type LeagueSettings = z.infer<typeof LeagueSettingsSchema>;
@@ -40,6 +45,10 @@ export const KnockoutSettingsSchema = z
     format: z.enum(['bracket', 'playoffs']).default('bracket'),
     /** The losing semi-finalists play for third place. Brackets only. */
     thirdPlace: z.boolean().default(false),
+    /** A tied match: a super over, the team placed higher in the last stage, or you decide. */
+    ifTied: z.enum(['superOver', 'higherPlaced', 'organizer']).default('superOver'),
+    /** No result, with no reserve day: the team placed higher, or the organizer decides. */
+    ifNoResult: z.enum(['higherPlaced', 'organizer']).default('higherPlaced'),
   })
   .prefault({});
 export type KnockoutSettings = z.infer<typeof KnockoutSettingsSchema>;
@@ -123,7 +132,7 @@ export function groupNames(count: number): string[] {
   return Array.from({ length: count }, (_, i) => `Group ${String.fromCharCode(65 + i)}`);
 }
 
-/** Ready-made structures. Straight knockouts are added with the brackets. */
+/** Ready-made structures. */
 export const STRUCTURE_PRESETS = {
   league: [{ kind: 'league', name: 'League', groups: ['League'] }],
   leagueFinals: [
@@ -168,6 +177,7 @@ export const STRUCTURE_PRESETS = {
     },
     { kind: 'knockout', name: 'Playoffs', settings: { format: 'playoffs' } },
   ],
+  straightKnockout: [{ kind: 'knockout', name: 'Knockout' }],
 } as const satisfies Record<string, readonly unknown[]>;
 export type StructurePresetKey = keyof typeof STRUCTURE_PRESETS;
 
