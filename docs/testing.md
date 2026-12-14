@@ -62,6 +62,8 @@ The converter (`packages/engine/test/golden/cricsheet.ts`) replays each delivery
 
 `packages/engine/test/golden/seasons/*.json` hold every league match of a real season (IPL 2017, 2020, 2021, 2022, 2024; WPL 2023–2025; PSL 2019, 2023) and the table published at the end of the league stage. `seasons.test.ts` feeds the matches to `standings` and expects the published positions, results, points and NRR to 3 decimals.
 
+The same test plays the real playoffs of seven of these seasons (IPL 2017, 2020, 2021, 2022, 2024; PSL 2019, 2023): the engine must pick the four teams from the table and pair them as they met, up to the champions. The playoff results were typed in by hand, not taken from the Cricsheet files.
+
 - Match results and NRR figures come from the Cricsheet data alone (`test/golden/seasons.ts`), following the ICC rules: balls not decimal overs, an all-out side counts its full quota (including a side whose last batter is absent or retired hurt), super overs left out, a miscounted over still one over, and in a shorter chase the side batting first counted as target − 1 off the chase's overs.
 - Matches abandoned without a ball aren't in Cricsheet; they are added by hand (`"source": "added"`).
 - Published tables are copied from the source named in each file. A figure we had to correct is explained in `published.corrections` (WPL 2023: a missing minus sign on Wikipedia).

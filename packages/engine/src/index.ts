@@ -6,6 +6,7 @@ export { netRunRate, nrrBalls, nrrOf, formatNrr, type NrrInnings, type NrrMatch 
 export { formatOvers, runRate } from './format';
 export { bowlerOverLimitError } from './bowler-limits';
 export {
+  rankAcross,
   standings,
   standingsMatch,
   type StandingsMatch,
@@ -21,3 +22,4 @@ export {
   type GroupFixture,
   type RoundRobinOptions,
 } from './fixtures';
+export * from './knockout';

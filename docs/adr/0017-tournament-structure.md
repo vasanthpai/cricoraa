@@ -22,3 +22,9 @@ v0.2 was planned as one league, with groups and knockouts in v0.4. Most local to
 - A team can be in one group per stage, so group membership needs its own table. `tournament_teams.group_id` stays for the first stage until a later release.
 - `standings` already ranks any list of teams, so it works per group unchanged. Points carried into a second group round are a new input to it.
 - Comparing teams across groups ("best third-placed team") is needed for some structures. It uses the same tie-breakers without head-to-head, as those teams haven't met.
+
+## Update 2026-12-14: how knockouts are stored
+
+- The bracket is derived by the engine from the stage's settings and the number of teams, so it is never stored and can't disagree with them. Only the organizer's decisions are: `stage_entrants` (who entered, in order), `planned_matches` (date and ground of a match still waiting for its teams) and `tournaments.champion_team_id` (a final without a winner).
+- Who plays whom is suggested and can be changed when the organizer confirms the teams, not in advance.
+- Once a knockout match exists it keeps its teams, even if an earlier result is corrected. The organizer removes it and confirms again.

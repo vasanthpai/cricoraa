@@ -20,6 +20,7 @@ import {
   dismissalText,
   extraBallEvent,
   extraFeedback,
+  inningsAim,
   lastEventLabel,
   nextStep,
   openersProblem,
@@ -122,6 +123,55 @@ describe('nextStep', () => {
     if (step.kind === 'finished') {
       expect(resultText(step.result, roster)).toBe('Tigers won by 2 wickets with 29 balls left');
     }
+  });
+});
+
+describe('inningsAim', () => {
+  const quiet = (chase: boolean): MatchEventInput[] => {
+    const [a, b] = chase ? ['h', 'a'] : ['a', 'h'];
+    return [
+      {
+        type: 'inningsStart',
+        battingSide: chase ? 'away' : 'home',
+        strikerId: `${b}1`,
+        nonStrikerId: `${b}2`,
+        bowlerId: `${a}1`,
+      },
+      ...Array.from({ length: 6 }, () => ball()),
+      ...['2', '3', '2', '3'].flatMap((n) => over(`${a}${n}`)),
+    ];
+  };
+  const withSuperOver = (inputs: MatchEventInput[]): MatchState => {
+    const r = replay({ ...conditions, superOverOnTie: true }, events(inputs));
+    if (!r.ok) throw new Error(r.error.message);
+    return r.value;
+  };
+
+  it('says nothing before the first innings, and the target before the chase', () => {
+    expect(inningsAim(stateOf([]), 'home', roster)).toBeNull();
+    expect(inningsAim(stateOf(quiet(false)), 'away', roster)).toBe('Tigers need 1 to win.');
+  });
+
+  it('a tied match goes to a super over, with no target until the second half of it', () => {
+    const tied = [...quiet(false), ...quiet(true)];
+    const state = withSuperOver(tied);
+    expect(nextStep(state, 'home')).toEqual({ kind: 'openers', battingSide: 'away' });
+    expect(inningsAim(state, 'away', roster)).toBe('Scores level: a super over. Tigers bat first.');
+    const superOver: MatchEventInput[] = [
+      {
+        type: 'inningsStart',
+        battingSide: 'away',
+        strikerId: 'a1',
+        nonStrikerId: 'a2',
+        bowlerId: 'h1',
+      },
+      ball(4),
+      ...Array.from({ length: 5 }, () => ball()),
+    ];
+    expect(scoreboard(withSuperOver([...tied, ...superOver]))?.superOver).toBe(true);
+    expect(inningsAim(withSuperOver([...tied, ...superOver]), 'home', roster)).toBe(
+      'Lions need 5 to win.',
+    );
   });
 });
 

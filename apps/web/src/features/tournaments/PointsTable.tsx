@@ -151,6 +151,11 @@ function PointsTable({
           ? 'All matches are done.'
           : `${table.played} done, ${table.remaining} left. The table updates as results come in.`}
       </p>
+      {table.carriedFrom && (
+        <p className="text-ink-muted text-sm">
+          Results between these teams in {table.carriedFrom} count here too.
+        </p>
+      )}
       {table.needsDraw.map((teams) => (
         <DrawOfLots
           key={teams.join()}
@@ -200,7 +205,7 @@ function NrrFigures({
 }
 
 /** Teams nothing separates: the organizer draws lots on the ground and records the order. */
-function DrawOfLots({
+export function DrawOfLots({
   tournament: t,
   teams,
   canEdit,

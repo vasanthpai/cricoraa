@@ -50,13 +50,37 @@ describe('the structure form', () => {
 
   it('nobody goes through from the last stage, whatever was set before', () => {
     const [league] = saved([formFromPreset('groupsKnockouts')[0]!]);
-    expect(league!.settings).toEqual({ through: { perGroup: 0, bestNext: 0 } });
+    expect(league!.settings).toEqual({
+      through: { perGroup: 0, bestNext: 0 },
+      carryOver: false,
+    });
+  });
+
+  it('a straight knockout leaves ties and rain to the organizer: nobody was placed higher', () => {
+    const form = formFromPreset('straightKnockout');
+    form[0]!.ifTied = 'higherPlaced';
+    expect(saved(form)[0]!.settings).toMatchObject({
+      ifTied: 'organizer',
+      ifNoResult: 'organizer',
+    });
+    expect(teamCountWarning(form, 17)).toMatch(/up to 16 teams/);
+    expect(teamCountWarning(form, 5)).toBeNull();
+  });
+
+  it('only a later round can carry results over', () => {
+    const form = formFromPreset('secondRound');
+    form[0]!.carryOver = true;
+    form[1]!.carryOver = true;
+    const stages = saved(form);
+    expect(stages[0]!.settings).toMatchObject({ carryOver: false });
+    expect(stages[1]!.settings).toMatchObject({ carryOver: true });
+    expect(stageSummary(form, 1, 16)).toBe('8 teams; those that met before don’t meet again');
   });
 
   it('a third-place match is dropped with playoffs', () => {
     const form = formFromPreset('playoffs');
     form[1]!.thirdPlace = true;
-    expect(saved(form)[1]!.settings).toEqual({ format: 'playoffs', thirdPlace: false });
+    expect(saved(form)[1]!.settings).toMatchObject({ format: 'playoffs', thirdPlace: false });
   });
 
   it('says which stage has a problem', () => {
@@ -167,7 +191,7 @@ describe('describing a structure', () => {
       name: 'Groups',
       rounds: 1,
       ownConditions: null,
-      settings: { through: { perGroup, bestNext } },
+      settings: { through: { perGroup, bestNext }, carryOver: false },
       groups: Array.from({ length: groups }, (_, i) => ({
         id: `${i}`,
         name: `${i}`,

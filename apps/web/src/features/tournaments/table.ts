@@ -3,6 +3,7 @@ import {
   standings,
   standingsMatch,
   type MatchState,
+  type Qualifiers,
   type StandingsRow,
   type TieBreak,
 } from '@cricoraa/engine';
@@ -13,7 +14,12 @@ export type TableTournament = {
   status: string;
   rules: TournamentRules;
   draws: string[][];
-  stages: { name: string; groups: { id: string; name: string; teamIds: string[] }[] }[];
+  stages: {
+    id: string;
+    name: string;
+    settings?: object;
+    groups: { id: string; name: string; teamIds: string[] }[];
+  }[];
 };
 
 /** What the table needs from a fixture: its teams, its group and the match state so far. */
@@ -28,10 +34,13 @@ export type TableFixture = {
 export type GroupTable = {
   groupId: string;
   name: string;
+  stageId: string;
   stageName: string;
   rows: StandingsRow[];
   played: number;
   remaining: number;
+  /** The stage whose results count here too, or `null`. */
+  carriedFrom: string | null;
   /** Teams still level once the group is over: the organizer must draw lots between them. */
   needsDraw: string[][];
 };
@@ -42,15 +51,20 @@ export type GroupTable = {
  */
 export function groupTables(t: TableTournament, fixtures: readonly TableFixture[]): GroupTable[] {
   const groups = t.stages
-    .filter((stage, i) => i === 0 || stage.groups.some((g) => g.teamIds.length > 0))
-    .flatMap((stage) => stage.groups.map((group) => ({ ...group, stageName: stage.name })));
+    .map((stage, index) => ({ stage, index }))
+    .filter(({ stage, index }) => index === 0 || stage.groups.some((g) => g.teamIds.length > 0))
+    .flatMap(({ stage, index }) => stage.groups.map((group) => ({ ...group, stage, index })));
   return groups.map((group) => {
     const matches = fixtures.filter((f) => f.group_id === group.id);
     const finished = matches.filter((f) => f.state?.result);
+    const carried = carriedOver(t, group.index, group.teamIds, fixtures).filter(
+      (f) => f.state?.result,
+    );
+    const counted = [...finished, ...carried];
     const rows = standings(
       t.rules,
       group.teamIds,
-      finished.map((f) =>
+      counted.map((f) =>
         standingsMatch(f.id, { home: f.home_team_id, away: f.away_team_id }, f.state!),
       ),
       { draws: t.draws },
@@ -59,13 +73,43 @@ export function groupTables(t: TableTournament, fixtures: readonly TableFixture[
     return {
       groupId: group.id,
       name: group.name,
-      stageName: group.stageName,
+      stageId: group.stage.id,
+      stageName: group.stage.name,
       rows,
       played: finished.length,
       remaining: matches.length - finished.length,
+      carriedFrom: carried.length > 0 ? t.stages[group.index - 1]!.name : null,
       needsDraw: over && t.rules.tieBreakers.includes('drawOfLots') ? levelGroups(rows) : [],
     };
   });
+}
+
+/**
+ * Earlier matches that count in this stage too: those between teams of one group, when the stage
+ * carries results over (and, if that one did as well, from the stage before it).
+ */
+export function carriedOver<F extends TableFixture>(
+  t: Pick<TableTournament, 'stages'>,
+  stageIndex: number,
+  teamIds: readonly string[],
+  fixtures: readonly F[],
+): F[] {
+  const carried: F[] = [];
+  for (let i = stageIndex; i > 0; i--) {
+    const { settings } = t.stages[i]!;
+    if (!settings || !('carryOver' in settings) || settings.carryOver !== true) break;
+    const groupIds = new Set(t.stages[i - 1]!.groups.map((g) => g.id));
+    carried.push(
+      ...fixtures.filter(
+        (f) =>
+          f.group_id !== null &&
+          groupIds.has(f.group_id) &&
+          teamIds.includes(f.home_team_id) &&
+          teamIds.includes(f.away_team_id),
+      ),
+    );
+  }
+  return carried;
 }
 
 /** Runs of teams that share a place. Teams that haven't played are level on nothing. */
@@ -78,6 +122,22 @@ function levelGroups(rows: readonly StandingsRow[]): string[][] {
   return [...groups.values()].filter((g) => g.length > 1);
 }
 
+/**
+ * Teams level where it matters for going through: while a place is open, every draw of lots that
+ * could fill it, within a group of the stage before or between groups.
+ */
+export function levelTeams(
+  previousStageId: string,
+  tables: readonly GroupTable[],
+  through: Qualifiers,
+): string[][] {
+  if (through.teams.every((id) => id !== null)) return [];
+  return [
+    ...tables.filter((table) => table.stageId === previousStageId).flatMap((x) => x.needsDraw),
+    ...through.level,
+  ];
+}
+
 /** The recorded draws with this one added, in place of an earlier draw between the same teams. */
 export function recordDraw(draws: readonly string[][], order: string[]): string[][] {
   return [...withoutDraw(draws, order), order];
@@ -85,13 +145,6 @@ export function recordDraw(draws: readonly string[][], order: string[]): string[
 
 export function withoutDraw(draws: readonly string[][], teams: readonly string[]): string[][] {
   return draws.filter((d) => !(d.length === teams.length && d.every((id) => teams.includes(id))));
-}
-
-/** The winner of a finished tournament decided by one table; `null` while it isn't settled. */
-export function champion(t: TableTournament, tables: readonly GroupTable[]): string | null {
-  if (t.status !== 'completed' || t.stages.length !== 1 || tables.length !== 1) return null;
-  const top = tables[0]!.rows[0];
-  return top && top.played > 0 && !top.levelWithNext ? top.teamId : null;
 }
 
 /** "Level on points, ahead on net run rate (+0.412 v +0.118)": why a team is above the next. */

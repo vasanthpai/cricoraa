@@ -2,38 +2,31 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
-import { rosterOf, teamScores } from '../live/preview';
 import { ShareLink, tournamentUrl } from '../live/ShareLiveLink';
 import { describeConditions } from '../matches/setup';
-import { resultText } from '../scoring/session';
 import { useMyTeams, useTeam } from '../teams/api';
-import { FormError, OfflineNotice, PrimaryButton, TextField } from '../teams/fields';
+import { FormError, OfflineNotice } from '../teams/fields';
 import {
   fetchTeamSquads,
   tournamentErrorMessage,
-  useAddFixtures,
   useAddTeams,
   useFixtures,
   useFixtureUpdates,
-  useRemoveFixture,
   useRemoveTeam,
   useSetSquadPlayer,
   useTournament,
-  useUpdateFixture,
   useUpdateTournament,
-  type Fixture,
   type TournamentDetails,
 } from './api';
-import { datesText, RULES_PRESET_LABEL, STATUS_LABEL, whenText } from './labels';
+import { champion } from './bracket';
+import { FixturesTab } from './FixturesTab';
+import { datesText, RULES_PRESET_LABEL, STATUS_LABEL } from './labels';
 import { Groups } from './Groups';
 import { PointsTables } from './PointsTable';
-import { RecordResult, UndoResult } from './RecordResult';
-import { groupsProblem, knockoutRounds, leagueText, teamsInto, throughText } from './structure';
-import { champion, groupTables, offFieldResult } from './table';
-import { byRound, isoFromLocal, leagueFixtures, localFromIso, squadPlan } from './tournament-form';
+import { groupTables } from './table';
+import { squadPlan } from './tournament-form';
 
 type Tab = 'fixtures' | 'table' | 'teams';
-type Stage = TournamentDetails['stages'][number];
 
 /** The organizer's page for a tournament. Anyone else signed in sees it read-only. */
 export function TournamentPage() {
@@ -92,13 +85,15 @@ export function TournamentView({
   // A finished tournament is read-only until it is reopened.
   const canEdit = isOwner && t.status !== 'completed';
   const dates = datesText(t.starts_on, t.ends_on);
-  const winnerId = champion(t, tables);
+  const winnerId = champion(t, list, tables);
   const winner = t.teams.find((team) => team.id === winnerId);
   const tabs: Record<Tab, string> = {
     fixtures: 'Fixtures',
     table: tables.length > 1 ? 'Tables' : 'Table',
     teams: `Teams (${t.teams.length})`,
   };
+  // A straight knockout has no points table.
+  const shown = (Object.keys(tabs) as Tab[]).filter((id) => id !== 'table' || tables.length > 0);
 
   return (
     <>
@@ -136,7 +131,7 @@ export function TournamentView({
       )}
 
       <div role="tablist" aria-label="Tournament" className="border-line flex border-b">
-        {(Object.keys(tabs) as Tab[]).map((id) => (
+        {shown.map((id) => (
           <button
             key={id}
             role="tab"
@@ -157,9 +152,13 @@ export function TournamentView({
           <p role="alert" className="text-wicket">
             Couldn’t load the matches. Check your connection.
           </p>
+        ) : fixtures.isPending ? (
+          <p className="text-ink-muted">Loading fixtures…</p>
         ) : tab === 'fixtures' ? (
           <FixturesTab
             tournament={t}
+            fixtures={list}
+            tables={tables}
             isOwner={isOwner}
             canEdit={canEdit}
             onPlaceTeams={() => setTab('teams')}
@@ -174,6 +173,9 @@ export function TournamentView({
         <FinishTournament
           tournament={t}
           remaining={list.filter((f) => f.status !== 'completed').length}
+          unplayed={t.stages
+            .filter((stage) => !list.some((f) => f.stage_id === stage.id))
+            .map((stage) => stage.name)}
         />
       )}
     </>
@@ -184,9 +186,12 @@ export function TournamentView({
 function FinishTournament({
   tournament: t,
   remaining,
+  unplayed,
 }: {
   tournament: TournamentDetails;
   remaining: number;
+  /** Stages without a match yet. */
+  unplayed: string[];
 }) {
   const online = useOnline();
   const update = useUpdateTournament(t.id);
@@ -212,6 +217,7 @@ function FinishTournament({
         <p className="text-sm">
           {remaining > 0 &&
             `${remaining === 1 ? '1 match has' : `${remaining} matches have`} no result yet. `}
+          {unplayed.length > 0 && `No matches yet: ${unplayed.join(', ')}. `}
           Finishing locks the results and the table. You can reopen it later.
         </p>
       )}
@@ -231,6 +237,7 @@ function FinishTournament({
 function rulesText(t: TournamentDetails): string {
   const p = t.rules.points;
   const [first] = t.stages;
+  if (first?.kind === 'knockout') return 'Straight knockout';
   const rounds =
     t.stages.length > 1
       ? t.stages.map((stage) => stage.name).join(' → ')
@@ -243,426 +250,15 @@ function rulesText(t: TournamentDetails): string {
   }`;
 }
 
-// ─── Fixtures ────────────────────────────────────────────────────────────────
-
-function FixturesTab({
-  tournament: t,
-  isOwner,
-  canEdit,
-  onPlaceTeams,
-}: {
-  tournament: TournamentDetails;
-  isOwner: boolean;
-  canEdit: boolean;
-  onPlaceTeams: () => void;
-}) {
-  const fixtures = useFixtures(t.id);
-  const addFixtures = useAddFixtures(t.id);
-  const online = useOnline();
-  const [error, setError] = useState<string | null>(null);
-  const teamName = (id: string) => t.teams.find((team) => team.id === id)?.name ?? 'Team';
-
-  if (fixtures.isPending) return <p className="text-ink-muted">Loading fixtures…</p>;
-  const list = fixtures.data ?? [];
-  const nextNumber = Math.max(0, ...list.map((f) => f.match_number ?? 0)) + 1;
-  // Later stages get their matches once it is known who went through.
-  const [first, ...later] = t.stages;
-  const planned = first ? leagueFixtures(first.groups, first.rounds) : [];
-  const plannedRounds = Math.max(0, ...planned.map((f) => f.round));
-  const grouped = first !== undefined && first.groups.length > 1;
-  const toPlace = grouped ? groupsProblem(first.groups, t.teams.length) : null;
-  const groupName = new Map(
-    t.stages
-      .filter((stage) => stage.groups.length > 1)
-      .flatMap((stage) => stage.groups.map((g) => [g.id, g.name])),
-  );
-
-  const liveNow = list.filter((f) => f.status === 'live');
-  const card = (f: Fixture) => (
-    <FixtureCard
-      key={f.id}
-      tournamentId={t.id}
-      fixture={f}
-      names={{ home: teamName(f.home_team_id), away: teamName(f.away_team_id) }}
-      group={(f.group_id && groupName.get(f.group_id)) || null}
-      isOwner={isOwner}
-      canEdit={canEdit}
-    />
-  );
-
-  const generate = () => {
-    if (!first) return;
-    setError(null);
-    addFixtures.mutate(
-      { stageId: first.id, fixtures: planned },
-      { onError: (cause) => setError(tournamentErrorMessage(cause, 'add the fixtures')) },
-    );
-  };
-
-  return (
-    <div className="flex flex-col gap-5">
-      {list.length === 0 && (
-        <section className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4">
-          {t.teams.length < 2 ? (
-            <p className="text-ink-muted">Add at least two teams to make fixtures.</p>
-          ) : toPlace ? (
-            <>
-              <p>{toPlace}</p>
-              {canEdit && (
-                <PrimaryButton type="button" onClick={onPlaceTeams}>
-                  Put teams in groups
-                </PrimaryButton>
-              )}
-            </>
-          ) : (
-            <>
-              <p>
-                {t.teams.length} teams{grouped && ` in ${first.groups.length} groups`}:{' '}
-                {planned.length} {planned.length === 1 ? 'match' : 'matches'} in {plannedRounds}{' '}
-                {plannedRounds === 1 ? 'round' : 'rounds'}.
-              </p>
-              {canEdit && (
-                <PrimaryButton
-                  type="button"
-                  onClick={generate}
-                  disabled={!online || addFixtures.isPending}
-                >
-                  {addFixtures.isPending ? 'Making fixtures…' : 'Make fixtures'}
-                </PrimaryButton>
-              )}
-            </>
-          )}
-          <FormError message={error} />
-        </section>
-      )}
-
-      {liveNow.length > 0 && (
-        <section aria-label="Live now" className="flex flex-col gap-2">
-          <h2 className="text-boundary text-sm font-semibold">● Live now</h2>
-          <ul className="flex flex-col gap-2">{liveNow.map(card)}</ul>
-        </section>
-      )}
-      {byRound(list.filter((f) => f.status !== 'live')).map(([round, fixturesInRound]) => (
-        <section key={round} aria-label={`Round ${round}`} className="flex flex-col gap-2">
-          <h2 className="text-ink-muted text-sm font-semibold">Round {round}</h2>
-          <ul className="flex flex-col gap-2">{fixturesInRound.map(card)}</ul>
-        </section>
-      ))}
-
-      {canEdit && list.length > 0 && first && (
-        <AddFixture tournament={t} stage={first} nextNumber={nextNumber} />
-      )}
-      {later.map((stage, i) => (
-        <LaterStage key={stage.id} tournament={t} stage={stage} previous={t.stages[i]!} />
-      ))}
-    </div>
-  );
-}
-
-/** A stage still to come: what it is, and who gets there. */
-function LaterStage({
-  tournament: t,
-  stage,
-  previous,
-}: {
-  tournament: TournamentDetails;
-  stage: Stage;
-  previous: Stage;
-}) {
-  const teams = teamsInto(t.stages, t.stages.indexOf(stage), t.teams.length);
-  return (
-    <section
-      aria-label={stage.name}
-      className="border-line rounded-card flex flex-col gap-1 border border-dashed p-4"
-    >
-      <h2 className="font-semibold">{stage.name}</h2>
-      <p className="text-sm">
-        {stage.kind === 'knockout'
-          ? knockoutRounds(teams, stage.settings)
-          : leagueText(stage.groups.length, stage.rounds, teams)}
-      </p>
-      {stage.ownConditions && (
-        <p className="text-ink-muted text-sm">{describeConditions(stage.ownConditions)}</p>
-      )}
-      <p className="text-ink-muted text-sm">
-        {teams} teams from {previous.name}: {throughText(previous)}.
-      </p>
-    </section>
-  );
-}
-
-function fixtureStatus(f: Fixture): string {
-  if (f.status === 'completed') return 'Result';
-  if (f.status === 'live') return 'Live';
-  if (f.toss) return 'Toss done';
-  return 'Not started';
-}
-
-function FixtureCard({
-  tournamentId,
-  fixture: f,
-  names,
-  group,
-  isOwner,
-  canEdit,
-}: {
-  tournamentId: string;
-  fixture: Fixture;
-  names: { home: string; away: string };
-  group: string | null;
-  isOwner: boolean;
-  canEdit: boolean;
-}) {
-  const online = useOnline();
-  const update = useUpdateFixture(tournamentId);
-  const remove = useRemoveFixture(tournamentId);
-  const [editing, setEditing] = useState(false);
-  const [recording, setRecording] = useState(false);
-  const [confirmRemove, setConfirmRemove] = useState(false);
-  const [when, setWhen] = useState(localFromIso(f.scheduled_at));
-  const [ground, setGround] = useState(f.ground ?? '');
-  const [error, setError] = useState<string | null>(null);
-  const started = f.toss !== null;
-  const played = (f.state?.innings.length ?? 0) > 0;
-  const result = f.state?.result ?? null;
-  const scores = teamScores({ ...names, state: f.state });
-
-  const save = (event: FormEvent) => {
-    event.preventDefault();
-    setError(null);
-    update.mutate(
-      { id: f.id, scheduledAt: isoFromLocal(when), ground },
-      {
-        onSuccess: () => setEditing(false),
-        onError: (cause) => setError(tournamentErrorMessage(cause)),
-      },
-    );
-  };
-
-  return (
-    <li className="bg-surface border-line rounded-card flex flex-col gap-2 border p-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-ink-muted text-sm">
-          Match {f.match_number}
-          {group && ` · ${group}`}
-        </span>
-        <span className="text-ink-muted text-sm">{fixtureStatus(f)}</span>
-      </div>
-      <p className="font-semibold">
-        {names.home} v {names.away}
-      </p>
-      {scores.map((score, i) => (
-        <p key={i} className="font-score tabular-nums">
-          {score}
-        </p>
-      ))}
-      {result && <p className="text-score font-semibold">{resultText(result, rosterOf(names))}</p>}
-      <p className="text-ink-muted text-sm">
-        {whenText(f.scheduled_at)}
-        {f.ground && ` · ${f.ground}`}
-      </p>
-
-      {recording ? (
-        <RecordResult fixture={f} names={names} onClose={() => setRecording(false)} />
-      ) : editing ? (
-        <form
-          onSubmit={save}
-          aria-label={`Edit match ${f.match_number}`}
-          className="flex flex-col gap-3"
-          noValidate
-        >
-          <TextField
-            label="Date and time"
-            type="datetime-local"
-            value={when}
-            onChange={(event) => setWhen(event.target.value)}
-          />
-          <TextField
-            label="Ground"
-            value={ground}
-            onChange={(event) => setGround(event.target.value)}
-            autoComplete="off"
-          />
-          <FormError message={error} />
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={() => setEditing(false)}
-              className="border-line rounded-button border px-4 py-2 font-semibold"
-            >
-              Cancel
-            </button>
-            <PrimaryButton type="submit" disabled={!online || update.isPending}>
-              Save
-            </PrimaryButton>
-          </div>
-        </form>
-      ) : (
-        <div className="flex flex-wrap items-center gap-4">
-          {isOwner && started ? (
-            <Link to={`/matches/${f.id}`} className="text-brand font-semibold">
-              Open match
-            </Link>
-          ) : played ? (
-            <Link to={`/m/${f.id}`} className="text-brand font-semibold">
-              {result ? 'Scorecard' : 'Watch live'}
-            </Link>
-          ) : (
-            canEdit &&
-            !result && (
-              <Link
-                to={`/tournaments/${tournamentId}/fixtures/${f.id}/start`}
-                className="text-brand font-semibold"
-              >
-                Start match
-              </Link>
-            )
-          )}
-          {canEdit && !played && !result && (
-            <button
-              type="button"
-              onClick={() => setRecording(true)}
-              className="text-ink-muted font-semibold"
-            >
-              Not played?
-            </button>
-          )}
-          {canEdit && offFieldResult(f.state) && <UndoResult fixture={f} />}
-          {canEdit && !started && !result && (
-            <>
-              <button
-                type="button"
-                onClick={() => setEditing(true)}
-                className="text-ink-muted font-semibold"
-              >
-                Edit
-              </button>
-              <button
-                type="button"
-                disabled={!online || remove.isPending}
-                onClick={() => {
-                  if (!confirmRemove) return setConfirmRemove(true);
-                  remove.mutate(f.id, {
-                    onError: (cause) => setError(tournamentErrorMessage(cause, 'remove it')),
-                  });
-                }}
-                className="text-wicket font-semibold disabled:opacity-60"
-              >
-                {confirmRemove ? 'Tap again to remove' : 'Remove'}
-              </button>
-            </>
-          )}
-          {!editing && <FormError message={error} />}
-        </div>
-      )}
-    </li>
-  );
-}
-
-function AddFixture({
-  tournament: t,
-  stage,
-  nextNumber,
-}: {
-  tournament: TournamentDetails;
-  stage: Stage;
-  nextNumber: number;
-}) {
-  const online = useOnline();
-  const addFixtures = useAddFixtures(t.id);
-  const [home, setHome] = useState('');
-  const [away, setAway] = useState('');
-  const [round, setRound] = useState('1');
-  const [error, setError] = useState<string | null>(null);
-
-  const add = (event: FormEvent) => {
-    event.preventDefault();
-    if (!home || !away) return setError('Pick both teams.');
-    if (home === away) return setError('Pick two different teams.');
-    const roundNumber = Number(round);
-    if (!Number.isInteger(roundNumber) || roundNumber < 1) return setError('Round: 1 or more.');
-    setError(null);
-    addFixtures.mutate(
-      {
-        stageId: stage.id,
-        fixtures: [{ home, away, round: roundNumber, matchNumber: nextNumber }],
-      },
-      {
-        onSuccess: () => {
-          setHome('');
-          setAway('');
-        },
-        onError: (cause) => setError(tournamentErrorMessage(cause, 'add the match')),
-      },
-    );
-  };
-
-  // Teams meet others in their own group only.
-  const opponents = stage.groups.find((g) => g.teamIds.includes(home))?.teamIds;
-  const select = (
-    label: string,
-    value: string,
-    onChange: (id: string) => void,
-    allowed: (id: string) => boolean = () => true,
-  ) => (
-    <label className="flex flex-col gap-1 text-sm font-semibold">
-      {label}
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
-      >
-        <option value="">Choose a team</option>
-        {t.teams
-          .filter((team) => allowed(team.id))
-          .map((team) => (
-            <option key={team.id} value={team.id}>
-              {team.name}
-            </option>
-          ))}
-      </select>
-    </label>
-  );
-
-  return (
-    <form
-      onSubmit={add}
-      aria-label="Add a match"
-      className="bg-surface-muted rounded-card flex flex-col gap-3 p-4"
-      noValidate
-    >
-      <h2 className="font-semibold">Add a match</h2>
-      {select('Home team', home, (id) => {
-        setHome(id);
-        // An away team from another group would be left selected but not listed.
-        if (!stage.groups.some((g) => g.teamIds.includes(id) && g.teamIds.includes(away))) {
-          setAway('');
-        }
-      })}
-      {select('Away team', away, setAway, (id) => !opponents || opponents.includes(id))}
-      <TextField
-        label="Round"
-        inputMode="numeric"
-        value={round}
-        onChange={(event) => setRound(event.target.value)}
-      />
-      <FormError message={error} />
-      <button
-        type="submit"
-        disabled={!online || addFixtures.isPending}
-        className="text-brand self-start font-semibold disabled:opacity-60"
-      >
-        + Add match
-      </button>
-    </form>
-  );
-}
-
 // ─── Teams and squads ────────────────────────────────────────────────────────
 
 function TeamsTab({ tournament: t, isOwner }: { tournament: TournamentDetails; isOwner: boolean }) {
   const fixtures = useFixtures(t.id);
-  const playing = new Set((fixtures.data ?? []).flatMap((f) => [f.home_team_id, f.away_team_id]));
+  // A team that skips a knockout's first round has no match yet, but is in it.
+  const playing = new Set([
+    ...(fixtures.data ?? []).flatMap((f) => [f.home_team_id, f.away_team_id]),
+    ...t.stages.flatMap((stage) => stage.entrants),
+  ]);
   const [first] = t.stages;
   const inFirst = (fixtures.data ?? []).filter((f) => f.stage_id === first?.id);
 
@@ -683,7 +279,14 @@ function TeamsTab({ tournament: t, isOwner }: { tournament: TournamentDetails; i
           />
         ))}
       </ul>
-      {isOwner && <AddTeam tournament={t} hasMatches={inFirst.length > 0} />}
+      {isOwner &&
+        (first?.kind === 'knockout' && inFirst.length > 0 ? (
+          <p className="text-ink-muted text-sm">
+            The knockout is made, so no more teams can enter. Change who plays under Fixtures.
+          </p>
+        ) : (
+          <AddTeam tournament={t} hasMatches={inFirst.length > 0} />
+        ))}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import type { Toss, XiSelection } from '../matches/setup';
+import type { PlannedDate } from './bracket';
 import type { Placement, SavedStage, StageToSave } from './structure';
 import type { FixtureRow } from './tournament-form';
 
@@ -49,9 +50,11 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
     .from('tournaments')
     .select(
       `id, name, slug, status, visibility, starts_on, ends_on, ground, owner_id,
-       playing_conditions, rules, draws,
+       playing_conditions, rules, draws, champion_team_id,
        stages(id, kind, name, sort_order, rounds, settings, playing_conditions,
-         groups(id, name, sort_order, group_teams(team_id))),
+         groups(id, name, sort_order, group_teams(team_id)),
+         stage_entrants(entrant, team_id),
+         planned_matches(bracket_key, scheduled_at, ground)),
        tournament_teams(team_id, added_at, teams(id, name, short_name),
          tournament_players(player_id, added_at, players(id, name)))`,
     )
@@ -92,7 +95,24 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
             ? { kind: 'knockout', settings: KnockoutSettingsSchema.parse(stage.settings) }
             : { kind: 'league', settings: LeagueSettingsSchema.parse(stage.settings) }),
         };
-        return { ...saved, conditions: ownConditions ?? conditions };
+        return {
+          ...saved,
+          // As start_fixture sets them (stage_conditions).
+          conditions: {
+            ...(ownConditions ?? conditions),
+            ...(saved.kind === 'knockout' && {
+              superOverOnTie: saved.settings.ifTied === 'superOver',
+            }),
+          },
+          entrants: [...stage.stage_entrants]
+            .sort((a, b) => a.entrant - b.entrant)
+            .map((row) => row.team_id),
+          planned: stage.planned_matches.map((p): PlannedDate => ({
+            key: p.bracket_key,
+            scheduledAt: p.scheduled_at,
+            ground: p.ground,
+          })),
+        };
       }),
     teams: data.tournament_teams.map((entry) => ({
       ...entry.teams,
@@ -131,6 +151,7 @@ export function useFixtures(tournamentId: string) {
         .from('matches')
         .select(
           `id, status, toss, round, match_number, scheduled_at, ground, stage_id, group_id,
+           bracket_key,
            home_team_id, away_team_id, match_snapshots(state)`,
         )
         .eq('tournament_id', tournamentId)
@@ -206,11 +227,15 @@ export function useFixtureUpdates(tournamentId: string, fixtures: readonly Fixtu
   }, [queryClient, tournamentId, watched]);
 }
 
-/** Finishes or reopens the tournament, or records the organizer's draws of lots. */
+/** Finishes or reopens the tournament, or records a draw of lots or the champions. */
 export function useUpdateTournament(tournamentId: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (changes: { status?: 'live' | 'completed'; draws?: string[][] }) => {
+    mutationFn: async (changes: {
+      status?: 'live' | 'completed';
+      draws?: string[][];
+      champion_team_id?: string | null;
+    }) => {
       const { error } = await client().from('tournaments').update(changes).eq('id', tournamentId);
       if (error) throw error;
     },
@@ -297,7 +322,7 @@ export function useSaveGroups() {
   });
 }
 
-/** Removes a stage's matches, so its groups can be changed. Returns how many were removed. */
+/** Removes a stage's matches, so its teams can be changed. Returns how many were removed. */
 export function useRemoveStageFixtures() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -309,6 +334,12 @@ export function useRemoveStageFixtures() {
         .eq('stage_id', stageId)
         .select('id');
       if (error) throw error;
+      // A knockout's teams are confirmed again with its first matches.
+      const { error: entrantsError } = await client()
+        .from('stage_entrants')
+        .delete()
+        .eq('stage_id', stageId);
+      if (entrantsError) throw entrantsError;
       return data.length;
     },
     onSuccess: () => invalidateTournament(queryClient),
@@ -433,6 +464,57 @@ export function useAddFixtures(tournamentId: string) {
         .eq('id', tournamentId)
         .eq('status', 'draft');
       if (statusError) throw statusError;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+export type KnockoutRow = { key: string; home: string; away: string; matchNumber: number };
+
+/** Confirms who enters a knockout, together with its first matches (save_entrants). */
+export function useSaveEntrants() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (k: { stageId: string; teams: string[]; matches: KnockoutRow[] }) => {
+      const { error } = await client().rpc('save_entrants', {
+        p_stage_id: k.stageId,
+        p_teams: k.teams,
+        p_matches: k.matches,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+/** Makes a later knockout match once its teams are known (add_knockout_matches). */
+export function useAddKnockoutMatch() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ stageId, match }: { stageId: string; match: KnockoutRow }) => {
+      const { error } = await client().rpc('add_knockout_matches', {
+        p_stage_id: stageId,
+        p_matches: [match],
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+/** Date and ground of a knockout match whose teams aren't known yet. */
+export function useSavePlanned(tournamentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ stageId, planned }: { stageId: string; planned: PlannedDate }) => {
+      const { error } = await client().from('planned_matches').upsert({
+        tournament_id: tournamentId,
+        stage_id: stageId,
+        bracket_key: planned.key,
+        scheduled_at: planned.scheduledAt,
+        ground: planned.ground,
+      });
+      if (error) throw error;
     },
     onSuccess: () => invalidateTournament(queryClient),
   });
