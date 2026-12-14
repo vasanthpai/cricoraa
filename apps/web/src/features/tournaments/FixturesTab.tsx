@@ -46,7 +46,8 @@ export function FixturesTab({
   const views = t.stages.map((stage, i) =>
     stage.kind === 'knockout' ? knockoutView(t, i, fixtures, tables) : null,
   );
-  const teamName = (id: string) => t.teams.find((team) => team.id === id)?.name ?? 'Team';
+  const teamOf = (id: string) => t.teams.find((team) => team.id === id);
+  const teamName = (id: string) => teamOf(id)?.name ?? 'Team';
   const groupName = new Map(
     t.stages
       .filter((stage) => stage.groups.length > 1)
@@ -63,6 +64,7 @@ export function FixturesTab({
         tournamentId={t.id}
         fixture={f}
         names={{ home: teamName(f.home_team_id), away: teamName(f.away_team_id) }}
+        teams={{ home: teamOf(f.home_team_id), away: teamOf(f.away_team_id) }}
         label={match?.label ?? group ?? null}
         knockout={match !== undefined}
         note={match ? knockoutNote(match, t.stages[index - 1]?.name ?? null, teamName) : null}

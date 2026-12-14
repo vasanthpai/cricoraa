@@ -331,6 +331,7 @@ function TeamXiStep({
   return (
     <XiPicker
       players={team.data?.squad ?? []}
+      captainId={team.data?.captainId}
       loading={team.isPending}
       xi={xi}
       onChange={onChange}

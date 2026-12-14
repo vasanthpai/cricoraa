@@ -88,6 +88,7 @@ export function StartFixture() {
         {step === 0 && (
           <XiPicker
             players={team('home')?.squad ?? []}
+            captainId={team('home')?.captainId}
             xi={homeXi}
             onChange={setHomeXi}
             size={size}
@@ -96,6 +97,7 @@ export function StartFixture() {
         {step === 1 && (
           <XiPicker
             players={team('away')?.squad ?? []}
+            captainId={team('away')?.captainId}
             xi={awayXi}
             onChange={setAwayXi}
             size={size}

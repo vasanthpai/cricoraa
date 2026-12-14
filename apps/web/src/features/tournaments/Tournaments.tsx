@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { imageUrl } from '../../lib/images';
 import { useAuth } from '../auth/auth-context';
 import { useMyTournaments } from './api';
 import { datesText, STATUS_LABEL } from './labels';
@@ -42,7 +43,17 @@ function TournamentsFor({ ownerId }: { ownerId: string }) {
                   className="bg-surface border-line rounded-card flex flex-col gap-1 border p-4"
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <span className="font-semibold">{t.name}</span>
+                    <span className="flex items-center gap-3 font-semibold">
+                      {t.logo_path && (
+                        <img
+                          src={imageUrl(t.logo_path)}
+                          alt=""
+                          loading="lazy"
+                          className="size-8 shrink-0 object-contain"
+                        />
+                      )}
+                      {t.name}
+                    </span>
                     <span className="text-ink-muted text-sm">{STATUS_LABEL[t.status]}</span>
                   </span>
                   <span className="text-ink-muted text-sm">

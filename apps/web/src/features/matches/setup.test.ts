@@ -6,6 +6,7 @@ import {
   conditionsFrom,
   describeConditions,
   rulesFormFor,
+  togglePlayer,
   xiProblem,
   xisClash,
 } from './setup';
@@ -256,5 +257,32 @@ describe('bowlingPlan', () => {
   it('has nothing to say without a limit', () => {
     expect(plan({ maxOversPerBowler: null, bowlersAllowedMore: [] })).toBeNull();
     expect(plan({ oversPerInnings: null })).toBeNull();
+  });
+});
+
+describe('togglePlayer', () => {
+  const none = { playerIds: [], captainId: null, keeperId: null };
+
+  it('makes the usual captain the captain when they are picked', () => {
+    const xi = togglePlayer(togglePlayer(none, 'p1', 'p2'), 'p2', 'p2');
+    expect(xi).toEqual({ playerIds: ['p1', 'p2'], captainId: 'p2', keeperId: null });
+  });
+
+  it('keeps a captain chosen for this match', () => {
+    const xi = { playerIds: ['p1'], captainId: 'p1', keeperId: null };
+    expect(togglePlayer(xi, 'p2', 'p2').captainId).toBe('p1');
+    // …or nobody, until the scorer chooses.
+    expect(togglePlayer({ ...xi, playerIds: ['p2'], captainId: null }, 'p1', 'p2').captainId).toBe(
+      null,
+    );
+  });
+
+  it('clears the captain and keeper when they are taken out', () => {
+    const xi = { playerIds: ['p1', 'p2'], captainId: 'p1', keeperId: 'p1' };
+    expect(togglePlayer(xi, 'p1', 'p1')).toEqual({
+      playerIds: ['p2'],
+      captainId: null,
+      keeperId: null,
+    });
   });
 });

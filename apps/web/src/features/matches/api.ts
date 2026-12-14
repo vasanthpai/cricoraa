@@ -18,7 +18,7 @@ const TEAMS =
 
 /** The teams with their whole squads, so a match can show who is on the bench. */
 const TEAMS_WITH_SQUADS =
-  'home:teams!matches_home_team_id_fkey(id, name, short_name, team_players(players(id, name))), away:teams!matches_away_team_id_fkey(id, name, short_name, team_players(players(id, name)))';
+  'home:teams!matches_home_team_id_fkey(id, name, short_name, logo_path, colour, team_players(players(id, name))), away:teams!matches_away_team_id_fkey(id, name, short_name, logo_path, colour, team_players(players(id, name)))';
 
 /** Matches the user created, newest first. */
 export function useMyMatches(userId: string) {

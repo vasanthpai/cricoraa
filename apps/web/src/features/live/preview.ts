@@ -76,7 +76,14 @@ export function preview({ home, away, state }: PreviewSource): {
 }
 
 /** Meta tags for the page head, with every value escaped. */
-export function previewTags(p: { title: string; description: string; url: string }): string {
+export function previewTags(p: {
+  title: string;
+  description: string;
+  url: string;
+  image?: string;
+  /** The image is a banner, not a logo. */
+  wide?: boolean;
+}): string {
   const esc = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return [
@@ -85,7 +92,8 @@ export function previewTags(p: { title: string; description: string; url: string
     `<meta property="og:title" content="${esc(p.title)}">`,
     `<meta property="og:description" content="${esc(p.description)}">`,
     `<meta property="og:url" content="${esc(p.url)}">`,
+    ...(p.image ? [`<meta property="og:image" content="${esc(p.image)}">`] : []),
     `<meta name="description" content="${esc(p.description)}">`,
-    `<meta name="twitter:card" content="summary">`,
+    `<meta name="twitter:card" content="${p.wide ? 'summary_large_image' : 'summary'}">`,
   ].join('\n');
 }

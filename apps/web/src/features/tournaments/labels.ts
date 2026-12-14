@@ -66,3 +66,14 @@ export function datesText(startsOn: string | null, endsOn: string | null): strin
 export function whenText(iso: string | null): string {
   return iso ? dateTimeFormat.format(new Date(iso)) : 'Date to be set';
 }
+
+export const BALL_TYPES = {
+  tennis: 'Tennis ball',
+  heavyTennis: 'Heavy tennis ball',
+  tape: 'Tape ball',
+  leather: 'Leather ball',
+  other: 'Other ball',
+} as const;
+
+export const ballText = (type: string | null): string | null =>
+  (BALL_TYPES as Record<string, string>)[type ?? ''] ?? null;

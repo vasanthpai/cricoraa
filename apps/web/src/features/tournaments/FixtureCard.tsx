@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
+import { TeamBadge, type TeamLook } from '../../components/TeamBadge';
 import { useOnline } from '../../lib/use-online';
 import { rosterOf, teamScores } from '../live/preview';
 import { resultText } from '../scoring/session';
@@ -21,6 +22,7 @@ export function FixtureCard({
   tournamentId,
   fixture: f,
   names,
+  teams,
   label,
   knockout = false,
   note = null,
@@ -30,6 +32,7 @@ export function FixtureCard({
   tournamentId: string;
   fixture: Fixture;
   names: { home: string; away: string };
+  teams: { home: TeamLook | undefined; away: TeamLook | undefined };
   /** The group, or the place in the knockout. */
   label: string | null;
   knockout?: boolean;
@@ -70,9 +73,15 @@ export function FixtureCard({
         </span>
         <span className="text-ink-muted text-sm">{fixtureStatus(f)}</span>
       </div>
-      <p className="font-semibold">
-        {names.home} v {names.away}
-      </p>
+      <div className="flex items-center gap-3">
+        <span className="flex shrink-0 gap-1">
+          <TeamBadge team={teams.home} />
+          <TeamBadge team={teams.away} />
+        </span>
+        <p className="font-semibold">
+          {names.home} v {names.away}
+        </p>
+      </div>
       {scores.map((score, i) => (
         <p key={i} className="font-score tabular-nums">
           {score}

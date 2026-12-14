@@ -1,10 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import type { Tables } from '../../lib/database.types';
+import { removeImage, uploadImage } from '../../lib/images';
 import { supabase } from '../../lib/supabase';
+import type { Contact, PlayerDetails } from './team-form';
 
 export type Team = Tables<'teams'>;
 export type Player = Tables<'players'>;
-export type TeamWithSquad = Team & { squad: Player[] };
+export type TeamWithSquad = Team & { squad: Player[]; captainId: string | null };
 
 function client() {
   if (!supabase) throw new Error('Supabase is not configured');
@@ -14,6 +16,7 @@ function client() {
 export const teamKeys = {
   mine: (ownerId: string) => ['teams', 'mine', ownerId] as const,
   detail: (teamId: string) => ['teams', 'detail', teamId] as const,
+  contact: (teamId: string) => ['teams', 'contact', teamId] as const,
 };
 
 /** The signed-in user's teams with their squad sizes, newest first. */
@@ -42,14 +45,18 @@ export function useTeam(teamId: string) {
     queryFn: async (): Promise<TeamWithSquad | null> => {
       const { data, error } = await client()
         .from('teams')
-        .select('*, team_players(added_at, players(*))')
+        .select('*, team_players(added_at, is_captain, players(*))')
         .eq('id', teamId)
         .order('added_at', { referencedTable: 'team_players', ascending: true })
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;
       const { team_players, ...team } = data;
-      return { ...team, squad: team_players.map((entry) => entry.players) };
+      return {
+        ...team,
+        squad: team_players.map((entry) => entry.players),
+        captainId: team_players.find((entry) => entry.is_captain)?.players.id ?? null,
+      };
     },
   });
 }
@@ -66,14 +73,76 @@ export function useCreateTeam(ownerId: string) {
   });
 }
 
+/** Tournament pages show team names, logos and colours too. */
+const invalidateTeams = (queryClient: QueryClient) =>
+  Promise.all([
+    queryClient.invalidateQueries({ queryKey: ['teams'] }),
+    queryClient.invalidateQueries({ queryKey: ['tournaments'] }),
+  ]);
+
+/** Who to call about the team. Only its owner can read it (Row Level Security). */
+export function useTeamContact(teamId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: teamKeys.contact(teamId),
+    enabled,
+    queryFn: async (): Promise<Contact> => {
+      const { data, error } = await client()
+        .from('team_contacts')
+        .select('name, phone')
+        .eq('team_id', teamId)
+        .maybeSingle();
+      if (error) throw error;
+      return data ?? { name: null, phone: null };
+    },
+  });
+}
+
+/** Saves the team, its captain and its contact. Saving again after a failure is safe. */
 export function useUpdateTeam(teamId: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (team: { name: string; short_name: string | null }) => {
-      const { error } = await client().from('teams').update(team).eq('id', teamId);
+    mutationFn: async ({
+      team,
+      captainId,
+      contact,
+    }: {
+      team: Pick<Team, 'name' | 'short_name' | 'colour' | 'home_ground'>;
+      captainId: string | null;
+      /** Left as it is when undefined. */
+      contact: Contact | undefined;
+    }) => {
+      const db = client();
+      const { error } = await db.from('teams').update(team).eq('id', teamId);
       if (error) throw error;
+      const { error: captainError } = await db.rpc('set_captain', {
+        p_team_id: teamId,
+        p_player_id: captainId ?? undefined,
+      });
+      if (captainError) throw captainError;
+      if (!contact) return;
+      const contacts = db.from('team_contacts');
+      // An emptied contact is deleted, not kept as a blank row.
+      const { error: contactError } =
+        contact.name || contact.phone
+          ? await contacts.upsert({ team_id: teamId, ...contact })
+          : await contacts.delete().eq('team_id', teamId);
+      if (contactError) throw contactError;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['teams'] }),
+    onSuccess: () => invalidateTeams(queryClient),
+  });
+}
+
+/** Adds, replaces or (with `null`) removes the team's logo. */
+export function useSaveTeamLogo(team: Pick<Team, 'id' | 'logo_path'>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (file: File | null) => {
+      const path = file ? await uploadImage(`teams/${team.id}`, file, 'logo') : null;
+      const { error } = await client().from('teams').update({ logo_path: path }).eq('id', team.id);
+      if (error) throw error;
+      if (team.logo_path) await removeImage(team.logo_path);
+    },
+    onSuccess: () => invalidateTeams(queryClient),
   });
 }
 
@@ -105,7 +174,7 @@ export function useUpdatePlayer(teamId: string) {
       id: string;
       name: string;
       nickname: string | null;
-    }) => {
+    } & PlayerDetails) => {
       const { error } = await client().from('players').update(player).eq('id', id);
       if (error) throw error;
     },

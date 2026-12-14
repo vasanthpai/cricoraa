@@ -14,6 +14,7 @@ import { NewMatch } from './features/matches/NewMatch';
 import { Privacy } from './features/privacy/Privacy';
 import { TeamDetail } from './features/teams/TeamDetail';
 import { PublicTournament } from './features/tournaments/PublicTournament';
+import { EditDetails } from './features/tournaments/EditDetails';
 import { EditStructure } from './features/tournaments/EditStructure';
 import { NewTournament } from './features/tournaments/NewTournament';
 import { StartFixture } from './features/tournaments/StartFixture';
@@ -56,6 +57,7 @@ const router = createBrowserRouter([
               { path: '/tournaments', element: <Tournaments /> },
               { path: '/tournaments/new', element: <NewTournament /> },
               { path: '/tournaments/:tournamentId', element: <TournamentPage /> },
+              { path: '/tournaments/:tournamentId/details', element: <EditDetails /> },
               { path: '/tournaments/:tournamentId/structure', element: <EditStructure /> },
               {
                 path: '/tournaments/:tournamentId/fixtures/:matchId/start',

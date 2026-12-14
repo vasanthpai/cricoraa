@@ -4,6 +4,7 @@ import { FormError, TextField } from '../teams/fields';
 import type { bowlingPlan } from './setup';
 import {
   battingFirst,
+  togglePlayer,
   type RulesField,
   type RulesForm,
   type Side,
@@ -264,6 +265,7 @@ function BowlingLimit({
  */
 export function XiPicker({
   players,
+  captainId = null,
   loading = false,
   xi,
   onChange,
@@ -272,6 +274,8 @@ export function XiPicker({
   children,
 }: {
   players: { id: string; name: string }[];
+  /** The team's usual captain, if it has one. */
+  captainId?: string | null;
   loading?: boolean;
   xi: XiSelection;
   onChange: (xi: XiSelection) => void;
@@ -281,17 +285,6 @@ export function XiPicker({
 }) {
   const squad = players.filter((player) => !unavailable.includes(player.id));
   const picked = squad.filter((player) => xi.playerIds.includes(player.id));
-
-  const toggle = (id: string) => {
-    const playerIds = xi.playerIds.includes(id)
-      ? xi.playerIds.filter((other) => other !== id)
-      : [...xi.playerIds, id];
-    onChange({
-      playerIds,
-      captainId: xi.captainId && playerIds.includes(xi.captainId) ? xi.captainId : null,
-      keeperId: xi.keeperId && playerIds.includes(xi.keeperId) ? xi.keeperId : null,
-    });
-  };
 
   if (loading) return <p className="text-ink-muted">Loading squad…</p>;
 
@@ -311,7 +304,7 @@ export function XiPicker({
             <input
               type="checkbox"
               checked={xi.playerIds.includes(player.id)}
-              onChange={() => toggle(player.id)}
+              onChange={() => onChange(togglePlayer(xi, player.id, captainId))}
               className="size-5"
             />
             {player.name}

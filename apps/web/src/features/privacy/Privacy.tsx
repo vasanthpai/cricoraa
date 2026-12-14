@@ -10,7 +10,13 @@ export function Privacy() {
         <p>
           Your teams, players and matches are stored with our database provider so you can reach
           them from any phone. Public matches can be seen by anyone with the link; private ones only
-          by you.
+          by you. Team names, logos, home grounds and squads, with players’ roles, styles and jersey
+          numbers, can be seen by anyone.
+        </p>
+        <p>
+          A team’s contact name and phone number are kept apart and only the person who made the
+          team can see them. Pictures are made smaller on your phone before they are saved, which
+          also removes hidden details such as where a photo was taken.
         </p>
       </section>
       <section className="flex flex-col gap-2">

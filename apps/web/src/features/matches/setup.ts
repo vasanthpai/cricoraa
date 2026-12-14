@@ -145,6 +145,25 @@ export type XiSelection = {
   keeperId: string | null;
 };
 
+/** Ticks or unticks a player. The team's usual captain leads whenever they are picked. */
+export function togglePlayer(
+  xi: XiSelection,
+  id: string,
+  usualCaptainId: string | null,
+): XiSelection {
+  const adding = !xi.playerIds.includes(id);
+  const playerIds = adding
+    ? [...xi.playerIds, id]
+    : xi.playerIds.filter((playerId) => playerId !== id);
+  const still = (playerId: string | null) =>
+    playerId !== null && playerIds.includes(playerId) ? playerId : null;
+  return {
+    playerIds,
+    captainId: still(xi.captainId) ?? (adding && id === usualCaptainId ? id : null),
+    keeperId: still(xi.keeperId),
+  };
+}
+
 /** Why this playing XI can't be used yet, or `null`. A keeper is optional (box, tennis-ball). */
 export function xiProblem(xi: XiSelection, playersPerSide: number): string | null {
   if (xi.playerIds.length !== playersPerSide) {
