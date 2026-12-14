@@ -104,7 +104,7 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
       });
       // Teams join with their whole squads; the organizer trims them on the tournament page.
       const [tournament, squads] = await Promise.all([
-        fetchTournament(tournamentId),
+        fetchTournament('id', tournamentId),
         fetchTeamSquads(teamIds),
       ]);
       const squad = squadPlan(squads, oneTeamPerPlayer);

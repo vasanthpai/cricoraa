@@ -20,6 +20,23 @@ export type PreviewSource = {
   } | null;
 };
 
+/** Team names are all `resultText` needs. */
+export const rosterOf = (names: { home: string; away: string }): Roster => ({
+  home: { name: names.home, players: [] },
+  away: { name: names.away, players: [] },
+});
+
+/** Each team's latest score, batting order: "Lions 85/3 (8.2 ov)". Super overs are left out. */
+export function teamScores({ home, away, state }: PreviewSource): string[] {
+  const names = { home, away };
+  const innings = (state?.innings ?? []).filter((inn) => !inn.superOver);
+  const bpo = state?.conditions?.ballsPerOver ?? 6;
+  return innings.map(
+    (inn) =>
+      `${names[inn.battingSide]} ${inn.runs}/${inn.wickets} (${formatOvers(inn.legalBalls, bpo)} ov)`,
+  );
+}
+
 /**
  * The link preview WhatsApp shows: "Lions 85/3 (8.2 ov) v Tigers" and "Live · Tigers need 40
  * off 22", or the result.
@@ -31,6 +48,9 @@ export function preview({ home, away, state }: PreviewSource): {
   const names = { home, away };
   const innings = (state?.innings ?? []).filter((inn) => !inn.superOver);
   if (innings.length === 0) {
+    if (state?.result) {
+      return { title: `${home} v ${away}`, description: resultText(state.result, rosterOf(names)) };
+    }
     return { title: `${home} v ${away}`, description: 'Follow the live score on Cricoraa.' };
   }
   const bpo = state?.conditions?.ballsPerOver ?? 6;
@@ -43,11 +63,7 @@ export function preview({ home, away, state }: PreviewSource): {
   const title = `${names[first]}${score(first)} v ${names[second]}${score(second)}`;
 
   if (state?.result) {
-    const roster = {
-      home: { name: home, players: [] },
-      away: { name: away, players: [] },
-    } satisfies Roster;
-    return { title, description: resultText(state.result, roster) };
+    return { title, description: resultText(state.result, rosterOf(names)) };
   }
   const current = innings.at(-1)!;
   if (current.target !== null) {

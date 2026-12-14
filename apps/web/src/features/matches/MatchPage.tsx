@@ -52,6 +52,11 @@ export function MatchPage() {
           {match.data.ground && ` · ${match.data.ground}`}
         </p>
       </header>
+      {match.data.tournament_id && (
+        <Link to={`/tournaments/${match.data.tournament_id}`} className="text-brand font-semibold">
+          ← {match.data.tournaments?.name ?? 'Tournament'}
+        </Link>
+      )}
       {toss && (
         <p className="bg-surface border-line rounded-card border p-4">
           {team[toss.winner].name} won the toss and chose to {toss.choice}.{' '}
@@ -66,7 +71,12 @@ export function MatchPage() {
       ) : (
         <p className="text-ink-muted text-sm">Only you can see this match.</p>
       )}
-      {match.data.tournament_id && !toss ? (
+      {match.data.status === 'completed' && !toss ? (
+        // Decided without play (a walkover, or abandoned before the toss).
+        <p className="text-ink-muted text-sm">
+          This match has a result without being played. It can be changed on the tournament page.
+        </p>
+      ) : match.data.tournament_id && !toss ? (
         // A tournament fixture nobody has started: the XIs and toss come first.
         <Link
           to={`/tournaments/${match.data.tournament_id}/fixtures/${match.data.id}/start`}

@@ -85,7 +85,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Points table with tie-breakers and round-robin fixtures; 10 real seasons as golden tables (#95)
 - [x] Tournaments database: stages, groups, squads, fixtures, start a fixture (#96)
 - [x] Organizer screens: create a tournament, squads, make and edit fixtures, start a match
-- [ ] Points table and public tournament page with link preview; walkover screen
+- [x] Points table and public tournament page with link preview; walkover screen
 - [ ] Rain revision and ending an innings early on the scoring screen (#87, first half)
 - [ ] Match calculator: what a team needs to finish above another
 - [ ] Tournament stats engine, impact score and award suggestions

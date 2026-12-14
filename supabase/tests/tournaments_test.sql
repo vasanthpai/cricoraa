@@ -2,7 +2,7 @@
 -- Run with `supabase test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(33);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'organizer@example.com'),
@@ -184,6 +184,36 @@ select is((select count(*)::int from public.matches where match_number = 1), 1,
 delete from public.matches where match_number = 2;
 select is((select count(*)::int from public.matches where match_number = 2), 0,
   'an unstarted fixture can be removed');
+
+-- ─── Results without play ────────────────────────────────────────────────────
+select public.add_fixtures(stage_id,
+  '[{"home":"10000000-0000-0000-0000-000000000001","away":"10000000-0000-0000-0000-000000000002","round":3,"matchNumber":3}]')
+from ids;
+select public.take_scorer_lock(
+  (select id from public.matches where match_number = 3), '40000000-0000-0000-0000-00000000000a');
+create function pg_temp.record(p_seq int, p_type text, p_result jsonb) returns int
+language sql as $$
+  select public.submit_match_events(
+    (select id from public.matches where match_number = 3),
+    '00000000-0000-0000-0000-0000000000a1', '40000000-0000-0000-0000-00000000000a', p_seq,
+    jsonb_build_array(jsonb_build_object(
+      'seq', p_seq, 'clientId', gen_random_uuid(), 'event', jsonb_build_object('type', p_type))),
+    '{"innings":[]}', p_result)
+$$;
+grant execute on function pg_temp.record to service_role;
+
+set local role service_role;
+select is(pg_temp.record(0, 'matchAwarded', '{"kind":"win"}'), 0,
+  'a walkover is recorded without a toss');
+select is((select status from public.matches where match_number = 3), 'completed',
+  'and completes the fixture');
+select is(pg_temp.record(1, 'undo', null), 1, 'it can be undone');
+select is((select status from public.matches where match_number = 3), 'scheduled',
+  'and the fixture can be started again');
+set local role authenticated;
+delete from public.matches where match_number = 3;
+select is((select count(*)::int from public.matches where match_number = 3), 1,
+  'but a fixture with events can''t be removed');
 
 -- ─── Someone else ────────────────────────────────────────────────────────────
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000b2","role":"authenticated"}';
