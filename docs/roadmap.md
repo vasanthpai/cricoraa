@@ -72,7 +72,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 ## v0.1.x — while friends use it
 
-- [ ] Scoring screen gaps found by the robot: rain revision, end an innings early, mid-over bowler change, retire and penalty between overs (#87)
+- [ ] Scoring screen gaps found by the robot: mid-over bowler change, retire and penalty between overs (#87, second half; rain and early finishes are done)
 - [ ] Charts: worm, Manhattan, partnerships, run rate, phase splits (#68)
 - [ ] Player of the match: impact score suggestion, scorer accepts or picks (#69)
 - [ ] Kannada and Hindi: translation setup and first strings (#70)
@@ -89,7 +89,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Groups and custom structure: ready-made structures, groups by hand or random draw, format per stage
 - [x] Going through and knockouts: confirm qualifiers, brackets, second group round, playoffs
 - [x] Logos and details for tournaments, teams and players; contacts visible to the organizer only
-- [ ] Rain revision and ending an innings early on the scoring screen (#87, first half)
+- [x] Rain revision and ending an innings early on the scoring screen (#87, first half)
 - [ ] Match calculator: what a team needs to finish above another
 - [ ] Tournament stats engine, impact score and award suggestions
 - [ ] Leaderboards, awards and the end-of-tournament summary

@@ -12,11 +12,11 @@ describe('robot scorer plans', () => {
   const skipped = results.filter((r) => !r.result.ok);
 
   it('turns most real matches into taps on the scoring screen', () => {
-    expect(results.length - skipped.length).toBeGreaterThanOrEqual(30);
+    expect(results.length - skipped.length).toBeGreaterThanOrEqual(39);
   });
 
   it('only skips a match for a known gap in the scoring screen', () => {
-    const known = /rain revision|innings ended early|mid-over|retirement off the pad|penalty runs/;
+    const known = /mid-over|retirement off the pad|penalty runs/;
     for (const { golden, result } of skipped) {
       if (!result.ok) expect(`${golden.source}: ${result.reason}`).toMatch(known);
     }

@@ -161,7 +161,11 @@ export function commentary(
         score,
       });
     } else if (event.type === 'reviseInnings') {
-      add({ kind: 'info', text: 'The innings is revised by the umpires.' });
+      const target = event.target === undefined ? '' : ` The target is now ${event.target}.`;
+      add({
+        kind: 'info',
+        text: `The umpires change the innings to ${plural(event.overs, 'over')}.${target}`,
+      });
     }
 
     if (prev && prev.closed === null && inn.closed !== null) {
