@@ -7,6 +7,7 @@ import {
 } from '@cricoraa/schema';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
+import { removeImage, uploadImage, type ImageKind } from '../../lib/images';
 import { supabase } from '../../lib/supabase';
 import type { Toss, XiSelection } from '../matches/setup';
 import type { PlannedDate } from './bracket';
@@ -32,7 +33,7 @@ export function useMyTournaments(ownerId: string) {
     queryFn: async () => {
       const { data, error } = await client()
         .from('tournaments')
-        .select('id, name, slug, status, starts_on, ends_on, tournament_teams(count)')
+        .select('id, name, slug, status, starts_on, ends_on, logo_path, tournament_teams(count)')
         .eq('owner_id', ownerId)
         .order('created_at', { ascending: false });
       if (error) throw error;
@@ -51,11 +52,14 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
     .select(
       `id, name, slug, status, visibility, starts_on, ends_on, ground, owner_id,
        playing_conditions, rules, draws, champion_team_id,
+       logo_path, banner_path, organizer_name, ball_type, prizes, rules_notes,
        stages(id, kind, name, sort_order, rounds, settings, playing_conditions,
          groups(id, name, sort_order, group_teams(team_id)),
          stage_entrants(entrant, team_id),
          planned_matches(bracket_key, scheduled_at, ground)),
-       tournament_teams(team_id, added_at, teams(id, name, short_name),
+       tournament_teams(team_id, added_at,
+         teams(id, name, short_name, logo_path, colour, home_ground,
+           team_players(player_id, is_captain)),
          tournament_players(player_id, added_at, players(id, name)))`,
     )
     .eq(key, value)
@@ -114,8 +118,9 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
           })),
         };
       }),
-    teams: data.tournament_teams.map((entry) => ({
-      ...entry.teams,
+    teams: data.tournament_teams.map(({ teams: { team_players, ...team }, ...entry }) => ({
+      ...team,
+      captainId: team_players.find((row) => row.is_captain)?.player_id ?? null,
       squad: [...entry.tournament_players]
         .sort((a, b) => a.added_at.localeCompare(b.added_at))
         .map((p) => p.players),
@@ -238,6 +243,50 @@ export function useUpdateTournament(tournamentId: string) {
     }) => {
       const { error } = await client().from('tournaments').update(changes).eq('id', tournamentId);
       if (error) throw error;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+export type TournamentInfo = {
+  name: string;
+  starts_on: string | null;
+  ends_on: string | null;
+  ground: string | null;
+  organizer_name: string | null;
+  ball_type: string | null;
+  prizes: string | null;
+  rules_notes: string | null;
+};
+
+/** Saves the tournament's name, dates and other details. */
+export function useSaveDetails(tournamentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (info: TournamentInfo) => {
+      const { error } = await client().from('tournaments').update(info).eq('id', tournamentId);
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+/** Adds, replaces or (with `null`) removes the tournament's logo or banner. */
+export function useSaveTournamentImage(
+  t: Pick<TournamentDetails, 'id' | 'logo_path' | 'banner_path'>,
+  kind: ImageKind,
+) {
+  const queryClient = useQueryClient();
+  const old = kind === 'logo' ? t.logo_path : t.banner_path;
+  return useMutation({
+    mutationFn: async (file: File | null) => {
+      const path = file ? await uploadImage(`tournaments/${t.id}`, file, kind) : null;
+      const { error } = await client()
+        .from('tournaments')
+        .update(kind === 'logo' ? { logo_path: path } : { banner_path: path })
+        .eq('id', t.id);
+      if (error) throw error;
+      if (old) await removeImage(old);
     },
     onSuccess: () => invalidateTournament(queryClient),
   });

@@ -45,8 +45,8 @@ test('create teams, fill a squad, rename, and it is all still there after a relo
   await expect(page.getByText('Suresh Nair', { exact: true })).toBeHidden();
 
   // Rename the team.
-  await page.getByRole('button', { name: 'Rename' }).click();
-  const rename = page.getByRole('form', { name: 'Rename team' });
+  await page.getByRole('button', { name: 'Edit team' }).click();
+  const rename = page.getByRole('form', { name: 'Edit team' });
   await rename.getByLabel('Team name').fill('Royal Strikers XI');
   await rename.getByLabel('Short name').fill('RSX');
   await rename.getByRole('button', { name: 'Save' }).click();

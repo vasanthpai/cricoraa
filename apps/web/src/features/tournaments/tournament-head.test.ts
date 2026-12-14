@@ -50,6 +50,25 @@ describe('tournamentHead', () => {
     expect(await describeWith({ matches: [] })).toBe('5 teams · fixtures coming soon');
   });
 
+  it('shows the banner, or the logo, as the picture', async () => {
+    const tags = async (over: object) => {
+      const row = { name: 'Cup', status: 'live', tournament_teams: [], matches: [], ...over };
+      return (await tournamentHead(config, 'cup-k3fz', page, respond([row])))!.tags;
+    };
+    const both = await tags({
+      logo_path: 'tournaments/t/l.webp',
+      banner_path: 'tournaments/t/b.jpg',
+    });
+    expect(both).toContain(
+      'og:image" content="https://db.example/storage/v1/object/public/images/tournaments/t/b.jpg"',
+    );
+    expect(both).toContain('summary_large_image');
+    const logo = await tags({ logo_path: 'tournaments/t/l.webp', banner_path: null });
+    expect(logo).toContain('tournaments/t/l.webp"');
+    expect(logo).toContain('content="summary"');
+    expect(await tags({ logo_path: null, banner_path: null })).not.toContain('og:image');
+  });
+
   it('shows nothing for a private or missing tournament', async () => {
     expect(await tournamentHead(config, 'gone-abcd', page, respond([]))).toBeNull();
     expect(await tournamentHead(config, 'gone-abcd', page, respond({}, false))).toBeNull();

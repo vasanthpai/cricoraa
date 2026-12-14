@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { TeamBadge } from '../../components/TeamBadge';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { saveErrorMessage, useCreateTeam, useMyTeams } from './api';
@@ -36,15 +37,18 @@ function TeamsFor({ ownerId }: { ownerId: string }) {
               <li key={team.id}>
                 <Link
                   to={`/teams/${team.id}`}
-                  className="bg-surface border-line rounded-card flex items-center justify-between border p-4"
+                  className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4"
                 >
-                  <span className="font-semibold">
-                    {team.name}
-                    {team.short_name && (
-                      <span className="text-ink-muted ml-2 text-sm">{team.short_name}</span>
-                    )}
+                  <span className="flex min-w-0 items-center gap-3 font-semibold">
+                    <TeamBadge team={team} />
+                    <span>
+                      {team.name}
+                      {team.short_name && (
+                        <span className="text-ink-muted ml-2 text-sm">{team.short_name}</span>
+                      )}
+                    </span>
                   </span>
-                  <span className="text-ink-muted text-sm">
+                  <span className="text-ink-muted shrink-0 text-sm">
                     {team.squadSize} {team.squadSize === 1 ? 'player' : 'players'}
                   </span>
                 </Link>

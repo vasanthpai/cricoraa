@@ -6,6 +6,8 @@ Cricoraa ships three themes (looks) built on one set of design tokens: **Floodli
 
 **Components use design tokens only, never raw colour values.** ESLint rejects hex, `rgb()`, `hsl()` and `oklch()` literals in `apps/web/src/**/*.tsx`.
 
+A team's colour is data from the database, not a design choice. It is only shown as the ring around a team's badge (`TeamBadge`), never as or behind text.
+
 ## How it fits together
 
 1. `packages/themes/src/tokens.css` defines the `--cr-*` variables for each theme in a `[data-theme='…']` block. Colours are `#rrggbb`; shape and type tokens are `radius-card`, `radius-button`, `radius-tab`, `font-sans`, `font-score`, `heading-case`, `heading-tracking`.

@@ -8,12 +8,18 @@ import {
   useRemoveFromSquad,
   useTeam,
   useUpdatePlayer,
-  useUpdateTeam,
   type Player,
-  type Team,
 } from './api';
-import { FormError, OfflineNotice, PrimaryButton, TextField } from './fields';
-import { SHORT_NAME_MAX, validatePlayer, validateTeam } from './team-form';
+import { FormError, OfflineNotice, PrimaryButton, SelectField, TextField } from './fields';
+import {
+  BATTING_STYLES,
+  BOWLING_STYLES,
+  PLAYER_ROLES,
+  playerDetailsText,
+  validatePlayer,
+  validatePlayerDetails,
+} from './team-form';
+import { TeamHeader } from './TeamHeader';
 
 export function TeamDetail() {
   const { teamId = '' } = useParams();
@@ -36,14 +42,14 @@ export function TeamDetail() {
   }
 
   const canEdit = team.data.owner_id === userId;
-  const { squad, ...details } = team.data;
+  const { squad, captainId } = team.data;
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
       <Link to="/teams" className="text-brand text-sm font-semibold">
         ← Teams
       </Link>
-      <TeamHeader team={details} canEdit={canEdit} />
+      <TeamHeader team={team.data} canEdit={canEdit} />
       {canEdit && <OfflineNotice />}
       <section aria-label="Squad" className="flex flex-col gap-3">
         <h2 className="font-semibold">
@@ -52,7 +58,13 @@ export function TeamDetail() {
         {squad.length === 0 && <p className="text-ink-muted">No players yet.</p>}
         <ul className="flex flex-col gap-2">
           {squad.map((player) => (
-            <SquadRow key={player.id} teamId={teamId} player={player} canEdit={canEdit} />
+            <SquadRow
+              key={player.id}
+              teamId={teamId}
+              player={player}
+              isCaptain={player.id === captainId}
+              canEdit={canEdit}
+            />
           ))}
         </ul>
         {canEdit && <AddPlayerForm teamId={teamId} />}
@@ -61,81 +73,22 @@ export function TeamDetail() {
   );
 }
 
-function TeamHeader({ team, canEdit }: { team: Team; canEdit: boolean }) {
-  const online = useOnline();
-  const updateTeam = useUpdateTeam(team.id);
-  const [editing, setEditing] = useState(false);
-  const [name, setName] = useState(team.name);
-  const [shortName, setShortName] = useState(team.short_name ?? '');
-  const [error, setError] = useState<string | null>(null);
-
-  if (!editing) {
-    return (
-      <header className="flex items-start justify-between gap-4">
-        <h1 className="text-2xl font-bold">
-          {team.name}
-          {team.short_name && (
-            <span className="text-ink-muted ml-2 text-base">{team.short_name}</span>
-          )}
-        </h1>
-        {canEdit && (
-          <button
-            type="button"
-            onClick={() => {
-              setName(team.name);
-              setShortName(team.short_name ?? '');
-              setEditing(true);
-            }}
-            disabled={!online}
-            className="text-brand font-semibold disabled:opacity-60"
-          >
-            Rename
-          </button>
-        )}
-      </header>
-    );
-  }
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const result = validateTeam({ name, shortName });
-    if (!result.ok) return setError(result.error);
-    setError(null);
-    updateTeam.mutate(result.value, {
-      onSuccess: () => setEditing(false),
-      onError: () => setError(saveErrorMessage()),
-    });
-  };
-
-  return (
-    <form onSubmit={submit} aria-label="Rename team" className="flex flex-col gap-3" noValidate>
-      <TextField label="Team name" value={name} onChange={(e) => setName(e.target.value)} />
-      <TextField
-        label="Short name"
-        value={shortName}
-        onChange={(e) => setShortName(e.target.value.toUpperCase())}
-        maxLength={SHORT_NAME_MAX}
-      />
-      <FormError message={error} />
-      <div className="flex gap-3">
-        <PrimaryButton type="submit" disabled={!online || updateTeam.isPending}>
-          Save
-        </PrimaryButton>
-        <button type="button" onClick={() => setEditing(false)} className="px-4 font-semibold">
-          Cancel
-        </button>
-      </div>
-    </form>
-  );
-}
+const detailsForm = (player: Player) => ({
+  role: player.role ?? '',
+  battingStyle: player.batting_style ?? '',
+  bowlingStyle: player.bowling_style ?? '',
+  jerseyNumber: player.jersey_number?.toString() ?? '',
+});
 
 function SquadRow({
   teamId,
   player,
+  isCaptain,
   canEdit,
 }: {
   teamId: string;
   player: Player;
+  isCaptain: boolean;
   canEdit: boolean;
 }) {
   const online = useOnline();
@@ -145,6 +98,7 @@ function SquadRow({
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [name, setName] = useState(player.name);
   const [nickname, setNickname] = useState(player.nickname ?? '');
+  const [details, setDetails] = useState(() => detailsForm(player));
   const [error, setError] = useState<string | null>(null);
 
   if (editing) {
@@ -152,9 +106,11 @@ function SquadRow({
       event.preventDefault();
       const result = validatePlayer({ name, nickname });
       if (!result.ok) return setError(result.error);
+      const extra = validatePlayerDetails(details);
+      if (!extra.ok) return setError(extra.error);
       setError(null);
       updatePlayer.mutate(
-        { id: player.id, ...result.value },
+        { id: player.id, ...result.value, ...extra.value },
         {
           onSuccess: () => setEditing(false),
           onError: () => setError(saveErrorMessage()),
@@ -175,6 +131,34 @@ function SquadRow({
             value={nickname}
             onChange={(e) => setNickname(e.target.value)}
           />
+          <SelectField
+            label="Role"
+            empty="Not set"
+            options={PLAYER_ROLES}
+            value={details.role}
+            onChange={(e) => setDetails({ ...details, role: e.target.value })}
+          />
+          <SelectField
+            label="Batting"
+            empty="Not set"
+            options={BATTING_STYLES}
+            value={details.battingStyle}
+            onChange={(e) => setDetails({ ...details, battingStyle: e.target.value })}
+          />
+          <SelectField
+            label="Bowling"
+            empty="Not set, or doesn’t bowl"
+            options={BOWLING_STYLES}
+            value={details.bowlingStyle}
+            onChange={(e) => setDetails({ ...details, bowlingStyle: e.target.value })}
+          />
+          <TextField
+            label="Jersey number"
+            inputMode="numeric"
+            maxLength={3}
+            value={details.jerseyNumber}
+            onChange={(e) => setDetails({ ...details, jerseyNumber: e.target.value })}
+          />
           <FormError message={error} />
           <div className="flex gap-3">
             <PrimaryButton type="submit" disabled={!online || updatePlayer.isPending}>
@@ -193,7 +177,11 @@ function SquadRow({
     <li className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4">
       <span>
         <span className="font-semibold">{player.name}</span>
+        {isCaptain && <span className="text-ink-muted"> (c)</span>}
         {player.nickname && <span className="text-ink-muted ml-2">“{player.nickname}”</span>}
+        {playerDetailsText(player) && (
+          <span className="text-ink-muted block text-sm">{playerDetailsText(player)}</span>
+        )}
       </span>
       {canEdit && (
         <span className="flex shrink-0 gap-4 text-sm font-semibold">
@@ -222,6 +210,7 @@ function SquadRow({
                 onClick={() => {
                   setName(player.name);
                   setNickname(player.nickname ?? '');
+                  setDetails(detailsForm(player));
                   setEditing(true);
                 }}
                 disabled={!online}

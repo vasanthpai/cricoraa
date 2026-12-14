@@ -2,6 +2,7 @@ import type { MatchState } from '@cricoraa/engine';
 import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { TeamBadge } from '../../components/TeamBadge';
 import { Celebration } from '../commentary/Celebration';
 import { commentary } from '../commentary/commentary';
 import { ScorecardView } from '../scoring/ScorecardView';
@@ -48,9 +49,15 @@ export function LivePage() {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8">
       <header className="bg-hero text-hero-ink flex flex-col gap-1 px-4 pt-4 pb-5">
         <div className="flex items-start justify-between gap-3">
-          <h1 className="text-2xl font-bold">
-            {match.home.name} v {match.away.name}
-          </h1>
+          <div className="flex items-center gap-3">
+            <span className="flex shrink-0 gap-1">
+              <TeamBadge team={match.home} />
+              <TeamBadge team={match.away} />
+            </span>
+            <h1 className="text-2xl font-bold">
+              {match.home.name} v {match.away.name}
+            </h1>
+          </div>
           <ShareLiveLink
             matchId={match.id}
             text={preview({ home: match.home.name, away: match.away.name, state }).title}

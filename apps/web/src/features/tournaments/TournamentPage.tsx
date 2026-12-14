@@ -1,5 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
+import { TeamBadge } from '../../components/TeamBadge';
+import { imageUrl } from '../../lib/images';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { ShareLink, tournamentUrl } from '../live/ShareLiveLink';
@@ -20,7 +22,7 @@ import {
 } from './api';
 import { champion } from './bracket';
 import { FixturesTab } from './FixturesTab';
-import { datesText, RULES_PRESET_LABEL, STATUS_LABEL } from './labels';
+import { ballText, datesText, RULES_PRESET_LABEL, STATUS_LABEL } from './labels';
 import { Groups } from './Groups';
 import { PointsTables } from './PointsTable';
 import { groupTables } from './table';
@@ -98,6 +100,13 @@ export function TournamentView({
   return (
     <>
       <header className="flex flex-col gap-1">
+        {t.banner_path && (
+          <img
+            src={imageUrl(t.banner_path)}
+            alt=""
+            className="rounded-card mb-2 aspect-3/1 w-full object-cover"
+          />
+        )}
         <div className="flex items-center justify-between gap-3">
           <p className="text-ink-muted text-sm">{STATUS_LABEL[t.status]}</p>
           {t.visibility === 'public' && (
@@ -109,25 +118,40 @@ export function TournamentView({
             />
           )}
         </div>
-        <h1 className="text-2xl font-bold">{t.name}</h1>
+        <div className="flex items-center gap-3">
+          {t.logo_path && (
+            <img src={imageUrl(t.logo_path)} alt="" className="size-14 shrink-0 object-contain" />
+          )}
+          <h1 className="text-2xl font-bold">{t.name}</h1>
+        </div>
+        {t.organizer_name && <p className="text-sm">Organized by {t.organizer_name}</p>}
         <p className="text-ink-muted text-sm">
-          {[dates, t.ground, describeConditions(t.playing_conditions)].filter(Boolean).join(' · ')}
+          {[dates, t.ground, describeConditions(t.playing_conditions), ballText(t.ball_type)]
+            .filter(Boolean)
+            .join(' · ')}
         </p>
         <p className="text-ink-muted text-sm">{rulesText(t)}</p>
         {canEdit && (
-          <Link
-            to={`/tournaments/${t.id}/structure`}
-            className="text-brand self-start text-sm font-semibold"
-          >
-            Change structure
-          </Link>
+          <div className="flex gap-4 text-sm font-semibold">
+            <Link to={`/tournaments/${t.id}/details`} className="text-brand">
+              Edit details
+            </Link>
+            <Link to={`/tournaments/${t.id}/structure`} className="text-brand">
+              Change structure
+            </Link>
+          </div>
         )}
       </header>
+      <Notes heading="Prizes" text={t.prizes} />
+      <Notes heading="Rules and notes" text={t.rules_notes} />
       {children}
       {winner && (
-        <p className="bg-surface border-line rounded-card border p-4 text-center">
-          Champions: <strong className="text-score text-lg">{winner.name}</strong>
-        </p>
+        <div className="bg-surface border-line rounded-card flex items-center justify-center gap-3 border p-4">
+          <TeamBadge team={winner} size="lg" />
+          <p>
+            Champions: <strong className="text-score text-lg">{winner.name}</strong>
+          </p>
+        </div>
       )}
 
       <div role="tablist" aria-label="Tournament" className="border-line flex border-b">
@@ -179,6 +203,17 @@ export function TournamentView({
         />
       )}
     </>
+  );
+}
+
+/** The organizer's own words, with their line breaks. Folded, so fixtures stay near the top. */
+function Notes({ heading, text }: { heading: string; text: string | null }) {
+  if (!text) return null;
+  return (
+    <details className="bg-surface border-line rounded-card border px-4 py-3">
+      <summary className="cursor-pointer font-semibold">{heading}</summary>
+      <p className="mt-2 text-sm wrap-break-word whitespace-pre-line">{text}</p>
+    </details>
   );
 }
 
@@ -311,13 +346,23 @@ function TeamCard({
   return (
     <li className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-semibold">{team.name}</span>
-        <span className="text-ink-muted text-sm">
+        <span className="flex min-w-0 items-center gap-3">
+          <TeamBadge team={team} />
+          <span>
+            <span className="font-semibold">{team.name}</span>
+            {team.home_ground && (
+              <span className="text-ink-muted block text-sm">{team.home_ground}</span>
+            )}
+          </span>
+        </span>
+        <span className="text-ink-muted shrink-0 text-sm">
           {team.squad.length} {team.squad.length === 1 ? 'player' : 'players'}
         </span>
       </div>
       {!open && team.squad.length > 0 && (
-        <p className="text-ink-muted text-sm">{team.squad.map((p) => p.name).join(', ')}</p>
+        <p className="text-ink-muted text-sm">
+          {team.squad.map((p) => (p.id === team.captainId ? `${p.name} (c)` : p.name)).join(', ')}
+        </p>
       )}
       {isOwner && (
         <div className="flex flex-wrap gap-4">
@@ -403,7 +448,7 @@ function SquadEditor({ tournament: t, teamId }: { tournament: TournamentDetails;
         );
       })}
       <p className="text-ink-muted text-sm">
-        New players are added to the team on the{' '}
+        Logo, captain, contact and new players are on the{' '}
         <Link to={`/teams/${teamId}`} className="text-brand font-semibold">
           team page
         </Link>

@@ -1,14 +1,48 @@
 import type { ComponentProps } from 'react';
 import { useOnline } from '../../lib/use-online';
 
+const FIELD = 'bg-surface border-line rounded-button border px-3 py-3 text-base font-normal';
+
 export function TextField({ label, ...input }: { label: string } & ComponentProps<'input'>) {
   return (
     <label className="flex flex-col gap-1 text-sm font-semibold">
       {label}
-      <input
-        {...input}
-        className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
-      />
+      <input {...input} className={FIELD} />
+    </label>
+  );
+}
+
+export function SelectField({
+  label,
+  empty,
+  options,
+  ...select
+}: {
+  label: string;
+  /** The choice that means "not filled in". */
+  empty: string;
+  options: Record<string, string>;
+} & ComponentProps<'select'>) {
+  return (
+    <label className="flex flex-col gap-1 text-sm font-semibold">
+      {label}
+      <select {...select} className={FIELD}>
+        <option value="">{empty}</option>
+        {Object.entries(options).map(([value, text]) => (
+          <option key={value} value={value}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function TextAreaField({ label, ...area }: { label: string } & ComponentProps<'textarea'>) {
+  return (
+    <label className="flex flex-col gap-1 text-sm font-semibold">
+      {label}
+      <textarea rows={4} {...area} className={FIELD} />
     </label>
   );
 }

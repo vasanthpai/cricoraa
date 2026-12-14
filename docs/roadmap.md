@@ -88,7 +88,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Points table and public tournament page with link preview; walkover screen
 - [x] Groups and custom structure: ready-made structures, groups by hand or random draw, format per stage
 - [x] Going through and knockouts: confirm qualifiers, brackets, second group round, playoffs
-- [ ] Logos and details for tournaments, teams and players; contacts visible to the organizer only
+- [x] Logos and details for tournaments, teams and players; contacts visible to the organizer only
 - [ ] Rain revision and ending an innings early on the scoring screen (#87, first half)
 - [ ] Match calculator: what a team needs to finish above another
 - [ ] Tournament stats engine, impact score and award suggestions

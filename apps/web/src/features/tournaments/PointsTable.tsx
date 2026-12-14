@@ -1,5 +1,6 @@
 import { formatNrr, formatOvers, type StandingsRow } from '@cricoraa/engine';
 import { Fragment, useState, type FormEvent } from 'react';
+import { TeamBadge } from '../../components/TeamBadge';
 import { useOnline } from '../../lib/use-online';
 import { FormError, PrimaryButton } from '../teams/fields';
 import { tournamentErrorMessage, useUpdateTournament, type TournamentDetails } from './api';
@@ -119,7 +120,10 @@ function PointsTable({
                   <tr className="border-line border-t">
                     <td className="text-ink-muted px-1.5 py-3 tabular-nums">{row.position}</td>
                     <th scope="row" className="px-1.5 py-3 text-left font-semibold">
-                      {name(row.teamId)}
+                      <span className="flex items-center gap-2">
+                        <TeamBadge team={t.teams.find((team) => team.id === row.teamId)} />
+                        {name(row.teamId)}
+                      </span>
                     </th>
                     {columns.map((c) => (
                       <td key={c.key} className={cell}>
