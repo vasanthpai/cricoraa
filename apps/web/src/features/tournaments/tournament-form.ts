@@ -1,4 +1,5 @@
 import { roundRobin } from '@cricoraa/engine';
+import { SLUG_PATTERN } from './slug';
 
 /** The public link part: "Sunday League 2027" → "sunday-league-2027-k3fz". */
 export function slugFor(name: string, suffix: string): string {
@@ -18,7 +19,7 @@ export function randomSuffix(random: () => number = Math.random): string {
   return Array.from({ length: 4 }, () => chars[Math.floor(random() * chars.length)]).join('');
 }
 
-export const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$/;
+export { SLUG_PATTERN };
 
 export type DetailsForm = {
   name: string;

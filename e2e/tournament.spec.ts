@@ -3,8 +3,12 @@ import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth
 
 test.skip(!localSupabase, 'needs a local Supabase with Mailpit');
 
+/** Taps the label: the radio itself is hidden, and can sit under the bottom navigation. */
 const choose = (page: Page, name: string) =>
-  page.getByRole('radio', { name, exact: true }).check({ force: true });
+  page
+    .locator('label')
+    .filter({ has: page.getByRole('radio', { name, exact: true }) })
+    .click();
 
 /** A team with its squad, made on the Teams page. */
 async function makeTeam(page: Page, name: string, players: string[]) {
@@ -129,4 +133,130 @@ test('create a tournament, make fixtures, trim a squad and start a match', async
   const started = page.getByRole('listitem').filter({ hasText: title });
   await expect(started.getByText('Toss done')).toBeVisible();
   await expect(started.getByRole('button', { name: 'Remove' })).toHaveCount(0);
+});
+
+test('walkovers, the points table, a draw of lots and the public page', async ({
+  page,
+  request,
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  await signInWithCode(page, request, uniqueEmail('organizer'));
+  for (const team of ['Lions', 'Tigers', 'Eagles']) await makeTeam(page, team, [`${team} One`]);
+  await page.goto('/tournaments/new');
+  await page.getByLabel('Tournament name').fill('Monsoon Cup');
+  const slug = await page.getByLabel('Link', { exact: true }).inputValue();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await choose(page, 'T5');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  for (const team of ['Lions', 'Tigers', 'Eagles']) {
+    await page.getByRole('checkbox', { name: team }).check();
+  }
+  await page.getByRole('button', { name: 'Create tournament' }).click();
+  await page.getByRole('button', { name: 'Make fixtures' }).click();
+  await expect(page.getByRole('region', { name: /^Round/ })).toHaveCount(3);
+
+  const fixture = (p: Page, a: string, b: string) =>
+    p.getByRole('listitem').filter({ hasText: new RegExp(`${a} v ${b}|${b} v ${a}`) });
+  const tableRow = (p: Page, team: string) =>
+    p.getByRole('row').filter({
+      has: p.getByRole('rowheader', { name: team }),
+    });
+  const points = async (p: Page, team: string, value: string) =>
+    expect(tableRow(p, team).getByRole('cell').last()).toHaveText(value);
+
+  // Someone with the link, not signed in, watches throughout.
+  const viewerContext = await browser.newContext();
+  const viewer = await viewerContext.newPage();
+  await viewer.goto(`/t/${slug}`);
+  await expect(viewer.getByRole('heading', { name: 'Monsoon Cup' })).toBeVisible();
+  await expect(viewer.getByRole('button', { name: 'Not played?' })).toHaveCount(0);
+  await expect(viewer.getByRole('link', { name: 'Start match' })).toHaveCount(0);
+
+  // Tigers don't turn up. The form asks for what it needs.
+  const lionsTigers = fixture(page, 'Lions', 'Tigers');
+  await lionsTigers.getByRole('button', { name: 'Not played?' }).click();
+  await page.getByRole('button', { name: 'Save result' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Choose what happened.');
+  await choose(page, 'Walkover');
+  await page.getByRole('button', { name: 'Save result' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Choose who gets the win.');
+  await choose(page, 'Tigers');
+  await page.getByRole('button', { name: 'Save result' }).click();
+  await expect(lionsTigers.getByText('Tigers won: walkover (Lions did not play)')).toBeVisible();
+
+  // That was the wrong team: undo it and record it again.
+  await lionsTigers.getByRole('button', { name: 'Undo result' }).click();
+  await lionsTigers.getByRole('button', { name: 'Tap again to undo' }).click();
+  await expect(lionsTigers.getByRole('link', { name: 'Start match' })).toBeVisible();
+  await lionsTigers.getByRole('button', { name: 'Not played?' }).click();
+  await choose(page, 'Walkover');
+  await choose(page, 'Lions');
+  await page.getByRole('button', { name: 'Save result' }).click();
+  await expect(lionsTigers.getByText('Lions won: walkover (Tigers did not play)')).toBeVisible();
+
+  // The viewer's page catches up on its own: at once, or with the minute's backup poll when a
+  // freshly started local Realtime server misses the first change (see live.spec.ts).
+  await expect(
+    fixture(viewer, 'Lions', 'Tigers').getByText('Lions won: walkover (Tigers did not play)'),
+  ).toBeVisible({ timeout: 65_000 });
+
+  // Rain: Eagles' matches are abandoned, so both teams get a point each time.
+  for (const other of ['Lions', 'Tigers']) {
+    const match = fixture(page, 'Eagles', other);
+    await match.getByRole('button', { name: 'Not played?' }).click();
+    await choose(page, 'Abandoned');
+    await page.getByRole('button', { name: 'Save result' }).click();
+    await expect(match.getByText('No result', { exact: true })).toBeVisible();
+  }
+  await page.getByRole('tab', { name: 'Table' }).click();
+  await points(page, 'Lions', '3');
+  await points(page, 'Eagles', '2');
+  await points(page, 'Tigers', '1');
+
+  // On protest the organizer awards both instead, so each team has won one match.
+  await page.getByRole('tab', { name: 'Fixtures' }).click();
+  const eaglesTigers = fixture(page, 'Eagles', 'Tigers');
+  const eaglesLions = fixture(page, 'Eagles', 'Lions');
+  const record = async (match: typeof eaglesTigers, winner: string | null) => {
+    await match.getByRole('button', { name: 'Undo result' }).click();
+    await match.getByRole('button', { name: 'Tap again to undo' }).click();
+    await match.getByRole('button', { name: 'Not played?' }).click();
+    await choose(page, winner ? 'Awarded' : 'Abandoned');
+    if (winner) await choose(page, winner);
+    await page.getByRole('button', { name: 'Save result' }).click();
+    await expect(match.getByRole('button', { name: 'Undo result' })).toBeVisible();
+  };
+  await record(eaglesTigers, 'Tigers');
+  await record(eaglesLions, 'Eagles');
+  await page.getByRole('tab', { name: 'Table' }).click();
+
+  // A circle: everyone beat someone, so only a draw of lots can separate them.
+  const draw = page.getByRole('region', { name: 'Draw of lots' });
+  await expect(draw.getByText(/are level on everything/)).toBeVisible();
+  for (const [i, team] of ['Eagles', 'Lions', 'Tigers'].entries()) {
+    await draw.getByLabel(`Drawn ${i + 1}`).selectOption({ label: team });
+  }
+  await draw.getByRole('button', { name: 'Save the draw' }).click();
+  await expect(page.getByText('Draw of lots: Eagles, then Lions, then Tigers')).toBeVisible();
+  await expect(page.getByText(/Eagles are ahead by a draw of lots/)).toBeVisible();
+
+  // Finish: the champions are named and nothing can be changed until it is reopened.
+  await page.getByRole('button', { name: 'Finish tournament' }).click();
+  await page.getByRole('button', { name: 'Tap again to finish' }).click();
+  await expect(page.getByText('Champions: Eagles')).toBeVisible();
+  await page.getByRole('tab', { name: 'Fixtures' }).click();
+  await expect(page.getByRole('button', { name: 'Undo result' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Reopen tournament' })).toBeVisible();
+
+  await viewer.reload();
+  await expect(viewer.getByText('Champions: Eagles')).toBeVisible();
+  await viewer.getByRole('tab', { name: 'Table' }).click();
+  await points(viewer, 'Eagles', '2');
+
+  // A link to a tournament that doesn't exist (or is private) shows nothing about it.
+  await viewer.goto('/t/no-such-cup-zzzz');
+  await expect(viewer.getByRole('heading', { name: 'This tournament isn’t public' })).toBeVisible();
+  await viewerContext.close();
 });

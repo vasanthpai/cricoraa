@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { preview, previewTags, type PreviewSource } from './preview';
+import { preview, previewTags, teamScores, type PreviewSource } from './preview';
 
 const inn = (
   battingSide: 'home' | 'away',
@@ -47,6 +47,31 @@ describe('preview', () => {
       },
     };
     expect(preview(source(state)).description).toBe('Tigers won by 6 wickets with 5 balls left');
+  });
+
+  it('shows a result recorded without a ball', () => {
+    const result = {
+      kind: 'win' as const,
+      winner: 'home' as const,
+      margin: { type: 'awarded' as const, reason: 'walkover' as const },
+    };
+    expect(preview(source({ innings: [], result }))).toEqual({
+      title: 'Lions v Tigers',
+      description: 'Lions won: walkover (Tigers did not play)',
+    });
+  });
+
+  it('lists each innings for a fixture card, without super overs', () => {
+    const innings = [
+      inn('away', 60, 10, 41),
+      inn('home', 61, 2, 30, 61),
+      { ...inn('home', 9, 0, 6), superOver: 1 },
+    ];
+    expect(teamScores(source({ innings }))).toEqual([
+      'Tigers 60/10 (6.5 ov)',
+      'Lions 61/2 (5.0 ov)',
+    ]);
+    expect(teamScores(source(null))).toEqual([]);
   });
 
   it('escapes what goes into the tags', () => {

@@ -44,7 +44,7 @@ export async function fetchMatch(matchId: string) {
   const { data, error } = await client()
     .from('matches')
     .select(
-      `id, status, visibility, ground, toss, playing_conditions, created_at, tournament_id, ${TEAMS_WITH_SQUADS},
+      `id, status, visibility, ground, toss, playing_conditions, created_at, tournament_id, tournaments(name, slug), ${TEAMS_WITH_SQUADS},
        match_players(team_id, is_captain, is_keeper, players(id, name, nickname))`,
     )
     .eq('id', matchId)

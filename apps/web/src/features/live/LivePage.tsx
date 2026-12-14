@@ -62,6 +62,11 @@ export function LivePage() {
           {parsePlayingConditions(match.playing_conditions).name}
           {match.ground && ` · ${match.ground}`}
         </p>
+        {match.tournaments && (
+          <Link to={`/t/${match.tournaments.slug}`} className="text-sm font-semibold underline">
+            {match.tournaments.name}
+          </Link>
+        )}
       </header>
       <Celebration lines={comms} />
       <Freshness updatedAt={updatedAt} finished={!!state?.result} />
@@ -104,7 +109,9 @@ function LiveScore({
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
   return (
     <>
-      <Header state={state} names={names} roster={roster} log={log} />
+      {(state.innings.length > 0 || !state.result) && (
+        <Header state={state} names={names} roster={roster} log={log} />
+      )}
       {state.result && (
         <p className="text-score bg-surface border-line rounded-card mx-4 border p-3 text-center text-lg font-bold">
           {resultText(state.result, roster)}

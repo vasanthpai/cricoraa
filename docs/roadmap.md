@@ -85,7 +85,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Points table with tie-breakers and round-robin fixtures; 10 real seasons as golden tables (#95)
 - [x] Tournaments database: stages, groups, squads, fixtures, start a fixture (#96)
 - [x] Organizer screens: create a tournament, squads, make and edit fixtures, start a match
-- [ ] Points table and public tournament page with link preview; walkover screen
+- [x] Points table and public tournament page with link preview; walkover screen
 - [ ] Groups and custom structure: ready-made structures, groups by hand or random draw, format per stage
 - [ ] Going through and knockouts: confirm qualifiers, brackets, second group round, playoffs
 - [ ] Logos and details for tournaments, teams and players; contacts visible to the organizer only

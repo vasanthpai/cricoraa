@@ -1,8 +1,11 @@
-import { useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
+import { rosterOf, teamScores } from '../live/preview';
+import { ShareLink, tournamentUrl } from '../live/ShareLiveLink';
 import { describeConditions } from '../matches/setup';
+import { resultText } from '../scoring/session';
 import { useMyTeams, useTeam } from '../teams/api';
 import { FormError, OfflineNotice, PrimaryButton, TextField } from '../teams/fields';
 import {
@@ -11,26 +14,31 @@ import {
   useAddFixtures,
   useAddTeams,
   useFixtures,
+  useFixtureUpdates,
   useRemoveFixture,
   useRemoveTeam,
   useSetSquadPlayer,
   useTournament,
   useUpdateFixture,
+  useUpdateTournament,
   type Fixture,
   type TournamentDetails,
 } from './api';
 import { datesText, RULES_PRESET_LABEL, STATUS_LABEL, whenText } from './labels';
+import { PointsTables } from './PointsTable';
+import { RecordResult, UndoResult } from './RecordResult';
+import { champion, groupTables, offFieldResult } from './table';
 import { byRound, isoFromLocal, leagueFixtures, localFromIso, squadPlan } from './tournament-form';
 
-type Tab = 'fixtures' | 'teams';
+type Tab = 'fixtures' | 'table' | 'teams';
 
+/** The organizer's page for a tournament. Anyone else signed in sees it read-only. */
 export function TournamentPage() {
   const { tournamentId = '' } = useParams();
   const auth = useAuth();
   const tournament = useTournament(tournamentId);
   const location = useLocation();
   const skipped = (location.state as { skipped?: number } | null)?.skipped ?? 0;
-  const [tab, setTab] = useState<Tab>('fixtures');
 
   if (tournament.isPending) {
     return <main className="text-ink-muted mx-auto max-w-md p-6">Loading tournament…</main>;
@@ -47,28 +55,77 @@ export function TournamentPage() {
   }
   const t = tournament.data;
   const isOwner = auth.status === 'signedIn' && auth.user.id === t.owner_id;
-  const dates = datesText(t.starts_on, t.ends_on);
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 p-6">
+      <TournamentView tournament={t} isOwner={isOwner}>
+        {isOwner && <OfflineNotice />}
+        {skipped > 0 && (
+          <p role="status" className="bg-surface-muted rounded-card px-4 py-3 text-sm">
+            {skipped === 1 ? '1 player is' : `${skipped} players are`} in more than one team’s
+            squad, so they were added to the first team only. Check squads under Teams.
+          </p>
+        )}
+      </TournamentView>
+    </main>
+  );
+}
+
+/** The tournament's header and tabs, shared by the organizer's page and the public one. */
+export function TournamentView({
+  tournament: t,
+  isOwner,
+  children,
+}: {
+  tournament: TournamentDetails;
+  isOwner: boolean;
+  children?: ReactNode;
+}) {
+  const fixtures = useFixtures(t.id);
+  const list = useMemo(() => fixtures.data ?? [], [fixtures.data]);
+  useFixtureUpdates(t.id, list);
+  const tables = useMemo(() => groupTables(t, list), [t, list]);
+  const [tab, setTab] = useState<Tab>('fixtures');
+  // A finished tournament is read-only until it is reopened.
+  const canEdit = isOwner && t.status !== 'completed';
+  const dates = datesText(t.starts_on, t.ends_on);
+  const winnerId = champion(t, tables);
+  const winner = t.teams.find((team) => team.id === winnerId);
+  const tabs: Record<Tab, string> = {
+    fixtures: 'Fixtures',
+    table: 'Table',
+    teams: `Teams (${t.teams.length})`,
+  };
+
+  return (
+    <>
       <header className="flex flex-col gap-1">
-        <p className="text-ink-muted text-sm">{STATUS_LABEL[t.status]}</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-ink-muted text-sm">{STATUS_LABEL[t.status]}</p>
+          {t.visibility === 'public' && (
+            <ShareLink
+              url={tournamentUrl(t.slug)}
+              what="tournamentLink"
+              text={`${t.name}: fixtures, live scores and points table`}
+              label="Share"
+            />
+          )}
+        </div>
         <h1 className="text-2xl font-bold">{t.name}</h1>
         <p className="text-ink-muted text-sm">
           {[dates, t.ground, describeConditions(t.playing_conditions)].filter(Boolean).join(' · ')}
         </p>
         <p className="text-ink-muted text-sm">{rulesText(t)}</p>
       </header>
-      {isOwner && <OfflineNotice />}
-      {skipped > 0 && (
-        <p role="status" className="bg-surface-muted rounded-card px-4 py-3 text-sm">
-          {skipped === 1 ? '1 player is' : `${skipped} players are`} in more than one team’s squad,
-          so they were added to the first team only. Check squads under Teams.
+      {children}
+      {winner && (
+        <p className="bg-surface border-line rounded-card border p-4 text-center">
+          Champions: <strong className="text-score text-lg">{winner.name}</strong>
         </p>
       )}
 
       <div role="tablist" aria-label="Tournament" className="border-line flex border-b">
-        {(['fixtures', 'teams'] as const).map((id) => (
+        {(Object.keys(tabs) as Tab[]).map((id) => (
           <button
             key={id}
             role="tab"
@@ -79,19 +136,79 @@ export function TournamentPage() {
               tab === id ? 'text-brand border-brand border-b-2' : 'text-ink-muted'
             }`}
           >
-            {id === 'fixtures' ? 'Fixtures' : `Teams (${t.teams.length})`}
+            {tabs[id]}
           </button>
         ))}
       </div>
 
-      <div role="tabpanel" aria-label={tab === 'fixtures' ? 'Fixtures' : 'Teams'}>
-        {tab === 'fixtures' ? (
-          <FixturesTab tournament={t} isOwner={isOwner} />
+      <div role="tabpanel" aria-label={tabs[tab]}>
+        {fixtures.isError && !fixtures.data ? (
+          <p role="alert" className="text-wicket">
+            Couldn’t load the matches. Check your connection.
+          </p>
+        ) : tab === 'fixtures' ? (
+          <FixturesTab tournament={t} isOwner={isOwner} canEdit={canEdit} />
+        ) : tab === 'table' ? (
+          <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
         ) : (
-          <TeamsTab tournament={t} isOwner={isOwner} />
+          <TeamsTab tournament={t} isOwner={canEdit} />
         )}
       </div>
-    </main>
+      {isOwner && list.length > 0 && (
+        <FinishTournament
+          tournament={t}
+          remaining={list.filter((f) => f.status !== 'completed').length}
+        />
+      )}
+    </>
+  );
+}
+
+/** Finishing stops changes and names the champions; it can be reopened. */
+function FinishTournament({
+  tournament: t,
+  remaining,
+}: {
+  tournament: TournamentDetails;
+  remaining: number;
+}) {
+  const online = useOnline();
+  const update = useUpdateTournament(t.id);
+  const [confirm, setConfirm] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const finished = t.status === 'completed';
+
+  const change = () => {
+    if (!finished && !confirm) return setConfirm(true);
+    setError(null);
+    update.mutate(
+      { status: finished ? 'live' : 'completed' },
+      {
+        onSuccess: () => setConfirm(false),
+        onError: (cause) => setError(tournamentErrorMessage(cause)),
+      },
+    );
+  };
+
+  return (
+    <section aria-label="Finish" className="border-line flex flex-col gap-2 border-t pt-4">
+      {confirm && !finished && (
+        <p className="text-sm">
+          {remaining > 0 &&
+            `${remaining === 1 ? '1 match has' : `${remaining} matches have`} no result yet. `}
+          Finishing locks the results and the table. You can reopen it later.
+        </p>
+      )}
+      <FormError message={error} />
+      <button
+        type="button"
+        onClick={change}
+        disabled={!online || update.isPending}
+        className="border-line rounded-button border px-4 py-3 font-semibold disabled:opacity-60"
+      >
+        {finished ? 'Reopen tournament' : confirm ? 'Tap again to finish' : 'Finish tournament'}
+      </button>
+    </section>
   );
 }
 
@@ -110,9 +227,11 @@ function rulesText(t: TournamentDetails): string {
 function FixturesTab({
   tournament: t,
   isOwner,
+  canEdit,
 }: {
   tournament: TournamentDetails;
   isOwner: boolean;
+  canEdit: boolean;
 }) {
   const fixtures = useFixtures(t.id);
   const addFixtures = useAddFixtures(t.id);
@@ -129,6 +248,18 @@ function FixturesTab({
         t.stage.rounds,
       )
     : [];
+
+  const liveNow = list.filter((f) => f.status === 'live');
+  const card = (f: Fixture) => (
+    <FixtureCard
+      key={f.id}
+      tournamentId={t.id}
+      fixture={f}
+      names={{ home: teamName(f.home_team_id), away: teamName(f.away_team_id) }}
+      isOwner={isOwner}
+      canEdit={canEdit}
+    />
+  );
 
   const generate = () => {
     if (!t.stage) return;
@@ -151,7 +282,7 @@ function FixturesTab({
                 {t.teams.length} teams: {planned.length} matches in{' '}
                 {Math.max(0, ...planned.map((f) => f.round))} rounds.
               </p>
-              {isOwner && (
+              {canEdit && (
                 <PrimaryButton
                   type="button"
                   onClick={generate}
@@ -166,24 +297,20 @@ function FixturesTab({
         </section>
       )}
 
-      {byRound(list).map(([round, fixturesInRound]) => (
+      {liveNow.length > 0 && (
+        <section aria-label="Live now" className="flex flex-col gap-2">
+          <h2 className="text-boundary text-sm font-semibold">● Live now</h2>
+          <ul className="flex flex-col gap-2">{liveNow.map(card)}</ul>
+        </section>
+      )}
+      {byRound(list.filter((f) => f.status !== 'live')).map(([round, fixturesInRound]) => (
         <section key={round} aria-label={`Round ${round}`} className="flex flex-col gap-2">
           <h2 className="text-ink-muted text-sm font-semibold">Round {round}</h2>
-          <ul className="flex flex-col gap-2">
-            {fixturesInRound.map((f) => (
-              <FixtureCard
-                key={f.id}
-                tournamentId={t.id}
-                fixture={f}
-                title={`${teamName(f.home_team_id)} v ${teamName(f.away_team_id)}`}
-                isOwner={isOwner}
-              />
-            ))}
-          </ul>
+          <ul className="flex flex-col gap-2">{fixturesInRound.map(card)}</ul>
         </section>
       ))}
 
-      {isOwner && list.length > 0 && t.stage && (
+      {canEdit && list.length > 0 && t.stage && (
         <AddFixture tournament={t} stageId={t.stage.id} nextNumber={nextNumber} />
       )}
     </div>
@@ -200,23 +327,29 @@ function fixtureStatus(f: Fixture): string {
 function FixtureCard({
   tournamentId,
   fixture: f,
-  title,
+  names,
   isOwner,
+  canEdit,
 }: {
   tournamentId: string;
   fixture: Fixture;
-  title: string;
+  names: { home: string; away: string };
   isOwner: boolean;
+  canEdit: boolean;
 }) {
   const online = useOnline();
   const update = useUpdateFixture(tournamentId);
   const remove = useRemoveFixture(tournamentId);
   const [editing, setEditing] = useState(false);
+  const [recording, setRecording] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [when, setWhen] = useState(localFromIso(f.scheduled_at));
   const [ground, setGround] = useState(f.ground ?? '');
   const [error, setError] = useState<string | null>(null);
   const started = f.toss !== null;
+  const played = (f.state?.innings.length ?? 0) > 0;
+  const result = f.state?.result ?? null;
+  const scores = teamScores({ ...names, state: f.state });
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -236,13 +369,23 @@ function FixtureCard({
         <span className="text-ink-muted text-sm">Match {f.match_number}</span>
         <span className="text-ink-muted text-sm">{fixtureStatus(f)}</span>
       </div>
-      <p className="font-semibold">{title}</p>
+      <p className="font-semibold">
+        {names.home} v {names.away}
+      </p>
+      {scores.map((score, i) => (
+        <p key={i} className="font-score tabular-nums">
+          {score}
+        </p>
+      ))}
+      {result && <p className="text-score font-semibold">{resultText(result, rosterOf(names))}</p>}
       <p className="text-ink-muted text-sm">
         {whenText(f.scheduled_at)}
         {f.ground && ` · ${f.ground}`}
       </p>
 
-      {editing ? (
+      {recording ? (
+        <RecordResult fixture={f} names={names} onClose={() => setRecording(false)} />
+      ) : editing ? (
         <form
           onSubmit={save}
           aria-label={`Edit match ${f.match_number}`}
@@ -277,12 +420,17 @@ function FixtureCard({
         </form>
       ) : (
         <div className="flex flex-wrap items-center gap-4">
-          {started ? (
+          {isOwner && started ? (
             <Link to={`/matches/${f.id}`} className="text-brand font-semibold">
               Open match
             </Link>
+          ) : played ? (
+            <Link to={`/m/${f.id}`} className="text-brand font-semibold">
+              {result ? 'Scorecard' : 'Watch live'}
+            </Link>
           ) : (
-            isOwner && (
+            canEdit &&
+            !result && (
               <Link
                 to={`/tournaments/${tournamentId}/fixtures/${f.id}/start`}
                 className="text-brand font-semibold"
@@ -291,7 +439,17 @@ function FixtureCard({
               </Link>
             )
           )}
-          {isOwner && !started && (
+          {canEdit && !played && !result && (
+            <button
+              type="button"
+              onClick={() => setRecording(true)}
+              className="text-ink-muted font-semibold"
+            >
+              Not played?
+            </button>
+          )}
+          {canEdit && offFieldResult(f.state) && <UndoResult fixture={f} />}
+          {canEdit && !started && !result && (
             <>
               <button
                 type="button"

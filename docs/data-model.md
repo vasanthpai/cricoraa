@@ -29,6 +29,8 @@
 
 Standings are never stored: the app computes them from `match_snapshots` with the engine ([ADR 0016](adr/0016-tournaments-and-standings.md)).
 
+A result without play (walkover, forfeit, awarded, abandoned before the first ball) is an ordinary event sent through `submit-events`, so a fixture can be `completed` with no toss or XIs. Undoing it puts a fixture without a toss back to `scheduled`. A fixture that has any events can no longer be removed, because events are never deleted.
+
 ## Planned
 
 | Release | Tables                                                                                     |
