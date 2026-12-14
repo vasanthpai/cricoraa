@@ -97,7 +97,11 @@ export function inningsAim(
   const inn = r.ok ? r.value.innings.at(-1)! : null;
   if (!inn) return null;
   const { name } = roster[battingSide];
-  if (inn.target !== null) return `${name} need ${inn.target} to win.`;
+  if (inn.target !== null) {
+    const reduced = state.revisedOvers !== null && inn.superOver === null;
+    const overs = reduced ? ` in ${count(state.revisedOvers!, 'over')}` : '';
+    return `${name} need ${inn.target} to win${overs}.`;
+  }
   const again = (inn.superOver ?? 1) > 1 ? 'another super over' : 'a super over';
   return `Scores level: ${again}. ${name} bat first.`;
 }
@@ -387,6 +391,10 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
       return 'strike swap';
     case 'matchAwarded':
       return 'match awarded';
+    case 'reviseInnings':
+      return 'overs change';
+    case 'inningsEnd':
+      return last.reason === 'abandoned' ? 'no result' : 'end of innings';
     default:
       return 'last entry';
   }

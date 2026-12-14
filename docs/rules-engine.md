@@ -68,6 +68,8 @@ When the match is tied and `superOverOnTie` is on, the result waits for a super 
 
 A `reviseInnings { overs, target? }` event records the umpires' revision. It can come before the match, during an innings or between innings, and applies to the current innings and every one after it. `overs` can't be fewer than the overs already bowled (equal ends the innings at once) or more than the match allows. `target` is only accepted for the chase; the engine applies it and does not compute DLS. Bowler limits scale with the overs, rounded up (20 overs / 4 each → 10 overs / 2 each; 12 overs → 3 each). Against a revised target the result compares the chase with the target (defeat by `target − 1 − runs`, tie on `target − 1`) and carries `revisedTarget: true`. Revised overs must be whole overs for now.
 
+On the scoring screen this is **Rain or early finish**, which shows what the change leads to before it is saved. Once there is a target, the screen always records it with the new overs, even when the number is the same, so net run rate counts the side batting first over the chase's overs.
+
 ## Penalty runs
 
 A `penalty` event awards runs to either side (Law 41.17). Runs to the batting side are added to the current innings. Runs to the fielding side are added to its most recent completed innings, which raises the target if it batted first; if it hasn't batted yet they are held and added when its innings starts (and can win the chase outright). Penalty runs are shown as penalty extras and are never credited to a batter or charged to a bowler. Penalties are rejected between innings and after the result.
@@ -83,6 +85,8 @@ An innings closes automatically when the side is all out, the overs are complete
 Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result) · awarded.
 
 `inningsEnd { reason: 'abandoned' }` is also accepted with no innings in progress, before the first ball or between innings, and gives no result. `matchAwarded { winner, reason }` records a result decided off the field: `walkover` (the other side didn't turn up), `forfeit`, or `awarded` by the umpires or organizer (Law 16.3, e.g. a side refuses to play on). It is accepted before the first ball or during play, and the result is a win with margin `{ type: 'awarded', reason }`.
+
+The scoring screen offers these under **Rain or early finish**: declare (first innings only), no result, or either side gives up. The batting side giving up is `conceded`; the fielding side, or either side between innings, is a `forfeit`. A conceded match counts for NRR (the side that gave up faces its full quota); a forfeit doesn't. "Nobody can come in: all out" appears with the next-batter list when only retired-hurt batters are left.
 
 ## Points and NRR
 

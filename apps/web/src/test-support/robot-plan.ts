@@ -4,7 +4,7 @@
  * builders, to give exactly the delivery the real match had; the Playwright robot
  * (e2e/robot) then makes those taps on the real app and compares the totals.
  *
- * A match the screen can't express (a rain revision, a mid-over bowler change, …) gets a reason
+ * A match the screen can't express (a mid-over bowler change, …) gets a reason
  * instead of a plan: each reason is a gap in the scoring screen worth knowing about.
  */
 import { applyEvent, type MatchResult, type MatchState } from '@cricoraa/engine';
@@ -32,8 +32,10 @@ import {
   wicketEvent,
   type Delivery,
   type ExtraChoice,
+  type Roster,
   type WicketChoice,
 } from '../features/scoring/session';
+import { currentTarget, revision } from '../features/scoring/interruptions';
 
 /** A golden case as stored in packages/engine/test/golden. */
 export type GoldenCase = {
@@ -73,7 +75,11 @@ export type Tap =
       fielder?: string;
     }
   | { kind: 'retire'; name: string; how: 'hurt' | 'out' }
-  | { kind: 'penalty'; team: string };
+  | { kind: 'penalty'; team: string }
+  /** Rain: the sheet's two fields. No target before the chase. */
+  | { kind: 'revise'; overs: number; target: number | null }
+  /** Nobody left to bat but a retired-hurt batter. */
+  | { kind: 'allOut' };
 
 export type Side = { name: string; players: string[]; keeper: string | null };
 
@@ -160,13 +166,6 @@ function teamNames(description: string): [string, string] {
 export function planMatch(golden: GoldenCase): PlanResult {
   const conditions = parsePlayingConditions(golden.conditions);
   const events = golden.events.map(parseMatchEvent);
-  const unsupported = events.find((e) => e.type === 'reviseInnings' || e.type === 'inningsEnd');
-  if (unsupported?.type === 'reviseInnings') {
-    return { ok: false, reason: 'rain revision: the scoring screen has no way to enter it' };
-  }
-  if (unsupported?.type === 'inningsEnd') {
-    return { ok: false, reason: 'innings ended early: the scoring screen has no way to end it' };
-  }
 
   // Each side's XI: everyone who batted or bowled, then fielders, then reserves to fill it.
   const needs = squads(events);
@@ -278,6 +277,20 @@ export function planMatch(golden: GoldenCase): PlanResult {
       const planned = ballTap(state, golden_event, teams);
       if (!planned.ok) return { ok: false, reason: `${where}: ${planned.reason}` };
       ({ tap, event: appEvent } = planned);
+    } else if (golden_event.type === 'reviseInnings') {
+      const target = golden_event.target ?? currentTarget(state);
+      const typed = revision(
+        state,
+        { overs: String(golden_event.overs), target: target?.toString() ?? '' },
+        teamsRoster(teams),
+      );
+      if (!typed.ok) return { ok: false, reason: `${where}: ${typed.error}` };
+      tap = { kind: 'revise', overs: golden_event.overs, target };
+      appEvent = typed.event;
+    } else if (golden_event.type === 'inningsEnd' && golden_event.reason === 'allOut') {
+      if (step.kind !== 'batter') return { ok: false, reason: `${where}: no new batter asked for` };
+      tap = { kind: 'allOut' };
+      appEvent = golden_event;
     } else {
       return { ok: false, reason: `${where}: not something a scorer enters` };
     }
@@ -310,6 +323,11 @@ export function planMatch(golden: GoldenCase): PlanResult {
     },
   };
 }
+
+const teamsRoster = (teams: Record<TeamSide, Side>): Roster => ({
+  home: { name: teams.home.name, players: [] },
+  away: { name: teams.away.name, players: [] },
+});
 
 function ballTap(
   state: MatchState,

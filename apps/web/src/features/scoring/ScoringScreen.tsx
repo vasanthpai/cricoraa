@@ -36,6 +36,8 @@ import {
 } from './session';
 import { ballStyle } from './describe-ball';
 import { EditBall } from './EditBall';
+import { InterruptionSheet } from './InterruptionSheet';
+import { canEndAllOut, reducedText } from './interruptions';
 import { ScoringGate } from './ScoringGate';
 import { SyncStatusLine } from './SyncStatusLine';
 import { ShareLiveLink } from '../live/ShareLiveLink';
@@ -91,8 +93,10 @@ function Scorer({ session }: { session: ScoringSession }) {
     [state.conditions, events, roster],
   );
   const [editing, setEditing] = useState<number | null>(null);
+  const [interrupting, setInterrupting] = useState(false);
   const step = nextStep(state, session.battingFirst);
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
+  const interrupted = interrupting && step.kind !== 'finished';
   const undoLabel = lastEventLabel(events, names);
 
   const record = async (event: MatchEvent, message: string | null = null) => {
@@ -218,7 +222,15 @@ function Scorer({ session }: { session: ScoringSession }) {
       )}
 
       <div className="flex flex-1 flex-col justify-end gap-3 p-4">
-        {step.kind === 'ball' && (
+        {interrupted && (
+          <InterruptionSheet
+            state={state}
+            roster={roster}
+            onEvent={(event, message) => void record(event, message)}
+            onDone={() => setInterrupting(false)}
+          />
+        )}
+        {!interrupted && step.kind === 'ball' && (
           <BallPad
             state={state}
             roster={roster}
@@ -237,21 +249,34 @@ function Scorer({ session }: { session: ScoringSession }) {
             onEvent={(event, message) => void record(event, message)}
           />
         )}
-        {step.kind === 'bowler' && (
+        {!interrupted && step.kind === 'bowler' && (
           <PlayerPicker
             title="Who bowls the next over?"
             choices={bowlerChoices(state, roster[bowlingSide(state)].players)}
             onPick={(id) => void record(bowlerChangeEvent(state, id), `${names[id]} to bowl`)}
           />
         )}
-        {step.kind === 'batter' && (
-          <PlayerPicker
-            title="Who comes in to bat?"
-            choices={batterChoices(state, roster[state.innings.at(-1)!.battingSide].players)}
-            onPick={(id) => void record({ type: 'batterIn', playerId: id }, `${names[id]} in`)}
-          />
+        {!interrupted && step.kind === 'batter' && (
+          <>
+            <PlayerPicker
+              title="Who comes in to bat?"
+              choices={batterChoices(state, roster[state.innings.at(-1)!.battingSide].players)}
+              onPick={(id) => void record({ type: 'batterIn', playerId: id }, `${names[id]} in`)}
+            />
+            {canEndAllOut(state) && (
+              <button
+                type="button"
+                onClick={() =>
+                  void record({ type: 'inningsEnd', reason: 'allOut' }, 'All out: innings over')
+                }
+                className="border-wicket text-wicket rounded-button min-h-14 border-2 px-4 font-semibold"
+              >
+                Nobody can come in: all out
+              </button>
+            )}
+          </>
         )}
-        {step.kind === 'openers' && (
+        {!interrupted && step.kind === 'openers' && (
           <OpenersPicker
             key={state.innings.length}
             state={state}
@@ -275,6 +300,15 @@ function Scorer({ session }: { session: ScoringSession }) {
           </div>
         )}
 
+        {!interrupted && step.kind !== 'finished' && (
+          <button
+            type="button"
+            onClick={() => setInterrupting(true)}
+            className="text-ink-muted min-h-11 self-start text-sm font-semibold"
+          >
+            Rain or early finish
+          </button>
+        )}
         <div className="flex min-h-12 items-center justify-between gap-3">
           <p className="text-ink-muted text-sm" aria-live="polite">
             {feedback}
@@ -282,7 +316,10 @@ function Scorer({ session }: { session: ScoringSession }) {
           <button
             type="button"
             disabled={!undoLabel}
-            onClick={() => void record({ type: 'undo' }, `Undone: ${undoLabel}`)}
+            onClick={() => {
+              setInterrupting(false);
+              void record({ type: 'undo' }, `Undone: ${undoLabel}`);
+            }}
             className="border-line rounded-button text-ink shrink-0 border px-4 py-3 text-sm font-semibold disabled:opacity-40"
           >
             ↶ Undo{undoLabel ? ` ${undoLabel}` : ''}
@@ -309,8 +346,13 @@ export function Header({
 }) {
   const board = scoreboard(state);
   const inn = state.innings.at(-1);
+  const reduced = reducedText(state);
   if (!board || !inn) {
-    return <p className="text-ink-muted px-4 py-6">The first innings hasn’t started yet.</p>;
+    return (
+      <p className="text-ink-muted px-4 py-6">
+        The first innings hasn’t started yet.{reduced && <strong> {reduced}.</strong>}
+      </p>
+    );
   }
   const over = thisOver(state, log);
   const batter = (id: string | null, striker: boolean) => {
@@ -347,6 +389,7 @@ export function Header({
         {state.result && ` · Match over: ${resultText(state.result, roster)}`}
         {board.chase &&
           ` · Need ${board.chase.need}${board.chase.ballsLeft !== null ? ` off ${board.chase.ballsLeft}` : ''} · RRR ${board.chase.requiredRate}`}
+        {reduced && !state.result && ` · ${reduced}`}
         {board.freeHit && <strong className="text-extra"> · FREE HIT</strong>}
       </p>
       <div className="flex flex-col text-base">
