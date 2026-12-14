@@ -1,4 +1,4 @@
-import { roundRobin } from '@cricoraa/engine';
+import { groupFixtures } from '@cricoraa/engine';
 import { SLUG_PATTERN } from './slug';
 
 /** The public link part: "Sunday League 2027" → "sunday-league-2027-k3fz". */
@@ -48,13 +48,13 @@ export function detailsProblems(d: DetailsForm): Partial<Record<keyof DetailsFor
 
 export type FixtureRow = { home: string; away: string; round: number; matchNumber: number };
 
-/** League fixtures for these teams, numbered on from the fixtures that already exist. */
+/** Every group's fixtures, side by side, numbered on from the fixtures that already exist. */
 export function leagueFixtures(
-  teamIds: readonly string[],
+  groups: readonly { id: string; teamIds: readonly string[] }[],
   rounds: 1 | 2,
   firstNumber = 1,
 ): FixtureRow[] {
-  return roundRobin(teamIds, { rounds }).map((f, i) => ({
+  return groupFixtures(groups, { rounds }).map((f, i) => ({
     home: f.home,
     away: f.away,
     round: f.round,

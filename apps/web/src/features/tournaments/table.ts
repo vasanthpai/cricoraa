@@ -13,8 +13,7 @@ export type TableTournament = {
   status: string;
   rules: TournamentRules;
   draws: string[][];
-  groups: { id: string; name: string }[];
-  teams: { id: string; groupId: string | null }[];
+  stages: { name: string; groups: { id: string; name: string; teamIds: string[] }[] }[];
 };
 
 /** What the table needs from a fixture: its teams, its group and the match state so far. */
@@ -29,6 +28,7 @@ export type TableFixture = {
 export type GroupTable = {
   groupId: string;
   name: string;
+  stageName: string;
   rows: StandingsRow[];
   played: number;
   remaining: number;
@@ -36,18 +36,20 @@ export type GroupTable = {
   needsDraw: string[][];
 };
 
-/** One points table per group, computed from the match snapshots (never stored, ADR 0016). */
+/**
+ * One points table per group, stage by stage, computed from the match snapshots (never stored,
+ * ADR 0016). A later stage has tables once it has teams.
+ */
 export function groupTables(t: TableTournament, fixtures: readonly TableFixture[]): GroupTable[] {
-  const only = t.groups.length === 1 ? t.groups[0]!.id : null;
-  return t.groups.map((group) => {
-    const teamIds = t.teams
-      .filter((team) => (team.groupId ?? only) === group.id)
-      .map((team) => team.id);
-    const matches = fixtures.filter((f) => (f.group_id ?? only) === group.id);
+  const groups = t.stages
+    .filter((stage, i) => i === 0 || stage.groups.some((g) => g.teamIds.length > 0))
+    .flatMap((stage) => stage.groups.map((group) => ({ ...group, stageName: stage.name })));
+  return groups.map((group) => {
+    const matches = fixtures.filter((f) => f.group_id === group.id);
     const finished = matches.filter((f) => f.state?.result);
     const rows = standings(
       t.rules,
-      teamIds,
+      group.teamIds,
       finished.map((f) =>
         standingsMatch(f.id, { home: f.home_team_id, away: f.away_team_id }, f.state!),
       ),
@@ -57,6 +59,7 @@ export function groupTables(t: TableTournament, fixtures: readonly TableFixture[
     return {
       groupId: group.id,
       name: group.name,
+      stageName: group.stageName,
       rows,
       played: finished.length,
       remaining: matches.length - finished.length,
@@ -86,7 +89,7 @@ export function withoutDraw(draws: readonly string[][], teams: readonly string[]
 
 /** The winner of a finished tournament decided by one table; `null` while it isn't settled. */
 export function champion(t: TableTournament, tables: readonly GroupTable[]): string | null {
-  if (t.status !== 'completed' || tables.length !== 1) return null;
+  if (t.status !== 'completed' || t.stages.length !== 1 || tables.length !== 1) return null;
   const top = tables[0]!.rows[0];
   return top && top.played > 0 && !top.levelWithNext ? top.teamId : null;
 }

@@ -59,11 +59,13 @@ test('create a tournament, make fixtures, trim a squad and start a match', async
   await page.getByRole('button', { name: 'Next' }).click();
 
   // Teams: at least two.
-  await page.getByRole('button', { name: 'Create tournament' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.getByRole('alert')).toHaveText('Pick at least two teams.');
   for (const team of ['Lions', 'Tigers', 'Eagles']) {
     await page.getByRole('checkbox', { name: team }).check();
   }
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByRole('radio', { name: /^League Everyone/ })).toBeChecked();
   await page.getByRole('button', { name: 'Create tournament' }).click();
 
   await expect(page.getByRole('heading', { name: 'Sunday League' })).toBeVisible();
@@ -153,6 +155,8 @@ test('walkovers, the points table, a draw of lots and the public page', async ({
   for (const team of ['Lions', 'Tigers', 'Eagles']) {
     await page.getByRole('checkbox', { name: team }).check();
   }
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByRole('radio', { name: /^League Everyone/ })).toBeChecked();
   await page.getByRole('button', { name: 'Create tournament' }).click();
   await page.getByRole('button', { name: 'Make fixtures' }).click();
   await expect(page.getByRole('region', { name: /^Round/ })).toHaveCount(3);
@@ -259,4 +263,117 @@ test('walkovers, the points table, a draw of lots and the public page', async ({
   await viewer.goto('/t/no-such-cup-zzzz');
   await expect(viewer.getByRole('heading', { name: 'This tournament isn’t public' })).toBeVisible();
   await viewerContext.close();
+});
+
+test('groups: choose a structure, draw the groups, a table for each, and change it later', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  await signInWithCode(page, request, uniqueEmail('organizer'));
+  const teams = ['Lions', 'Tigers', 'Eagles', 'Panthers'];
+  for (const team of teams) await makeTeam(page, team, [`${team} One`]);
+  await page.goto('/tournaments/new');
+  await page.getByLabel('Tournament name').fill('Groups Cup');
+  const slug = await page.getByLabel('Link', { exact: true }).inputValue();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await choose(page, 'T5');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  for (const team of teams) await page.getByRole('checkbox', { name: team }).check();
+  await page.getByRole('button', { name: 'Next' }).click();
+
+  // Groups and knockouts, with one team from each group in a T10 final.
+  await page.getByRole('radio', { name: /^Groups and knockouts/ }).check();
+  const groupStage = page.getByRole('listitem', { name: 'Stage 1' });
+  const final = page.getByRole('listitem', { name: 'Stage 2' });
+  await expect(groupStage.getByText('2 groups of 2, 2 matches')).toBeVisible();
+  await expect(final.getByText('4 teams: semi-finals and final')).toBeVisible();
+  await groupStage.getByRole('combobox', { name: /^Groups/ }).selectOption('3');
+  await expect(page.getByText('3 groups need at least 6 teams. You have 4.')).toBeVisible();
+  await groupStage.getByRole('combobox', { name: /^Groups/ }).selectOption('2');
+  await groupStage.getByLabel('Go through from each group').selectOption('0');
+  await page.getByRole('button', { name: 'Create tournament' }).click();
+  await expect(
+    groupStage.getByText('At least two teams must go through to the next stage.'),
+  ).toBeVisible();
+  await groupStage.getByLabel('Go through from each group').selectOption('1');
+  await final.getByLabel('Stage name').fill('The Final');
+  await final.getByRole('checkbox', { name: 'This stage has its own format' }).check();
+  await final
+    .locator('label')
+    .filter({ has: page.getByRole('radio', { name: 'T10', exact: true }) })
+    .click();
+  await page.getByRole('button', { name: 'Create tournament' }).click();
+
+  // Teams must be in groups before there can be matches.
+  await expect(page.getByRole('heading', { name: 'Groups Cup' })).toBeVisible();
+  await expect(page.getByText('4 teams aren’t in a group yet.')).toBeVisible();
+  const finalCard = page.getByRole('region', { name: 'The Final' });
+  await expect(
+    finalCard.getByText('2 teams from Group stage: winner of each group.'),
+  ).toBeVisible();
+  await expect(finalCard.getByText(/10 overs/)).toBeVisible();
+  await page.getByRole('button', { name: 'Put teams in groups' }).click();
+  const place = page.getByRole('form', { name: 'Groups' });
+  await place.getByRole('button', { name: 'Save groups' }).click();
+  await expect(place.getByRole('alert')).toHaveText(/^Choose a group for /);
+  await place.getByRole('button', { name: 'Draw at random' }).click();
+  await expect(place.getByText('Group A: 2 · Group B: 2')).toBeVisible();
+  // By hand, for a known draw: Lions and Tigers in A.
+  for (const [team, group] of [
+    ['Lions', 'Group A'],
+    ['Tigers', 'Group A'],
+    ['Eagles', 'Group B'],
+    ['Panthers', 'Group B'],
+  ] as const) {
+    await place.getByLabel(team).selectOption({ label: group });
+  }
+  await place.getByRole('button', { name: 'Save groups' }).click();
+  const groupA = page.getByRole('region', { name: 'Group A' });
+  await expect(groupA.getByRole('listitem')).toHaveText(['Lions', 'Tigers']);
+
+  await page.getByRole('tab', { name: 'Fixtures' }).click();
+  await expect(page.getByText('4 teams in 2 groups: 2 matches in 1 round.')).toBeVisible();
+  await page.getByRole('button', { name: 'Make fixtures' }).click();
+  const groupAMatch = page.getByRole('listitem').filter({ hasText: 'Match 1 · Group A' });
+  await expect(groupAMatch.getByText(/Lions v Tigers|Tigers v Lions/)).toBeVisible();
+  await expect(page.getByText('Match 2 · Group B')).toBeVisible();
+
+  // A match added by hand stays within a group.
+  const add = page.getByRole('form', { name: 'Add a match' });
+  await add.getByLabel('Home team').selectOption({ label: 'Eagles' });
+  await expect(add.getByLabel('Away team').getByRole('option')).toHaveText([
+    'Choose a team',
+    'Eagles',
+    'Panthers',
+  ]);
+
+  // One table per group.
+  await groupAMatch.getByRole('button', { name: 'Not played?' }).click();
+  await choose(page, 'Walkover');
+  await choose(page, 'Lions');
+  await page.getByRole('button', { name: 'Save result' }).click();
+  await expect(groupAMatch.getByText(/Lions won: walkover/)).toBeVisible();
+  await page.getByRole('tab', { name: 'Tables' }).click();
+  await expect(groupA.getByRole('rowheader')).toHaveText([/Lions/, /Tigers/]);
+  await expect(page.getByRole('region', { name: 'Group B' }).getByRole('rowheader')).toHaveCount(2);
+
+  // With a result in, the groups are fixed; names and later stages can still change.
+  await page.getByRole('tab', { name: /Teams/ }).click();
+  await expect(page.getByText(/so the groups can’t change/)).toBeVisible();
+  await page.getByRole('link', { name: 'Change structure' }).click();
+  await expect(groupStage.getByText(/its groups and rounds can’t change/)).toBeVisible();
+  await groupStage.getByLabel('Name of group 1').fill('Pool North');
+  await final.getByRole('button', { name: 'Remove stage' }).click();
+  await page.getByRole('button', { name: 'Save structure' }).click();
+  await expect(page.getByText('Match 1 · Pool North')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'The Final' })).toHaveCount(0);
+
+  // The public page shows the groups and tables, without the controls.
+  await page.goto(`/t/${slug}`);
+  await expect(page.getByText('Match 1 · Pool North')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Change structure' })).toHaveCount(0);
+  await page.getByRole('tab', { name: /Teams/ }).click();
+  await expect(page.getByRole('region', { name: 'Pool North' }).getByText('Lions')).toBeVisible();
 });

@@ -1,9 +1,15 @@
 import type { MatchState } from '@cricoraa/engine';
-import type { PlayingConditions, TournamentRules } from '@cricoraa/schema';
+import {
+  KnockoutSettingsSchema,
+  LeagueSettingsSchema,
+  type PlayingConditions,
+  type TournamentRules,
+} from '@cricoraa/schema';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import type { Toss, XiSelection } from '../matches/setup';
+import type { Placement, SavedStage, StageToSave } from './structure';
 import type { FixtureRow } from './tournament-form';
 
 function client() {
@@ -37,15 +43,16 @@ export function useMyTournaments(ownerId: string) {
   });
 }
 
-/** A tournament with its stage, groups, teams and tournament squads, by id or public link. */
+/** A tournament with its stages, groups, teams and tournament squads, by id or public link. */
 export async function fetchTournament(key: 'id' | 'slug', value: string) {
   const { data, error } = await client()
     .from('tournaments')
     .select(
       `id, name, slug, status, visibility, starts_on, ends_on, ground, owner_id,
        playing_conditions, rules, draws,
-       stages(id, rounds, groups(id, name, sort_order)),
-       tournament_teams(team_id, group_id, added_at, teams(id, name, short_name),
+       stages(id, kind, name, sort_order, rounds, settings, playing_conditions,
+         groups(id, name, sort_order, group_teams(team_id))),
+       tournament_teams(team_id, added_at, teams(id, name, short_name),
          tournament_players(player_id, added_at, players(id, name)))`,
     )
     .eq(key, value)
@@ -53,25 +60,42 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
-  const stage = data.stages[0] ?? null;
-  const groups = [...(stage?.groups ?? [])]
-    .sort((a, b) => a.sort_order - b.sort_order)
-    .map(({ id, name }) => ({ id, name }));
+  const teamIds = data.tournament_teams.map((entry) => entry.team_id);
+  const conditions = data.playing_conditions as unknown as PlayingConditions;
   return {
     ...data,
-    // Both validated by Zod when the tournament was created.
-    playing_conditions: data.playing_conditions as unknown as PlayingConditions,
+    // All validated by Zod when they were saved.
+    playing_conditions: conditions,
     rules: data.rules as unknown as TournamentRules,
     draws: data.draws as unknown as string[][],
-    groups,
-    stage: stage && {
-      id: stage.id,
-      rounds: (stage.rounds === 2 ? 2 : 1) as 1 | 2,
-      groupId: groups[0]?.id ?? null,
-    },
+    stages: [...data.stages]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((stage, i) => {
+        const ownConditions = stage.playing_conditions as unknown as PlayingConditions | null;
+        // A first stage with one group is everyone (as in add_fixtures).
+        const everyone = i === 0 && stage.groups.length === 1;
+        const saved: SavedStage = {
+          id: stage.id,
+          name: stage.name,
+          rounds: stage.rounds === 2 ? 2 : 1,
+          ownConditions,
+          groups: [...stage.groups]
+            .sort((a, b) => a.sort_order - b.sort_order)
+            .map(({ id, name, group_teams }) => ({
+              id,
+              name,
+              teamIds: teamIds.filter(
+                (teamId) => everyone || group_teams.some((row) => row.team_id === teamId),
+              ),
+            })),
+          ...(stage.kind === 'knockout'
+            ? { kind: 'knockout', settings: KnockoutSettingsSchema.parse(stage.settings) }
+            : { kind: 'league', settings: LeagueSettingsSchema.parse(stage.settings) }),
+        };
+        return { ...saved, conditions: ownConditions ?? conditions };
+      }),
     teams: data.tournament_teams.map((entry) => ({
       ...entry.teams,
-      groupId: entry.group_id,
       squad: [...entry.tournament_players]
         .sort((a, b) => a.added_at.localeCompare(b.added_at))
         .map((p) => p.players),
@@ -106,7 +130,7 @@ export function useFixtures(tournamentId: string) {
       const { data, error } = await client()
         .from('matches')
         .select(
-          `id, status, toss, round, match_number, scheduled_at, ground, group_id,
+          `id, status, toss, round, match_number, scheduled_at, ground, stage_id, group_id,
            home_team_id, away_team_id, match_snapshots(state)`,
         )
         .eq('tournament_id', tournamentId)
@@ -202,14 +226,14 @@ export type NewTournament = {
   slug: string;
   conditions: PlayingConditions;
   rules: TournamentRules;
-  rounds: 1 | 2;
+  stages: StageToSave[];
   visibility: 'public' | 'private';
   startsOn: string;
   endsOn: string;
   ground: string;
 };
 
-/** Creates the tournament with its league stage and group (create_tournament). */
+/** Creates the tournament with its stages and groups (create_tournament). */
 export function useCreateTournament() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -220,7 +244,7 @@ export function useCreateTournament() {
         p_playing_conditions: t.conditions,
         p_rules: t.rules,
         p_visibility: t.visibility,
-        p_rounds: t.rounds,
+        p_stages: t.stages,
         p_starts_on: t.startsOn || undefined,
         p_ends_on: t.endsOn || undefined,
         p_ground: t.ground || undefined,
@@ -232,28 +256,96 @@ export function useCreateTournament() {
   });
 }
 
-/** Enters teams with the squad rows worked out by `squadPlan`. */
+/** Saves the stages and groups in their order (save_structure). */
+export function useSaveStructure(tournamentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (stages: StageToSave[]) => {
+      const { error } = await client().rpc('save_structure', {
+        p_tournament_id: tournamentId,
+        p_stages: stages,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+/** Puts the teams in a stage's groups (save_groups). Teams without a group are left out. */
+export function useSaveGroups() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      stageId,
+      groupIds,
+      placement,
+    }: {
+      stageId: string;
+      groupIds: string[];
+      placement: Placement;
+    }) => {
+      const { error } = await client().rpc('save_groups', {
+        p_stage_id: stageId,
+        p_groups: groupIds.map((id) => ({
+          id,
+          teams: Object.keys(placement).filter((teamId) => placement[teamId] === id),
+        })),
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+/** Removes a stage's matches, so its groups can be changed. Returns how many were removed. */
+export function useRemoveStageFixtures() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (stageId: string) => {
+      // The delete policy leaves anything with a toss or an event alone.
+      const { data, error } = await client()
+        .from('matches')
+        .delete()
+        .eq('stage_id', stageId)
+        .select('id');
+      if (error) throw error;
+      return data.length;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
+/** Enters teams with the squad rows worked out by `squadPlan`, in a group if one is given. */
 export function useAddTeams() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({
       tournamentId,
       teamIds,
-      groupId,
+      group,
       squad,
     }: {
       tournamentId: string;
       teamIds: string[];
-      groupId: string | null;
+      group: { stageId: string; groupId: string } | null;
       squad: { team_id: string; player_id: string }[];
     }) => {
       const db = client();
       if (teamIds.length > 0) {
         const { error } = await db
           .from('tournament_teams')
-          .insert(
-            teamIds.map((team_id) => ({ tournament_id: tournamentId, team_id, group_id: groupId })),
-          );
+          .insert(teamIds.map((team_id) => ({ tournament_id: tournamentId, team_id })));
+        if (error) throw error;
+      }
+      if (group && teamIds.length > 0) {
+        const { error } = await db.from('group_teams').insert(
+          teamIds.map((team_id) => ({
+            tournament_id: tournamentId,
+            stage_id: group.stageId,
+            group_id: group.groupId,
+            team_id,
+          })),
+        );
         if (error) throw error;
       }
       if (squad.length > 0) {

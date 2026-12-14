@@ -1,5 +1,5 @@
 import { PRESETS, type PresetKey } from '@cricoraa/schema';
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { FormError, TextField } from '../teams/fields';
 import type { bowlingPlan } from './setup';
 import {
@@ -70,6 +70,8 @@ export function FormatStep({
   onRules: (rules: RulesForm) => void;
 }) {
   const [open, setOpen] = useState(false);
+  // A tournament's structure can show several formats at once.
+  const radioName = useId();
   const showRules = open || Object.keys(errors).length > 0;
 
   return (
@@ -79,7 +81,7 @@ export function FormatStep({
         {PRESET_KEYS.map((key) => (
           <Choice
             key={key}
-            name="preset"
+            name={radioName}
             checked={presetKey === key}
             onChange={() => onPreset(key)}
           >

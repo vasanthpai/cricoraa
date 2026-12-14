@@ -25,12 +25,15 @@ import {
   type TournamentDetails,
 } from './api';
 import { datesText, RULES_PRESET_LABEL, STATUS_LABEL, whenText } from './labels';
+import { Groups } from './Groups';
 import { PointsTables } from './PointsTable';
 import { RecordResult, UndoResult } from './RecordResult';
+import { groupsProblem, knockoutRounds, leagueText, teamsInto, throughText } from './structure';
 import { champion, groupTables, offFieldResult } from './table';
 import { byRound, isoFromLocal, leagueFixtures, localFromIso, squadPlan } from './tournament-form';
 
 type Tab = 'fixtures' | 'table' | 'teams';
+type Stage = TournamentDetails['stages'][number];
 
 /** The organizer's page for a tournament. Anyone else signed in sees it read-only. */
 export function TournamentPage() {
@@ -93,7 +96,7 @@ export function TournamentView({
   const winner = t.teams.find((team) => team.id === winnerId);
   const tabs: Record<Tab, string> = {
     fixtures: 'Fixtures',
-    table: 'Table',
+    table: tables.length > 1 ? 'Tables' : 'Table',
     teams: `Teams (${t.teams.length})`,
   };
 
@@ -116,6 +119,14 @@ export function TournamentView({
           {[dates, t.ground, describeConditions(t.playing_conditions)].filter(Boolean).join(' · ')}
         </p>
         <p className="text-ink-muted text-sm">{rulesText(t)}</p>
+        {canEdit && (
+          <Link
+            to={`/tournaments/${t.id}/structure`}
+            className="text-brand self-start text-sm font-semibold"
+          >
+            Change structure
+          </Link>
+        )}
       </header>
       {children}
       {winner && (
@@ -147,7 +158,12 @@ export function TournamentView({
             Couldn’t load the matches. Check your connection.
           </p>
         ) : tab === 'fixtures' ? (
-          <FixturesTab tournament={t} isOwner={isOwner} canEdit={canEdit} />
+          <FixturesTab
+            tournament={t}
+            isOwner={isOwner}
+            canEdit={canEdit}
+            onPlaceTeams={() => setTab('teams')}
+          />
         ) : tab === 'table' ? (
           <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
         ) : (
@@ -214,8 +230,13 @@ function FinishTournament({
 
 function rulesText(t: TournamentDetails): string {
   const p = t.rules.points;
+  const [first] = t.stages;
   const rounds =
-    t.stage?.rounds === 2 ? 'Everyone plays everyone twice' : 'Everyone plays everyone once';
+    t.stages.length > 1
+      ? t.stages.map((stage) => stage.name).join(' → ')
+      : first && first.groups.length > 1
+        ? `${first.groups.length} groups`
+        : `Everyone plays everyone ${first?.rounds === 2 ? 'twice' : 'once'}`;
   const preset = Object.values(RULES_PRESET_LABEL).find((l) => t.rules.name.startsWith(l.title));
   return `${rounds} · win ${p.win}, tie ${p.tie}, no result ${p.noResult}${
     preset ? '' : ` · ${t.rules.name}`
@@ -228,10 +249,12 @@ function FixturesTab({
   tournament: t,
   isOwner,
   canEdit,
+  onPlaceTeams,
 }: {
   tournament: TournamentDetails;
   isOwner: boolean;
   canEdit: boolean;
+  onPlaceTeams: () => void;
 }) {
   const fixtures = useFixtures(t.id);
   const addFixtures = useAddFixtures(t.id);
@@ -242,12 +265,17 @@ function FixturesTab({
   if (fixtures.isPending) return <p className="text-ink-muted">Loading fixtures…</p>;
   const list = fixtures.data ?? [];
   const nextNumber = Math.max(0, ...list.map((f) => f.match_number ?? 0)) + 1;
-  const planned = t.stage
-    ? leagueFixtures(
-        t.teams.map((team) => team.id),
-        t.stage.rounds,
-      )
-    : [];
+  // Later stages get their matches once it is known who went through.
+  const [first, ...later] = t.stages;
+  const planned = first ? leagueFixtures(first.groups, first.rounds) : [];
+  const plannedRounds = Math.max(0, ...planned.map((f) => f.round));
+  const grouped = first !== undefined && first.groups.length > 1;
+  const toPlace = grouped ? groupsProblem(first.groups, t.teams.length) : null;
+  const groupName = new Map(
+    t.stages
+      .filter((stage) => stage.groups.length > 1)
+      .flatMap((stage) => stage.groups.map((g) => [g.id, g.name])),
+  );
 
   const liveNow = list.filter((f) => f.status === 'live');
   const card = (f: Fixture) => (
@@ -256,16 +284,17 @@ function FixturesTab({
       tournamentId={t.id}
       fixture={f}
       names={{ home: teamName(f.home_team_id), away: teamName(f.away_team_id) }}
+      group={(f.group_id && groupName.get(f.group_id)) || null}
       isOwner={isOwner}
       canEdit={canEdit}
     />
   );
 
   const generate = () => {
-    if (!t.stage) return;
+    if (!first) return;
     setError(null);
     addFixtures.mutate(
-      { stageId: t.stage.id, fixtures: planned },
+      { stageId: first.id, fixtures: planned },
       { onError: (cause) => setError(tournamentErrorMessage(cause, 'add the fixtures')) },
     );
   };
@@ -276,11 +305,21 @@ function FixturesTab({
         <section className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4">
           {t.teams.length < 2 ? (
             <p className="text-ink-muted">Add at least two teams to make fixtures.</p>
+          ) : toPlace ? (
+            <>
+              <p>{toPlace}</p>
+              {canEdit && (
+                <PrimaryButton type="button" onClick={onPlaceTeams}>
+                  Put teams in groups
+                </PrimaryButton>
+              )}
+            </>
           ) : (
             <>
               <p>
-                {t.teams.length} teams: {planned.length} matches in{' '}
-                {Math.max(0, ...planned.map((f) => f.round))} rounds.
+                {t.teams.length} teams{grouped && ` in ${first.groups.length} groups`}:{' '}
+                {planned.length} {planned.length === 1 ? 'match' : 'matches'} in {plannedRounds}{' '}
+                {plannedRounds === 1 ? 'round' : 'rounds'}.
               </p>
               {canEdit && (
                 <PrimaryButton
@@ -310,10 +349,45 @@ function FixturesTab({
         </section>
       ))}
 
-      {canEdit && list.length > 0 && t.stage && (
-        <AddFixture tournament={t} stageId={t.stage.id} nextNumber={nextNumber} />
+      {canEdit && list.length > 0 && first && (
+        <AddFixture tournament={t} stage={first} nextNumber={nextNumber} />
       )}
+      {later.map((stage, i) => (
+        <LaterStage key={stage.id} tournament={t} stage={stage} previous={t.stages[i]!} />
+      ))}
     </div>
+  );
+}
+
+/** A stage still to come: what it is, and who gets there. */
+function LaterStage({
+  tournament: t,
+  stage,
+  previous,
+}: {
+  tournament: TournamentDetails;
+  stage: Stage;
+  previous: Stage;
+}) {
+  const teams = teamsInto(t.stages, t.stages.indexOf(stage), t.teams.length);
+  return (
+    <section
+      aria-label={stage.name}
+      className="border-line rounded-card flex flex-col gap-1 border border-dashed p-4"
+    >
+      <h2 className="font-semibold">{stage.name}</h2>
+      <p className="text-sm">
+        {stage.kind === 'knockout'
+          ? knockoutRounds(teams, stage.settings)
+          : leagueText(stage.groups.length, stage.rounds, teams)}
+      </p>
+      {stage.ownConditions && (
+        <p className="text-ink-muted text-sm">{describeConditions(stage.ownConditions)}</p>
+      )}
+      <p className="text-ink-muted text-sm">
+        {teams} teams from {previous.name}: {throughText(previous)}.
+      </p>
+    </section>
   );
 }
 
@@ -328,12 +402,14 @@ function FixtureCard({
   tournamentId,
   fixture: f,
   names,
+  group,
   isOwner,
   canEdit,
 }: {
   tournamentId: string;
   fixture: Fixture;
   names: { home: string; away: string };
+  group: string | null;
   isOwner: boolean;
   canEdit: boolean;
 }) {
@@ -366,7 +442,10 @@ function FixtureCard({
   return (
     <li className="bg-surface border-line rounded-card flex flex-col gap-2 border p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-ink-muted text-sm">Match {f.match_number}</span>
+        <span className="text-ink-muted text-sm">
+          Match {f.match_number}
+          {group && ` · ${group}`}
+        </span>
         <span className="text-ink-muted text-sm">{fixtureStatus(f)}</span>
       </div>
       <p className="font-semibold">
@@ -482,11 +561,11 @@ function FixtureCard({
 
 function AddFixture({
   tournament: t,
-  stageId,
+  stage,
   nextNumber,
 }: {
   tournament: TournamentDetails;
-  stageId: string;
+  stage: Stage;
   nextNumber: number;
 }) {
   const online = useOnline();
@@ -504,7 +583,10 @@ function AddFixture({
     if (!Number.isInteger(roundNumber) || roundNumber < 1) return setError('Round: 1 or more.');
     setError(null);
     addFixtures.mutate(
-      { stageId, fixtures: [{ home, away, round: roundNumber, matchNumber: nextNumber }] },
+      {
+        stageId: stage.id,
+        fixtures: [{ home, away, round: roundNumber, matchNumber: nextNumber }],
+      },
       {
         onSuccess: () => {
           setHome('');
@@ -515,7 +597,14 @@ function AddFixture({
     );
   };
 
-  const select = (label: string, value: string, onChange: (id: string) => void) => (
+  // Teams meet others in their own group only.
+  const opponents = stage.groups.find((g) => g.teamIds.includes(home))?.teamIds;
+  const select = (
+    label: string,
+    value: string,
+    onChange: (id: string) => void,
+    allowed: (id: string) => boolean = () => true,
+  ) => (
     <label className="flex flex-col gap-1 text-sm font-semibold">
       {label}
       <select
@@ -524,11 +613,13 @@ function AddFixture({
         className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
       >
         <option value="">Choose a team</option>
-        {t.teams.map((team) => (
-          <option key={team.id} value={team.id}>
-            {team.name}
-          </option>
-        ))}
+        {t.teams
+          .filter((team) => allowed(team.id))
+          .map((team) => (
+            <option key={team.id} value={team.id}>
+              {team.name}
+            </option>
+          ))}
       </select>
     </label>
   );
@@ -541,8 +632,14 @@ function AddFixture({
       noValidate
     >
       <h2 className="font-semibold">Add a match</h2>
-      {select('Home team', home, setHome)}
-      {select('Away team', away, setAway)}
+      {select('Home team', home, (id) => {
+        setHome(id);
+        // An away team from another group would be left selected but not listed.
+        if (!stage.groups.some((g) => g.teamIds.includes(id) && g.teamIds.includes(away))) {
+          setAway('');
+        }
+      })}
+      {select('Away team', away, setAway, (id) => !opponents || opponents.includes(id))}
       <TextField
         label="Round"
         inputMode="numeric"
@@ -566,10 +663,15 @@ function AddFixture({
 function TeamsTab({ tournament: t, isOwner }: { tournament: TournamentDetails; isOwner: boolean }) {
   const fixtures = useFixtures(t.id);
   const playing = new Set((fixtures.data ?? []).flatMap((f) => [f.home_team_id, f.away_team_id]));
+  const [first] = t.stages;
+  const inFirst = (fixtures.data ?? []).filter((f) => f.stage_id === first?.id);
 
   return (
     <div className="flex flex-col gap-4">
       {t.teams.length === 0 && <p className="text-ink-muted">No teams yet.</p>}
+      {first && first.groups.length > 1 && fixtures.data && (
+        <Groups tournament={t} stage={first} fixtures={inFirst} canEdit={isOwner} />
+      )}
       <ul className="flex flex-col gap-2">
         {t.teams.map((team) => (
           <TeamCard
@@ -581,7 +683,7 @@ function TeamsTab({ tournament: t, isOwner }: { tournament: TournamentDetails; i
           />
         ))}
       </ul>
-      {isOwner && <AddTeam tournament={t} />}
+      {isOwner && <AddTeam tournament={t} hasMatches={inFirst.length > 0} />}
     </div>
   );
 }
@@ -709,13 +811,22 @@ function SquadEditor({ tournament: t, teamId }: { tournament: TournamentDetails;
   );
 }
 
-function AddTeam({ tournament: t }: { tournament: TournamentDetails }) {
+function AddTeam({
+  tournament: t,
+  hasMatches,
+}: {
+  tournament: TournamentDetails;
+  hasMatches: boolean;
+}) {
   const auth = useAuth();
   const ownerId = auth.status === 'signedIn' ? auth.user.id : '';
   const teams = useMyTeams(ownerId);
   const addTeams = useAddTeams();
   const online = useOnline();
   const [teamId, setTeamId] = useState('');
+  const [groupId, setGroupId] = useState('');
+  const [stage] = t.stages;
+  const grouped = stage !== undefined && stage.groups.length > 1;
   const [error, setError] = useState<string | null>(null);
   const entered = new Set(t.teams.map((team) => team.id));
   const available = (teams.data ?? []).filter((team) => !entered.has(team.id));
@@ -723,6 +834,9 @@ function AddTeam({ tournament: t }: { tournament: TournamentDetails }) {
   const add = async (event: FormEvent) => {
     event.preventDefault();
     if (!teamId) return setError('Choose a team.');
+    const intoGroup = grouped ? groupId : stage?.groups[0]?.id;
+    // Before the matches are made, teams can be placed or drawn together later.
+    if (!intoGroup && hasMatches) return setError('Choose a group.');
     setError(null);
     try {
       const squads = await fetchTeamSquads([teamId]);
@@ -733,7 +847,7 @@ function AddTeam({ tournament: t }: { tournament: TournamentDetails }) {
       await addTeams.mutateAsync({
         tournamentId: t.id,
         teamIds: [teamId],
-        groupId: t.stage?.groupId ?? null,
+        group: stage && intoGroup ? { stageId: stage.id, groupId: intoGroup } : null,
         squad: plan.rows,
       });
       setTeamId('');
@@ -769,6 +883,23 @@ function AddTeam({ tournament: t }: { tournament: TournamentDetails }) {
           ))}
         </select>
       </label>
+      {grouped && (
+        <label className="flex flex-col gap-1 text-sm font-semibold">
+          Group
+          <select
+            value={groupId}
+            onChange={(event) => setGroupId(event.target.value)}
+            className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
+          >
+            <option value="">{hasMatches ? 'Choose a group' : 'Decide later'}</option>
+            {stage.groups.map((group) => (
+              <option key={group.id} value={group.id}>
+                {group.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <FormError message={error} />
       <button
         type="submit"

@@ -31,8 +31,7 @@ const tournament = (over: Partial<TableTournament> = {}): TableTournament => ({
   status: 'live',
   rules: parseTournamentRules({ schemaVersion: 1, name: 'Standard' }),
   draws: [],
-  groups: [{ id: 'g1', name: 'League' }],
-  teams: ['a', 'b', 'c'].map((id) => ({ id, groupId: 'g1' })),
+  stages: [{ name: 'League', groups: [{ id: 'g1', name: 'League', teamIds: ['a', 'b', 'c'] }] }],
   ...over,
 });
 const fixture = (
@@ -64,15 +63,16 @@ describe('groupTables', () => {
   it('keeps one table per group, each with only its own matches', () => {
     const tables = groupTables(
       tournament({
-        groups: [
-          { id: 'g1', name: 'Group A' },
-          { id: 'g2', name: 'Group B' },
-        ],
-        teams: [
-          { id: 'a', groupId: 'g1' },
-          { id: 'b', groupId: 'g1' },
-          { id: 'c', groupId: 'g2' },
-          { id: 'd', groupId: 'g2' },
+        stages: [
+          {
+            name: 'Group stage',
+            groups: [
+              { id: 'g1', name: 'Group A', teamIds: ['a', 'b'] },
+              { id: 'g2', name: 'Group B', teamIds: ['c', 'd'] },
+            ],
+          },
+          // No teams yet: no tables either.
+          { name: 'Second round', groups: [{ id: 'g3', name: 'Group 1', teamIds: [] }] },
         ],
       }),
       [
@@ -100,29 +100,10 @@ describe('groupTables', () => {
     ]);
   });
 
-  it('puts teams and matches without a group into a single group', () => {
-    const [table] = groupTables(
-      tournament({
-        teams: [
-          { id: 'a', groupId: null },
-          { id: 'b', groupId: null },
-        ],
-      }),
-      [fixture('1', 'a', 'b', wonBy('home'), null)],
-    );
-    expect(order(table!)).toEqual([
-      ['a', 2],
-      ['b', 0],
-    ]);
-  });
-
   it('asks for a draw of lots only once every match in the group is over', () => {
     const level = [fixture('1', 'a', 'b', abandoned)];
     const two = tournament({
-      teams: [
-        { id: 'a', groupId: 'g1' },
-        { id: 'b', groupId: 'g1' },
-      ],
+      stages: [{ name: 'League', groups: [{ id: 'g1', name: 'League', teamIds: ['a', 'b'] }] }],
     });
     expect(groupTables(two, level)[0]!.needsDraw).toEqual([['a', 'b']]);
     expect(groupTables(two, [...level, fixture('2', 'b', 'a')])[0]!.needsDraw).toEqual([]);
@@ -135,10 +116,7 @@ describe('groupTables', () => {
 
   it('uses the recorded draw', () => {
     const two = tournament({
-      teams: [
-        { id: 'a', groupId: 'g1' },
-        { id: 'b', groupId: 'g1' },
-      ],
+      stages: [{ name: 'League', groups: [{ id: 'g1', name: 'League', teamIds: ['a', 'b'] }] }],
       draws: [['b', 'a']],
     });
     const [table] = groupTables(two, [fixture('1', 'a', 'b', abandoned)]);
@@ -174,6 +152,9 @@ describe('champion', () => {
     expect(champion(done, groupTables(done, []))).toBeNull();
     const level = [fixture('1', 'a', 'b', abandoned)];
     expect(champion(done, groupTables(done, level))).toBeNull();
+    // A later stage decides it, even before that stage has teams.
+    const final = { ...done, stages: [...done.stages, { name: 'Final', groups: [] }] };
+    expect(champion(final, groupTables(final, won))).toBeNull();
   });
 });
 

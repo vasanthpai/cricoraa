@@ -50,16 +50,18 @@ describe('details', () => {
 });
 
 describe('league fixtures', () => {
+  const four = { id: 'g1', teamIds: ['A', 'B', 'C', 'D'] };
+
   it('numbers every match and plays everyone once or twice', () => {
-    const once = leagueFixtures(['A', 'B', 'C', 'D'], 1);
+    const once = leagueFixtures([four], 1);
     expect(once).toHaveLength(6);
     expect(once.map((f) => f.matchNumber)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(leagueFixtures(['A', 'B', 'C', 'D'], 2, 10)).toHaveLength(12);
-    expect(leagueFixtures(['A', 'B', 'C', 'D'], 2, 10)[0]!.matchNumber).toBe(10);
+    expect(leagueFixtures([four], 2, 10)).toHaveLength(12);
+    expect(leagueFixtures([four], 2, 10)[0]!.matchNumber).toBe(10);
   });
 
   it('groups by round', () => {
-    const rounds = byRound(leagueFixtures(['A', 'B', 'C', 'D'], 1));
+    const rounds = byRound(leagueFixtures([four], 1));
     expect(rounds.map(([round, list]) => [round, list.length])).toEqual([
       [1, 2],
       [2, 2],
