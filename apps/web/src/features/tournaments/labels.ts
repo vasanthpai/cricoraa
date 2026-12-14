@@ -1,4 +1,4 @@
-import type { TournamentRulesPresetKey } from '@cricoraa/schema';
+import type { StructurePresetKey, TournamentRulesPresetKey } from '@cricoraa/schema';
 
 export const STATUS_LABEL: Record<string, string> = {
   draft: 'Setting up',
@@ -21,6 +21,23 @@ export const RULES_PRESET_LABEL: Record<
   noShowPenalty: {
     title: 'No-show penalty',
     detail: 'Like Standard, but a team that doesn’t turn up loses a point.',
+  },
+};
+
+export const STRUCTURE_LABEL: Record<StructurePresetKey, { title: string; detail: string }> = {
+  league: { title: 'League', detail: 'Everyone plays everyone. The top of the table wins.' },
+  leagueFinals: { title: 'League and final', detail: 'A league, then the top teams play off.' },
+  groupsKnockouts: {
+    title: 'Groups and knockouts',
+    detail: 'Two or more groups, then semi-finals and a final.',
+  },
+  secondRound: {
+    title: 'Groups, second round and knockouts',
+    detail: 'The best teams meet again in new groups, like a Super 8.',
+  },
+  playoffs: {
+    title: 'League and playoffs (IPL style)',
+    detail: 'A league, then four teams. The top two get a second chance.',
   },
 };
 

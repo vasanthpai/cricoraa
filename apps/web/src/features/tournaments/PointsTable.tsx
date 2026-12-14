@@ -16,6 +16,10 @@ export function PointsTables({
   canEdit: boolean;
 }) {
   if (t.teams.length === 0) return <p className="text-ink-muted">No teams yet.</p>;
+  if (tables.every((table) => table.rows.length === 0)) {
+    return <p className="text-ink-muted">The tables appear once the teams are in their groups.</p>;
+  }
+  const severalStages = new Set(tables.map((table) => table.stageName)).size > 1;
   return (
     <div className="flex flex-col gap-8">
       {tables.map((table) => (
@@ -23,7 +27,13 @@ export function PointsTables({
           key={table.groupId}
           tournament={t}
           table={table}
-          showName={tables.length > 1}
+          heading={
+            tables.length === 1
+              ? null
+              : severalStages
+                ? `${table.stageName}: ${table.name}`
+                : table.name
+          }
           canEdit={canEdit}
         />
       ))}
@@ -34,12 +44,12 @@ export function PointsTables({
 function PointsTable({
   tournament: t,
   table,
-  showName,
+  heading,
   canEdit,
 }: {
   tournament: TournamentDetails;
   table: GroupTable;
-  showName: boolean;
+  heading: string | null;
   canEdit: boolean;
 }) {
   const { rows } = table;
@@ -67,12 +77,12 @@ function PointsTable({
   };
 
   return (
-    <section aria-label={showName ? table.name : 'Points table'} className="flex flex-col gap-3">
-      {showName && <h2 className="text-lg font-bold">{table.name}</h2>}
+    <section aria-label={heading ?? 'Points table'} className="flex flex-col gap-3">
+      {heading && <h2 className="text-lg font-bold">{heading}</h2>}
       <div className="bg-surface border-line rounded-card overflow-x-auto border px-2">
         <table className="w-full text-sm">
           <caption className="sr-only">
-            Points table{showName && `, ${table.name}`}: {table.played} matches played,{' '}
+            Points table{heading && `, ${heading}`}: {table.played} matches played,{' '}
             {table.remaining} left
           </caption>
           <thead className="text-ink-muted">

@@ -1,5 +1,6 @@
 import {
   getPreset,
+  PRESETS,
   PlayingConditionsSchema,
   type PlayingConditions,
   type PresetKey,
@@ -33,7 +34,22 @@ export type RulesField = keyof RulesForm;
 const text = (value: number | null) => (value === null ? '' : String(value));
 
 export function rulesFormFor(presetKey: PresetKey): RulesForm {
-  const preset = getPreset(presetKey);
+  return rulesFormOf(getPreset(presetKey));
+}
+
+const CUSTOM = ' (custom)';
+
+/** The preset these conditions started from (`conditionsFrom` keeps its name). */
+export function presetKeyOf(conditions: PlayingConditions): PresetKey {
+  const name = conditions.name.endsWith(CUSTOM)
+    ? conditions.name.slice(0, -CUSTOM.length)
+    : conditions.name;
+  const keys = Object.keys(PRESETS) as PresetKey[];
+  return keys.find((key) => PRESETS[key].name === name) ?? 't8TennisBall';
+}
+
+/** Saved conditions as form values, to change them again. */
+export function rulesFormOf(preset: PlayingConditions): RulesForm {
   return {
     oversPerInnings: text(preset.oversPerInnings),
     playersPerSide: text(preset.playersPerSide),
@@ -107,7 +123,7 @@ export function conditionsFrom(presetKey: PresetKey, form: RulesForm): Condition
 
   const parsed = PlayingConditionsSchema.safeParse({
     ...edited,
-    name: custom ? `${preset.name} (custom)` : preset.name,
+    name: custom ? `${preset.name}${CUSTOM}` : preset.name,
   });
   if (parsed.success) return { ok: true, value: parsed.data };
 

@@ -112,6 +112,8 @@ Checked against the published tables of 10 real seasons ([testing.md](testing.md
 - Every team is at home within one game of its away count (exactly even with an odd number of teams); the second round swaps home and away.
 - Rounds are ordered so nobody plays two matches in a row where there are enough teams (6 or more).
 
+`groupFixtures(groups, { rounds })` plays every group's round robin side by side: round 1 of all the groups, then round 2, with the groups taking turns. `dealIntoGroups(teamIds, count)` deals teams one at a time, so groups differ by at most one team. Neither is random: for a random draw the app shuffles the teams first.
+
 ## Tournament rules
 
 A tournament's **Tournament Rules** (`packages/schema/src/tournament-rules.ts`) turn results into a table. Like Playing Conditions they are versioned JSON with presets ([ADR 0016](adr/0016-tournaments-and-standings.md), [plan](plans/v0.2-league.md)).
@@ -124,6 +126,20 @@ A tournament's **Tournament Rules** (`packages/schema/src/tournament-rules.ts`) 
 | `oneTeamPerPlayer`                                           | a player can be in only one squad in the tournament (default on)                                                                                                       |
 
 Presets: `standard`, `icc` (wins before NRR) and `noShowPenalty` (awarded loss −1). The engine never draws lots: teams still level are marked for the organizer's draw.
+
+## Tournament structure
+
+A tournament is an ordered list of **stages** (`packages/schema/src/tournament-structure.ts`, [ADR 0017](adr/0017-tournament-structure.md)), up to five.
+
+| Setting                                | Stage    | Values                                                                                          |
+| -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `playingConditions`                    | any      | the stage's own format, or `null` for the tournament's                                          |
+| `groups`, `rounds`                     | league   | 1 to 8 named groups, each with its own table; everyone in a group meets once or twice           |
+| `through.perGroup`, `through.bestNext` | league   | the top teams of each group that go on, and the best of the next-placed teams across the groups |
+| `format`                               | knockout | `bracket` (up to 16 teams, byes when needed) or `playoffs` (exactly 4 teams, IPL style)         |
+| `thirdPlace`                           | knockout | a match for third place (brackets with at least 4 teams)                                        |
+
+A knockout is always the last stage. Ready-made structures: `league`, `leagueFinals`, `groupsKnockouts`, `secondRound` and `playoffs`. The structure is stored and shown now; filling later stages and playing knockouts is the next step of the [plan](plans/v0.2-league.md#order-of-work-each-one-pr-each-one-merged-before-the-next).
 
 ## Planned rule modules
 

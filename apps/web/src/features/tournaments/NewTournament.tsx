@@ -2,6 +2,7 @@ import {
   getTournamentRulesPreset,
   TOURNAMENT_RULES_PRESETS,
   type PresetKey,
+  type StructurePresetKey,
   type TournamentRulesPresetKey,
 } from '@cricoraa/schema';
 import { useState, type FormEvent } from 'react';
@@ -21,6 +22,8 @@ import {
   useCreateTournament,
 } from './api';
 import { RULES_PRESET_LABEL } from './labels';
+import { formFromPreset, structureFrom } from './structure';
+import { StructureEditor, StructurePresets } from './StructureEditor';
 import {
   detailsProblems,
   randomSuffix,
@@ -29,7 +32,7 @@ import {
   type DetailsForm,
 } from './tournament-form';
 
-const STEPS = ['Details', 'Format', 'Points', 'Teams'] as const;
+const STEPS = ['Details', 'Format', 'Points', 'Teams', 'Structure'] as const;
 const RULES_KEYS = Object.keys(TOURNAMENT_RULES_PRESETS) as TournamentRulesPresetKey[];
 
 export function NewTournament() {
@@ -60,9 +63,11 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
   const [presetKey, setPresetKey] = useState<PresetKey>('t8TennisBall');
   const [rules, setRules] = useState(() => rulesFormFor('t8TennisBall'));
   const [rulesKey, setRulesKey] = useState<TournamentRulesPresetKey>('standard');
-  const [rounds, setRounds] = useState<1 | 2>(1);
   const [oneTeamPerPlayer, setOneTeamPerPlayer] = useState(true);
   const [teamIds, setTeamIds] = useState<string[]>([]);
+  const [structureKey, setStructureKey] = useState<StructurePresetKey>('league');
+  const [stages, setStages] = useState(() => formFromPreset('league'));
+  const structure = structureFrom(stages);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -82,13 +87,15 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
           : null;
       case 2:
         return null;
-      default:
+      case 3:
         return teamIds.length < 2 ? 'Pick at least two teams.' : null;
+      default:
+        return structure.ok ? null : 'Fix the stages marked above.';
     }
   };
 
   const create = async () => {
-    if (!conditions.ok) return;
+    if (!conditions.ok || !structure.ok) return;
     setSaving(true);
     try {
       const tournamentId = await createTournament.mutateAsync({
@@ -96,7 +103,7 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
         slug,
         conditions: conditions.value,
         rules: { ...getTournamentRulesPreset(rulesKey), oneTeamPerPlayer },
-        rounds,
+        stages: structure.stages,
         visibility: details.visibility,
         startsOn: details.startsOn,
         endsOn: details.endsOn,
@@ -108,10 +115,13 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
         fetchTeamSquads(teamIds),
       ]);
       const squad = squadPlan(squads, oneTeamPerPlayer);
+      // One group takes everyone; with more, the organizer places or draws the teams next.
+      const first = tournament?.stages[0];
       await addTeams.mutateAsync({
         tournamentId,
         teamIds,
-        groupId: tournament?.stage?.groupId ?? null,
+        group:
+          first?.groups.length === 1 ? { stageId: first.id, groupId: first.groups[0]!.id } : null,
         squad: squad.rows,
       });
       void navigate(`/tournaments/${tournamentId}`, {
@@ -250,15 +260,6 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
                 </label>
               ))}
             </fieldset>
-            <fieldset className="grid grid-cols-2 gap-2">
-              <legend className="mb-2 text-sm font-semibold">Each pair of teams plays</legend>
-              <Choice name="rounds" checked={rounds === 1} onChange={() => setRounds(1)}>
-                Once
-              </Choice>
-              <Choice name="rounds" checked={rounds === 2} onChange={() => setRounds(2)}>
-                Twice
-              </Choice>
-            </fieldset>
             <label className="flex items-center gap-3">
               <input
                 type="checkbox"
@@ -268,6 +269,30 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
               />
               A player can play for one team only
             </label>
+          </div>
+        )}
+
+        {step === 4 && (
+          <div className="flex flex-col gap-6">
+            <StructurePresets
+              picked={structureKey}
+              onPick={(key, form) => {
+                setStructureKey(key);
+                setStages(form);
+                setError(null);
+              }}
+            />
+            <StructureEditor
+              form={stages}
+              onChange={(form) => {
+                setStages(form);
+                setError(null);
+              }}
+              // Marked once "Create tournament" was tapped, not while still changing things.
+              problems={error && !structure.ok ? structure.problems : new Map()}
+              teamCount={teamIds.length}
+              defaultPreset={presetKey}
+            />
           </div>
         )}
 

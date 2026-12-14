@@ -70,3 +70,46 @@ export function roundRobin(teamIds: readonly string[], options: RoundRobinOption
   }
   return fixtures;
 }
+
+/**
+ * Deals teams into groups one at a time, in the order given, so group sizes differ by at most
+ * one. The engine uses no randomness: for a random draw the app shuffles the teams first.
+ */
+export function dealIntoGroups(teamIds: readonly string[], groupCount: number): string[][] {
+  if (groupCount < 1) throw new Error('There must be at least one group.');
+  if (new Set(teamIds).size !== teamIds.length) throw new Error('Each team can be listed once.');
+  const groups: string[][] = Array.from({ length: groupCount }, () => []);
+  for (const [i, teamId] of teamIds.entries()) groups[i % groupCount]!.push(teamId);
+  return groups;
+}
+
+export interface GroupFixture extends Fixture {
+  /** The id of the group both teams are in. */
+  group: string;
+}
+
+/**
+ * Every group's round robin, played side by side: round 1 of all the groups, then round 2. In a
+ * round the groups take turns, which gives teams a rest between their matches.
+ */
+export function groupFixtures(
+  groups: readonly { id: string; teamIds: readonly string[] }[],
+  options: RoundRobinOptions,
+): GroupFixture[] {
+  const everyone = groups.flatMap((g) => g.teamIds);
+  if (new Set(everyone).size !== everyone.length) {
+    throw new Error('A team can be in only one group.');
+  }
+  const perGroup = groups.map((g) =>
+    roundRobin(g.teamIds, options).map((f) => ({ ...f, group: g.id })),
+  );
+  const lastRound = Math.max(0, ...perGroup.flat().map((f) => f.round));
+  const fixtures: GroupFixture[] = [];
+  for (let round = 1; round <= lastRound; round++) {
+    const turns = perGroup.map((list) => list.filter((f) => f.round === round));
+    for (let i = 0; turns.some((list) => i < list.length); i++) {
+      for (const list of turns) if (list[i]) fixtures.push(list[i]!);
+    }
+  }
+  return fixtures;
+}

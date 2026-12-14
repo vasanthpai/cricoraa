@@ -13,4 +13,11 @@ export {
   type StandingsOptions,
   type TieBreak,
 } from './standings';
-export { roundRobin, type Fixture, type RoundRobinOptions } from './fixtures';
+export {
+  dealIntoGroups,
+  groupFixtures,
+  roundRobin,
+  type Fixture,
+  type GroupFixture,
+  type RoundRobinOptions,
+} from './fixtures';

@@ -43,7 +43,8 @@ export function StartFixture() {
   const team = (side: Side) =>
     t.teams.find((x) => x.id === (side === 'home' ? fixture.home_team_id : fixture.away_team_id));
   const names = { home: team('home')?.name ?? 'Home', away: team('away')?.name ?? 'Away' };
-  const size = t.playing_conditions.playersPerSide;
+  const stage = t.stages.find((s) => s.id === fixture.stage_id);
+  const size = (stage?.conditions ?? t.playing_conditions).playersPerSide;
 
   const stepProblem = (): string | null => {
     if (step === 0) return xiProblem(homeXi, size);
