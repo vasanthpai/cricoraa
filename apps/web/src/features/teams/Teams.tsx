@@ -4,6 +4,7 @@ import { TeamBadge } from '../../components/TeamBadge';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { saveErrorMessage, useCreateTeam, useMyTeams } from './api';
+import { useTeamsIPlayFor } from './invites';
 import { FormError, OfflineNotice, PrimaryButton, TextField } from './fields';
 import { SHORT_NAME_MAX, suggestShortName, validateTeam } from './team-form';
 
@@ -57,7 +58,32 @@ function TeamsFor({ ownerId }: { ownerId: string }) {
           </ul>
         )}
       </section>
+      <PlaysFor userId={ownerId} />
     </main>
+  );
+}
+
+/** Teams the user joined through an invite link (their own teams are listed above). */
+function PlaysFor({ userId }: { userId: string }) {
+  const teams = useTeamsIPlayFor(userId);
+  if (!teams.data?.length) return null;
+  return (
+    <section aria-label="Teams you play for" className="flex flex-col gap-2">
+      <h2 className="font-semibold">Teams you play for</h2>
+      <ul className="flex flex-col gap-2">
+        {teams.data.map((team) => (
+          <li key={team.id}>
+            <Link
+              to={`/teams/${team.id}`}
+              className="bg-surface border-line rounded-card flex items-center gap-3 border p-4 font-semibold"
+            >
+              <TeamBadge team={team} />
+              {team.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

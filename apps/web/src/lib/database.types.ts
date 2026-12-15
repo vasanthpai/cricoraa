@@ -89,6 +89,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"invites": {
+                  Row: {
+                    "created_at": string,"created_by": string,"expires_at": string,"id": string,"kind": string,"revoked_at": string | null,"team_id": string,"token_hash": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string,"expires_at": string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id": string,"token_hash": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"expires_at"?: string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id"?: string,"token_hash"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invites_team_id_fkey"
+      columns: ["team_id"]
+isOneToOne: false
+      referencedRelation: "teams"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"match_events": {
                   Row: {
                     "client_id": string,"created_at": string,"created_by": string,"id": number,"match_id": string,"payload": NonNullable<Json>,"seq": number,"type": string
@@ -247,14 +267,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_url": string | null,"created_at": string,"display_name": string,"id": string
+                    "adult_confirmed_at": string | null,"avatar_url": string | null,"created_at": string,"display_name": string,"id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id": string
+                    "adult_confirmed_at"?: string | null,"avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id": string
                   }
                   Update: {
-                    "avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string
+                    "adult_confirmed_at"?: string | null,"avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string
                   }
                   Relationships: [
                     
@@ -481,7 +501,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "add_fixtures":
+            "accept_squad_invite":
+{ Args: { "p_adult": boolean,"p_name"?: string,"p_player_id"?: string,"p_role"?: string,"p_token": string }; Returns: string
+                           },
+"add_fixtures":
 { Args: { "p_fixtures": Json,"p_stage_id": string }; Returns: number
                            },
 "add_knockout_matches":
@@ -496,11 +519,22 @@ isOneToOne: false
 "create_match":
 { Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
                            },
+"create_squad_invite":
+{ Args: { "p_days"?: number,"p_team_id": string }; Returns: {
+              "expires_at": string,"token": string
+            }[]
+                           },
 "create_tournament":
 { Args: { "p_ends_on"?: string,"p_ground"?: string,"p_name": string,"p_playing_conditions": Json,"p_rounds"?: number,"p_rules": Json,"p_slug": string,"p_stages"?: Json,"p_starts_on"?: string,"p_visibility"?: string }; Returns: string
                            },
 "in_tournament_squad":
 { Args: { "p_player_id": string,"p_tournament_id": string }; Returns: boolean
+                           },
+"invite_hash":
+{ Args: { "p_token": string }; Returns: string
+                           },
+"invite_preview":
+{ Args: { "p_token": string }; Returns: Json
                            },
 "owns_image":
 { Args: { "p_name": string }; Returns: boolean
@@ -510,6 +544,9 @@ isOneToOne: false
                            },
 "release_scorer_lock":
 { Args: { "p_device_id": string,"p_match_id": string }; Returns: boolean
+                           },
+"revoke_squad_invite":
+{ Args: { "p_team_id": string }; Returns: undefined
                            },
 "save_entrants":
 { Args: { "p_matches": Json,"p_stage_id": string,"p_teams": (string)[] }; Returns: undefined
@@ -534,6 +571,9 @@ isOneToOne: false
                            },
 "take_scorer_lock":
 { Args: { "p_device_id": string,"p_force"?: boolean,"p_match_id": string }; Returns: Json
+                           },
+"unlink_player":
+{ Args: { "p_player_id": string }; Returns: undefined
                            }
           }
           Enums: {

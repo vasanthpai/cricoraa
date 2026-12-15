@@ -1,6 +1,6 @@
 # Plan: team roles, invite links and one team per player
 
-- Status: proposed 2026-12-15
+- Status: approved 2026-12-15 with the recommended answers ([ADR 0019](../adr/0019-team-roles-and-player-accounts.md)); PR 1 built
 - Date: 2026-12-15
 - Issues: #71 team roles, #72 invite links, #73 one team per player, and the fixture scorers promised in the [v0.2 plan](v0.2-league.md) ("assigned scorers arrive with team roles")
 - Gate it serves: _one full league finished on the app_ ([roadmap](../roadmap.md)). A real league needs teams that look after their own squads and more than one scorer.
@@ -107,7 +107,9 @@ Each PR updates data-model.md and the roadmap. An ADR records the roles model on
 
 **Testing with two people:** the e2e tests sign in two accounts in two browser contexts (the owner and the player, or the organizer and the scorer). The local test sign-in already makes any number of accounts.
 
-## Open questions
+## Decisions on the open questions (approved 2026-12-15)
+
+All five recommended answers were approved.
 
 1. **Captain rights: derived or a separate setting?**
    - _Recommended:_ derived from the squad captain, as above. There's one thing to set, and it matches how teams think about it.

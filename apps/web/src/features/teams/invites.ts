@@ -1,0 +1,188 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '../../lib/supabase';
+import type { Player } from './api';
+
+/**
+ * Squad invite links (#72). The database keeps only a hash of each token, so a link can be shown
+ * once, when it is made; after that the team sees when it runs out and can make a new one.
+ */
+
+function client() {
+  if (!supabase) throw new Error('Supabase is not configured');
+  return supabase;
+}
+
+export const inviteKeys = {
+  team: (teamId: string) => ['invites', 'team', teamId] as const,
+  preview: (token: string) => ['invites', 'preview', token] as const,
+  playsFor: (userId: string) => ['teams', 'playsFor', userId] as const,
+};
+
+/** The address a player opens to join. */
+export const joinUrl = (origin: string, token: string) => `${origin}/join/${token}`;
+
+export const inviteShareText = (teamName: string) => `Join ${teamName} on Cricoraa`;
+
+/** "until Tue 22 Dec": short enough for a phone, with the weekday people plan by. */
+export function untilText(iso: string): string {
+  const date = new Date(iso);
+  return `until ${date.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+}
+
+export type InvitePreview =
+  | { status: 'unknown' }
+  | {
+      status: 'open' | 'expired' | 'revoked';
+      team: {
+        id: string;
+        name: string;
+        shortName: string | null;
+        logoPath: string | null;
+        colour: string | null;
+      };
+      expiresAt: string;
+      signedIn: boolean;
+      alreadyIn: boolean;
+      myPlayer: { id: string; name: string } | null;
+      unclaimed: { id: string; name: string; nickname: string | null }[];
+    };
+
+/** What a player sees about a squad row: their own, joined by someone, or typed in. */
+export function squadRowAccess(
+  player: Pick<Player, 'owner_id' | 'profile_id'>,
+  userId: string | null,
+  isTeamOwner: boolean,
+) {
+  const isMe = userId !== null && player.profile_id === userId;
+  const joined = player.profile_id !== null;
+  return {
+    isMe,
+    joined,
+    // Until a player claims their record, the team edits it; after that, only the player.
+    canEdit: isMe || (!joined && player.owner_id === userId),
+    canRemove: isTeamOwner,
+    canLeave: isMe,
+    // A wrong claim: the team that typed the record in takes it back.
+    canUnlink: isTeamOwner && joined && !isMe && player.owner_id === userId,
+  };
+}
+
+/** The team's working link, if any (only its owner can read it). */
+export function useSquadInvite(teamId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: inviteKeys.team(teamId),
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('invites')
+        .select('id, expires_at')
+        .eq('team_id', teamId)
+        .eq('kind', 'squad')
+        .is('revoked_at', null)
+        .gt('expires_at', new Date().toISOString())
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useCreateSquadInvite(teamId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error } = await client()
+        .rpc('create_squad_invite', { p_team_id: teamId })
+        .single();
+      if (error) throw error;
+      return { token: data.token, expiresAt: data.expires_at };
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: inviteKeys.team(teamId) }),
+  });
+}
+
+export function useRevokeSquadInvite(teamId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await client().rpc('revoke_squad_invite', { p_team_id: teamId });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: inviteKeys.team(teamId) }),
+  });
+}
+
+/** The join page: refreshed after sign-in, since signed-in users see more. */
+export function useInvitePreview(token: string, userId: string | null) {
+  return useQuery({
+    queryKey: [...inviteKeys.preview(token), userId],
+    queryFn: async () => {
+      const { data, error } = await client().rpc('invite_preview', { p_token: token });
+      if (error) throw error;
+      return data as unknown as InvitePreview;
+    },
+  });
+}
+
+export function useAcceptSquadInvite(token: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (choice: {
+      playerId?: string;
+      name?: string;
+      role?: string;
+      adult: boolean;
+    }) => {
+      const { data, error } = await client().rpc('accept_squad_invite', {
+        p_token: token,
+        p_adult: choice.adult,
+        p_player_id: choice.playerId,
+        p_name: choice.name,
+        p_role: choice.role,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['teams'] }),
+        queryClient.invalidateQueries({ queryKey: ['invites'] }),
+      ]),
+  });
+}
+
+/** The player, or the team that typed the record in, unlinks the account; the record stays. */
+export function useUnlinkPlayer() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (playerId: string) => {
+      const { error } = await client().rpc('unlink_player', { p_player_id: playerId });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['teams'] }),
+  });
+}
+
+/** Teams the signed-in user plays for (through records linked to their account). */
+export function useTeamsIPlayFor(userId: string) {
+  return useQuery({
+    queryKey: inviteKeys.playsFor(userId),
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('team_players')
+        .select('teams(id, name, short_name, logo_path, colour), players!inner(profile_id)')
+        .eq('players.profile_id', userId);
+      if (error) throw error;
+      return data.map((row) => row.teams);
+    },
+  });
+}
+
+/** The database's own message for an invite it refused, which is written for the player. */
+export function inviteErrorMessage(error: unknown): string {
+  if (!navigator.onLine) return 'You’re offline. Connect to join.';
+  const message = (error as { message?: string; code?: string } | null)?.message;
+  const code = (error as { code?: string } | null)?.code;
+  if (code === '22023' && message) return message;
+  return 'Couldn’t join. Check your connection and try again.';
+}

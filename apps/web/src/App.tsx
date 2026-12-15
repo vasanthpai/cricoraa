@@ -12,6 +12,7 @@ import { ScoringScreen } from './features/scoring/ScoringScreen';
 import { MatchPage } from './features/matches/MatchPage';
 import { NewMatch } from './features/matches/NewMatch';
 import { Privacy } from './features/privacy/Privacy';
+import { JoinTeam } from './features/teams/JoinTeam';
 import { TeamDetail } from './features/teams/TeamDetail';
 import { PublicTournament } from './features/tournaments/PublicTournament';
 import { TournamentSummary } from './features/tournaments/TournamentSummary';
@@ -44,6 +45,8 @@ const router = createBrowserRouter([
       { path: '/m/:matchId', element: <LivePage /> },
       { path: '/t/:slug', element: <PublicTournament /> },
       { path: '/t/:slug/summary', element: <TournamentSummary /> },
+      // Public, so the team's name shows before signing in; joining needs an account.
+      { path: '/join/:token', element: <JoinTeam /> },
       {
         element: <RequireAuth />,
         children: [
