@@ -150,7 +150,7 @@ Presets: `standard`, `icc` (wins before NRR) and `noShowPenalty` (awarded loss �
 - **Batting:** innings, not outs (retired hurt and retired not out count as not out; retired out as out), runs, balls, fours, sixes, highest score, 50s (50–99), 100s, ducks (out for nought) and the fewest balls to a fifty. Average and strike rate are worked out from these (`battingAverage`, `strikeRate`); no average until the batter has been out.
 - **Bowling:** innings, legal balls, runs charged to the bowler, wickets, wides, no-balls, best figures, 3-fors (3–4) and 5-fors. Ball by ball, it also counts dot balls (a legal ball with nothing charged to the bowler, a wicket ball included) and maidens (a whole over by one bowler with nothing charged; a bowler changed mid-over starts afresh).
 - **Fielding:** catches, run outs and stumpings, from the dismissal's fielder, and the keeper's catches when the match names its keepers.
-- **Records:** highest total, lowest completed total (all out or overs used up), biggest wins by runs and by wickets, highest score, best bowling, highest partnership (runs while the same two batters were together, the ball a wicket fell on included), fastest fifty and most sixes in an innings. Of equal records, the earlier stands.
+- **Records:** highest total, lowest completed total (all out or overs used up), biggest wins by runs and by wickets, highest score, best bowling (at least one wicket), highest partnership (runs while the same two batters were together, the ball a wicket fell on included), fastest fifty and most sixes in an innings. Of equal records, the earlier stands.
 - Super overs are left out, as in published statistics.
 
 **Impact score** (`awards.impact` in Tournament Rules) gives each player points per match:

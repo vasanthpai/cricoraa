@@ -14,6 +14,7 @@ import { NewMatch } from './features/matches/NewMatch';
 import { Privacy } from './features/privacy/Privacy';
 import { TeamDetail } from './features/teams/TeamDetail';
 import { PublicTournament } from './features/tournaments/PublicTournament';
+import { TournamentSummary } from './features/tournaments/TournamentSummary';
 import { EditDetails } from './features/tournaments/EditDetails';
 import { EditStructure } from './features/tournaments/EditStructure';
 import { NewTournament } from './features/tournaments/NewTournament';
@@ -42,6 +43,7 @@ const router = createBrowserRouter([
       // Public: anyone with the link follows the score, signed in or not.
       { path: '/m/:matchId', element: <LivePage /> },
       { path: '/t/:slug', element: <PublicTournament /> },
+      { path: '/t/:slug/summary', element: <TournamentSummary /> },
       {
         element: <RequireAuth />,
         children: [

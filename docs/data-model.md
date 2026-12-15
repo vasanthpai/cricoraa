@@ -29,9 +29,10 @@
 | `tournament_teams`   | Teams entered                                                    | `tournament_id`, `team_id`. `group_id` is no longer used (replaced by `group_teams`) and will be removed in a later release                                                                                                                                                                                                                                                                                                        |
 | `tournament_players` | Tournament squads                                                | `tournament_id`, `team_id`, `player_id`. A trigger checks the player is in the team's squad and, unless the rules set `oneTeamPerPlayer: false`, in no other team's squad in the tournament                                                                                                                                                                                                                                        |
 | `team_contacts`      | Who to call about a team                                         | `team_id`, `name`, `phone`. **Private:** only the team's owner can read it ([ADR 0018](adr/0018-images-and-private-contacts.md))                                                                                                                                                                                                                                                                                                   |
+| `tournament_awards`  | Awards the organizer gives                                       | `tournament_id`, `award` (`bestBatter`, `mvp`, … or `custom-…`; one row each), `title`, `player_id` (the pick; must be in a tournament squad), `suggested_player_id` (the app's suggestion when it was saved, so a changed pick shows), `note`, `sort_order`                                                                                                                                                                       |
 | `matches` (columns)  | Fixtures are matches                                             | `tournament_id`, `stage_id`, `group_id`, `round`, `match_number`, `bracket_key` (a knockout match’s place, e.g. `SF1`; one per stage), all nullable so quick matches are unchanged                                                                                                                                                                                                                                                 |
 
-Standings are never stored: the app computes them from `match_snapshots` with the engine ([ADR 0016](adr/0016-tournaments-and-standings.md)).
+Standings are never stored: the app computes them from `match_snapshots` with the engine ([ADR 0016](adr/0016-tournaments-and-standings.md)). Stats and leaderboards aren't either: the app replays the tournament's `match_events` with the engine's `tournamentStats`. Only the awards the organizer confirms are stored.
 
 A result without play (walkover, forfeit, awarded, abandoned before the first ball) is an ordinary event sent through `submit-events`, so a fixture can be `completed` with no toss or XIs. Undoing it puts a fixture without a toss back to `scheduled`. A fixture that has any events can no longer be removed, because events are never deleted.
 
@@ -39,7 +40,6 @@ A result without play (walkover, forfeit, awarded, abandoned before the first ba
 
 | Release | Tables                                                                                     |
 | ------- | ------------------------------------------------------------------------------------------ |
-| v0.2    | `tournament_awards` ([plan](plans/v0.2-league.md))                                         |
 | v0.3    | `organizations`, `organization_members`, `registrations`, `payments`, `sponsors`, `themes` |
 | v0.5    | `auctions`, `auction_lots`, `bids`                                                         |
 | v1.x    | `clubs`, `memberships`, `training_sessions`, `attendance`, `coach_reviews`, `player_goals` |
@@ -57,6 +57,7 @@ A result without play (walkover, forfeit, awarded, abandoned before the first ba
 | `tournaments`                                                               | public, or the owner                | owner                                                                                                        |
 | `stages`, `groups`, `group_teams`, `tournament_teams`, `tournament_players` | same as the tournament              | tournament owner (in v0.2 only with teams they own). A team with matches in a group can't be taken out of it |
 | `stage_entrants`, `planned_matches`                                         | same as the tournament              | tournament owner. Entrants can’t be removed while the knockout has matches                                   |
+| `tournament_awards`                                                         | same as the tournament              | tournament owner; the winner must be in one of the tournament's squads (`in_tournament_squad`)               |
 | `matches` (delete)                                                          | —                                   | creator, only an unstarted fixture (no toss)                                                                 |
 
 `can_read_match(match_id)` and `can_read_tournament(tournament_id)` centralise the visibility checks; `owns_tournament(tournament_id)` the organizer check.

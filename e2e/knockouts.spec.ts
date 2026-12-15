@@ -87,7 +87,7 @@ test('a straight knockout: draw, rain, and the organizer decides', async ({ page
 
   // No groups, so no points table. Nobody is picked until the draw.
   await expect(page.getByRole('heading', { name: 'Open Cup' })).toBeVisible();
-  await expect(page.getByRole('tab')).toHaveText(['Fixtures', /Teams/]);
+  await expect(page.getByRole('tab')).toHaveText(['Fixtures', 'Stats', /Teams/]);
   const confirm = page.getByRole('form', { name: 'Confirm the teams' });
   await confirm.getByRole('button', { name: 'Confirm and make the matches' }).click();
   await expect(confirm.getByRole('alert')).toHaveText('Choose a team for every place.');

@@ -26,9 +26,10 @@ import { ballText, datesText, RULES_PRESET_LABEL, STATUS_LABEL } from './labels'
 import { Groups } from './Groups';
 import { PointsTables } from './PointsTable';
 import { groupTables } from './table';
+import { StatsTab } from './StatsTab';
 import { squadPlan } from './tournament-form';
 
-type Tab = 'fixtures' | 'table' | 'teams';
+type Tab = 'fixtures' | 'table' | 'stats' | 'teams';
 
 /** The organizer's page for a tournament. Anyone else signed in sees it read-only. */
 export function TournamentPage() {
@@ -92,6 +93,7 @@ export function TournamentView({
   const tabs: Record<Tab, string> = {
     fixtures: 'Fixtures',
     table: tables.length > 1 ? 'Tables' : 'Table',
+    stats: 'Stats',
     teams: `Teams (${t.teams.length})`,
   };
   // A straight knockout has no points table.
@@ -153,6 +155,14 @@ export function TournamentView({
           </p>
         </div>
       )}
+      {t.status === 'completed' && (
+        <Link
+          to={`/t/${t.slug}/summary`}
+          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+        >
+          Tournament summary and awards
+        </Link>
+      )}
 
       <div role="tablist" aria-label="Tournament" className="border-line flex border-b">
         {shown.map((id) => (
@@ -189,6 +199,8 @@ export function TournamentView({
           />
         ) : tab === 'table' ? (
           <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
+        ) : tab === 'stats' ? (
+          <StatsTab tournament={t} fixtures={list} canEdit={canEdit} />
         ) : (
           <TeamsTab tournament={t} isOwner={canEdit} />
         )}

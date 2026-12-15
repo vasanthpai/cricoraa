@@ -19,7 +19,7 @@ export type TelemetryEvents = {
   ball_scored: { format: string; over: number };
   match_completed: { format: string; result: string };
   sync_failed: { reason: string };
-  share_clicked: { what: 'liveLink' | 'summaryCard' | 'tournamentLink' };
+  share_clicked: { what: 'liveLink' | 'summaryCard' | 'tournamentLink' | 'tournamentCard' };
 };
 
 export function telemetrySettings(input: {

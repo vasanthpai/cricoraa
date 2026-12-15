@@ -11,7 +11,7 @@ type Palette = Record<
 >;
 
 /** The card uses the theme the viewer has on, read from the design tokens. */
-function palette(): Palette & { font: string; scoreFont: string } {
+export function palette(): Palette & { font: string; scoreFont: string } {
   const css = getComputedStyle(document.documentElement);
   const token = (name: string) => css.getPropertyValue(`--cr-${name}`).trim();
   return {
@@ -101,7 +101,13 @@ export function wrapText(
   return y + (shown.length - 1) * lineHeight;
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+export function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, 28);
 }

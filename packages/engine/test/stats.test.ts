@@ -214,6 +214,14 @@ describe('tournamentStats: records', () => {
     });
   });
 
+  it('best bowling needs a wicket', () => {
+    const r = tournamentStats(
+      [match('m4', { home: 'A', away: 'B' }, [start('home', 'h1', 'h2', 'a1'), four()])],
+      weights,
+    );
+    expect(r.ok && r.value.records.bestBowling).toBe(null);
+  });
+
   it('a chase that is still going isn’t a completed total', () => {
     const r = tournamentStats(
       [match('m3', { home: 'A', away: 'B' }, [start('home', 'h1', 'h2', 'a1'), runs(1)])],

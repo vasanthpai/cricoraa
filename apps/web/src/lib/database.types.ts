@@ -365,6 +365,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"tournament_awards": {
+                  Row: {
+                    "award": string,"created_at": string,"id": string,"note": string | null,"player_id": string | null,"sort_order": number,"suggested_player_id": string | null,"title": string,"tournament_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "award": string,"created_at"?: string,"id"?: string,"note"?: string | null,"player_id"?: string | null,"sort_order"?: number,"suggested_player_id"?: string | null,"title": string,"tournament_id": string
+                  }
+                  Update: {
+                    "award"?: string,"created_at"?: string,"id"?: string,"note"?: string | null,"player_id"?: string | null,"sort_order"?: number,"suggested_player_id"?: string | null,"title"?: string,"tournament_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "tournament_awards_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: false
+      referencedRelation: "players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "tournament_awards_suggested_player_id_fkey"
+      columns: ["suggested_player_id"]
+isOneToOne: false
+      referencedRelation: "players"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "tournament_awards_tournament_id_fkey"
+      columns: ["tournament_id"]
+isOneToOne: false
+      referencedRelation: "tournaments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"tournament_players": {
                   Row: {
                     "added_at": string,"player_id": string,"team_id": string,"tournament_id": string
@@ -466,6 +498,9 @@ isOneToOne: false
                            },
 "create_tournament":
 { Args: { "p_ends_on"?: string,"p_ground"?: string,"p_name": string,"p_playing_conditions": Json,"p_rounds"?: number,"p_rules": Json,"p_slug": string,"p_stages"?: Json,"p_starts_on"?: string,"p_visibility"?: string }; Returns: string
+                           },
+"in_tournament_squad":
+{ Args: { "p_player_id": string,"p_tournament_id": string }; Returns: boolean
                            },
 "owns_image":
 { Args: { "p_name": string }; Returns: boolean
