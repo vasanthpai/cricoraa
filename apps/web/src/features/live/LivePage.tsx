@@ -12,6 +12,7 @@ import { ballLog, resultText, type Roster } from '../scoring/session';
 import { rosterOf } from '../scoring/use-scoring';
 import { preview } from './preview';
 import { ShareSummary } from '../summary/ShareSummary';
+import { TournamentChaseNeed } from '../tournaments/WhatTheyNeed';
 import { ShareLiveLink } from './ShareLiveLink';
 import { useLiveMatch } from './use-live-match';
 
@@ -78,7 +79,14 @@ export function LivePage() {
       <Celebration lines={comms} />
       <Freshness updatedAt={updatedAt} finished={!!state?.result} />
       {state ? (
-        <LiveScore state={state} events={events} roster={roster} names={names} />
+        <>
+          <LiveScore state={state} events={events} roster={roster} names={names} />
+          <TournamentChaseNeed
+            tournamentId={match.tournament_id}
+            matchId={match.id}
+            state={state}
+          />
+        </>
       ) : (
         <p className="text-ink-muted px-4">The match hasn’t started yet.</p>
       )}

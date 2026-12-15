@@ -16,6 +16,8 @@ export async function makeTeam(page: Page, name: string, players: string[]) {
   await expect(page.getByRole('heading', { name: new RegExp(name) })).toBeVisible();
   const addPlayer = page.getByRole('form', { name: 'Add player' });
   for (const player of players) {
+    // The field clears once the last player is saved; typing earlier would be wiped.
+    await expect(addPlayer.getByLabel('Player name')).toHaveValue('');
     await addPlayer.getByLabel('Player name').fill(player);
     await addPlayer.getByRole('button', { name: 'Add player' }).click();
     await expect(page.getByRole('region', { name: 'Squad' }).getByText(player)).toBeVisible();

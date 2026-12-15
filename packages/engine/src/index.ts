@@ -23,3 +23,13 @@ export {
   type RoundRobinOptions,
 } from './fixtures';
 export * from './knockout';
+export {
+  aimMet,
+  battingFirstNeed,
+  chasingNeed,
+  hypotheticalMatch,
+  type BattingFirstNeed,
+  type ChasingNeed,
+  type NeedQuestion,
+  type StandingsAim,
+} from './calculator';

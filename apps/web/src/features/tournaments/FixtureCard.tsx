@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { TeamBadge, type TeamLook } from '../../components/TeamBadge';
 import { useOnline } from '../../lib/use-online';
@@ -26,6 +26,7 @@ export function FixtureCard({
   label,
   knockout = false,
   note = null,
+  needs = null,
   isOwner,
   canEdit,
 }: {
@@ -38,6 +39,8 @@ export function FixtureCard({
   knockout?: boolean;
   /** Who goes through, when the result alone doesn't say it. */
   note?: string | null;
+  /** "What they need", for a league match still to play. */
+  needs?: ReactNode;
   isOwner: boolean;
   canEdit: boolean;
 }) {
@@ -93,6 +96,7 @@ export function FixtureCard({
         {whenText(f.scheduled_at)}
         {f.ground && ` · ${f.ground}`}
       </p>
+      {!started && !result && needs}
 
       {recording ? (
         <RecordResult

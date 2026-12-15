@@ -16,6 +16,7 @@ import {
   suggestedGroups,
   type GoingThrough,
 } from './bracket';
+import { fixtureContext } from './calculator';
 import { FixtureCard } from './FixtureCard';
 import { GroupList, PlaceTeams, UnlockTeams } from './Groups';
 import { KnockoutSection } from './KnockoutSection';
@@ -23,6 +24,7 @@ import { DrawOfLots } from './PointsTable';
 import { groupsProblem, knockoutRounds, leagueText, teamsInto, throughText } from './structure';
 import { carriedOver, levelTeams, type GroupTable } from './table';
 import { byRound, leagueFixtures, type FixtureRow } from './tournament-form';
+import { WhatTheyNeed } from './WhatTheyNeed';
 
 type Stage = TournamentDetails['stages'][number];
 
@@ -58,6 +60,7 @@ export function FixturesTab({
     const index = t.stages.findIndex((stage) => stage.id === f.stage_id);
     const match = views[index]?.matches.find((m) => m.fixture?.id === f.id);
     const group = f.group_id ? groupName.get(f.group_id) : undefined;
+    const ctx = f.toss === null ? fixtureContext(t, fixtures, f) : null;
     return (
       <FixtureCard
         key={f.id}
@@ -68,6 +71,7 @@ export function FixturesTab({
         label={match?.label ?? group ?? null}
         knockout={match !== undefined}
         note={match ? knockoutNote(match, t.stages[index - 1]?.name ?? null, teamName) : null}
+        needs={ctx && <WhatTheyNeed ctx={ctx} teamName={teamName} />}
         isOwner={isOwner}
         canEdit={canEdit}
       />

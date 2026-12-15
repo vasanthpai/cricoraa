@@ -51,6 +51,7 @@ import { reportError } from '../../lib/telemetry';
 import { useScoringTelemetry } from './use-scoring-telemetry';
 import { scorecard } from './scorecard';
 import { useScoringSession, type ScoringSession } from './use-scoring';
+import { TournamentChaseNeed } from '../tournaments/WhatTheyNeed';
 
 export function ScoringScreen() {
   const { matchId = '' } = useParams();
@@ -214,6 +215,9 @@ function Scorer({ session }: { session: ScoringSession }) {
       <Celebration lines={comms} />
 
       <Header state={state} names={names} roster={roster} log={log} />
+      {step.kind === 'openers' && (
+        <TournamentChaseNeed tournamentId={match.tournament_id} matchId={match.id} state={state} />
+      )}
 
       {(error || session.replayError) && (
         <p role="alert" className="text-wicket mx-4 mt-2 text-sm font-semibold">
