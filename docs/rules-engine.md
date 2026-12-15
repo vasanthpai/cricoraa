@@ -132,14 +132,44 @@ Checked against the published tables of 10 real seasons ([testing.md](testing.md
 
 A tournament's **Tournament Rules** (`packages/schema/src/tournament-rules.ts`) turn results into a table. Like Playing Conditions they are versioned JSON with presets ([ADR 0016](adr/0016-tournaments-and-standings.md), [plan](plans/v0.2-league.md)).
 
-| Setting                                                      | Values                                                                                                                                                                 |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `points.win`, `points.tie`, `points.noResult`, `points.loss` | −5 to 10; defaults 2, 1, 1, 0. A tie scores only when it stands after any super over                                                                                   |
-| `points.awardedWin`, `points.awardedLoss`                    | walkover, forfeit or awarded match; defaults 2 and 0                                                                                                                   |
-| `tieBreakers`                                                | after points, an ordered list from `wins`, `nrr`, `headToHead`, `boundaryCount`, `drawOfLots`; each once, draw of lots last. Default `nrr`, `headToHead`, `drawOfLots` |
-| `oneTeamPerPlayer`                                           | a player can be in only one squad in the tournament (default on)                                                                                                       |
+| Setting                                                      | Values                                                                                                                                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `points.win`, `points.tie`, `points.noResult`, `points.loss` | −5 to 10; defaults 2, 1, 1, 0. A tie scores only when it stands after any super over                                                                                     |
+| `points.awardedWin`, `points.awardedLoss`                    | walkover, forfeit or awarded match; defaults 2 and 0                                                                                                                     |
+| `tieBreakers`                                                | after points, an ordered list from `wins`, `nrr`, `headToHead`, `boundaryCount`, `drawOfLots`; each once, draw of lots last. Default `nrr`, `headToHead`, `drawOfLots`   |
+| `oneTeamPerPlayer`                                           | a player can be in only one squad in the tournament (default on)                                                                                                         |
+| `stats.minBallsFaced`, `stats.minBallsBowled`                | fewest balls to appear in the strike-rate and economy tables and awards; `null` (default) = one innings' quota faced, half of it bowled (T20: 120 and 60; T5: 30 and 15) |
+| `awards.impact`                                              | impact score weights (see [Tournament stats](#tournament-stats)); each can be changed on its own                                                                         |
 
 Presets: `standard`, `icc` (wins before NRR) and `noShowPenalty` (awarded loss −1). The engine never draws lots: teams still level are marked for the organizer's draw.
+
+## Tournament stats
+
+`tournamentStats(matches, weights)` (`packages/engine/src/stats.ts`) replays each match from its events and adds up every player's figures. Like the table, stats are computed, never stored.
+
+- **Batting:** innings, not outs (retired hurt and retired not out count as not out; retired out as out), runs, balls, fours, sixes, highest score, 50s (50–99), 100s, ducks (out for nought) and the fewest balls to a fifty. Average and strike rate are worked out from these (`battingAverage`, `strikeRate`); no average until the batter has been out.
+- **Bowling:** innings, legal balls, runs charged to the bowler, wickets, wides, no-balls, best figures, 3-fors (3–4) and 5-fors. Ball by ball, it also counts dot balls (a legal ball with nothing charged to the bowler, a wicket ball included) and maidens (a whole over by one bowler with nothing charged; a bowler changed mid-over starts afresh).
+- **Fielding:** catches, run outs and stumpings, from the dismissal's fielder, and the keeper's catches when the match names its keepers.
+- **Records:** highest total, lowest completed total (all out or overs used up), biggest wins by runs and by wickets, highest score, best bowling, highest partnership (runs while the same two batters were together, the ball a wicket fell on included), fastest fifty and most sixes in an innings. Of equal records, the earlier stands.
+- Super overs are left out, as in published statistics.
+
+**Impact score** (`awards.impact` in Tournament Rules) gives each player points per match:
+
+| For                      | Default                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| Run; four; six           | 1; +1; +2                                                  |
+| Fifty; hundred           | 8; 16 (a hundred instead of a fifty)                       |
+| Fast scoring             | 0.5 per run above the match's run rate for the balls faced |
+| Wicket; dot ball; maiden | 25; 1; 12                                                  |
+| 3 wickets; 5 wickets     | 8; 16 (five instead of three)                              |
+| Runs saved               | 1 per run below the match's run rate for the balls bowled  |
+| Catch; run out; stumping | 8; 8; 12                                                   |
+
+Fast scoring and runs saved compare with the match's own run rate (both innings), so slow batting and expensive bowling cost points, and the score means the same in a T5 as in a T20. `matchStats` lists a match's players highest impact first: the player of the match suggestion.
+
+**Leaderboards** (`leaderboard(players, kind, { minimums, limit })`): most runs (level: fewer balls), most wickets (level: better economy), strike rate and economy (only players over the minimums), most sixes, most dismissals (level: more catches) and impact. Players level on every count share a rank, and players level with the last row shown are shown too. `suggestAwards` takes the top of each board for best batter, bowler, fielder, strike rate, economy, most sixes and MVP; when players are level it suggests all of them and the organizer picks.
+
+Checked against the published most-runs and most-wickets tables of three real seasons ([testing.md](testing.md#golden-leaderboards-season-stats)).
 
 ## Tournament structure
 

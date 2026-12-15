@@ -5,6 +5,9 @@
 //   pnpm golden:import season <dir> <season> <name>
 //                                               league matches of one season → golden/seasons/<name>.json
 //                                               (keeps the file's published table and added matches)
+//   pnpm golden:import stats <dir> <name>       every match in <dir> (one season, all must convert)
+//                                               → golden/season-stats/<name>.json, events included
+//                                               (keeps the file's published leaderboards)
 //
 // The converter is TypeScript (packages/engine/test/golden/cricsheet.ts); esbuild bundles it in
 // memory so this script runs on plain Node.
@@ -175,9 +178,41 @@ if (command === 'survey') {
   console.log(
     `wrote ${basename(out)}: ${matches.length} matches (${added.length} added by hand), nrrOf cross-checked on ${crossChecked}`,
   );
+} else if (command === 'stats') {
+  const [dir, name] = args;
+  const out = join(goldenDir, 'season-stats', `${name}.json`);
+  const existing = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  const matches = [];
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const { id, match } = load(join(dir, f));
+    const c = mod.convertCricsheet(match, id);
+    // A leaderboard needs every match of the season: one missing changes the totals.
+    if (!c.ok) throw new Error(`can't convert ${id}: ${c.reason}`);
+    const diff = check(c.golden);
+    if (diff) throw new Error(`engine disagrees on ${id}: ${diff}`);
+    const home = match.innings[0].team;
+    const away = match.info.teams.find((t) => t !== home);
+    matches.push({
+      source: c.golden.source,
+      date: match.info.dates[0],
+      teams: { home, away },
+      conditions: c.golden.conditions,
+      events: c.golden.events,
+    });
+  }
+  matches.sort((a, b) => a.date.localeCompare(b.date) || a.source.localeCompare(b.source));
+  const data = {
+    name: existing?.name ?? name,
+    published: existing?.published ?? { source: 'TODO', mostRuns: [], mostWickets: [] },
+    matches: '@@MATCHES@@',
+  };
+  const lines = matches.map((m) => `    ${JSON.stringify(m)}`).join(',\n');
+  const pretty = JSON.stringify(data, null, 2).replace('"@@MATCHES@@"', `[\n${lines}\n  ]`);
+  writeFileSync(out, `${pretty}\n`);
+  console.log(`wrote ${basename(out)}: ${matches.length} matches`);
 } else {
   console.error(
-    'usage: golden-import.mjs survey <dir> | add <file.json> [...] | season <dir> <season> <name>',
+    'usage: golden-import.mjs survey <dir> | add <file.json> [...] | season <dir> <season> <name> | stats <dir> <name>',
   );
   process.exitCode = 2;
 }

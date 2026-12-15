@@ -91,7 +91,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Logos and details for tournaments, teams and players; contacts visible to the organizer only
 - [x] Rain revision and ending an innings early on the scoring screen (#87, first half)
 - [x] Match calculator: what a team needs to finish above another
-- [ ] Tournament stats engine, impact score and award suggestions
+- [x] Tournament stats engine, impact score and award suggestions
 - [ ] Leaderboards, awards and the end-of-tournament summary
 - [ ] Team roles: owner and captain (#71)
 - [ ] Invite link to join a squad, with confirmation; claim an existing player record (#72)
