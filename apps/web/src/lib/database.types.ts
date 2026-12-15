@@ -1,628 +1,1059 @@
-
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
-  
-  "graphql_public": {
-          Tables: {
-            [_ in never]: never
-          }
-          Views: {
-            [_ in never]: never
-          }
-          Functions: {
-            "graphql":
-{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
-                           }
-          }
-          Enums: {
-            [_ in never]: never
-          }
-          CompositeTypes: {
-            [_ in never]: never
-          }
-        },"public": {
-          Tables: {
-            "format_presets": {
-                  Row: {
-                    "conditions": NonNullable<Json>,"key": string,"name": string,"schema_version": number,"sort_order": number,"status": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "conditions": NonNullable<Json>,"key": string,"name": string,"schema_version"?: number,"sort_order"?: number,"status"?: string,"updated_at"?: string
-                  }
-                  Update: {
-                    "conditions"?: NonNullable<Json>,"key"?: string,"name"?: string,"schema_version"?: number,"sort_order"?: number,"status"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"group_teams": {
-                  Row: {
-                    "group_id": string,"stage_id": string,"team_id": string,"tournament_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "group_id": string,"stage_id": string,"team_id": string,"tournament_id": string
-                  }
-                  Update: {
-                    "group_id"?: string,"stage_id"?: string,"team_id"?: string,"tournament_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "group_teams_group_id_stage_id_fkey"
-      columns: ["group_id","stage_id"]
-isOneToOne: false
-      referencedRelation: "groups"
-      referencedColumns: ["id","stage_id"]
-    },{
-      foreignKeyName: "group_teams_stage_id_tournament_id_fkey"
-      columns: ["stage_id","tournament_id"]
-isOneToOne: false
-      referencedRelation: "stages"
-      referencedColumns: ["id","tournament_id"]
-    },{
-      foreignKeyName: "group_teams_tournament_id_team_id_fkey"
-      columns: ["tournament_id","team_id"]
-isOneToOne: false
-      referencedRelation: "tournament_teams"
-      referencedColumns: ["tournament_id","team_id"]
-    }
-                  ]
-                },"groups": {
-                  Row: {
-                    "id": string,"name": string,"sort_order": number,"stage_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "id"?: string,"name": string,"sort_order"?: number,"stage_id": string
-                  }
-                  Update: {
-                    "id"?: string,"name"?: string,"sort_order"?: number,"stage_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "groups_stage_id_fkey"
-      columns: ["stage_id"]
-isOneToOne: false
-      referencedRelation: "stages"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"match_events": {
-                  Row: {
-                    "client_id": string,"created_at": string,"created_by": string,"id": number,"match_id": string,"payload": NonNullable<Json>,"seq": number,"type": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "client_id": string,"created_at"?: string,"created_by": string,"id"?: never,"match_id": string,"payload": NonNullable<Json>,"seq": number,"type": string
-                  }
-                  Update: {
-                    "client_id"?: string,"created_at"?: string,"created_by"?: string,"id"?: never,"match_id"?: string,"payload"?: NonNullable<Json>,"seq"?: number,"type"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "match_events_match_id_fkey"
-      columns: ["match_id"]
-isOneToOne: false
-      referencedRelation: "matches"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"match_players": {
-                  Row: {
-                    "is_captain": boolean,"is_keeper": boolean,"match_id": string,"player_id": string,"team_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "is_captain"?: boolean,"is_keeper"?: boolean,"match_id": string,"player_id": string,"team_id": string
-                  }
-                  Update: {
-                    "is_captain"?: boolean,"is_keeper"?: boolean,"match_id"?: string,"player_id"?: string,"team_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "match_players_match_id_fkey"
-      columns: ["match_id"]
-isOneToOne: false
-      referencedRelation: "matches"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "match_players_player_id_fkey"
-      columns: ["player_id"]
-isOneToOne: false
-      referencedRelation: "players"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "match_players_team_id_fkey"
-      columns: ["team_id"]
-isOneToOne: false
-      referencedRelation: "teams"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"match_snapshots": {
-                  Row: {
-                    "last_seq": number,"match_id": string,"result": Json | null,"state": NonNullable<Json>,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "last_seq": number,"match_id": string,"result"?: Json | null,"state": NonNullable<Json>,"updated_at"?: string
-                  }
-                  Update: {
-                    "last_seq"?: number,"match_id"?: string,"result"?: Json | null,"state"?: NonNullable<Json>,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "match_snapshots_match_id_fkey"
-      columns: ["match_id"]
-isOneToOne: true
-      referencedRelation: "matches"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"matches": {
-                  Row: {
-                    "away_team_id": string,"bracket_key": string | null,"conditions_version": number,"created_at": string,"created_by": string,"ground": string | null,"group_id": string | null,"home_team_id": string,"id": string,"match_number": number | null,"playing_conditions": NonNullable<Json>,"round": number | null,"scheduled_at": string | null,"scorer_device_id": string | null,"scorer_id": string | null,"scorer_lock_expires_at": string | null,"stage_id": string | null,"status": string,"toss": Json | null,"tournament_id": string | null,"visibility": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "away_team_id": string,"bracket_key"?: string | null,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"group_id"?: string | null,"home_team_id": string,"id"?: string,"match_number"?: number | null,"playing_conditions": NonNullable<Json>,"round"?: number | null,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"stage_id"?: string | null,"status"?: string,"toss"?: Json | null,"tournament_id"?: string | null,"visibility"?: string
-                  }
-                  Update: {
-                    "away_team_id"?: string,"bracket_key"?: string | null,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"group_id"?: string | null,"home_team_id"?: string,"id"?: string,"match_number"?: number | null,"playing_conditions"?: NonNullable<Json>,"round"?: number | null,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"stage_id"?: string | null,"status"?: string,"toss"?: Json | null,"tournament_id"?: string | null,"visibility"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "matches_away_team_id_fkey"
-      columns: ["away_team_id"]
-isOneToOne: false
-      referencedRelation: "teams"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "matches_group_id_fkey"
-      columns: ["group_id"]
-isOneToOne: false
-      referencedRelation: "groups"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "matches_home_team_id_fkey"
-      columns: ["home_team_id"]
-isOneToOne: false
-      referencedRelation: "teams"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "matches_stage_id_fkey"
-      columns: ["stage_id"]
-isOneToOne: false
-      referencedRelation: "stages"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "matches_tournament_id_fkey"
-      columns: ["tournament_id"]
-isOneToOne: false
-      referencedRelation: "tournaments"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"planned_matches": {
-                  Row: {
-                    "bracket_key": string,"ground": string | null,"scheduled_at": string | null,"stage_id": string,"tournament_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "bracket_key": string,"ground"?: string | null,"scheduled_at"?: string | null,"stage_id": string,"tournament_id": string
-                  }
-                  Update: {
-                    "bracket_key"?: string,"ground"?: string | null,"scheduled_at"?: string | null,"stage_id"?: string,"tournament_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "planned_matches_stage_id_tournament_id_fkey"
-      columns: ["stage_id","tournament_id"]
-isOneToOne: false
-      referencedRelation: "stages"
-      referencedColumns: ["id","tournament_id"]
-    }
-                  ]
-                },"players": {
-                  Row: {
-                    "batting_style": string | null,"bowling_style": string | null,"created_at": string,"id": string,"jersey_number": number | null,"name": string,"nickname": string | null,"owner_id": string,"profile_id": string | null,"role": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "batting_style"?: string | null,"bowling_style"?: string | null,"created_at"?: string,"id"?: string,"jersey_number"?: number | null,"name": string,"nickname"?: string | null,"owner_id"?: string,"profile_id"?: string | null,"role"?: string | null
-                  }
-                  Update: {
-                    "batting_style"?: string | null,"bowling_style"?: string | null,"created_at"?: string,"id"?: string,"jersey_number"?: number | null,"name"?: string,"nickname"?: string | null,"owner_id"?: string,"profile_id"?: string | null,"role"?: string | null
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "players_profile_id_fkey"
-      columns: ["profile_id"]
-isOneToOne: false
-      referencedRelation: "profiles"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"profiles": {
-                  Row: {
-                    "avatar_url": string | null,"created_at": string,"display_name": string,"id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id": string
-                  }
-                  Update: {
-                    "avatar_url"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"stage_entrants": {
-                  Row: {
-                    "entrant": number,"stage_id": string,"team_id": string,"tournament_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "entrant": number,"stage_id": string,"team_id": string,"tournament_id": string
-                  }
-                  Update: {
-                    "entrant"?: number,"stage_id"?: string,"team_id"?: string,"tournament_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "stage_entrants_stage_id_tournament_id_fkey"
-      columns: ["stage_id","tournament_id"]
-isOneToOne: false
-      referencedRelation: "stages"
-      referencedColumns: ["id","tournament_id"]
-    },{
-      foreignKeyName: "stage_entrants_tournament_id_team_id_fkey"
-      columns: ["tournament_id","team_id"]
-isOneToOne: false
-      referencedRelation: "tournament_teams"
-      referencedColumns: ["tournament_id","team_id"]
-    }
-                  ]
-                },"stages": {
-                  Row: {
-                    "created_at": string,"id": string,"kind": string,"name": string,"playing_conditions": Json | null,"rounds": number,"settings": NonNullable<Json>,"sort_order": number,"tournament_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string,"id"?: string,"kind"?: string,"name": string,"playing_conditions"?: Json | null,"rounds"?: number,"settings"?: NonNullable<Json>,"sort_order"?: number,"tournament_id": string
-                  }
-                  Update: {
-                    "created_at"?: string,"id"?: string,"kind"?: string,"name"?: string,"playing_conditions"?: Json | null,"rounds"?: number,"settings"?: NonNullable<Json>,"sort_order"?: number,"tournament_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "stages_tournament_id_fkey"
-      columns: ["tournament_id"]
-isOneToOne: false
-      referencedRelation: "tournaments"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"team_contacts": {
-                  Row: {
-                    "name": string | null,"phone": string | null,"team_id": string,"updated_at": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "name"?: string | null,"phone"?: string | null,"team_id": string,"updated_at"?: string
-                  }
-                  Update: {
-                    "name"?: string | null,"phone"?: string | null,"team_id"?: string,"updated_at"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "team_contacts_team_id_fkey"
-      columns: ["team_id"]
-isOneToOne: true
-      referencedRelation: "teams"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"team_players": {
-                  Row: {
-                    "added_at": string,"is_captain": boolean,"player_id": string,"team_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "added_at"?: string,"is_captain"?: boolean,"player_id": string,"team_id": string
-                  }
-                  Update: {
-                    "added_at"?: string,"is_captain"?: boolean,"player_id"?: string,"team_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "team_players_player_id_fkey"
-      columns: ["player_id"]
-isOneToOne: false
-      referencedRelation: "players"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "team_players_team_id_fkey"
-      columns: ["team_id"]
-isOneToOne: false
-      referencedRelation: "teams"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"teams": {
-                  Row: {
-                    "colour": string | null,"created_at": string,"home_ground": string | null,"id": string,"logo_path": string | null,"logo_url": string | null,"name": string,"owner_id": string,"short_name": string | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "colour"?: string | null,"created_at"?: string,"home_ground"?: string | null,"id"?: string,"logo_path"?: string | null,"logo_url"?: string | null,"name": string,"owner_id"?: string,"short_name"?: string | null
-                  }
-                  Update: {
-                    "colour"?: string | null,"created_at"?: string,"home_ground"?: string | null,"id"?: string,"logo_path"?: string | null,"logo_url"?: string | null,"name"?: string,"owner_id"?: string,"short_name"?: string | null
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"tournament_players": {
-                  Row: {
-                    "added_at": string,"player_id": string,"team_id": string,"tournament_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "added_at"?: string,"player_id": string,"team_id": string,"tournament_id": string
-                  }
-                  Update: {
-                    "added_at"?: string,"player_id"?: string,"team_id"?: string,"tournament_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "tournament_players_player_id_fkey"
-      columns: ["player_id"]
-isOneToOne: false
-      referencedRelation: "players"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "tournament_players_tournament_id_team_id_fkey"
-      columns: ["tournament_id","team_id"]
-isOneToOne: false
-      referencedRelation: "tournament_teams"
-      referencedColumns: ["tournament_id","team_id"]
-    }
-                  ]
-                },"tournament_teams": {
-                  Row: {
-                    "added_at": string,"group_id": string | null,"team_id": string,"tournament_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "added_at"?: string,"group_id"?: string | null,"team_id": string,"tournament_id": string
-                  }
-                  Update: {
-                    "added_at"?: string,"group_id"?: string | null,"team_id"?: string,"tournament_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "tournament_teams_group_id_fkey"
-      columns: ["group_id"]
-isOneToOne: false
-      referencedRelation: "groups"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "tournament_teams_team_id_fkey"
-      columns: ["team_id"]
-isOneToOne: false
-      referencedRelation: "teams"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "tournament_teams_tournament_id_fkey"
-      columns: ["tournament_id"]
-isOneToOne: false
-      referencedRelation: "tournaments"
-      referencedColumns: ["id"]
-    }
-                  ]
-                },"tournaments": {
-                  Row: {
-                    "ball_type": string | null,"banner_path": string | null,"champion_team_id": string | null,"created_at": string,"draws": NonNullable<Json>,"ends_on": string | null,"ground": string | null,"id": string,"logo_path": string | null,"name": string,"organizer_name": string | null,"owner_id": string,"playing_conditions": NonNullable<Json>,"prizes": string | null,"rules": NonNullable<Json>,"rules_notes": string | null,"slug": string,"starts_on": string | null,"status": string,"visibility": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "ball_type"?: string | null,"banner_path"?: string | null,"champion_team_id"?: string | null,"created_at"?: string,"draws"?: NonNullable<Json>,"ends_on"?: string | null,"ground"?: string | null,"id"?: string,"logo_path"?: string | null,"name": string,"organizer_name"?: string | null,"owner_id"?: string,"playing_conditions": NonNullable<Json>,"prizes"?: string | null,"rules": NonNullable<Json>,"rules_notes"?: string | null,"slug": string,"starts_on"?: string | null,"status"?: string,"visibility"?: string
-                  }
-                  Update: {
-                    "ball_type"?: string | null,"banner_path"?: string | null,"champion_team_id"?: string | null,"created_at"?: string,"draws"?: NonNullable<Json>,"ends_on"?: string | null,"ground"?: string | null,"id"?: string,"logo_path"?: string | null,"name"?: string,"organizer_name"?: string | null,"owner_id"?: string,"playing_conditions"?: NonNullable<Json>,"prizes"?: string | null,"rules"?: NonNullable<Json>,"rules_notes"?: string | null,"slug"?: string,"starts_on"?: string | null,"status"?: string,"visibility"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "tournaments_champion_team_id_fkey"
-      columns: ["champion_team_id"]
-isOneToOne: false
-      referencedRelation: "teams"
-      referencedColumns: ["id"]
-    }
-                  ]
-                }
-          }
-          Views: {
-            [_ in never]: never
-          }
-          Functions: {
-            "add_fixtures":
-{ Args: { "p_fixtures": Json,"p_stage_id": string }; Returns: number
-                           },
-"add_knockout_matches":
-{ Args: { "p_matches": Json,"p_stage_id": string }; Returns: number
-                           },
-"can_read_match":
-{ Args: { "p_match_id": string }; Returns: boolean
-                           },
-"can_read_tournament":
-{ Args: { "p_tournament_id": string }; Returns: boolean
-                           },
-"create_match":
-{ Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
-                           },
-"create_tournament":
-{ Args: { "p_ends_on"?: string,"p_ground"?: string,"p_name": string,"p_playing_conditions": Json,"p_rounds"?: number,"p_rules": Json,"p_slug": string,"p_stages"?: Json,"p_starts_on"?: string,"p_visibility"?: string }; Returns: string
-                           },
-"owns_image":
-{ Args: { "p_name": string }; Returns: boolean
-                           },
-"owns_tournament":
-{ Args: { "p_tournament_id": string }; Returns: boolean
-                           },
-"release_scorer_lock":
-{ Args: { "p_device_id": string,"p_match_id": string }; Returns: boolean
-                           },
-"save_entrants":
-{ Args: { "p_matches": Json,"p_stage_id": string,"p_teams": (string)[] }; Returns: undefined
-                           },
-"save_groups":
-{ Args: { "p_groups": Json,"p_stage_id": string }; Returns: undefined
-                           },
-"save_structure":
-{ Args: { "p_stages": Json,"p_tournament_id": string }; Returns: undefined
-                           },
-"set_captain":
-{ Args: { "p_player_id"?: string,"p_team_id": string }; Returns: undefined
-                           },
-"stage_conditions":
-{ Args: { "p_stage_id": string }; Returns: Json
-                           },
-"start_fixture":
-{ Args: { "p_away_xi": Json,"p_home_xi": Json,"p_match_id": string,"p_toss": Json }; Returns: undefined
-                           },
-"submit_match_events":
-{ Args: { "p_device_id": string,"p_events": Json,"p_match_id": string,"p_next_seq": number,"p_result"?: Json,"p_state": Json,"p_user_id": string }; Returns: number
-                           },
-"take_scorer_lock":
-{ Args: { "p_device_id": string,"p_force"?: boolean,"p_match_id": string }; Returns: Json
-                           }
-          }
-          Enums: {
-            [_ in never]: never
-          }
-          CompositeTypes: {
-            [_ in never]: never
-          }
-        }
-}
+  graphql_public: {
+    Tables: {
+      [_ in never]: never;
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      graphql: {
+        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+  public: {
+    Tables: {
+      format_presets: {
+        Row: {
+          conditions: NonNullable<Json>;
+          key: string;
+          name: string;
+          schema_version: number;
+          sort_order: number;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          conditions: NonNullable<Json>;
+          key: string;
+          name: string;
+          schema_version?: number;
+          sort_order?: number;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          conditions?: NonNullable<Json>;
+          key?: string;
+          name?: string;
+          schema_version?: number;
+          sort_order?: number;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      group_teams: {
+        Row: {
+          group_id: string;
+          stage_id: string;
+          team_id: string;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          group_id: string;
+          stage_id: string;
+          team_id: string;
+          tournament_id: string;
+        };
+        Update: {
+          group_id?: string;
+          stage_id?: string;
+          team_id?: string;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'group_teams_group_id_stage_id_fkey';
+            columns: ['group_id', 'stage_id'];
+            isOneToOne: false;
+            referencedRelation: 'groups';
+            referencedColumns: ['id', 'stage_id'];
+          },
+          {
+            foreignKeyName: 'group_teams_stage_id_tournament_id_fkey';
+            columns: ['stage_id', 'tournament_id'];
+            isOneToOne: false;
+            referencedRelation: 'stages';
+            referencedColumns: ['id', 'tournament_id'];
+          },
+          {
+            foreignKeyName: 'group_teams_tournament_id_team_id_fkey';
+            columns: ['tournament_id', 'team_id'];
+            isOneToOne: false;
+            referencedRelation: 'tournament_teams';
+            referencedColumns: ['tournament_id', 'team_id'];
+          },
+        ];
+      };
+      groups: {
+        Row: {
+          id: string;
+          name: string;
+          sort_order: number;
+          stage_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          name: string;
+          sort_order?: number;
+          stage_id: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          sort_order?: number;
+          stage_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'groups_stage_id_fkey';
+            columns: ['stage_id'];
+            isOneToOne: false;
+            referencedRelation: 'stages';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      match_events: {
+        Row: {
+          client_id: string;
+          created_at: string;
+          created_by: string;
+          id: number;
+          match_id: string;
+          payload: NonNullable<Json>;
+          seq: number;
+          type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          client_id: string;
+          created_at?: string;
+          created_by: string;
+          id?: never;
+          match_id: string;
+          payload: NonNullable<Json>;
+          seq: number;
+          type: string;
+        };
+        Update: {
+          client_id?: string;
+          created_at?: string;
+          created_by?: string;
+          id?: never;
+          match_id?: string;
+          payload?: NonNullable<Json>;
+          seq?: number;
+          type?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'match_events_match_id_fkey';
+            columns: ['match_id'];
+            isOneToOne: false;
+            referencedRelation: 'matches';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      match_players: {
+        Row: {
+          is_captain: boolean;
+          is_keeper: boolean;
+          match_id: string;
+          player_id: string;
+          team_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          is_captain?: boolean;
+          is_keeper?: boolean;
+          match_id: string;
+          player_id: string;
+          team_id: string;
+        };
+        Update: {
+          is_captain?: boolean;
+          is_keeper?: boolean;
+          match_id?: string;
+          player_id?: string;
+          team_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'match_players_match_id_fkey';
+            columns: ['match_id'];
+            isOneToOne: false;
+            referencedRelation: 'matches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'match_players_player_id_fkey';
+            columns: ['player_id'];
+            isOneToOne: false;
+            referencedRelation: 'players';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'match_players_team_id_fkey';
+            columns: ['team_id'];
+            isOneToOne: false;
+            referencedRelation: 'teams';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      match_snapshots: {
+        Row: {
+          last_seq: number;
+          match_id: string;
+          result: Json | null;
+          state: NonNullable<Json>;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          last_seq: number;
+          match_id: string;
+          result?: Json | null;
+          state: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Update: {
+          last_seq?: number;
+          match_id?: string;
+          result?: Json | null;
+          state?: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'match_snapshots_match_id_fkey';
+            columns: ['match_id'];
+            isOneToOne: true;
+            referencedRelation: 'matches';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      matches: {
+        Row: {
+          away_team_id: string;
+          bracket_key: string | null;
+          conditions_version: number;
+          created_at: string;
+          created_by: string;
+          ground: string | null;
+          group_id: string | null;
+          home_team_id: string;
+          id: string;
+          match_number: number | null;
+          playing_conditions: NonNullable<Json>;
+          round: number | null;
+          scheduled_at: string | null;
+          scorer_device_id: string | null;
+          scorer_id: string | null;
+          scorer_lock_expires_at: string | null;
+          stage_id: string | null;
+          status: string;
+          toss: Json | null;
+          tournament_id: string | null;
+          visibility: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          away_team_id: string;
+          bracket_key?: string | null;
+          conditions_version?: number;
+          created_at?: string;
+          created_by?: string;
+          ground?: string | null;
+          group_id?: string | null;
+          home_team_id: string;
+          id?: string;
+          match_number?: number | null;
+          playing_conditions: NonNullable<Json>;
+          round?: number | null;
+          scheduled_at?: string | null;
+          scorer_device_id?: string | null;
+          scorer_id?: string | null;
+          scorer_lock_expires_at?: string | null;
+          stage_id?: string | null;
+          status?: string;
+          toss?: Json | null;
+          tournament_id?: string | null;
+          visibility?: string;
+        };
+        Update: {
+          away_team_id?: string;
+          bracket_key?: string | null;
+          conditions_version?: number;
+          created_at?: string;
+          created_by?: string;
+          ground?: string | null;
+          group_id?: string | null;
+          home_team_id?: string;
+          id?: string;
+          match_number?: number | null;
+          playing_conditions?: NonNullable<Json>;
+          round?: number | null;
+          scheduled_at?: string | null;
+          scorer_device_id?: string | null;
+          scorer_id?: string | null;
+          scorer_lock_expires_at?: string | null;
+          stage_id?: string | null;
+          status?: string;
+          toss?: Json | null;
+          tournament_id?: string | null;
+          visibility?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'matches_away_team_id_fkey';
+            columns: ['away_team_id'];
+            isOneToOne: false;
+            referencedRelation: 'teams';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_group_id_fkey';
+            columns: ['group_id'];
+            isOneToOne: false;
+            referencedRelation: 'groups';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_home_team_id_fkey';
+            columns: ['home_team_id'];
+            isOneToOne: false;
+            referencedRelation: 'teams';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_stage_id_fkey';
+            columns: ['stage_id'];
+            isOneToOne: false;
+            referencedRelation: 'stages';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_tournament_id_fkey';
+            columns: ['tournament_id'];
+            isOneToOne: false;
+            referencedRelation: 'tournaments';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      planned_matches: {
+        Row: {
+          bracket_key: string;
+          ground: string | null;
+          scheduled_at: string | null;
+          stage_id: string;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bracket_key: string;
+          ground?: string | null;
+          scheduled_at?: string | null;
+          stage_id: string;
+          tournament_id: string;
+        };
+        Update: {
+          bracket_key?: string;
+          ground?: string | null;
+          scheduled_at?: string | null;
+          stage_id?: string;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'planned_matches_stage_id_tournament_id_fkey';
+            columns: ['stage_id', 'tournament_id'];
+            isOneToOne: false;
+            referencedRelation: 'stages';
+            referencedColumns: ['id', 'tournament_id'];
+          },
+        ];
+      };
+      players: {
+        Row: {
+          batting_style: string | null;
+          bowling_style: string | null;
+          created_at: string;
+          id: string;
+          jersey_number: number | null;
+          name: string;
+          nickname: string | null;
+          owner_id: string;
+          profile_id: string | null;
+          role: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          batting_style?: string | null;
+          bowling_style?: string | null;
+          created_at?: string;
+          id?: string;
+          jersey_number?: number | null;
+          name: string;
+          nickname?: string | null;
+          owner_id?: string;
+          profile_id?: string | null;
+          role?: string | null;
+        };
+        Update: {
+          batting_style?: string | null;
+          bowling_style?: string | null;
+          created_at?: string;
+          id?: string;
+          jersey_number?: number | null;
+          name?: string;
+          nickname?: string | null;
+          owner_id?: string;
+          profile_id?: string | null;
+          role?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'players_profile_id_fkey';
+            columns: ['profile_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          avatar_url: string | null;
+          created_at: string;
+          display_name: string;
+          id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          avatar_url?: string | null;
+          created_at?: string;
+          display_name?: string;
+          id: string;
+        };
+        Update: {
+          avatar_url?: string | null;
+          created_at?: string;
+          display_name?: string;
+          id?: string;
+        };
+        Relationships: [];
+      };
+      stage_entrants: {
+        Row: {
+          entrant: number;
+          stage_id: string;
+          team_id: string;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          entrant: number;
+          stage_id: string;
+          team_id: string;
+          tournament_id: string;
+        };
+        Update: {
+          entrant?: number;
+          stage_id?: string;
+          team_id?: string;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'stage_entrants_stage_id_tournament_id_fkey';
+            columns: ['stage_id', 'tournament_id'];
+            isOneToOne: false;
+            referencedRelation: 'stages';
+            referencedColumns: ['id', 'tournament_id'];
+          },
+          {
+            foreignKeyName: 'stage_entrants_tournament_id_team_id_fkey';
+            columns: ['tournament_id', 'team_id'];
+            isOneToOne: false;
+            referencedRelation: 'tournament_teams';
+            referencedColumns: ['tournament_id', 'team_id'];
+          },
+        ];
+      };
+      stages: {
+        Row: {
+          created_at: string;
+          id: string;
+          kind: string;
+          name: string;
+          playing_conditions: Json | null;
+          rounds: number;
+          settings: NonNullable<Json>;
+          sort_order: number;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          name: string;
+          playing_conditions?: Json | null;
+          rounds?: number;
+          settings?: NonNullable<Json>;
+          sort_order?: number;
+          tournament_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          name?: string;
+          playing_conditions?: Json | null;
+          rounds?: number;
+          settings?: NonNullable<Json>;
+          sort_order?: number;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'stages_tournament_id_fkey';
+            columns: ['tournament_id'];
+            isOneToOne: false;
+            referencedRelation: 'tournaments';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      team_contacts: {
+        Row: {
+          name: string | null;
+          phone: string | null;
+          team_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          name?: string | null;
+          phone?: string | null;
+          team_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          name?: string | null;
+          phone?: string | null;
+          team_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'team_contacts_team_id_fkey';
+            columns: ['team_id'];
+            isOneToOne: true;
+            referencedRelation: 'teams';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      team_players: {
+        Row: {
+          added_at: string;
+          is_captain: boolean;
+          player_id: string;
+          team_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_at?: string;
+          is_captain?: boolean;
+          player_id: string;
+          team_id: string;
+        };
+        Update: {
+          added_at?: string;
+          is_captain?: boolean;
+          player_id?: string;
+          team_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'team_players_player_id_fkey';
+            columns: ['player_id'];
+            isOneToOne: false;
+            referencedRelation: 'players';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'team_players_team_id_fkey';
+            columns: ['team_id'];
+            isOneToOne: false;
+            referencedRelation: 'teams';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      teams: {
+        Row: {
+          colour: string | null;
+          created_at: string;
+          home_ground: string | null;
+          id: string;
+          logo_path: string | null;
+          logo_url: string | null;
+          name: string;
+          owner_id: string;
+          short_name: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          colour?: string | null;
+          created_at?: string;
+          home_ground?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          logo_url?: string | null;
+          name: string;
+          owner_id?: string;
+          short_name?: string | null;
+        };
+        Update: {
+          colour?: string | null;
+          created_at?: string;
+          home_ground?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          logo_url?: string | null;
+          name?: string;
+          owner_id?: string;
+          short_name?: string | null;
+        };
+        Relationships: [];
+      };
+      tournament_awards: {
+        Row: {
+          award: string;
+          created_at: string;
+          id: string;
+          note: string | null;
+          player_id: string | null;
+          sort_order: number;
+          suggested_player_id: string | null;
+          title: string;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          award: string;
+          created_at?: string;
+          id?: string;
+          note?: string | null;
+          player_id?: string | null;
+          sort_order?: number;
+          suggested_player_id?: string | null;
+          title: string;
+          tournament_id: string;
+        };
+        Update: {
+          award?: string;
+          created_at?: string;
+          id?: string;
+          note?: string | null;
+          player_id?: string | null;
+          sort_order?: number;
+          suggested_player_id?: string | null;
+          title?: string;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tournament_awards_player_id_fkey';
+            columns: ['player_id'];
+            isOneToOne: false;
+            referencedRelation: 'players';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tournament_awards_suggested_player_id_fkey';
+            columns: ['suggested_player_id'];
+            isOneToOne: false;
+            referencedRelation: 'players';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tournament_awards_tournament_id_fkey';
+            columns: ['tournament_id'];
+            isOneToOne: false;
+            referencedRelation: 'tournaments';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tournament_players: {
+        Row: {
+          added_at: string;
+          player_id: string;
+          team_id: string;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_at?: string;
+          player_id: string;
+          team_id: string;
+          tournament_id: string;
+        };
+        Update: {
+          added_at?: string;
+          player_id?: string;
+          team_id?: string;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tournament_players_player_id_fkey';
+            columns: ['player_id'];
+            isOneToOne: false;
+            referencedRelation: 'players';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tournament_players_tournament_id_team_id_fkey';
+            columns: ['tournament_id', 'team_id'];
+            isOneToOne: false;
+            referencedRelation: 'tournament_teams';
+            referencedColumns: ['tournament_id', 'team_id'];
+          },
+        ];
+      };
+      tournament_teams: {
+        Row: {
+          added_at: string;
+          group_id: string | null;
+          team_id: string;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_at?: string;
+          group_id?: string | null;
+          team_id: string;
+          tournament_id: string;
+        };
+        Update: {
+          added_at?: string;
+          group_id?: string | null;
+          team_id?: string;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tournament_teams_group_id_fkey';
+            columns: ['group_id'];
+            isOneToOne: false;
+            referencedRelation: 'groups';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tournament_teams_team_id_fkey';
+            columns: ['team_id'];
+            isOneToOne: false;
+            referencedRelation: 'teams';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'tournament_teams_tournament_id_fkey';
+            columns: ['tournament_id'];
+            isOneToOne: false;
+            referencedRelation: 'tournaments';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      tournaments: {
+        Row: {
+          ball_type: string | null;
+          banner_path: string | null;
+          champion_team_id: string | null;
+          created_at: string;
+          draws: NonNullable<Json>;
+          ends_on: string | null;
+          ground: string | null;
+          id: string;
+          logo_path: string | null;
+          name: string;
+          organizer_name: string | null;
+          owner_id: string;
+          playing_conditions: NonNullable<Json>;
+          prizes: string | null;
+          rules: NonNullable<Json>;
+          rules_notes: string | null;
+          slug: string;
+          starts_on: string | null;
+          status: string;
+          visibility: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          ball_type?: string | null;
+          banner_path?: string | null;
+          champion_team_id?: string | null;
+          created_at?: string;
+          draws?: NonNullable<Json>;
+          ends_on?: string | null;
+          ground?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          name: string;
+          organizer_name?: string | null;
+          owner_id?: string;
+          playing_conditions: NonNullable<Json>;
+          prizes?: string | null;
+          rules: NonNullable<Json>;
+          rules_notes?: string | null;
+          slug: string;
+          starts_on?: string | null;
+          status?: string;
+          visibility?: string;
+        };
+        Update: {
+          ball_type?: string | null;
+          banner_path?: string | null;
+          champion_team_id?: string | null;
+          created_at?: string;
+          draws?: NonNullable<Json>;
+          ends_on?: string | null;
+          ground?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          name?: string;
+          organizer_name?: string | null;
+          owner_id?: string;
+          playing_conditions?: NonNullable<Json>;
+          prizes?: string | null;
+          rules?: NonNullable<Json>;
+          rules_notes?: string | null;
+          slug?: string;
+          starts_on?: string | null;
+          status?: string;
+          visibility?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'tournaments_champion_team_id_fkey';
+            columns: ['champion_team_id'];
+            isOneToOne: false;
+            referencedRelation: 'teams';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      add_fixtures: { Args: { p_fixtures: Json; p_stage_id: string }; Returns: number };
+      add_knockout_matches: { Args: { p_matches: Json; p_stage_id: string }; Returns: number };
+      can_read_match: { Args: { p_match_id: string }; Returns: boolean };
+      can_read_tournament: { Args: { p_tournament_id: string }; Returns: boolean };
+      create_match: {
+        Args: {
+          p_away_team_id: string;
+          p_away_xi: Json;
+          p_ground?: string;
+          p_home_team_id: string;
+          p_home_xi: Json;
+          p_playing_conditions: Json;
+          p_toss: Json;
+          p_visibility?: string;
+        };
+        Returns: string;
+      };
+      create_tournament: {
+        Args: {
+          p_ends_on?: string;
+          p_ground?: string;
+          p_name: string;
+          p_playing_conditions: Json;
+          p_rounds?: number;
+          p_rules: Json;
+          p_slug: string;
+          p_stages?: Json;
+          p_starts_on?: string;
+          p_visibility?: string;
+        };
+        Returns: string;
+      };
+      in_tournament_squad: {
+        Args: { p_player_id: string; p_tournament_id: string };
+        Returns: boolean;
+      };
+      owns_image: { Args: { p_name: string }; Returns: boolean };
+      owns_tournament: { Args: { p_tournament_id: string }; Returns: boolean };
+      release_scorer_lock: { Args: { p_device_id: string; p_match_id: string }; Returns: boolean };
+      save_entrants: {
+        Args: { p_matches: Json; p_stage_id: string; p_teams: string[] };
+        Returns: undefined;
+      };
+      save_groups: { Args: { p_groups: Json; p_stage_id: string }; Returns: undefined };
+      save_structure: { Args: { p_stages: Json; p_tournament_id: string }; Returns: undefined };
+      set_captain: { Args: { p_player_id?: string; p_team_id: string }; Returns: undefined };
+      stage_conditions: { Args: { p_stage_id: string }; Returns: Json };
+      start_fixture: {
+        Args: { p_away_xi: Json; p_home_xi: Json; p_match_id: string; p_toss: Json };
+        Returns: undefined;
+      };
+      submit_match_events: {
+        Args: {
+          p_device_id: string;
+          p_events: Json;
+          p_match_id: string;
+          p_next_seq: number;
+          p_result?: Json;
+          p_state: Json;
+          p_user_id: string;
+        };
+        Returns: number;
+      };
+      take_scorer_lock: {
+        Args: { p_device_id: string; p_force?: boolean; p_match_id: string };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
 
-type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
   }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R;
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-      Row: infer R
-    }
-    ? R
-    : never
-  : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I;
     }
     ? I
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-      Insert: infer I
-    }
-    ? I
-    : never
-  : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U;
     }
     ? U
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-      Update: infer U
-    }
-    ? U
-    : never
-  : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema["Enums"]
-    | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    keyof DefaultSchema['Enums'] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
-  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
-  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-  : never
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
+    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+    : never;
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    keyof DefaultSchema['CompositeTypes'] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
   }
-    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
-  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
-  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
-  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-  : never
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
+    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+    : never;
 
 export const Constants = {
-  "graphql_public": {
-          Enums: {
-            
-          }
-        },"public": {
-          Enums: {
-            
-          }
-        }
-} as const
+  graphql_public: {
+    Enums: {},
+  },
+  public: {
+    Enums: {},
+  },
+} as const;

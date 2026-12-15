@@ -92,7 +92,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Rain revision and ending an innings early on the scoring screen (#87, first half)
 - [x] Match calculator: what a team needs to finish above another
 - [x] Tournament stats engine, impact score and award suggestions
-- [ ] Leaderboards, awards and the end-of-tournament summary
+- [x] Leaderboards, awards and the end-of-tournament summary
 - [ ] Team roles: owner and captain (#71)
 - [ ] Invite link to join a squad, with confirmation; claim an existing player record (#72)
 - [ ] Tournament rule: a player plays for one team only (on by default) (#73)

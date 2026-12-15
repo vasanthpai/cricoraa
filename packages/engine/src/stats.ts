@@ -103,6 +103,7 @@ export interface TournamentRecords {
     balls: number;
     notOut: boolean;
   } | null;
+  /** At least one wicket. */
   bestBowling: { matchId: string; playerId: string; wickets: number; runs: number } | null;
   highestPartnership: {
     matchId: string;
@@ -374,11 +375,13 @@ export function matchStats(m: StatsMatch, weights: ImpactWeights): EngineResult<
       p.best = better(p.best, figures, betterFigures);
       if (bw.wickets >= 5) p.fiveWickets += 1;
       else if (bw.wickets >= 3) p.threeWickets += 1;
-      records.bestBowling = better(
-        records.bestBowling,
-        { matchId: m.id, playerId: id, ...figures },
-        betterFigures,
-      );
+      if (bw.wickets > 0) {
+        records.bestBowling = better(
+          records.bestBowling,
+          { matchId: m.id, playerId: id, ...figures },
+          betterFigures,
+        );
+      }
     }
   }
   for (const [id, count] of balls.dotBalls) players.get(id)!.bowling.dotBalls += count;
