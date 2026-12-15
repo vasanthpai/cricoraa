@@ -110,6 +110,16 @@ The scoring screen offers these under **Rain or early finish**: declare (first i
 
 Checked against the published tables of 10 real seasons ([testing.md](testing.md#golden-points-tables-seasons)).
 
+**The match calculator** (`packages/engine/src/calculator.ts`) answers "what does this team need from this match?". The aim is a place (`{ place: 4 }`, top 4) or a team to finish above (`{ above: id }`).
+
+- `battingFirstNeed(question, score)`: batting first and scoring `score`, the smallest winning margin in runs that reaches the aim.
+- `chasingNeed(question, firstInnings)`: chasing, the most legal balls the chase can take and still reach the aim. The chase is taken to end exactly on the target.
+- Each answer is `anyWin`, a margin or ball count, or `impossible` (even the biggest win isn't enough).
+- It adds the result to the others (`hypotheticalMatch`) and recomputes with the same `standings()`, so it can never disagree with the table. A bigger win never lowers a team's place, so a binary search finds the answer.
+- `aimMet` counts a place only when no draw of lots could push the team out of it.
+- Assumptions: both innings last the full quota, nobody is bowled out unless the real first innings was, and results the user assumes for other matches are passed in like real ones. Matches with revised overs or a revised target aren't modelled.
+- Checked both ways (the answer works, one run or ball less doesn't), against hand-worked seasons and against a brute-force search on random seasons.
+
 `roundRobin(teamIds, { rounds: 1 | 2 })` makes league fixtures by the circle method:
 
 - One team sits out each round when the number is odd.

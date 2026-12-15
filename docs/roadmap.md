@@ -90,7 +90,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Going through and knockouts: confirm qualifiers, brackets, second group round, playoffs
 - [x] Logos and details for tournaments, teams and players; contacts visible to the organizer only
 - [x] Rain revision and ending an innings early on the scoring screen (#87, first half)
-- [ ] Match calculator: what a team needs to finish above another
+- [x] Match calculator: what a team needs to finish above another
 - [ ] Tournament stats engine, impact score and award suggestions
 - [ ] Leaderboards, awards and the end-of-tournament summary
 - [ ] Team roles: owner and captain (#71)
