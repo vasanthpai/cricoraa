@@ -52,18 +52,19 @@ test('what a team needs: before the match and at the innings break', async ({ pa
     'Chasing, if Eagles score 38: not possible, even with the fastest chase.',
   );
 
-  // Play Tigers v Eagles: the first-named team bats and declares on 8.
+  // Play Tigers v Eagles: Eagles bat and declare on 8, so a Tigers win in the chase is enough
+  // to go top on net run rate. (Chasing instead, Eagles would need 9 in two balls.)
   const title = (await card.getByText(/ v /).first().textContent()) ?? '';
-  const [first, second] = title.split(' v ') as [string, string];
+  const [home, away] = title.split(' v ') as [string, string];
   await card.getByRole('link', { name: 'Start match' }).click();
-  for (const team of [first, second]) {
+  for (const team of [home, away]) {
     await expect(page.getByRole('heading', { name: `${team} XI` })).toBeVisible();
     await page.getByRole('checkbox').nth(0).check();
     await page.getByRole('checkbox').nth(1).check();
     await page.getByLabel('Captain').selectOption({ index: 1 });
     await page.getByRole('button', { name: 'Next' }).click();
   }
-  await choose(page, first);
+  await choose(page, 'Eagles');
   await choose(page, 'Bat');
   await page.getByRole('button', { name: 'Start match' }).click();
   await page.getByRole('link', { name: 'Start scoring' }).click();
@@ -75,7 +76,7 @@ test('what a team needs: before the match and at the innings break', async ({ pa
     await region(page, 'Opening bowler').getByRole('button', { name: SQUADS[bowling]![0] }).click();
     await page.getByRole('button', { name: 'Start innings', exact: true }).click();
   };
-  await open(first, second);
+  await open('Eagles', 'Tigers');
   await page.getByRole('button', { name: 'Four', exact: true }).click();
   await page.getByRole('button', { name: 'Four', exact: true }).click();
   await page.getByRole('button', { name: 'Rain or early finish' }).click();
@@ -84,7 +85,7 @@ test('what a team needs: before the match and at the innings break', async ({ pa
   await sheet.getByRole('button', { name: 'Confirm' }).click();
 
   // At the break the scorer sees what the chase is worth in the table.
-  const chaseLine = new RegExp(`A win is enough for ${second} to finish (top|above \\w+)\\.`);
+  const chaseLine = /A win is enough for Tigers to finish (top|above \w+)\./;
   await expect(page.getByRole('status').filter({ hasText: chaseLine })).toBeVisible();
   await expect(page.getByText('✓ Synced')).toBeVisible();
 

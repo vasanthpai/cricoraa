@@ -68,6 +68,11 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
+  // Teams entered in one insert share added_at; the name breaks the tie, so every list and
+  // fixture plan sees the same order on every load.
+  data.tournament_teams.sort(
+    (a, b) => a.added_at.localeCompare(b.added_at) || a.teams.name.localeCompare(b.teams.name),
+  );
   const teamIds = data.tournament_teams.map((entry) => entry.team_id);
   const conditions = data.playing_conditions as unknown as PlayingConditions;
   return {
