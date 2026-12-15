@@ -3,6 +3,7 @@ import {
   KnockoutSettingsSchema,
   LeagueSettingsSchema,
   type PlayingConditions,
+  parseTournamentRules,
   type TournamentRules,
 } from '@cricoraa/schema';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -73,7 +74,8 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
     ...data,
     // All validated by Zod when they were saved.
     playing_conditions: conditions,
-    rules: data.rules as unknown as TournamentRules,
+    // Parsed, not cast: rules saved before a field existed get its default.
+    rules: parseTournamentRules(data.rules),
     draws: data.draws as unknown as string[][],
     stages: [...data.stages]
       .sort((a, b) => a.sort_order - b.sort_order)

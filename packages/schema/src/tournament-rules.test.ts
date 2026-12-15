@@ -61,6 +61,50 @@ describe('tournament rules', () => {
     expect(r.success).toBe(false);
   });
 
+  it('fills the stats and impact defaults, and reads rules saved before they existed', () => {
+    const rules = parseTournamentRules({ schemaVersion: 1, name: 'Saved in v0.2' });
+    // null: worked out from the format (see `rateMinimums` in the engine).
+    expect(rules.stats).toEqual({ minBallsFaced: null, minBallsBowled: null });
+    expect(rules.awards.impact).toEqual({
+      run: 1,
+      four: 1,
+      six: 2,
+      fifty: 8,
+      hundred: 16,
+      fastScoring: 0.5,
+      wicket: 25,
+      dotBall: 1,
+      maiden: 12,
+      threeWickets: 8,
+      fiveWickets: 16,
+      runsSaved: 1,
+      catch: 8,
+      runOut: 8,
+      stumping: 12,
+    });
+  });
+
+  it('an organizer can change one impact weight and keep the rest', () => {
+    const rules = parseTournamentRules({
+      schemaVersion: 1,
+      name: 'x',
+      awards: { impact: { wicket: 20 } },
+      stats: { minBallsFaced: 30 },
+    });
+    expect(rules.awards.impact.wicket).toBe(20);
+    expect(rules.awards.impact.run).toBe(1);
+    expect(rules.stats).toEqual({ minBallsFaced: 30, minBallsBowled: null });
+  });
+
+  it('rejects impact weights out of range', () => {
+    const r = TournamentRulesSchema.safeParse({
+      schemaVersion: 1,
+      name: 'x',
+      awards: { impact: { wicket: 1000 } },
+    });
+    expect(r.success).toBe(false);
+  });
+
   it('rejects a win worth fewer points than a loss', () => {
     const r = TournamentRulesSchema.safeParse({
       schemaVersion: 1,

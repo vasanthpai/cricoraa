@@ -20,6 +20,42 @@ export const TieBreakerSchema = z.enum([
 export type TieBreaker = z.infer<typeof TieBreakerSchema>;
 
 const pointsValue = z.number().int().min(-5).max(10);
+const weight = (value: number) => z.number().min(-50).max(100).default(value);
+
+/**
+ * Impact score: points a player earns in a match, used for the most valuable player and to
+ * suggest the player of the match. A hundred earns `hundred` instead of `fifty`; five wickets
+ * earn `fiveWickets` instead of `threeWickets`. `fastScoring` and `runsSaved` compare a
+ * batter's runs and a bowler's runs conceded with the match's own run rate, so they mean the
+ * same in a T5 and a T20.
+ */
+export const ImpactWeightsSchema = z
+  .object({
+    /** Per run scored. */
+    run: weight(1),
+    /** Extra per four and per six. */
+    four: weight(1),
+    six: weight(2),
+    fifty: weight(8),
+    hundred: weight(16),
+    /** Per run scored above the match's run rate for the balls faced (below it costs). */
+    fastScoring: weight(0.5),
+    wicket: weight(25),
+    /** Per legal ball the bowler concedes nothing off. */
+    dotBall: weight(1),
+    maiden: weight(12),
+    threeWickets: weight(8),
+    fiveWickets: weight(16),
+    /** Per run conceded below the match's run rate for the balls bowled (above it costs). */
+    runsSaved: weight(1),
+    catch: weight(8),
+    runOut: weight(8),
+    stumping: weight(12),
+  })
+  .prefault({});
+export type ImpactWeights = z.infer<typeof ImpactWeightsSchema>;
+
+const minBalls = z.number().int().min(0).max(3000).nullable().default(null);
 
 /**
  * Tournament Rules: how a tournament turns results into a table. Stored as JSON on the
@@ -51,6 +87,14 @@ export const TournamentRulesSchema = z
 
     /** A player may be in only one team's squad in this tournament. */
     oneTeamPerPlayer: z.boolean().default(true),
+
+    /**
+     * Fewest balls faced or bowled to appear in the strike-rate and economy tables and awards,
+     * so one lucky over doesn't win them. `null`: worked out from the format.
+     */
+    stats: z.object({ minBallsFaced: minBalls, minBallsBowled: minBalls }).prefault({}),
+
+    awards: z.object({ impact: ImpactWeightsSchema }).prefault({}),
   })
   .superRefine((rules, ctx) => {
     if (new Set(rules.tieBreakers).size !== rules.tieBreakers.length) {

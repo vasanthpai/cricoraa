@@ -75,6 +75,17 @@ pnpm golden:import season <folder> <season> <name>   # e.g. season ~/cricsheet/i
 
 The import also replays each match the engine can convert and checks `nrrOf` against the Cricsheet figures (153 matches across these seasons).
 
+### Golden leaderboards (season stats)
+
+`packages/engine/test/golden/season-stats/*.json` hold every match of a real season ball by ball (WPL 2023, 2025 and 2026, 22 matches each, playoffs included) and the season's published most-runs and most-wickets tables. `season-stats.test.ts` replays them through `tournamentStats` and expects the published figures; players level at the bottom of a table are all listed.
+
+- The events come from the Cricsheet converter. Every match of the season must convert, because one missing match changes the totals (WPL 2024 has one match the converter skips, so it isn't used).
+- The published tables were also checked against a tally made straight from the Cricsheet files, without the engine.
+
+```bash
+pnpm golden:import stats <folder> <name>   # a folder holding one season's Cricsheet files
+```
+
 ## Robot scorer
 
 The golden matches check the engine. The robot scorer checks the **app** with the same real matches: the scoring screen, the outbox, sync and the scorecard.
