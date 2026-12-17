@@ -1,3 +1,4 @@
+import { PlayerPage } from './features/players/PlayerPage';
 import { createBrowserRouter, Outlet, RouterProvider } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { ErrorScreen } from './components/ErrorScreen';
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
       { path: '/m/:matchId', element: <LivePage /> },
       { path: '/t/:slug', element: <PublicTournament /> },
       { path: '/t/:slug/summary', element: <TournamentSummary /> },
+      { path: '/p/:playerId', element: <PlayerPage /> },
       // Public, so the team's name shows before signing in; joining needs an account.
       { path: '/join/:token', element: <JoinTeam /> },
       {

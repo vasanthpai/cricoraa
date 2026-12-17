@@ -13,7 +13,7 @@ function client() {
 /** The API returns at most this many rows a request (`max_rows`), so long lists come in pages. */
 const PAGE = 1000;
 
-async function allPages<T>(
+export async function allPages<T>(
   page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
 ): Promise<T[]> {
   const rows: T[] = [];

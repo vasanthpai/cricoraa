@@ -219,7 +219,9 @@ function SquadRow({
   return (
     <li className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4">
       <span>
-        <span className="font-semibold">{player.name}</span>
+        <Link to={`/p/${player.id}`} className="font-semibold">
+          {player.name}
+        </Link>
         {isCaptain && <span className="text-ink-muted"> (c)</span>}
         {player.nickname && <span className="text-ink-muted ml-2">“{player.nickname}”</span>}
         {access.isMe ? (

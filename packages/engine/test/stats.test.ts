@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getTournamentRulesPreset, parseMatchEvent, type MatchEventInput } from '@cricoraa/schema';
 import {
   battingAverage,
+  careerStats,
   economy,
   leaderboard,
   matchStats,
@@ -346,5 +347,38 @@ describe('leaderboards and awards', () => {
     expect(rateMinimums(rules, conditions('t5'))).toEqual({ ballsFaced: 30, ballsBowled: 15 });
     const set = { ...rules, stats: { minBallsFaced: 50, minBallsBowled: null } };
     expect(rateMinimums(set, conditions('t5'))).toEqual({ ballsFaced: 50, ballsBowled: 15 });
+  });
+});
+
+describe('careerStats', () => {
+  const career = (matches: StatsMatch[], ids: string[]) => {
+    const r = careerStats(matches, ids, weights);
+    if (!r.ok) throw new Error(r.error.message);
+    return r.value;
+  };
+
+  it('adds up a player’s matches like the tournament figures, and keeps each match', () => {
+    const c = career([m1, m2], ['h1']);
+    expect(c.career).toEqual(player('h1'));
+    expect(c.matches.map((m) => m.matchId)).toEqual(['m1', 'm2']);
+    expect(c.matches[0]!.figures.batting).toMatchObject({ runs: 11, balls: 9, notOuts: 1 });
+    expect(c.matches[1]!.figures.batting).toMatchObject({ runs: 0, ducks: 1 });
+    expect(c.matches[1]!.figures.fielding).toMatchObject({ stumpings: 1, keeperCatches: 0 });
+  });
+
+  it('puts together one person’s records: the same account in different teams', () => {
+    // In M2 the same person plays under another record, p9.
+    const asP9 = {
+      ...m2,
+      events: JSON.parse(JSON.stringify(m2.events).replaceAll('"h1"', '"p9"')),
+    };
+    const c = career([m1, asP9], ['h1', 'p9']);
+    expect(c.career).toEqual({ ...player('h1'), playerId: 'h1' });
+    expect(c.matches).toHaveLength(2);
+  });
+
+  it('skips matches the player had no part in, and has no career before a first match', () => {
+    expect(career([m1, m2], ['h1', 'nobody']).matches).toHaveLength(2);
+    expect(career([m1, m2], ['nobody'])).toEqual({ career: null, matches: [] });
   });
 });
