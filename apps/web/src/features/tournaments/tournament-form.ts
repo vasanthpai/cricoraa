@@ -84,22 +84,50 @@ export function squadPlan(
   teams: readonly SquadEntry[],
   oneTeamPerPlayer: boolean,
   existing: readonly { teamId: string; playerId: string }[] = [],
+  /** Player record → account. Records linked to one account are one person (as the database). */
+  accounts: ReadonlyMap<string, string> = new Map(),
 ): SquadPlan {
-  const teamOf = new Map(existing.map((e) => [e.playerId, e.teamId]));
+  const person = (playerId: string) => accounts.get(playerId) ?? playerId;
+  const teamOf = new Map(existing.map((e) => [person(e.playerId), e.teamId]));
   const plan: SquadPlan = { rows: [], skipped: [] };
   for (const { teamId, playerIds } of teams) {
     for (const playerId of playerIds) {
-      const keptIn = teamOf.get(playerId);
+      const keptIn = teamOf.get(person(playerId));
       if (oneTeamPerPlayer && keptIn !== undefined && keptIn !== teamId) {
         plan.skipped.push({ playerId, teamId, keptIn });
         continue;
       }
       if (keptIn === teamId) continue;
       plan.rows.push({ team_id: teamId, player_id: playerId });
-      if (!teamOf.has(playerId)) teamOf.set(playerId, teamId);
+      if (!teamOf.has(person(playerId))) teamOf.set(person(playerId), teamId);
     }
   }
   return plan;
+}
+
+/** "  Asha  R. " → "asha r": how two typed-in names are compared. */
+export function normalisedName(name: string): string {
+  return name.toLowerCase().replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Other teams whose tournament squad has a different record with the same name. Without an
+ * account the app can't tell whether they are one person, so it only warns (the organizer
+ * decides); the database refuses records and accounts that are the same.
+ */
+export function sameNameElsewhere(
+  teams: readonly { id: string; name: string; squad: readonly { id: string; name: string }[] }[],
+  teamId: string,
+  player: { id: string; name: string },
+): string[] {
+  const name = normalisedName(player.name);
+  return teams
+    .filter(
+      (team) =>
+        team.id !== teamId &&
+        team.squad.some((p) => p.id !== player.id && normalisedName(p.name) === name),
+    )
+    .map((team) => team.name);
 }
 
 /** Fixtures grouped by round, in order. */

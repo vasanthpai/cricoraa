@@ -11,6 +11,7 @@ import { FormError, OfflineNotice } from '../teams/fields';
 import {
   canEditTournamentSquad,
   fetchTeamSquads,
+  tournamentAccounts,
   tournamentErrorMessage,
   useAddTeams,
   useFixtures,
@@ -29,7 +30,7 @@ import { Groups } from './Groups';
 import { PointsTables } from './PointsTable';
 import { groupTables } from './table';
 import { StatsTab } from './StatsTab';
-import { squadPlan } from './tournament-form';
+import { sameNameElsewhere, squadPlan } from './tournament-form';
 
 type Tab = 'fixtures' | 'table' | 'stats' | 'teams';
 
@@ -488,17 +489,30 @@ function SquadEditor({ tournament: t, teamId }: { tournament: TournamentDetails;
   const [ticked, setTicked] = useState<Record<string, boolean>>({});
   const saved = new Set(t.teams.find((x) => x.id === teamId)?.squad.map((p) => p.id));
   const inSquad = (playerId: string) => ticked[playerId] ?? saved.has(playerId);
-  const otherTeam = (playerId: string) =>
+  // The same record, or another record linked to the same account: the database refuses both.
+  const otherTeam = (player: { id: string; profile_id: string | null }) =>
     t.rules.oneTeamPerPlayer
-      ? t.teams.find((x) => x.id !== teamId && x.squad.some((p) => p.id === playerId))
+      ? t.teams.find(
+          (x) =>
+            x.id !== teamId &&
+            x.squad.some(
+              (p) =>
+                p.id === player.id ||
+                (player.profile_id !== null && p.profile_id === player.profile_id),
+            ),
+        )
       : undefined;
+  // Typed-in names can't be matched for sure: warn, and let the organizer decide.
+  const sameName = (player: { id: string; name: string }) =>
+    t.rules.oneTeamPerPlayer ? sameNameElsewhere(t.teams, teamId, player) : [];
 
   if (team.isPending) return <p className="text-ink-muted">Loading squad…</p>;
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-1 text-sm font-semibold">Plays in this tournament</legend>
       {(team.data?.squad ?? []).map((player) => {
-        const elsewhere = otherTeam(player.id);
+        const elsewhere = otherTeam(player);
+        const twins = elsewhere ? [] : sameName(player);
         return (
           <label key={player.id} className="flex items-center gap-3">
             <input
@@ -523,6 +537,12 @@ function SquadEditor({ tournament: t, teamId }: { tournament: TournamentDetails;
               {player.name}
               {elsewhere && (
                 <span className="text-ink-muted text-sm"> · plays for {elsewhere.name}</span>
+              )}
+              {twins.length > 0 && (
+                <span className="text-ink-muted block text-sm">
+                  Same name in the {twins.join(' and ')} {twins.length === 1 ? 'squad' : 'squads'}.
+                  Same person? Then tick only one.
+                </span>
               )}
             </span>
           </label>
@@ -568,11 +588,16 @@ function AddTeam({
     if (!intoGroup && hasMatches) return setError('Choose a group.');
     setError(null);
     try {
-      const squads = await fetchTeamSquads([teamId]);
+      const { squads, accounts } = await fetchTeamSquads([teamId]);
       const existing = t.teams.flatMap((team) =>
         team.squad.map((p) => ({ teamId: team.id, playerId: p.id })),
       );
-      const plan = squadPlan(squads, t.rules.oneTeamPerPlayer, existing);
+      const plan = squadPlan(
+        squads,
+        t.rules.oneTeamPerPlayer,
+        existing,
+        new Map([...tournamentAccounts(t), ...accounts]),
+      );
       await addTeams.mutateAsync({
         tournamentId: t.id,
         teamIds: [teamId],

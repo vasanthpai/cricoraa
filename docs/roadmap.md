@@ -95,7 +95,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Leaderboards, awards and the end-of-tournament summary
 - [x] Team roles: owner and captain, hand-over link, tournament squads by the teams until final (#71)
 - [x] Invite link to join a squad, with confirmation; claim an existing player record (#72)
-- [ ] Tournament rule: a player plays for one team only (on by default) (#73)
+- [x] Tournament rule: a player plays for one team only (on by default), by record and by account; a warning for matching names (#73)
 - [ ] Player pages: role, batting and bowling style, career stats, recent form (#74)
 - [ ] Admin panel v1 (planning document first) (#75)
 - [ ] Blog with match stories and stats articles (planning document first) (#81)

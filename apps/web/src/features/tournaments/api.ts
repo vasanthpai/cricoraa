@@ -61,7 +61,7 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
        tournament_teams(team_id, added_at,
          teams(id, name, short_name, logo_path, colour, home_ground, owner_id,
            team_players(player_id, is_captain, players(profile_id))),
-         tournament_players(player_id, added_at, players(id, name)))`,
+         tournament_players(player_id, added_at, players(id, name, profile_id)))`,
     )
     .eq(key, value)
     .order('added_at', { referencedTable: 'tournament_teams', ascending: true })
@@ -449,18 +449,35 @@ export function useAddTeams() {
 }
 
 /** Squads of several teams at once (the teams' own squads, to register from). */
+/** The teams' squads, and which of their players have accounts (for one team per player). */
 export async function fetchTeamSquads(teamIds: string[]) {
-  if (teamIds.length === 0) return [];
+  if (teamIds.length === 0) return { squads: [], accounts: new Map<string, string>() };
   const { data, error } = await client()
     .from('team_players')
-    .select('team_id, player_id, added_at')
+    .select('team_id, player_id, added_at, players(profile_id)')
     .in('team_id', teamIds)
     .order('added_at', { ascending: true });
   if (error) throw error;
-  return teamIds.map((teamId) => ({
-    teamId,
-    playerIds: data.filter((row) => row.team_id === teamId).map((row) => row.player_id),
-  }));
+  return {
+    squads: teamIds.map((teamId) => ({
+      teamId,
+      playerIds: data.filter((row) => row.team_id === teamId).map((row) => row.player_id),
+    })),
+    accounts: new Map(
+      data.flatMap((row) =>
+        row.players.profile_id ? [[row.player_id, row.players.profile_id] as const] : [],
+      ),
+    ),
+  };
+}
+
+/** Player record → account, for the players already in a tournament's squads. */
+export function tournamentAccounts(t: TournamentDetails): Map<string, string> {
+  return new Map(
+    t.teams.flatMap((team) =>
+      team.squad.flatMap((p) => (p.profile_id ? [[p.id, p.profile_id] as const] : [])),
+    ),
+  );
 }
 
 export function useRemoveTeam(tournamentId: string) {

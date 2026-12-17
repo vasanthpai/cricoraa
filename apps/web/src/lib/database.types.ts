@@ -507,6 +507,9 @@ isOneToOne: false
 "accept_squad_invite":
 { Args: { "p_adult": boolean,"p_name"?: string,"p_player_id"?: string,"p_role"?: string,"p_token": string }; Returns: string
                            },
+"account_clash":
+{ Args: { "p_player_id": string,"p_profile_id": string }; Returns: string
+                           },
 "add_fixtures":
 { Args: { "p_fixtures": Json,"p_stage_id": string }; Returns: number
                            },
