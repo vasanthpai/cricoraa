@@ -14,6 +14,7 @@ function client() {
 
 export const inviteKeys = {
   team: (teamId: string) => ['invites', 'team', teamId] as const,
+  owner: (teamId: string) => ['invites', 'owner', teamId] as const,
   preview: (token: string) => ['invites', 'preview', token] as const,
   playsFor: (userId: string) => ['teams', 'playsFor', userId] as const,
 };
@@ -22,6 +23,9 @@ export const inviteKeys = {
 export const joinUrl = (origin: string, token: string) => `${origin}/join/${token}`;
 
 export const inviteShareText = (teamName: string) => `Join ${teamName} on Cricoraa`;
+
+export const handOverShareText = (teamName: string) =>
+  `Take over ${teamName} on Cricoraa: you’ll be its owner`;
 
 /** "until Tue 22 Dec": short enough for a phone, with the weekday people plan by. */
 export function untilText(iso: string): string {
@@ -32,7 +36,10 @@ export function untilText(iso: string): string {
 export type InvitePreview =
   | { status: 'unknown' }
   | {
-      status: 'open' | 'expired' | 'revoked';
+      status: 'open' | 'expired' | 'revoked' | 'used';
+      /** `squad` joins the squad; `team_owner` hands the team over. */
+      kind: 'squad' | 'team_owner';
+      isOwner: boolean;
       team: {
         id: string;
         name: string;
@@ -47,11 +54,14 @@ export type InvitePreview =
       unclaimed: { id: string; name: string; nickname: string | null }[];
     };
 
-/** What a player sees about a squad row: their own, joined by someone, or typed in. */
+/**
+ * What someone sees about a squad row: their own, joined by someone, or typed in. Managers are
+ * the team's owner and its captain.
+ */
 export function squadRowAccess(
   player: Pick<Player, 'owner_id' | 'profile_id'>,
   userId: string | null,
-  isTeamOwner: boolean,
+  isManager: boolean,
 ) {
   const isMe = userId !== null && player.profile_id === userId;
   const joined = player.profile_id !== null;
@@ -59,11 +69,11 @@ export function squadRowAccess(
     isMe,
     joined,
     // Until a player claims their record, the team edits it; after that, only the player.
-    canEdit: isMe || (!joined && player.owner_id === userId),
-    canRemove: isTeamOwner,
+    canEdit: isMe || (!joined && (isManager || player.owner_id === userId)),
+    canRemove: isManager,
     canLeave: isMe,
-    // A wrong claim: the team that typed the record in takes it back.
-    canUnlink: isTeamOwner && joined && !isMe && player.owner_id === userId,
+    // A wrong claim: the team takes the record back (the player leaves instead).
+    canUnlink: isManager && joined && !isMe,
   };
 }
 
@@ -109,6 +119,71 @@ export function useRevokeSquadInvite(teamId: string) {
       if (error) throw error;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: inviteKeys.team(teamId) }),
+  });
+}
+
+/** The team's unused hand-over link, if any (only its owner can read it). */
+export function useOwnerInvite(teamId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: inviteKeys.owner(teamId),
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('invites')
+        .select('id, expires_at')
+        .eq('team_id', teamId)
+        .eq('kind', 'team_owner')
+        .is('revoked_at', null)
+        .is('used_at', null)
+        .gt('expires_at', new Date().toISOString())
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useCreateOwnerInvite(teamId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error } = await client()
+        .rpc('create_owner_invite', { p_team_id: teamId })
+        .single();
+      if (error) throw error;
+      return { token: data.token, expiresAt: data.expires_at };
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: inviteKeys.owner(teamId) }),
+  });
+}
+
+export function useRevokeOwnerInvite(teamId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await client().rpc('revoke_owner_invite', { p_team_id: teamId });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: inviteKeys.owner(teamId) }),
+  });
+}
+
+export function useAcceptOwnerInvite(token: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (adult: boolean) => {
+      const { data, error } = await client().rpc('accept_owner_invite', {
+        p_token: token,
+        p_adult: adult,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['teams'] }),
+        queryClient.invalidateQueries({ queryKey: ['invites'] }),
+      ]),
   });
 }
 

@@ -33,11 +33,18 @@ describe('squad row access', () => {
     });
   });
 
-  it('a player who joined with a new record owns it; the team can only remove them', () => {
+  it('a player who joined with a new record owns it; the team removes or unlinks them', () => {
     expect(squadRowAccess({ owner_id: ASHA, profile_id: ASHA }, OWNER, true)).toMatchObject({
       canEdit: false,
       canRemove: true,
-      canUnlink: false,
+      canUnlink: true,
+    });
+  });
+
+  it('a captain manages records the owner typed in', () => {
+    expect(squadRowAccess({ owner_id: OWNER, profile_id: null }, 'kiran', true)).toMatchObject({
+      canEdit: true,
+      canRemove: true,
     });
   });
 

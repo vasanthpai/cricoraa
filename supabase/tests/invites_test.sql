@@ -167,11 +167,11 @@ select is(
 -- The newcomer leaves the squad.
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000c3","role":"authenticated"}';
 delete from public.team_players where player_id in (
-  select id from public.players where name = 'Chetan'
+  select id from public.players where profile_id = '00000000-0000-0000-0000-0000000000c3'
 );
 select is(
   (select count(*)::int from public.team_players tp join public.players p on p.id = tp.player_id
-   where p.name = 'Chetan'),
+   where p.profile_id = '00000000-0000-0000-0000-0000000000c3'),
   0, 'a player can leave the squad'
 );
 

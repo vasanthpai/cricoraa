@@ -49,7 +49,8 @@ function TeamsFor({ ownerId }: { ownerId: string }) {
                       )}
                     </span>
                   </span>
-                  <span className="text-ink-muted shrink-0 text-sm">
+                  <span className="text-ink-muted shrink-0 text-right text-sm">
+                    {team.role === 'captain' && <span className="block">Captain</span>}
                     {team.squadSize} {team.squadSize === 1 ? 'player' : 'players'}
                   </span>
                 </Link>
@@ -58,20 +59,21 @@ function TeamsFor({ ownerId }: { ownerId: string }) {
           </ul>
         )}
       </section>
-      <PlaysFor userId={ownerId} />
+      <PlaysFor userId={ownerId} managed={new Set(teams.data?.map((team) => team.id))} />
     </main>
   );
 }
 
-/** Teams the user joined through an invite link (their own teams are listed above). */
-function PlaysFor({ userId }: { userId: string }) {
+/** Teams the user joined through an invite link (the ones they manage are listed above). */
+function PlaysFor({ userId, managed }: { userId: string; managed: Set<string> }) {
   const teams = useTeamsIPlayFor(userId);
-  if (!teams.data?.length) return null;
+  const shown = teams.data?.filter((team) => !managed.has(team.id)) ?? [];
+  if (shown.length === 0) return null;
   return (
     <section aria-label="Teams you play for" className="flex flex-col gap-2">
       <h2 className="font-semibold">Teams you play for</h2>
       <ul className="flex flex-col gap-2">
-        {teams.data.map((team) => (
+        {shown.map((team) => (
           <li key={team.id}>
             <Link
               to={`/teams/${team.id}`}

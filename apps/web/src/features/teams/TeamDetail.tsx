@@ -3,15 +3,18 @@ import { Link, useParams } from 'react-router';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import {
+  managesTeam,
   saveErrorMessage,
   useAddPlayer,
   useRemoveFromSquad,
   useTeam,
+  useTeamTournaments,
   useUpdatePlayer,
   type Player,
 } from './api';
 import { FormError, OfflineNotice, PrimaryButton, SelectField, TextField } from './fields';
 import { squadRowAccess, useUnlinkPlayer } from './invites';
+import { HandOver } from './HandOver';
 import { SquadInvite } from './SquadInvite';
 import {
   BATTING_STYLES,
@@ -43,16 +46,20 @@ export function TeamDetail() {
     );
   }
 
-  const canEdit = team.data.owner_id === userId;
+  // Managers are the owner and the captain's account; only the owner chooses the captain.
+  const isOwner = team.data.owner_id === userId;
+  const canEdit = managesTeam(team.data, userId);
   const { squad, captainId } = team.data;
   const playsHere = squad.some((player) => userId !== null && player.profile_id === userId);
+  const role = isOwner ? 'You own this team' : canEdit ? 'You captain this team' : null;
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
       <Link to="/teams" className="text-brand text-sm font-semibold">
         ← Teams
       </Link>
-      <TeamHeader team={team.data} canEdit={canEdit} />
+      <TeamHeader team={team.data} canEdit={canEdit} isOwner={isOwner} />
+      {role && <p className="text-ink-muted -mt-3 text-sm">{role}</p>}
       {(canEdit || playsHere) && <OfflineNotice />}
       <section aria-label="Squad" className="flex flex-col gap-3">
         <h2 className="font-semibold">
@@ -73,7 +80,38 @@ export function TeamDetail() {
         {canEdit && <AddPlayerForm teamId={teamId} />}
       </section>
       {canEdit && <SquadInvite teamId={teamId} teamName={team.data.name} />}
+      {canEdit && <TeamTournaments teamId={teamId} />}
+      {isOwner && <HandOver teamId={teamId} teamName={team.data.name} />}
     </main>
+  );
+}
+
+/** Where the team's managers pick its tournament squads (on each tournament's Teams tab). */
+function TeamTournaments({ teamId }: { teamId: string }) {
+  const tournaments = useTeamTournaments(teamId, true);
+  if (!tournaments.data?.length) return null;
+  return (
+    <section aria-label="Tournaments" className="flex flex-col gap-2">
+      <h2 className="font-semibold">Tournaments</h2>
+      <ul className="flex flex-col gap-2">
+        {tournaments.data.map((t) => (
+          <li key={t.id}>
+            <Link
+              to={`/tournaments/${t.id}`}
+              state={{ tab: 'teams' }}
+              className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4"
+            >
+              <span className="font-semibold">{t.name}</span>
+              <span className="text-ink-muted shrink-0 text-sm">
+                {t.squads_final_at || t.status === 'completed'
+                  ? `Squad final · ${t.squadSize}`
+                  : `Pick the squad · ${t.squadSize}`}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
