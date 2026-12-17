@@ -147,6 +147,8 @@ Presets: `standard`, `icc` (wins before NRR) and `noShowPenalty` (awarded loss �
 
 `tournamentStats(matches, weights)` (`packages/engine/src/stats.ts`) replays each match from its events and adds up every player's figures. Like the table, stats are computed, never stored.
 
+`careerStats(matches, playerIds, weights)` does the same for one person across any matches (player pages): their figures in each match, and the career total. `playerIds` are the records of one person (the record and the others claimed by the same account), all credited to the first.
+
 - **Batting:** innings, not outs (retired hurt and retired not out count as not out; retired out as out), runs, balls, fours, sixes, highest score, 50s (50–99), 100s, ducks (out for nought) and the fewest balls to a fifty. Average and strike rate are worked out from these (`battingAverage`, `strikeRate`); no average until the batter has been out.
 - **Bowling:** innings, legal balls, runs charged to the bowler, wickets, wides, no-balls, best figures, 3-fors (3–4) and 5-fors. Ball by ball, it also counts dot balls (a legal ball with nothing charged to the bowler, a wicket ball included) and maidens (a whole over by one bowler with nothing charged; a bowler changed mid-over starts afresh).
 - **Fielding:** catches, run outs and stumpings, from the dismissal's fielder, and the keeper's catches when the match names its keepers.

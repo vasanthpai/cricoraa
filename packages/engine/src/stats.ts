@@ -460,6 +460,43 @@ export function tournamentStats(
   });
 }
 
+export interface CareerStats {
+  /** Every match added up; `null` before the player's first match. */
+  career: PlayerStats | null;
+  /** The player's own figures in each match they took part in, in the order given. */
+  matches: { matchId: string; figures: PlayerStats }[];
+}
+
+/**
+ * One person's figures across matches (player pages, #74). `playerIds` are the records of one
+ * person: the record on the page and any other record linked to the same account. Figures are
+ * credited to the first id.
+ */
+export function careerStats(
+  matches: readonly StatsMatch[],
+  playerIds: readonly string[],
+  weights: ImpactWeights,
+): EngineResult<CareerStats> {
+  const ids = new Set(playerIds);
+  const playerId = playerIds[0] ?? '';
+  let career: PlayerStats | null = null;
+  const played: CareerStats['matches'] = [];
+  for (const m of matches) {
+    const r = matchStats(m, weights);
+    if (!r.ok) return r;
+    let figures: PlayerStats | null = null;
+    for (const p of r.value.players) {
+      if (!ids.has(p.playerId)) continue;
+      figures = figures ? combine(figures, p) : p;
+    }
+    if (!figures) continue;
+    figures = { ...figures, playerId };
+    played.push({ matchId: m.id, figures });
+    career = career ? combine(career, figures) : figures;
+  }
+  return ok({ career, matches: played });
+}
+
 function combine(a: PlayerStats, b: PlayerStats): PlayerStats {
   const sum = <T extends object>(x: T, y: T, skip: (keyof T)[]): T => {
     const out = { ...x };

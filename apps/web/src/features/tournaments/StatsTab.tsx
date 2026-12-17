@@ -155,6 +155,11 @@ export function Leaderboards({
                           {figureLines(player, ballsPerOver).map((line) => (
                             <li key={line}>{line}</li>
                           ))}
+                          <li>
+                            <Link to={`/p/${row.playerId}`} className="text-brand font-semibold">
+                              Player page
+                            </Link>
+                          </li>
                         </ul>
                       </details>
                     </li>
