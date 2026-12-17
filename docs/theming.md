@@ -22,6 +22,8 @@ A team's colour is data from the database, not a design choice. It is only shown
 | `clubhouse`  | light | Fraunces / Public Sans  | Scorebook paper, cricket green, underline tabs |
 | `matchday`   | light | Oswald / Sora           | Blue header, bold black tabs, capitals         |
 
+Themes are the only look setting. The layout is the same for everyone and adapts to the screen: phone, tablet and desktop ([ADR 0020](adr/0020-desktop-layout.md)).
+
 ## Choosing the theme (feature flags)
 
 - `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `floodlight`.
