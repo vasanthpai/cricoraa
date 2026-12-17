@@ -58,3 +58,13 @@ export async function recordWithoutPlay(page: Page, match: Locator, winner: stri
   // The card itself can move: a stage folds away once its last match is over.
   await expect(page.getByRole('form', { name: /^Result of match/ })).toHaveCount(0);
 }
+
+/**
+ * Shows the points tables: their own tab on a phone; on a computer they sit beside the
+ * fixtures (ADR 0020), so the Fixtures tab shows them.
+ */
+export async function showTables(page: Page) {
+  const tab = page.getByRole('tab', { name: /^Tables?$/ });
+  if (await tab.isVisible()) await tab.click();
+  else await page.getByRole('tab', { name: 'Fixtures' }).click();
+}

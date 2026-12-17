@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { useAuth } from '../auth/auth-context';
 import { usePublicTournament } from './api';
-import { TournamentView } from './TournamentPage';
+import { PAGE, TournamentView } from './TournamentPage';
 
 /** The public tournament page: no sign-in, read-only, updated as matches are scored. */
 export function PublicTournament() {
@@ -31,7 +31,7 @@ export function PublicTournament() {
   }
   const t = tournament.data;
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 p-6">
+    <main className={`${PAGE} min-h-dvh`}>
       <TournamentView tournament={t} isOwner={false}>
         {auth.status === 'signedIn' && auth.user.id === t.owner_id && (
           <Link to={`/tournaments/${t.id}`} className="text-brand font-semibold">
