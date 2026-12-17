@@ -5,7 +5,9 @@ import {
   isoFromLocal,
   leagueFixtures,
   localFromIso,
+  normalisedName,
   randomSuffix,
+  sameNameElsewhere,
   slugFor,
   squadPlan,
   SLUG_PATTERN,
@@ -130,6 +132,57 @@ describe('squad plan', () => {
       false,
     );
     expect(plan.rows).toHaveLength(2);
+  });
+
+  it('one person, one team: two records linked to the same account count as one player', () => {
+    const accounts = new Map([
+      ['asha-lions', 'asha'],
+      ['asha-tigers', 'asha'],
+    ]);
+    const plan = squadPlan(
+      [
+        { teamId: 'L', playerIds: ['asha-lions'] },
+        { teamId: 'T', playerIds: ['asha-tigers', 'p3'] },
+      ],
+      true,
+      [],
+      accounts,
+    );
+    expect(plan.rows.map((r) => `${r.team_id}:${r.player_id}`)).toEqual(['L:asha-lions', 'T:p3']);
+    expect(plan.skipped).toEqual([{ playerId: 'asha-tigers', teamId: 'T', keptIn: 'L' }]);
+  });
+
+  it('an account already registered keeps its team', () => {
+    const plan = squadPlan(
+      [{ teamId: 'T', playerIds: ['asha-tigers'] }],
+      true,
+      [{ teamId: 'L', playerId: 'asha-lions' }],
+      new Map([
+        ['asha-lions', 'asha'],
+        ['asha-tigers', 'asha'],
+      ]),
+    );
+    expect(plan.rows).toEqual([]);
+    expect(plan.skipped).toEqual([{ playerId: 'asha-tigers', teamId: 'T', keptIn: 'L' }]);
+  });
+});
+
+describe('same name in another squad', () => {
+  it('ignores case, dots and spaces', () => {
+    expect(normalisedName('  Asha  R. ')).toBe('asha r');
+    expect(normalisedName('ASHA R')).toBe('asha r');
+  });
+
+  it('finds typed-in players with the same name in other teams’ tournament squads', () => {
+    const teams = [
+      { id: 'L', name: 'Lions', squad: [{ id: 'a1', name: 'Asha R.', profile_id: null }] },
+      { id: 'T', name: 'Tigers', squad: [{ id: 'a2', name: 'Bilal', profile_id: null }] },
+      { id: 'E', name: 'Eagles', squad: [{ id: 'a3', name: 'asha r', profile_id: null }] },
+    ];
+    expect(sameNameElsewhere(teams, 'T', { id: 'x', name: 'Asha R' })).toEqual(['Lions', 'Eagles']);
+    // Not the same record, and not the team's own squad.
+    expect(sameNameElsewhere(teams, 'L', { id: 'a1', name: 'Asha R.' })).toEqual(['Eagles']);
+    expect(sameNameElsewhere(teams, 'T', { id: 'y', name: 'Chetan' })).toEqual([]);
   });
 });
 

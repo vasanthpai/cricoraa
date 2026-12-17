@@ -110,11 +110,11 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
         ground: details.ground.trim(),
       });
       // Teams join with their whole squads; the organizer trims them on the tournament page.
-      const [tournament, squads] = await Promise.all([
+      const [tournament, { squads, accounts }] = await Promise.all([
         fetchTournament('id', tournamentId),
         fetchTeamSquads(teamIds),
       ]);
-      const squad = squadPlan(squads, oneTeamPerPlayer);
+      const squad = squadPlan(squads, oneTeamPerPlayer, [], accounts);
       // One group takes everyone; with more, the organizer places or draws the teams next.
       const first = tournament?.stages[0];
       await addTeams.mutateAsync({

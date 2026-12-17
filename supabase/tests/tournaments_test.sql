@@ -98,7 +98,7 @@ select throws_ok(
   $$ insert into public.tournament_players (tournament_id, team_id, player_id)
      select tournament_id, '10000000-0000-0000-0000-000000000002',
             '20000000-0000-0000-0000-000000000005' from ids $$,
-  '23505', 'This player is already in another team''s squad in this tournament',
+  '23505', 'Both already plays for Lions in this tournament',
   'one team per player is on by default'
 );
 select throws_ok(
