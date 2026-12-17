@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { TeamBadge } from '../../components/TeamBadge';
 import { imageUrl } from '../../lib/images';
+import { DESKTOP, useMediaQuery } from '../../lib/use-media-query';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { ShareLink, tournamentUrl } from '../live/ShareLiveLink';
@@ -21,6 +22,7 @@ import {
   useSetSquadsFinal,
   useTournament,
   useUpdateTournament,
+  type Fixture,
   type TournamentDetails,
 } from './api';
 import { champion } from './bracket';
@@ -28,6 +30,7 @@ import { FixturesTab } from './FixturesTab';
 import { ballText, datesText, RULES_PRESET_LABEL, STATUS_LABEL } from './labels';
 import { Groups } from './Groups';
 import { PointsTables } from './PointsTable';
+import { overview } from './overview';
 import { groupTables } from './table';
 import { StatsTab } from './StatsTab';
 import { sameNameElsewhere, squadPlan } from './tournament-form';
@@ -60,7 +63,7 @@ export function TournamentPage() {
   const isOwner = auth.status === 'signedIn' && auth.user.id === t.owner_id;
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-5 p-6">
+    <main className={PAGE}>
       <TournamentView tournament={t} isOwner={isOwner} initialTab={state?.tab}>
         {isOwner && <OfflineNotice />}
         {skipped > 0 && (
@@ -73,6 +76,10 @@ export function TournamentPage() {
     </main>
   );
 }
+
+/** A phone column that widens on tablets and computers (ADR 0020). */
+export const PAGE =
+  'mx-auto flex max-w-md flex-col gap-5 p-6 md:max-w-3xl lg:max-w-[85rem] lg:px-10';
 
 /** The tournament's header and tabs, shared by the organizer's page and the public one. */
 export function TournamentView({
@@ -94,6 +101,10 @@ export function TournamentView({
   useFixtureUpdates(t.id, list);
   const tables = useMemo(() => groupTables(t, list), [t, list]);
   const [tab, setTab] = useState<Tab>(initialTab);
+  // On a computer the table sits beside the fixtures, so it needs no tab of its own.
+  const desktop = useMediaQuery(DESKTOP);
+  const current: Tab = desktop && tab === 'table' ? 'fixtures' : tab;
+  const sideTable = desktop && tables.length > 0;
   // A finished tournament is read-only until it is reopened.
   const canEdit = isOwner && t.status !== 'completed';
   const dates = datesText(t.starts_on, t.ends_on);
@@ -106,7 +117,9 @@ export function TournamentView({
     teams: `Teams (${t.teams.length})`,
   };
   // A straight knockout has no points table.
-  const shown = (Object.keys(tabs) as Tab[]).filter((id) => id !== 'table' || tables.length > 0);
+  const shown = (Object.keys(tabs) as Tab[]).filter(
+    (id) => id !== 'table' || (tables.length > 0 && !sideTable),
+  );
 
   return (
     <>
@@ -173,16 +186,18 @@ export function TournamentView({
         </Link>
       )}
 
+      <OverviewCards tournament={t} fixtures={list} isOwner={isOwner} />
+
       <div role="tablist" aria-label="Tournament" className="border-line flex border-b">
         {shown.map((id) => (
           <button
             key={id}
             role="tab"
             type="button"
-            aria-selected={tab === id}
+            aria-selected={current === id}
             onClick={() => setTab(id)}
             className={`flex-1 py-3 font-semibold ${
-              tab === id ? 'text-brand border-brand border-b-2' : 'text-ink-muted'
+              current === id ? 'text-brand border-brand border-b-2' : 'text-ink-muted'
             }`}
           >
             {tabs[id]}
@@ -190,25 +205,37 @@ export function TournamentView({
         ))}
       </div>
 
-      <div role="tabpanel" aria-label={tabs[tab]}>
+      <div
+        role="tabpanel"
+        aria-label={tabs[current]}
+        className={current === 'fixtures' ? undefined : 'lg:max-w-4xl'}
+      >
         {fixtures.isError && !fixtures.data ? (
           <p role="alert" className="text-wicket">
             Couldn’t load the matches. Check your connection.
           </p>
         ) : fixtures.isPending ? (
           <p className="text-ink-muted">Loading fixtures…</p>
-        ) : tab === 'fixtures' ? (
-          <FixturesTab
-            tournament={t}
-            fixtures={list}
-            tables={tables}
-            isOwner={isOwner}
-            canEdit={canEdit}
-            onPlaceTeams={() => setTab('teams')}
-          />
-        ) : tab === 'table' ? (
+        ) : current === 'fixtures' ? (
+          <div className="lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-8">
+            <FixturesTab
+              tournament={t}
+              fixtures={list}
+              tables={tables}
+              isOwner={isOwner}
+              canEdit={canEdit}
+              onPlaceTeams={() => setTab('teams')}
+            />
+            {sideTable && (
+              <aside aria-label="Points table" className="flex flex-col gap-3">
+                <h2 className="text-lg font-bold">{tabs.table}</h2>
+                <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
+              </aside>
+            )}
+          </div>
+        ) : current === 'table' ? (
           <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
-        ) : tab === 'stats' ? (
+        ) : current === 'stats' ? (
           <StatsTab tournament={t} fixtures={list} canEdit={canEdit} />
         ) : (
           <TeamsTab tournament={t} isOwner={canEdit} userId={userId} />
@@ -224,6 +251,67 @@ export function TournamentView({
         />
       )}
     </>
+  );
+}
+
+/**
+ * The tournament at a glance, on tablets and computers (ADR 0020): matches played, the live
+ * match, and for the organizer what still needs doing today and whether squads are final.
+ */
+function OverviewCards({
+  tournament: t,
+  fixtures,
+  isOwner,
+}: {
+  tournament: TournamentDetails;
+  fixtures: Fixture[];
+  isOwner: boolean;
+}) {
+  if (fixtures.length === 0) return null;
+  const teamName = (id: string) => t.teams.find((team) => team.id === id)?.name ?? 'Team';
+  const o = overview(fixtures, teamName, new Date());
+  const card = 'bg-surface border-line rounded-card flex flex-col gap-1 border px-4 py-3';
+  const figure = 'font-score text-2xl font-semibold';
+  return (
+    <section
+      aria-label="At a glance"
+      className="hidden gap-3 md:grid md:grid-cols-2 lg:grid-cols-4"
+    >
+      <div className={card}>
+        <span className="text-ink-muted text-sm">Matches played</span>
+        <span className={figure}>
+          {o.played} <span className="text-ink-muted text-base font-medium">of {o.total}</span>
+        </span>
+      </div>
+      {o.live ? (
+        <Link
+          to={`/m/${o.live.fixtureId}`}
+          className="bg-hero text-hero-ink border-brand rounded-card flex flex-col gap-1 border px-4 py-3"
+        >
+          <span className="text-hero-muted text-sm">Live now · {o.live.title}</span>
+          <span className={`${figure} text-hero-score`}>{o.live.score ?? 'Toss done'}</span>
+        </Link>
+      ) : (
+        <div className={card}>
+          <span className="text-ink-muted text-sm">Live now</span>
+          <span className={`${figure} text-ink-muted`}>No match</span>
+        </div>
+      )}
+      {isOwner && (
+        <div className={card}>
+          <span className="text-ink-muted text-sm">Scorers to set today</span>
+          <span className={`${figure} ${o.scorersToSet > 0 ? 'text-extra' : ''}`}>
+            {o.scorersToSet > 0 ? o.scorersToSet : 'All set'}
+          </span>
+        </div>
+      )}
+      {isOwner && (
+        <div className={card}>
+          <span className="text-ink-muted text-sm">Squads</span>
+          <span className={figure}>{t.squads_final_at ? 'Final' : 'Open'}</span>
+        </div>
+      )}
+    </section>
   );
 }
 

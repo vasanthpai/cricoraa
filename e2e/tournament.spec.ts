@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth';
-import { choose, makeTeam } from './support/tournament';
+import { choose, makeTeam, showTables } from './support/tournament';
 
 test.skip(!localSupabase, 'needs a local Supabase with Mailpit');
 
@@ -52,6 +52,15 @@ test('create a tournament, make fixtures, trim a squad and start a match', async
   await page.getByRole('button', { name: 'Make fixtures' }).click();
   await expect(page.getByRole('region', { name: /^Round/ })).toHaveCount(3);
   await expect(page.getByText('Under way')).toBeVisible();
+
+  // On a computer: the stats cards, and the table beside the fixtures instead of in a tab.
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    const glance = page.getByRole('region', { name: 'At a glance' });
+    await expect(glance).toContainText('Matches played0 of 3');
+    await expect(glance).toContainText('SquadsOpen');
+    await expect(page.getByRole('tab', { name: 'Table' })).toHaveCount(0);
+    await expect(page.getByRole('complementary', { name: 'Points table' })).toBeVisible();
+  }
 
   // Remove a fixture (with a confirm step), then add it back by hand.
   const round3 = page.getByRole('region', { name: 'Round 3' });
@@ -193,7 +202,7 @@ test('walkovers, the points table, a draw of lots and the public page', async ({
     await page.getByRole('button', { name: 'Save result' }).click();
     await expect(match.getByText('No result', { exact: true })).toBeVisible();
   }
-  await page.getByRole('tab', { name: 'Table' }).click();
+  await showTables(page);
   await points(page, 'Lions', '3');
   await points(page, 'Eagles', '2');
   await points(page, 'Tigers', '1');
@@ -213,7 +222,7 @@ test('walkovers, the points table, a draw of lots and the public page', async ({
   };
   await record(eaglesTigers, 'Tigers');
   await record(eaglesLions, 'Eagles');
-  await page.getByRole('tab', { name: 'Table' }).click();
+  await showTables(page);
 
   // A circle: everyone beat someone, so only a draw of lots can separate them.
   const draw = page.getByRole('region', { name: 'Draw of lots' });
@@ -235,7 +244,7 @@ test('walkovers, the points table, a draw of lots and the public page', async ({
 
   await viewer.reload();
   await expect(viewer.getByText('Champions: Eagles')).toBeVisible();
-  await viewer.getByRole('tab', { name: 'Table' }).click();
+  await showTables(viewer);
   await points(viewer, 'Eagles', '2');
 
   // A link to a tournament that doesn't exist (or is private) shows nothing about it.
@@ -334,7 +343,7 @@ test('groups: choose a structure, draw the groups, a table for each, and change 
   await choose(page, 'Lions');
   await page.getByRole('button', { name: 'Save result' }).click();
   await expect(groupAMatch.getByText(/Lions won: walkover/)).toBeVisible();
-  await page.getByRole('tab', { name: 'Tables' }).click();
+  await showTables(page);
   await expect(groupA.getByRole('rowheader')).toHaveText([/Lions/, /Tigers/]);
   await expect(page.getByRole('region', { name: 'Group B' }).getByRole('rowheader')).toHaveCount(2);
 

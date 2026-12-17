@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth';
-import { newTournament, placeTeams, recordWithoutPlay } from './support/tournament';
+import { newTournament, placeTeams, recordWithoutPlay, showTables } from './support/tournament';
 
 test.skip(!localSupabase, 'needs a local Supabase with Mailpit');
 
@@ -160,7 +160,7 @@ test('a second round that carries results over', async ({ page, request }) => {
     4,
   );
 
-  await page.getByRole('tab', { name: 'Tables' }).click();
+  await showTables(page);
   const table = page.getByRole('region', { name: /^Super Four/ });
   await expect(
     table.getByText('Results between these teams in Group stage count here too.'),
