@@ -9,6 +9,7 @@ import { describeConditions } from '../matches/setup';
 import { useMyTeams, useTeam } from '../teams/api';
 import { FormError, OfflineNotice } from '../teams/fields';
 import {
+  canEditTournamentSquad,
   fetchTeamSquads,
   tournamentErrorMessage,
   useAddTeams,
@@ -16,6 +17,7 @@ import {
   useFixtureUpdates,
   useRemoveTeam,
   useSetSquadPlayer,
+  useSetSquadsFinal,
   useTournament,
   useUpdateTournament,
   type TournamentDetails,
@@ -37,7 +39,8 @@ export function TournamentPage() {
   const auth = useAuth();
   const tournament = useTournament(tournamentId);
   const location = useLocation();
-  const skipped = (location.state as { skipped?: number } | null)?.skipped ?? 0;
+  const state = location.state as { skipped?: number; tab?: Tab } | null;
+  const skipped = state?.skipped ?? 0;
 
   if (tournament.isPending) {
     return <main className="text-ink-muted mx-auto max-w-md p-6">Loading tournament…</main>;
@@ -57,7 +60,7 @@ export function TournamentPage() {
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 p-6">
-      <TournamentView tournament={t} isOwner={isOwner}>
+      <TournamentView tournament={t} isOwner={isOwner} initialTab={state?.tab}>
         {isOwner && <OfflineNotice />}
         {skipped > 0 && (
           <p role="status" className="bg-surface-muted rounded-card px-4 py-3 text-sm">
@@ -74,17 +77,22 @@ export function TournamentPage() {
 export function TournamentView({
   tournament: t,
   isOwner,
+  initialTab = 'fixtures',
   children,
 }: {
   tournament: TournamentDetails;
   isOwner: boolean;
+  /** A team page sends its managers straight to the Teams tab to pick their squad. */
+  initialTab?: Tab;
   children?: ReactNode;
 }) {
+  const auth = useAuth();
+  const userId = auth.status === 'signedIn' ? auth.user.id : null;
   const fixtures = useFixtures(t.id);
   const list = useMemo(() => fixtures.data ?? [], [fixtures.data]);
   useFixtureUpdates(t.id, list);
   const tables = useMemo(() => groupTables(t, list), [t, list]);
-  const [tab, setTab] = useState<Tab>('fixtures');
+  const [tab, setTab] = useState<Tab>(initialTab);
   // A finished tournament is read-only until it is reopened.
   const canEdit = isOwner && t.status !== 'completed';
   const dates = datesText(t.starts_on, t.ends_on);
@@ -202,7 +210,7 @@ export function TournamentView({
         ) : tab === 'stats' ? (
           <StatsTab tournament={t} fixtures={list} canEdit={canEdit} />
         ) : (
-          <TeamsTab tournament={t} isOwner={canEdit} />
+          <TeamsTab tournament={t} isOwner={canEdit} userId={userId} />
         )}
       </div>
       {isOwner && list.length > 0 && (
@@ -299,7 +307,15 @@ function rulesText(t: TournamentDetails): string {
 
 // ─── Teams and squads ────────────────────────────────────────────────────────
 
-function TeamsTab({ tournament: t, isOwner }: { tournament: TournamentDetails; isOwner: boolean }) {
+function TeamsTab({
+  tournament: t,
+  isOwner,
+  userId,
+}: {
+  tournament: TournamentDetails;
+  isOwner: boolean;
+  userId: string | null;
+}) {
   const fixtures = useFixtures(t.id);
   // A team that skips a knockout's first round has no match yet, but is in it.
   const playing = new Set([
@@ -312,6 +328,7 @@ function TeamsTab({ tournament: t, isOwner }: { tournament: TournamentDetails; i
   return (
     <div className="flex flex-col gap-4">
       {t.teams.length === 0 && <p className="text-ink-muted">No teams yet.</p>}
+      {isOwner && t.teams.length > 0 && <SquadsFinal tournament={t} />}
       {first && first.groups.length > 1 && fixtures.data && (
         <Groups tournament={t} stage={first} fixtures={inFirst} canEdit={isOwner} />
       )}
@@ -322,6 +339,13 @@ function TeamsTab({ tournament: t, isOwner }: { tournament: TournamentDetails; i
             tournament={t}
             team={team}
             isOwner={isOwner}
+            canEditSquad={canEditTournamentSquad(t, team, userId)}
+            squadsFinalForTeam={
+              t.squads_final_at !== null &&
+              userId !== null &&
+              userId !== t.owner_id &&
+              (team.owner_id === userId || team.captainAccountId === userId)
+            }
             hasFixtures={playing.has(team.id)}
           />
         ))}
@@ -342,11 +366,17 @@ function TeamCard({
   tournament: t,
   team,
   isOwner,
+  canEditSquad,
+  squadsFinalForTeam,
   hasFixtures,
 }: {
   tournament: TournamentDetails;
   team: TournamentDetails['teams'][number];
   isOwner: boolean;
+  /** The organizer, or the team's owner or captain until squads are final. */
+  canEditSquad: boolean;
+  /** This user manages the team, but the organizer has marked squads final. */
+  squadsFinalForTeam: boolean;
   hasFixtures: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -376,17 +406,24 @@ function TeamCard({
           {team.squad.map((p) => (p.id === team.captainId ? `${p.name} (c)` : p.name)).join(', ')}
         </p>
       )}
-      {isOwner && (
+      {squadsFinalForTeam && (
+        <p className="text-ink-muted text-sm">
+          Squads are final. Ask the organizer to change yours.
+        </p>
+      )}
+      {(isOwner || canEditSquad) && (
         <div className="flex flex-wrap gap-4">
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-            className="text-brand font-semibold"
-          >
-            {open ? 'Done' : 'Edit squad'}
-          </button>
-          {!hasFixtures && (
+          {canEditSquad && (
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+              className="text-brand font-semibold"
+            >
+              {open ? 'Done' : 'Edit squad'}
+            </button>
+          )}
+          {isOwner && !hasFixtures && (
             <button
               type="button"
               disabled={!online || removeTeam.isPending}
@@ -406,6 +443,38 @@ function TeamCard({
       <FormError message={error} />
       {open && <SquadEditor tournament={t} teamId={team.id} />}
     </li>
+  );
+}
+
+/**
+ * Until squads are final, each team's owner and captain pick their own tournament squad. Once
+ * final, only the organizer changes them, so late changes go through one person.
+ */
+function SquadsFinal({ tournament: t }: { tournament: TournamentDetails }) {
+  const online = useOnline();
+  const setFinal = useSetSquadsFinal(t.id);
+  const [error, setError] = useState<string | null>(null);
+  const final = t.squads_final_at !== null;
+  return (
+    <div className="bg-surface-muted rounded-card flex flex-col gap-2 px-4 py-3 text-sm">
+      <p>
+        {final
+          ? 'Squads are final: only you can change them.'
+          : 'Each team’s owner and captain can pick their own squad until you mark squads final.'}
+      </p>
+      <button
+        type="button"
+        disabled={!online || setFinal.isPending}
+        onClick={() => {
+          setError(null);
+          setFinal.mutate(!final, { onError: (cause) => setError(tournamentErrorMessage(cause)) });
+        }}
+        className="text-brand self-start font-semibold disabled:opacity-60"
+      >
+        {final ? 'Let teams change their squads again' : 'Mark squads final'}
+      </button>
+      <FormError message={error} />
+    </div>
   );
 }
 

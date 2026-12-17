@@ -91,14 +91,14 @@ isOneToOne: false
                   ]
                 },"invites": {
                   Row: {
-                    "created_at": string,"created_by": string,"expires_at": string,"id": string,"kind": string,"revoked_at": string | null,"team_id": string,"token_hash": string
+                    "created_at": string,"created_by": string,"expires_at": string,"id": string,"kind": string,"revoked_at": string | null,"team_id": string,"token_hash": string,"used_at": string | null,"used_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string,"expires_at": string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id": string,"token_hash": string
+                    "created_at"?: string,"created_by"?: string,"expires_at": string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id": string,"token_hash": string,"used_at"?: string | null,"used_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"expires_at"?: string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id"?: string,"token_hash"?: string
+                    "created_at"?: string,"created_by"?: string,"expires_at"?: string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id"?: string,"token_hash"?: string,"used_at"?: string | null,"used_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -477,14 +477,14 @@ isOneToOne: false
                   ]
                 },"tournaments": {
                   Row: {
-                    "ball_type": string | null,"banner_path": string | null,"champion_team_id": string | null,"created_at": string,"draws": NonNullable<Json>,"ends_on": string | null,"ground": string | null,"id": string,"logo_path": string | null,"name": string,"organizer_name": string | null,"owner_id": string,"playing_conditions": NonNullable<Json>,"prizes": string | null,"rules": NonNullable<Json>,"rules_notes": string | null,"slug": string,"starts_on": string | null,"status": string,"visibility": string
+                    "ball_type": string | null,"banner_path": string | null,"champion_team_id": string | null,"created_at": string,"draws": NonNullable<Json>,"ends_on": string | null,"ground": string | null,"id": string,"logo_path": string | null,"name": string,"organizer_name": string | null,"owner_id": string,"playing_conditions": NonNullable<Json>,"prizes": string | null,"rules": NonNullable<Json>,"rules_notes": string | null,"slug": string,"squads_final_at": string | null,"starts_on": string | null,"status": string,"visibility": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "ball_type"?: string | null,"banner_path"?: string | null,"champion_team_id"?: string | null,"created_at"?: string,"draws"?: NonNullable<Json>,"ends_on"?: string | null,"ground"?: string | null,"id"?: string,"logo_path"?: string | null,"name": string,"organizer_name"?: string | null,"owner_id"?: string,"playing_conditions": NonNullable<Json>,"prizes"?: string | null,"rules": NonNullable<Json>,"rules_notes"?: string | null,"slug": string,"starts_on"?: string | null,"status"?: string,"visibility"?: string
+                    "ball_type"?: string | null,"banner_path"?: string | null,"champion_team_id"?: string | null,"created_at"?: string,"draws"?: NonNullable<Json>,"ends_on"?: string | null,"ground"?: string | null,"id"?: string,"logo_path"?: string | null,"name": string,"organizer_name"?: string | null,"owner_id"?: string,"playing_conditions": NonNullable<Json>,"prizes"?: string | null,"rules": NonNullable<Json>,"rules_notes"?: string | null,"slug": string,"squads_final_at"?: string | null,"starts_on"?: string | null,"status"?: string,"visibility"?: string
                   }
                   Update: {
-                    "ball_type"?: string | null,"banner_path"?: string | null,"champion_team_id"?: string | null,"created_at"?: string,"draws"?: NonNullable<Json>,"ends_on"?: string | null,"ground"?: string | null,"id"?: string,"logo_path"?: string | null,"name"?: string,"organizer_name"?: string | null,"owner_id"?: string,"playing_conditions"?: NonNullable<Json>,"prizes"?: string | null,"rules"?: NonNullable<Json>,"rules_notes"?: string | null,"slug"?: string,"starts_on"?: string | null,"status"?: string,"visibility"?: string
+                    "ball_type"?: string | null,"banner_path"?: string | null,"champion_team_id"?: string | null,"created_at"?: string,"draws"?: NonNullable<Json>,"ends_on"?: string | null,"ground"?: string | null,"id"?: string,"logo_path"?: string | null,"name"?: string,"organizer_name"?: string | null,"owner_id"?: string,"playing_conditions"?: NonNullable<Json>,"prizes"?: string | null,"rules"?: NonNullable<Json>,"rules_notes"?: string | null,"slug"?: string,"squads_final_at"?: string | null,"starts_on"?: string | null,"status"?: string,"visibility"?: string
                   }
                   Relationships: [
                     {
@@ -501,7 +501,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "accept_squad_invite":
+            "accept_owner_invite":
+{ Args: { "p_adult": boolean,"p_token": string }; Returns: string
+                           },
+"accept_squad_invite":
 { Args: { "p_adult": boolean,"p_name"?: string,"p_player_id"?: string,"p_role"?: string,"p_token": string }; Returns: string
                            },
 "add_fixtures":
@@ -519,6 +522,11 @@ isOneToOne: false
 "create_match":
 { Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
                            },
+"create_owner_invite":
+{ Args: { "p_team_id": string }; Returns: {
+              "expires_at": string,"token": string
+            }[]
+                           },
 "create_squad_invite":
 { Args: { "p_days"?: number,"p_team_id": string }; Returns: {
               "expires_at": string,"token": string
@@ -526,6 +534,9 @@ isOneToOne: false
                            },
 "create_tournament":
 { Args: { "p_ends_on"?: string,"p_ground"?: string,"p_name": string,"p_playing_conditions": Json,"p_rounds"?: number,"p_rules": Json,"p_slug": string,"p_stages"?: Json,"p_starts_on"?: string,"p_visibility"?: string }; Returns: string
+                           },
+"edits_tournament_squad":
+{ Args: { "p_team_id": string,"p_tournament_id": string }; Returns: boolean
                            },
 "in_tournament_squad":
 { Args: { "p_player_id": string,"p_tournament_id": string }; Returns: boolean
@@ -536,6 +547,12 @@ isOneToOne: false
 "invite_preview":
 { Args: { "p_token": string }; Returns: Json
                            },
+"is_team_manager":
+{ Args: { "p_team_id": string }; Returns: boolean
+                           },
+"manages_player":
+{ Args: { "p_player_id": string }; Returns: boolean
+                           },
 "owns_image":
 { Args: { "p_name": string }; Returns: boolean
                            },
@@ -544,6 +561,9 @@ isOneToOne: false
                            },
 "release_scorer_lock":
 { Args: { "p_device_id": string,"p_match_id": string }; Returns: boolean
+                           },
+"revoke_owner_invite":
+{ Args: { "p_team_id": string }; Returns: undefined
                            },
 "revoke_squad_invite":
 { Args: { "p_team_id": string }; Returns: undefined

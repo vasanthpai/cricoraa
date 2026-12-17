@@ -5,10 +5,18 @@ import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { rememberNext } from '../auth/redirect';
 import { FormError, PrimaryButton, SelectField, TextField } from './fields';
-import { inviteErrorMessage, useAcceptSquadInvite, useInvitePreview } from './invites';
+import {
+  inviteErrorMessage,
+  useAcceptOwnerInvite,
+  useAcceptSquadInvite,
+  useInvitePreview,
+} from './invites';
 import { PLAYER_NAME_MAX, PLAYER_ROLES } from './team-form';
 
-/** `/join/<token>`: public, so the team's name shows before signing in. */
+/**
+ * `/join/<token>`: public, so the team's name shows before signing in. A squad link joins the
+ * squad; a hand-over link makes the signed-in person the team's owner.
+ */
 export function JoinTeam() {
   const { token = '' } = useParams();
   const auth = useAuth();
@@ -49,31 +57,71 @@ export function JoinTeam() {
     </div>
   );
 
+  const handOver = data.kind === 'team_owner';
+  if (data.status === 'used' || (handOver && data.isOwner)) {
+    return (
+      <Shell>
+        {header(
+          data.isOwner
+            ? `You own ${data.team.name}`
+            : `This link to take over ${data.team.name} has been used`,
+        )}
+        {data.isOwner && (
+          <Link
+            to={`/teams/${data.team.id}`}
+            className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+          >
+            Open the team
+          </Link>
+        )}
+      </Shell>
+    );
+  }
   if (data.status !== 'open') {
     return (
       <Shell>
-        {header(`This link to join ${data.team.name} has stopped working`)}
-        <p className="text-ink-muted text-center">Ask the team for a new one.</p>
+        {header(
+          handOver
+            ? `This link to take over ${data.team.name} has stopped working`
+            : `This link to join ${data.team.name} has stopped working`,
+        )}
+        <p className="text-ink-muted text-center">
+          Ask the {handOver ? 'owner' : 'team'} for a new one.
+        </p>
       </Shell>
     );
   }
   if (!userId) {
     return (
       <Shell>
-        {header(`Join ${data.team.name} on Cricoraa?`)}
+        {header(
+          handOver
+            ? `Take over ${data.team.name} on Cricoraa?`
+            : `Join ${data.team.name} on Cricoraa?`,
+        )}
         <p className="text-ink-muted text-center">
-          Sign in to join the squad. Your runs and wickets then follow you from match to match.
+          {handOver
+            ? 'Sign in to become the team’s owner.'
+            : 'Sign in to join the squad. Your runs and wickets then follow you from match to match.'}
         </p>
         <Link
           to="/sign-in"
           onClick={() => rememberNext(localStorage, `/join/${token}`)}
           className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
         >
-          Sign in to join
+          {handOver ? 'Sign in to take over' : 'Sign in to join'}
         </Link>
         <Link to="/" className="text-ink-muted text-center text-sm font-semibold">
           No thanks
         </Link>
+      </Shell>
+    );
+  }
+  if (handOver) {
+    return (
+      <Shell>
+        {header(`Take over ${data.team.name}?`)}
+        <TakeOverForm token={token} teamId={data.team.id} teamName={data.team.name} />
       </Shell>
     );
   }
@@ -227,6 +275,60 @@ function JoinForm({
       <FormError message={error} />
       <PrimaryButton type="submit" disabled={!online || accept.isPending}>
         {accept.isPending ? 'Joining…' : `Join ${teamName}`}
+      </PrimaryButton>
+      <Link to="/" className="text-ink-muted text-center text-sm font-semibold">
+        No thanks
+      </Link>
+    </form>
+  );
+}
+
+function TakeOverForm({
+  token,
+  teamId,
+  teamName,
+}: {
+  token: string;
+  teamId: string;
+  teamName: string;
+}) {
+  const online = useOnline();
+  const navigate = useNavigate();
+  const accept = useAcceptOwnerInvite(token);
+  const [adult, setAdult] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!adult) return setError('Team owners must be 18 or older.');
+    setError(null);
+    accept.mutate(adult, {
+      onSuccess: () => void navigate(`/teams/${teamId}`, { replace: true }),
+      onError: (e) => setError(inviteErrorMessage(e)),
+    });
+  };
+  return (
+    <form
+      onSubmit={submit}
+      aria-label="Take over the team"
+      className="flex flex-col gap-4"
+      noValidate
+    >
+      <p className="text-center">
+        You’ll own {teamName}: you choose its captain, keep its squad and details, and can hand it
+        on. Whoever sent the link will no longer manage it.
+      </p>
+      <label className="flex items-start gap-3">
+        <input
+          type="checkbox"
+          checked={adult}
+          onChange={(e) => setAdult(e.target.checked)}
+          className="mt-1"
+        />
+        <span>I’m 18 or older</span>
+      </label>
+      <FormError message={error} />
+      <PrimaryButton type="submit" disabled={!online || accept.isPending}>
+        {accept.isPending ? 'Taking over…' : `Take over ${teamName}`}
       </PrimaryButton>
       <Link to="/" className="text-ink-muted text-center text-sm font-semibold">
         No thanks

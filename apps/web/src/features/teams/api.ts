@@ -19,20 +19,68 @@ export const teamKeys = {
   contact: (teamId: string) => ['teams', 'contact', teamId] as const,
 };
 
-/** The signed-in user's teams with their squad sizes, newest first. */
-export function useMyTeams(ownerId: string) {
+export type TeamRole = 'owner' | 'captain';
+
+/**
+ * The teams the signed-in user manages, with their squad sizes: the ones they own, newest first,
+ * then the ones they captain (through the player record linked to their account).
+ */
+export function useMyTeams(userId: string) {
   return useQuery({
-    queryKey: teamKeys.mine(ownerId),
+    queryKey: teamKeys.mine(userId),
+    queryFn: async () => {
+      const db = client();
+      const [owned, captained] = await Promise.all([
+        db
+          .from('teams')
+          .select('*, team_players(count)')
+          .eq('owner_id', userId)
+          .order('created_at', { ascending: false }),
+        db
+          .from('team_players')
+          .select('teams(*, team_players(count)), players!inner(profile_id)')
+          .eq('is_captain', true)
+          .eq('players.profile_id', userId),
+      ]);
+      if (owned.error) throw owned.error;
+      if (captained.error) throw captained.error;
+      const withSize = (
+        { team_players, ...team }: Team & { team_players: { count: number }[] },
+        role: TeamRole,
+      ) => ({ ...team, role, squadSize: team_players[0]?.count ?? 0 });
+      const ownedIds = new Set(owned.data.map((team) => team.id));
+      return [
+        ...owned.data.map((team) => withSize(team, 'owner')),
+        ...captained.data
+          .map((row) => row.teams)
+          .filter((team) => !ownedIds.has(team.id))
+          .map((team) => withSize(team, 'captain')),
+      ];
+    },
+  });
+}
+
+/** True for the team's owner and the account linked to its captain (as the database decides). */
+export function managesTeam(team: TeamWithSquad, userId: string | null): boolean {
+  if (userId === null) return false;
+  if (team.owner_id === userId) return true;
+  return team.squad.some((player) => player.id === team.captainId && player.profile_id === userId);
+}
+
+/** The tournaments a team plays in (private ones are visible to its managers). */
+export function useTeamTournaments(teamId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ['teams', 'tournaments', teamId],
+    enabled,
     queryFn: async () => {
       const { data, error } = await client()
-        .from('teams')
-        .select('*, team_players(count)')
-        .eq('owner_id', ownerId)
-        .order('created_at', { ascending: false });
+        .from('tournament_teams')
+        .select('tournaments(id, name, status, squads_final_at), tournament_players(count)')
+        .eq('team_id', teamId);
       if (error) throw error;
-      return data.map(({ team_players, ...team }) => ({
-        ...team,
-        squadSize: team_players[0]?.count ?? 0,
+      return data.map((row) => ({
+        ...row.tournaments,
+        squadSize: row.tournament_players[0]?.count ?? 0,
       }));
     },
   });
@@ -107,18 +155,21 @@ export function useUpdateTeam(teamId: string) {
       contact,
     }: {
       team: Pick<Team, 'name' | 'short_name' | 'colour' | 'home_ground'>;
-      captainId: string | null;
+      /** Left as it is when undefined: only the owner chooses the captain. */
+      captainId: string | null | undefined;
       /** Left as it is when undefined. */
       contact: Contact | undefined;
     }) => {
       const db = client();
       const { error } = await db.from('teams').update(team).eq('id', teamId);
       if (error) throw error;
-      const { error: captainError } = await db.rpc('set_captain', {
-        p_team_id: teamId,
-        p_player_id: captainId ?? undefined,
-      });
-      if (captainError) throw captainError;
+      if (captainId !== undefined) {
+        const { error: captainError } = await db.rpc('set_captain', {
+          p_team_id: teamId,
+          p_player_id: captainId ?? undefined,
+        });
+        if (captainError) throw captainError;
+      }
       if (!contact) return;
       const contacts = db.from('team_contacts');
       // An emptied contact is deleted, not kept as a blank row.

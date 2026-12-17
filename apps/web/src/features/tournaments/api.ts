@@ -51,7 +51,7 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
   const { data, error } = await client()
     .from('tournaments')
     .select(
-      `id, name, slug, status, visibility, starts_on, ends_on, ground, owner_id,
+      `id, name, slug, status, visibility, starts_on, ends_on, ground, owner_id, squads_final_at,
        playing_conditions, rules, draws, champion_team_id,
        logo_path, banner_path, organizer_name, ball_type, prizes, rules_notes,
        stages(id, kind, name, sort_order, rounds, settings, playing_conditions,
@@ -59,8 +59,8 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
          stage_entrants(entrant, team_id),
          planned_matches(bracket_key, scheduled_at, ground)),
        tournament_teams(team_id, added_at,
-         teams(id, name, short_name, logo_path, colour, home_ground,
-           team_players(player_id, is_captain)),
+         teams(id, name, short_name, logo_path, colour, home_ground, owner_id,
+           team_players(player_id, is_captain, players(profile_id))),
          tournament_players(player_id, added_at, players(id, name)))`,
     )
     .eq(key, value)
@@ -128,6 +128,8 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
     teams: data.tournament_teams.map(({ teams: { team_players, ...team }, ...entry }) => ({
       ...team,
       captainId: team_players.find((row) => row.is_captain)?.player_id ?? null,
+      // With the owner, the account linked to the captain manages the team (is_team_manager).
+      captainAccountId: team_players.find((row) => row.is_captain)?.players.profile_id ?? null,
       squad: [...entry.tournament_players]
         .sort((a, b) => a.added_at.localeCompare(b.added_at))
         .map((p) => p.players),
@@ -477,6 +479,33 @@ export function useRemoveTeam(tournamentId: string) {
 }
 
 /** Adds or removes one player from a team's tournament squad. */
+/** Who can change a team's tournament squad: the organizer, or the team's managers until final. */
+export function canEditTournamentSquad(
+  t: Pick<TournamentDetails, 'owner_id' | 'status' | 'squads_final_at'>,
+  team: Pick<TournamentDetails['teams'][number], 'owner_id' | 'captainAccountId'>,
+  userId: string | null,
+): boolean {
+  if (userId === null || t.status === 'completed') return false;
+  if (t.owner_id === userId) return true;
+  const manages = team.owner_id === userId || team.captainAccountId === userId;
+  return manages && t.squads_final_at === null;
+}
+
+/** The organizer marks squads final (teams can no longer change them), or opens them again. */
+export function useSetSquadsFinal(tournamentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (final: boolean) => {
+      const { error } = await client()
+        .from('tournaments')
+        .update({ squads_final_at: final ? new Date().toISOString() : null })
+        .eq('id', tournamentId);
+      if (error) throw error;
+    },
+    onSuccess: () => invalidateTournament(queryClient),
+  });
+}
+
 export function useSetSquadPlayer(tournamentId: string) {
   const queryClient = useQueryClient();
   return useMutation({

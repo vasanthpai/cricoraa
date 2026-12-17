@@ -20,14 +20,32 @@ import {
   type Contact,
 } from './team-form';
 
-/** The team's logo, name and details; the owner also sees its contact and can edit it all. */
-export function TeamHeader({ team, canEdit }: { team: TeamWithSquad; canEdit: boolean }) {
+/**
+ * The team's logo, name and details. Its managers (owner and captain) also see its contact and
+ * edit it all; only the owner chooses the captain.
+ */
+export function TeamHeader({
+  team,
+  canEdit,
+  isOwner,
+}: {
+  team: TeamWithSquad;
+  canEdit: boolean;
+  isOwner: boolean;
+}) {
   const online = useOnline();
   const contact = useTeamContact(team.id, canEdit);
   const [editing, setEditing] = useState(false);
 
   if (editing) {
-    return <EditTeam team={team} contact={contact.data} onClose={() => setEditing(false)} />;
+    return (
+      <EditTeam
+        team={team}
+        contact={contact.data}
+        isOwner={isOwner}
+        onClose={() => setEditing(false)}
+      />
+    );
   }
   const { name, phone } = contact.data ?? { name: null, phone: null };
   return (
@@ -74,9 +92,11 @@ export function TeamHeader({ team, canEdit }: { team: TeamWithSquad; canEdit: bo
 function EditTeam({
   team,
   contact,
+  isOwner,
   onClose,
 }: {
   team: TeamWithSquad;
+  isOwner: boolean;
   /** Undefined when it couldn't be loaded: it is then neither shown nor saved. */
   contact: Contact | undefined;
   onClose: () => void;
@@ -103,7 +123,7 @@ function EditTeam({
     updateTeam.mutate(
       {
         team: { ...valid.value, colour, home_ground: homeGround.trim() || null },
-        captainId: captainId || null,
+        captainId: isOwner ? captainId || null : undefined,
         contact: contact && validContact.value,
       },
       { onSuccess: onClose, onError: () => setError(saveErrorMessage()) },
@@ -157,13 +177,21 @@ function EditTeam({
           maxLength={GROUND_MAX}
           autoComplete="off"
         />
-        <SelectField
-          label="Captain"
-          empty={team.squad.length === 0 ? 'Add players first' : 'Not chosen'}
-          options={Object.fromEntries(team.squad.map((player) => [player.id, player.name]))}
-          value={captainId}
-          onChange={(e) => setCaptainId(e.target.value)}
-        />
+        {isOwner && (
+          <SelectField
+            label="Captain"
+            empty={team.squad.length === 0 ? 'Add players first' : 'Not chosen'}
+            options={Object.fromEntries(team.squad.map((player) => [player.id, player.name]))}
+            value={captainId}
+            onChange={(e) => setCaptainId(e.target.value)}
+          />
+        )}
+        {isOwner && (
+          <p className="text-ink-muted -mt-1 text-sm">
+            Once the captain joins with the invite link, they can manage the team with you: squad,
+            details, contact and tournament squads.
+          </p>
+        )}
         {contact ? (
           <fieldset className="border-line rounded-card flex flex-col gap-3 border p-4">
             <legend className="px-1 text-sm font-semibold">Contact (private)</legend>

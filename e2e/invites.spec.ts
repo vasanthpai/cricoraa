@@ -1,35 +1,20 @@
-import { expect, test, type APIRequestContext, type Browser, type Page } from '@playwright/test';
-import {
-  codeFrom,
-  latestEmail,
-  localSupabase,
-  requestLink,
-  signInWithCode,
-  uniqueEmail,
-} from './support/local-auth';
+import { expect, test, type APIRequestContext, type Browser } from '@playwright/test';
+import { signInFromLink } from './support/invites';
+import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth';
 import { makeTeam } from './support/tournament';
 
 test.skip(!localSupabase, 'needs a local Supabase with Mailpit');
 
-/** A second person, on their own phone: opens the link signed out, then signs in from it. */
-async function openAsNewPlayer(
+const openAsNewPlayer = (
   browser: Browser,
   request: APIRequestContext,
   link: string,
   email: string,
-): Promise<Page> {
-  const page = await (await browser.newContext()).newPage();
-  await page.goto(link);
-  await expect(page.getByRole('heading', { name: 'Join Eagles on Cricoraa?' })).toBeVisible();
-  await page.getByRole('link', { name: 'Sign in to join' }).click();
-  await requestLink(page, email);
-  const { HTML } = await latestEmail(request, email);
-  await page.getByLabel('Code').fill(codeFrom(HTML));
-  await page.getByRole('button', { name: 'Sign in with code' }).click();
-  // Back on the link they opened.
-  await expect(page.getByRole('heading', { name: 'Join Eagles?' })).toBeVisible();
-  return page;
-}
+) =>
+  signInFromLink(browser, request, link, email, {
+    before: 'Join Eagles on Cricoraa?',
+    after: 'Join Eagles?',
+  });
 
 test('invite link: a player claims their name, a newcomer joins, the link stops', async ({
   page,

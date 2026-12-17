@@ -1,6 +1,6 @@
 # Plan: team roles, invite links and one team per player
 
-- Status: approved 2026-12-15 with the recommended answers ([ADR 0019](../adr/0019-team-roles-and-player-accounts.md)); PR 1 built
+- Status: approved 2026-12-15 with the recommended answers ([ADR 0019](../adr/0019-team-roles-and-player-accounts.md)); PRs 1 and 2 built
 - Date: 2026-12-15
 - Issues: #71 team roles, #72 invite links, #73 one team per player, and the fixture scorers promised in the [v0.2 plan](v0.2-league.md) ("assigned scorers arrive with team roles")
 - Gate it serves: _one full league finished on the app_ ([roadmap](../roadmap.md)). A real league needs teams that look after their own squads and more than one scorer.
