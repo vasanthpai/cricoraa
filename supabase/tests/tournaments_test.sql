@@ -234,7 +234,7 @@ select throws_ok(
 select throws_ok(
   $$ select public.start_fixture((select id from public.matches limit 1),
        '{"winner":"home","choice":"bat"}', '{}', '{}') $$,
-  '42501', 'Only the organizer can start this fixture', 'only the organizer starts fixtures'
+  '42501', 'Only the organizer or this match''s scorer can start it', 'only the organizer (or the match''s scorer) starts fixtures'
 );
 
 -- A private tournament is hidden from others.

@@ -3,7 +3,7 @@ import { env } from '../lib/env';
 import { useAuth } from '../features/auth/auth-context';
 import { displayName } from '../features/auth/stored-session';
 import { InProgressMatches } from '../features/matches/InProgressMatches';
-import { RecentMatches } from '../features/matches/RecentMatches';
+import { MatchesToScore, RecentMatches } from '../features/matches/RecentMatches';
 
 export function Home() {
   const auth = useAuth();
@@ -27,6 +27,7 @@ export function Home() {
           >
             New match
           </Link>
+          <MatchesToScore userId={auth.user.id} />
           <RecentMatches userId={auth.user.id} />
         </>
       )}

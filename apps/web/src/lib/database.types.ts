@@ -91,17 +91,23 @@ isOneToOne: false
                   ]
                 },"invites": {
                   Row: {
-                    "created_at": string,"created_by": string,"expires_at": string,"id": string,"kind": string,"revoked_at": string | null,"team_id": string,"token_hash": string,"used_at": string | null,"used_by": string | null
+                    "created_at": string,"created_by": string,"expires_at": string,"id": string,"kind": string,"match_id": string | null,"revoked_at": string | null,"team_id": string | null,"token_hash": string,"used_at": string | null,"used_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string,"expires_at": string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id": string,"token_hash": string,"used_at"?: string | null,"used_by"?: string | null
+                    "created_at"?: string,"created_by"?: string,"expires_at": string,"id"?: string,"kind"?: string,"match_id"?: string | null,"revoked_at"?: string | null,"team_id"?: string | null,"token_hash": string,"used_at"?: string | null,"used_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"expires_at"?: string,"id"?: string,"kind"?: string,"revoked_at"?: string | null,"team_id"?: string,"token_hash"?: string,"used_at"?: string | null,"used_by"?: string | null
+                    "created_at"?: string,"created_by"?: string,"expires_at"?: string,"id"?: string,"kind"?: string,"match_id"?: string | null,"revoked_at"?: string | null,"team_id"?: string | null,"token_hash"?: string,"used_at"?: string | null,"used_by"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "invites_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: false
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "invites_team_id_fkey"
       columns: ["team_id"]
 isOneToOne: false
@@ -183,14 +189,14 @@ isOneToOne: true
                   ]
                 },"matches": {
                   Row: {
-                    "away_team_id": string,"bracket_key": string | null,"conditions_version": number,"created_at": string,"created_by": string,"ground": string | null,"group_id": string | null,"home_team_id": string,"id": string,"match_number": number | null,"playing_conditions": NonNullable<Json>,"round": number | null,"scheduled_at": string | null,"scorer_device_id": string | null,"scorer_id": string | null,"scorer_lock_expires_at": string | null,"stage_id": string | null,"status": string,"toss": Json | null,"tournament_id": string | null,"visibility": string
+                    "assigned_scorer_id": string | null,"away_team_id": string,"bracket_key": string | null,"conditions_version": number,"created_at": string,"created_by": string,"ground": string | null,"group_id": string | null,"home_team_id": string,"id": string,"match_number": number | null,"playing_conditions": NonNullable<Json>,"round": number | null,"scheduled_at": string | null,"scorer_device_id": string | null,"scorer_id": string | null,"scorer_lock_expires_at": string | null,"stage_id": string | null,"status": string,"toss": Json | null,"tournament_id": string | null,"visibility": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "away_team_id": string,"bracket_key"?: string | null,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"group_id"?: string | null,"home_team_id": string,"id"?: string,"match_number"?: number | null,"playing_conditions": NonNullable<Json>,"round"?: number | null,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"stage_id"?: string | null,"status"?: string,"toss"?: Json | null,"tournament_id"?: string | null,"visibility"?: string
+                    "assigned_scorer_id"?: string | null,"away_team_id": string,"bracket_key"?: string | null,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"group_id"?: string | null,"home_team_id": string,"id"?: string,"match_number"?: number | null,"playing_conditions": NonNullable<Json>,"round"?: number | null,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"stage_id"?: string | null,"status"?: string,"toss"?: Json | null,"tournament_id"?: string | null,"visibility"?: string
                   }
                   Update: {
-                    "away_team_id"?: string,"bracket_key"?: string | null,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"group_id"?: string | null,"home_team_id"?: string,"id"?: string,"match_number"?: number | null,"playing_conditions"?: NonNullable<Json>,"round"?: number | null,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"stage_id"?: string | null,"status"?: string,"toss"?: Json | null,"tournament_id"?: string | null,"visibility"?: string
+                    "assigned_scorer_id"?: string | null,"away_team_id"?: string,"bracket_key"?: string | null,"conditions_version"?: number,"created_at"?: string,"created_by"?: string,"ground"?: string | null,"group_id"?: string | null,"home_team_id"?: string,"id"?: string,"match_number"?: number | null,"playing_conditions"?: NonNullable<Json>,"round"?: number | null,"scheduled_at"?: string | null,"scorer_device_id"?: string | null,"scorer_id"?: string | null,"scorer_lock_expires_at"?: string | null,"stage_id"?: string | null,"status"?: string,"toss"?: Json | null,"tournament_id"?: string | null,"visibility"?: string
                   }
                   Relationships: [
                     {
@@ -504,6 +510,9 @@ isOneToOne: false
             "accept_owner_invite":
 { Args: { "p_adult": boolean,"p_token": string }; Returns: string
                            },
+"accept_scorer_invite":
+{ Args: { "p_adult": boolean,"p_token": string }; Returns: string
+                           },
 "accept_squad_invite":
 { Args: { "p_adult": boolean,"p_name"?: string,"p_player_id"?: string,"p_role"?: string,"p_token": string }; Returns: string
                            },
@@ -527,6 +536,11 @@ isOneToOne: false
                            },
 "create_owner_invite":
 { Args: { "p_team_id": string }; Returns: {
+              "expires_at": string,"token": string
+            }[]
+                           },
+"create_scorer_invite":
+{ Args: { "p_match_id": string }; Returns: {
               "expires_at": string,"token": string
             }[]
                            },
@@ -564,6 +578,9 @@ isOneToOne: false
                            },
 "release_scorer_lock":
 { Args: { "p_device_id": string,"p_match_id": string }; Returns: boolean
+                           },
+"remove_scorer":
+{ Args: { "p_match_id": string }; Returns: undefined
                            },
 "revoke_owner_invite":
 { Args: { "p_team_id": string }; Returns: undefined

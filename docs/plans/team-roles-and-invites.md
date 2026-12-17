@@ -1,6 +1,6 @@
 # Plan: team roles, invite links and one team per player
 
-- Status: approved 2026-12-15 with the recommended answers ([ADR 0019](../adr/0019-team-roles-and-player-accounts.md)); PRs 1–3 built
+- Status: approved 2026-12-15 with the recommended answers ([ADR 0019](../adr/0019-team-roles-and-player-accounts.md)); PRs 1–4 built
 - Date: 2026-12-15
 - Issues: #71 team roles, #72 invite links, #73 one team per player, and the fixture scorers promised in the [v0.2 plan](v0.2-league.md) ("assigned scorers arrive with team roles")
 - Gate it serves: _one full league finished on the app_ ([roadmap](../roadmap.md)). A real league needs teams that look after their own squads and more than one scorer.
@@ -83,7 +83,7 @@ The setting and the check by player record already exist. The missing parts:
 
 ### 4. Fixture scorers
 
-- The organizer sends a `scorer` link for a fixture. Whoever accepts becomes the match's `scorer_id`. They can start that fixture (toss and XIs) and score it with the usual scorer lock. They can do nothing else in the tournament.
+- The organizer sends a `scorer` link for a fixture. Whoever accepts becomes the match's `assigned_scorer_id` (the lock holder stays in `scorer_id`). They can start that fixture (toss and XIs) and score it with the usual scorer lock. They can do nothing else in the tournament.
 - The organizer can still score, take the lock over, or send the link to someone else. The existing take-over flow decides who holds the phone.
 - `start_fixture`, `take_scorer_lock` and `release_scorer_lock` accept the assigned scorer as well as the creator. `submit-events` is unchanged, because it already checks whoever holds the lock.
 

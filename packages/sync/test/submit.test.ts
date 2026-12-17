@@ -163,6 +163,23 @@ describe('submit-events', () => {
     expect(r).toMatchObject({ status: 403, body: { code: 'notScorer' } });
   });
 
+  it('lets the scorer the organizer assigned score, on the phone holding the lock', async () => {
+    const store = new FakeStore();
+    store.match = { ...store.match!, assignedScorerId: OTHER, scorerId: OTHER };
+    const r = await submit(store, outgoing(0, 2), OTHER);
+    expect(r.body).toEqual({ ok: true, lastSeq: 1 });
+  });
+
+  it('an assigned scorer still needs the lock', async () => {
+    const store = new FakeStore();
+    store.match = { ...store.match!, assignedScorerId: OTHER };
+    const r = await submit(store, outgoing(0, 1), OTHER);
+    expect(r.body).toMatchObject({
+      code: 'notScorer',
+      message: 'This phone does not hold the scorer lock.',
+    });
+  });
+
   it('refuses a phone that does not hold the lock, and an expired lock', async () => {
     const store = new FakeStore();
     expect((await submit(store, outgoing(0, 1), CREATOR, PHONE_B)).status).toBe(403);

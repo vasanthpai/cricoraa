@@ -1,7 +1,7 @@
 // submit-events: the only way match events reach the database.
 //
 // The checks live in @cricoraa/sync (`handleSubmit`, tested with Vitest): the caller must be the
-// match creator on the phone holding the scorer lock; resent events are skipped; new events must
+// match creator or its assigned scorer, on the phone holding the scorer lock; resent events are skipped; new events must
 // follow the stored ones; the whole match is replayed with the SAME engine the phone runs. The
 // events, the snapshot and the lock renewal are then written in one transaction by the
 // `submit_match_events` Postgres function.
@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
       const { data, error } = await admin
         .from('matches')
         .select(
-          'playing_conditions, created_by, scorer_id, scorer_device_id, scorer_lock_expires_at',
+          'playing_conditions, created_by, assigned_scorer_id, scorer_id, scorer_device_id, scorer_lock_expires_at',
         )
         .eq('id', matchId)
         .maybeSingle();
@@ -57,6 +57,7 @@ Deno.serve(async (req) => {
       return {
         playingConditions: data.playing_conditions,
         createdBy: data.created_by,
+        assignedScorerId: data.assigned_scorer_id,
         scorerId: data.scorer_id,
         scorerDeviceId: data.scorer_device_id,
         scorerLockExpiresAt: data.scorer_lock_expires_at,

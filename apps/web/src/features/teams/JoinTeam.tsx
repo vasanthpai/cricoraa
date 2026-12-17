@@ -8,8 +8,10 @@ import { FormError, PrimaryButton, SelectField, TextField } from './fields';
 import {
   inviteErrorMessage,
   useAcceptOwnerInvite,
+  useAcceptScorerInvite,
   useAcceptSquadInvite,
   useInvitePreview,
+  type InvitePreview,
 } from './invites';
 import { PLAYER_NAME_MAX, PLAYER_ROLES } from './team-form';
 
@@ -44,11 +46,15 @@ export function JoinTeam() {
       </Shell>
     );
   }
+  if (data.kind === 'scorer' || !data.team) {
+    return <ScorerLink token={token} preview={data} signedIn={userId !== null} />;
+  }
+  const invited = data.team;
   const team = {
-    name: data.team.name,
-    short_name: data.team.shortName,
-    logo_path: data.team.logoPath,
-    colour: data.team.colour,
+    name: invited.name,
+    short_name: invited.shortName,
+    logo_path: invited.logoPath,
+    colour: invited.colour,
   };
   const header = (title: string) => (
     <div className="flex flex-col items-center gap-3 text-center">
@@ -63,12 +69,12 @@ export function JoinTeam() {
       <Shell>
         {header(
           data.isOwner
-            ? `You own ${data.team.name}`
-            : `This link to take over ${data.team.name} has been used`,
+            ? `You own ${invited.name}`
+            : `This link to take over ${invited.name} has been used`,
         )}
         {data.isOwner && (
           <Link
-            to={`/teams/${data.team.id}`}
+            to={`/teams/${invited.id}`}
             className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
           >
             Open the team
@@ -82,8 +88,8 @@ export function JoinTeam() {
       <Shell>
         {header(
           handOver
-            ? `This link to take over ${data.team.name} has stopped working`
-            : `This link to join ${data.team.name} has stopped working`,
+            ? `This link to take over ${invited.name} has stopped working`
+            : `This link to join ${invited.name} has stopped working`,
         )}
         <p className="text-ink-muted text-center">
           Ask the {handOver ? 'owner' : 'team'} for a new one.
@@ -95,9 +101,7 @@ export function JoinTeam() {
     return (
       <Shell>
         {header(
-          handOver
-            ? `Take over ${data.team.name} on Cricoraa?`
-            : `Join ${data.team.name} on Cricoraa?`,
+          handOver ? `Take over ${invited.name} on Cricoraa?` : `Join ${invited.name} on Cricoraa?`,
         )}
         <p className="text-ink-muted text-center">
           {handOver
@@ -120,17 +124,17 @@ export function JoinTeam() {
   if (handOver) {
     return (
       <Shell>
-        {header(`Take over ${data.team.name}?`)}
-        <TakeOverForm token={token} teamId={data.team.id} teamName={data.team.name} />
+        {header(`Take over ${invited.name}?`)}
+        <TakeOverForm token={token} teamId={invited.id} teamName={invited.name} />
       </Shell>
     );
   }
   if (data.alreadyIn) {
     return (
       <Shell>
-        {header(`You’re in the ${data.team.name} squad`)}
+        {header(`You’re in the ${invited.name} squad`)}
         <Link
-          to={`/teams/${data.team.id}`}
+          to={`/teams/${invited.id}`}
           className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
         >
           Open the team
@@ -141,11 +145,11 @@ export function JoinTeam() {
   const fullName = auth.status === 'signedIn' ? auth.user.user_metadata.full_name : undefined;
   return (
     <Shell>
-      {header(`Join ${data.team.name}?`)}
+      {header(`Join ${invited.name}?`)}
       <JoinForm
         token={token}
-        teamId={data.team.id}
-        teamName={data.team.name}
+        teamId={invited.id}
+        teamName={invited.name}
         unclaimed={data.unclaimed}
         myPlayer={data.myPlayer}
         suggestedName={typeof fullName === 'string' ? fullName : ''}
@@ -334,6 +338,127 @@ function TakeOverForm({
         No thanks
       </Link>
     </form>
+  );
+}
+
+/** A scorer link: score one fixture of a tournament. */
+function ScorerLink({
+  token,
+  preview,
+  signedIn,
+}: {
+  token: string;
+  preview: Extract<InvitePreview, { kind: string }>;
+  signedIn: boolean;
+}) {
+  const online = useOnline();
+  const navigate = useNavigate();
+  const accept = useAcceptScorerInvite(token);
+  const [adult, setAdult] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const match = preview.match;
+  if (!match) {
+    return (
+      <Shell>
+        <h1 className="text-xl font-bold">This link doesn’t work</h1>
+      </Shell>
+    );
+  }
+  const title = `${match.home} v ${match.away}`;
+  // Before the toss the scorer picks the XIs; after it, they go straight to the match.
+  const next = (started: boolean) =>
+    started
+      ? `/matches/${match.id}`
+      : `/tournaments/${match.tournamentId}/fixtures/${match.id}/start`;
+  const heading = (text: string) => (
+    <div className="flex flex-col items-center gap-1 text-center">
+      <p className="text-ink-muted text-sm">{match.tournament}</p>
+      <h1 className="text-xl font-bold">{text}</h1>
+    </div>
+  );
+
+  if (match.isScorer) {
+    return (
+      <Shell>
+        {heading(`You’re scoring ${title}`)}
+        <Link
+          to={next(match.started)}
+          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+        >
+          {match.started ? 'Open the match' : 'Start the match'}
+        </Link>
+      </Shell>
+    );
+  }
+  if (preview.status !== 'open') {
+    return (
+      <Shell>
+        {heading(
+          preview.status === 'used'
+            ? `This link to score ${title} has been used`
+            : `This link to score ${title} has stopped working`,
+        )}
+        <p className="text-ink-muted text-center">Ask the organizer for a new one.</p>
+      </Shell>
+    );
+  }
+  if (!signedIn) {
+    return (
+      <Shell>
+        {heading(`Score ${title}?`)}
+        <p className="text-ink-muted text-center">
+          The organizer asked you to score this match. Sign in to start it and score it.
+        </p>
+        <Link
+          to="/sign-in"
+          onClick={() => rememberNext(localStorage, `/join/${token}`)}
+          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+        >
+          Sign in to score
+        </Link>
+      </Shell>
+    );
+  }
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!adult) return setError('Scorers must be 18 or older.');
+    setError(null);
+    accept.mutate(adult, {
+      onSuccess: () => void navigate(next(match.started), { replace: true }),
+      onError: (e) => setError(inviteErrorMessage(e)),
+    });
+  };
+  return (
+    <Shell>
+      {heading(`Score ${title}?`)}
+      <form
+        onSubmit={submit}
+        aria-label="Score the match"
+        className="flex flex-col gap-4"
+        noValidate
+      >
+        <p className="text-center">
+          You’ll toss, pick the XIs and score this match on your phone. Nothing else in the
+          tournament changes for you.
+        </p>
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            checked={adult}
+            onChange={(e) => setAdult(e.target.checked)}
+            className="mt-1"
+          />
+          <span>I’m 18 or older</span>
+        </label>
+        <FormError message={error} />
+        <PrimaryButton type="submit" disabled={!online || accept.isPending}>
+          {accept.isPending ? 'Accepting…' : 'Score this match'}
+        </PrimaryButton>
+        <Link to="/" className="text-ink-muted text-center text-sm font-semibold">
+          No thanks
+        </Link>
+      </form>
+    </Shell>
   );
 }
 

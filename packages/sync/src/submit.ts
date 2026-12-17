@@ -12,6 +12,8 @@ import {
 export type StoredMatch = {
   playingConditions: unknown;
   createdBy: string;
+  /** A scorer the organizer sent a link to (fixtures only); they score as the creator does. */
+  assignedScorerId?: string | null;
   scorerId: string | null;
   scorerDeviceId: string | null;
   /** ISO time. */
@@ -72,8 +74,11 @@ export async function handleSubmit(
 
   const match = await store.loadMatch(matchId);
   if (!match) return failure('notFound', 'Match not found.');
-  if (match.createdBy !== userId) {
-    return failure('notScorer', 'Only the person who created this match can score it.');
+  if (match.createdBy !== userId && match.assignedScorerId !== userId) {
+    return failure(
+      'notScorer',
+      'Only the person who created this match, or its scorer, can score it.',
+    );
   }
   const lockHeld =
     match.scorerId === userId &&

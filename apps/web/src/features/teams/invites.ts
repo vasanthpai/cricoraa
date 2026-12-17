@@ -15,6 +15,7 @@ function client() {
 export const inviteKeys = {
   team: (teamId: string) => ['invites', 'team', teamId] as const,
   owner: (teamId: string) => ['invites', 'owner', teamId] as const,
+  scorer: (matchId: string) => ['invites', 'scorer', matchId] as const,
   preview: (token: string) => ['invites', 'preview', token] as const,
   playsFor: (userId: string) => ['teams', 'playsFor', userId] as const,
 };
@@ -23,6 +24,9 @@ export const inviteKeys = {
 export const joinUrl = (origin: string, token: string) => `${origin}/join/${token}`;
 
 export const inviteShareText = (teamName: string) => `Join ${teamName} on Cricoraa`;
+
+export const scorerShareText = (home: string, away: string) =>
+  `Score ${home} v ${away} on Cricoraa`;
 
 export const handOverShareText = (teamName: string) =>
   `Take over ${teamName} on Cricoraa: you’ll be its owner`;
@@ -37,16 +41,27 @@ export type InvitePreview =
   | { status: 'unknown' }
   | {
       status: 'open' | 'expired' | 'revoked' | 'used';
-      /** `squad` joins the squad; `team_owner` hands the team over. */
-      kind: 'squad' | 'team_owner';
+      /** `squad` joins the squad; `team_owner` hands the team over; `scorer` scores one match. */
+      kind: 'squad' | 'team_owner' | 'scorer';
       isOwner: boolean;
+      /** Null for a scorer link. */
       team: {
         id: string;
         name: string;
         shortName: string | null;
         logoPath: string | null;
         colour: string | null;
-      };
+      } | null;
+      /** A scorer link's match. */
+      match: {
+        id: string;
+        tournamentId: string;
+        tournament: string;
+        home: string;
+        away: string;
+        started: boolean;
+        isScorer: boolean;
+      } | null;
       expiresAt: string;
       signedIn: boolean;
       alreadyIn: boolean;
@@ -182,6 +197,76 @@ export function useAcceptOwnerInvite(token: string) {
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['teams'] }),
+        queryClient.invalidateQueries({ queryKey: ['invites'] }),
+      ]),
+  });
+}
+
+/** A fixture's unused scorer link, if any (only the organizer can read it). */
+export function useScorerInvite(matchId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: inviteKeys.scorer(matchId),
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('invites')
+        .select('id, expires_at')
+        .eq('match_id', matchId)
+        .eq('kind', 'scorer')
+        .is('revoked_at', null)
+        .is('used_at', null)
+        .gt('expires_at', new Date().toISOString())
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useCreateScorerInvite(matchId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error } = await client()
+        .rpc('create_scorer_invite', { p_match_id: matchId })
+        .single();
+      if (error) throw error;
+      return { token: data.token, expiresAt: data.expires_at };
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: inviteKeys.scorer(matchId) }),
+  });
+}
+
+/** Stops the link and takes scoring away from the scorer who accepted it. */
+export function useRemoveScorer(matchId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await client().rpc('remove_scorer', { p_match_id: matchId });
+      if (error) throw error;
+    },
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: inviteKeys.scorer(matchId) }),
+        queryClient.invalidateQueries({ queryKey: ['tournaments'] }),
+      ]),
+  });
+}
+
+export function useAcceptScorerInvite(token: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (adult: boolean) => {
+      const { data, error } = await client().rpc('accept_scorer_invite', {
+        p_token: token,
+        p_adult: adult,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['matches'] }),
         queryClient.invalidateQueries({ queryKey: ['invites'] }),
       ]),
   });
