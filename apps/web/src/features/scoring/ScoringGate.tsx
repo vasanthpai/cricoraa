@@ -51,7 +51,7 @@ export function ScoringGate({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 p-6">
       {claim.kind === 'notAllowed' && (
         <p role="alert" className="text-wicket font-semibold">
-          Only the person who created this match can score it.
+          Only the person who created this match, or the scorer they sent a link to, can score it.
         </p>
       )}
       {claim.kind === 'unknown' && (

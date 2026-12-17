@@ -20,6 +20,23 @@ const TEAMS =
 const TEAMS_WITH_SQUADS =
   'home:teams!matches_home_team_id_fkey(id, name, short_name, logo_path, colour, team_players(players(id, name))), away:teams!matches_away_team_id_fkey(id, name, short_name, logo_path, colour, team_players(players(id, name)))';
 
+/** Fixtures an organizer sent this user a scorer link for, still to finish, soonest first. */
+export function useMatchesToScore(userId: string) {
+  return useQuery({
+    queryKey: [...matchKeys.mine(userId), 'toScore'],
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('matches')
+        .select(`id, status, toss, tournament_id, scheduled_at, ${TEAMS}`)
+        .eq('assigned_scorer_id', userId)
+        .in('status', ['scheduled', 'live'])
+        .order('scheduled_at', { ascending: true, nullsFirst: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
 /** Matches the user created, newest first. */
 export function useMyMatches(userId: string) {
   return useQuery({

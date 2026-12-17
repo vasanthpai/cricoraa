@@ -23,4 +23,5 @@ Until v0.2 one account did everything: it created every team, typed every player
 - Someone with the link could claim the wrong name. The team sees "Joined" on every claimed row and can unlink it.
 - A lost link can't be shown again; the team makes a new one, which stops the old.
 - `invites.kind` allows only `squad` for now; the hand-over and fixture-scorer kinds widen the check in later migrations.
+- A fixture scorer is kept in `matches.assigned_scorer_id`, apart from the lock holder in `scorer_id`, so a lock hand-over between phones never changes who may score. Taking scoring back clears both.
 - Clubs and academies (v1.x) will need parental consent before children get accounts.

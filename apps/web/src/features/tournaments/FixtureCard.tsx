@@ -4,6 +4,7 @@ import { TeamBadge, type TeamLook } from '../../components/TeamBadge';
 import { useOnline } from '../../lib/use-online';
 import { rosterOf, teamScores } from '../live/preview';
 import { resultText } from '../scoring/session';
+import { FixtureScorer } from './FixtureScorer';
 import { FormError, PrimaryButton, TextField } from '../teams/fields';
 import { tournamentErrorMessage, useRemoveFixture, useUpdateFixture, type Fixture } from './api';
 import { whenText } from './labels';
@@ -49,6 +50,7 @@ export function FixtureCard({
   const remove = useRemoveFixture(tournamentId);
   const [editing, setEditing] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [scorer, setScorer] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const started = f.toss !== null;
@@ -98,6 +100,14 @@ export function FixtureCard({
       </p>
       {!started && !result && needs}
 
+      {scorer && (
+        <FixtureScorer
+          matchId={f.id}
+          names={names}
+          assigned={f.assigned_scorer_id !== null}
+          onClose={() => setScorer(false)}
+        />
+      )}
       {recording ? (
         <RecordResult
           fixture={f}
@@ -135,6 +145,15 @@ export function FixtureCard({
                 Start match
               </Link>
             )
+          )}
+          {canEdit && !result && !scorer && (
+            <button
+              type="button"
+              onClick={() => setScorer(true)}
+              className="text-ink-muted font-semibold"
+            >
+              {f.assigned_scorer_id ? 'Scorer: set' : 'Scorer link'}
+            </button>
           )}
           {canEdit && !played && !result && (
             <button

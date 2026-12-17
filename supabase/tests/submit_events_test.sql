@@ -30,7 +30,7 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000b2","role":"authenticated"}';
 select throws_ok(
   $$ select pg_temp.take('40000000-0000-0000-0000-00000000000a') $$,
-  '42501', 'Only the person who created this match can score it',
+  '42501', 'Only the person who created this match, or its scorer, can score it',
   'someone else cannot take the lock'
 );
 
