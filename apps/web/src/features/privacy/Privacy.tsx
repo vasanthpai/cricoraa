@@ -18,6 +18,13 @@ export function Privacy() {
           team can see them. Pictures are made smaller on your phone before they are saved, which
           also removes hidden details such as where a photo was taken.
         </p>
+        <p>
+          When you join a team with its invite link, your player record is linked to your account.
+          Others see only your name in the squad, never your email. We note that you confirmed you
+          are 18 or older; younger players are added by their team, without an account. You can
+          leave a team at any time, and the team can unlink an account that claimed the wrong name.
+          The balls you played stay in the scorecards.
+        </p>
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Error reports</h2>

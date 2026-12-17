@@ -11,6 +11,8 @@ import {
   type Player,
 } from './api';
 import { FormError, OfflineNotice, PrimaryButton, SelectField, TextField } from './fields';
+import { squadRowAccess, useUnlinkPlayer } from './invites';
+import { SquadInvite } from './SquadInvite';
 import {
   BATTING_STYLES,
   BOWLING_STYLES,
@@ -43,6 +45,7 @@ export function TeamDetail() {
 
   const canEdit = team.data.owner_id === userId;
   const { squad, captainId } = team.data;
+  const playsHere = squad.some((player) => userId !== null && player.profile_id === userId);
 
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
@@ -50,7 +53,7 @@ export function TeamDetail() {
         ← Teams
       </Link>
       <TeamHeader team={team.data} canEdit={canEdit} />
-      {canEdit && <OfflineNotice />}
+      {(canEdit || playsHere) && <OfflineNotice />}
       <section aria-label="Squad" className="flex flex-col gap-3">
         <h2 className="font-semibold">
           Squad <span className="text-ink-muted font-normal">({squad.length})</span>
@@ -63,12 +66,13 @@ export function TeamDetail() {
               teamId={teamId}
               player={player}
               isCaptain={player.id === captainId}
-              canEdit={canEdit}
+              access={squadRowAccess(player, userId, canEdit)}
             />
           ))}
         </ul>
         {canEdit && <AddPlayerForm teamId={teamId} />}
       </section>
+      {canEdit && <SquadInvite teamId={teamId} teamName={team.data.name} />}
     </main>
   );
 }
@@ -84,18 +88,19 @@ function SquadRow({
   teamId,
   player,
   isCaptain,
-  canEdit,
+  access,
 }: {
   teamId: string;
   player: Player;
   isCaptain: boolean;
-  canEdit: boolean;
+  access: ReturnType<typeof squadRowAccess>;
 }) {
   const online = useOnline();
   const updatePlayer = useUpdatePlayer(teamId);
   const removeFromSquad = useRemoveFromSquad(teamId);
+  const unlinkPlayer = useUnlinkPlayer();
   const [editing, setEditing] = useState(false);
-  const [confirmRemove, setConfirmRemove] = useState(false);
+  const [confirm, setConfirm] = useState<'remove' | 'leave' | 'unlink' | null>(null);
   const [name, setName] = useState(player.name);
   const [nickname, setNickname] = useState(player.nickname ?? '');
   const [details, setDetails] = useState(() => detailsForm(player));
@@ -179,55 +184,91 @@ function SquadRow({
         <span className="font-semibold">{player.name}</span>
         {isCaptain && <span className="text-ink-muted"> (c)</span>}
         {player.nickname && <span className="text-ink-muted ml-2">“{player.nickname}”</span>}
+        {access.isMe ? (
+          <span className="text-brand ml-2 text-sm font-semibold">You</span>
+        ) : (
+          access.joined && <span className="text-ink-muted ml-2 text-sm">Joined</span>
+        )}
         {playerDetailsText(player) && (
           <span className="text-ink-muted block text-sm">{playerDetailsText(player)}</span>
         )}
       </span>
-      {canEdit && (
-        <span className="flex shrink-0 gap-4 text-sm font-semibold">
-          {confirmRemove ? (
+      {(access.canEdit || access.canRemove || access.canLeave || access.canUnlink) && (
+        <span className="flex shrink-0 flex-wrap justify-end gap-4 text-sm font-semibold">
+          {confirm ? (
             <>
               <button
                 type="button"
-                onClick={() =>
-                  removeFromSquad.mutate(player.id, {
-                    onError: () => setError(saveErrorMessage()),
-                  })
-                }
-                disabled={!online || removeFromSquad.isPending}
+                onClick={() => {
+                  const onError = () => setError(saveErrorMessage());
+                  if (confirm === 'unlink') {
+                    unlinkPlayer.mutate(player.id, { onSuccess: () => setConfirm(null), onError });
+                  } else {
+                    removeFromSquad.mutate(player.id, { onError });
+                  }
+                }}
+                disabled={!online || removeFromSquad.isPending || unlinkPlayer.isPending}
                 className="text-wicket disabled:opacity-60"
               >
-                Remove {player.name}?
+                {confirm === 'remove' && `Remove ${player.name}?`}
+                {confirm === 'leave' && 'Leave the team?'}
+                {confirm === 'unlink' && `Unlink ${player.name}’s account?`}
               </button>
-              <button type="button" onClick={() => setConfirmRemove(false)}>
+              <button type="button" onClick={() => setConfirm(null)}>
                 Keep
               </button>
             </>
           ) : (
             <>
-              <button
-                type="button"
-                onClick={() => {
-                  setName(player.name);
-                  setNickname(player.nickname ?? '');
-                  setDetails(detailsForm(player));
-                  setEditing(true);
-                }}
-                disabled={!online}
-                aria-label={`Edit ${player.name}`}
-                className="text-brand disabled:opacity-60"
-              >
-                Edit
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmRemove(true)}
-                disabled={!online}
-                aria-label={`Remove ${player.name}`}
-                className="text-ink-muted disabled:opacity-60"
-              >
-                Remove
-              </button>
+              {access.canEdit && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setName(player.name);
+                    setNickname(player.nickname ?? '');
+                    setDetails(detailsForm(player));
+                    setEditing(true);
+                  }}
+                  disabled={!online}
+                  aria-label={`Edit ${player.name}`}
+                  className="text-brand disabled:opacity-60"
+                >
+                  Edit
+                </button>
+              )}
+              {access.canUnlink && (
+                <button
+                  type="button"
+                  onClick={() => setConfirm('unlink')}
+                  disabled={!online}
+                  aria-label={`Unlink ${player.name}’s account`}
+                  className="text-ink-muted disabled:opacity-60"
+                >
+                  Unlink
+                </button>
+              )}
+              {access.canRemove ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirm('remove')}
+                  disabled={!online}
+                  aria-label={`Remove ${player.name}`}
+                  className="text-ink-muted disabled:opacity-60"
+                >
+                  Remove
+                </button>
+              ) : (
+                access.canLeave && (
+                  <button
+                    type="button"
+                    onClick={() => setConfirm('leave')}
+                    disabled={!online}
+                    className="text-ink-muted disabled:opacity-60"
+                  >
+                    Leave team
+                  </button>
+                )
+              )}
             </>
           )}
         </span>

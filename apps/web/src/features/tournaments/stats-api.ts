@@ -1,6 +1,6 @@
 import { tournamentStats, type MatchStats, type StatsMatch } from '@cricoraa/engine';
 import { parseMatchEvent, type MatchEvent, type TeamSide } from '@cricoraa/schema';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../../lib/supabase';
 import type { Fixture, TournamentDetails } from './api';
 import type { SavedAward } from './leaderboards';
@@ -61,6 +61,9 @@ export function useTournamentStats(
     queryKey: ['tournaments', 'stats', t.id, key],
     enabled: enabled && key !== '',
     staleTime: Infinity,
+    // A new ball changes the key: keep showing the last figures (and any half-typed award form
+    // under them) while the new ones are worked out.
+    placeholderData: keepPreviousData,
     queryFn: async (): Promise<TournamentStats> => {
       const played = fixtures.filter((f) => f.state && f.state.innings.length > 0);
       const [events, players] = await Promise.all([
