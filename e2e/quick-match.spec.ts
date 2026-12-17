@@ -17,7 +17,7 @@ async function addPlayers(page: Page, names: string[]) {
 
 test('set up a T5 match with new teams and reach the match page', async ({ page, request }) => {
   await signInWithCode(page, request, uniqueEmail('match'));
-  await page.getByRole('link', { name: 'New match' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'New match' }).click();
 
   // Step 1: teams, created on the spot.
   await expect(page.getByRole('heading', { name: 'Teams' })).toBeVisible();
