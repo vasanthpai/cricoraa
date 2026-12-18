@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router';
+import { PAGE } from '../../components/page';
 import { useAuth } from '../auth/auth-context';
 import { usePublicTournament } from './api';
-import { PAGE, TournamentView } from './TournamentPage';
+import { TournamentView } from './TournamentPage';
 
 /** The public tournament page: no sign-in, read-only, updated as matches are scored. */
 export function PublicTournament() {

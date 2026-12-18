@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
+import { PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
 import { imageUrl } from '../../lib/images';
 import { DESKTOP, useMediaQuery } from '../../lib/use-media-query';
@@ -76,10 +77,6 @@ export function TournamentPage() {
     </main>
   );
 }
-
-/** A phone column that widens on tablets and computers (ADR 0020). */
-export const PAGE =
-  'mx-auto flex max-w-md flex-col gap-5 p-6 md:max-w-3xl lg:max-w-[85rem] lg:px-10';
 
 /** The tournament's header and tabs, shared by the organizer's page and the public one. */
 export function TournamentView({
