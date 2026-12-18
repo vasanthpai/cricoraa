@@ -1,5 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
+import type { AdminRequest, AdminResponse } from '@cricoraa/sync';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../../lib/supabase';
+import type { AdminHealth, AdminMatch } from './health';
 import type { AdminOverview } from './overview';
 
 function client() {
@@ -7,12 +9,9 @@ function client() {
   return supabase;
 }
 
-/**
- * Whether to show the way into the admin panel. Only tidiness: the database checks every admin
- * function itself (ADR 0021).
- */
-export function useIsAdmin(userId: string | null, enabled = true): boolean {
-  const admin = useQuery({
+/** Whether this account is an admin, as the database sees it. */
+export function useAdminAccess(userId: string | null, enabled = true) {
+  return useQuery({
     queryKey: ['admin', 'is', userId],
     enabled: enabled && userId !== null,
     staleTime: Infinity,
@@ -23,7 +22,14 @@ export function useIsAdmin(userId: string | null, enabled = true): boolean {
       return data;
     },
   });
-  return admin.data === true;
+}
+
+/**
+ * Whether to show the way into the admin panel. Only tidiness: the database checks every admin
+ * function itself (ADR 0021).
+ */
+export function useIsAdmin(userId: string | null, enabled = true): boolean {
+  return useAdminAccess(userId, enabled).data === true;
 }
 
 export function useAdminOverview(days: number) {
@@ -37,6 +43,70 @@ export function useAdminOverview(days: number) {
       if (error) throw error;
       return data as unknown as AdminOverview;
     },
+  });
+}
+
+export function useAdminHealth() {
+  return useQuery({
+    queryKey: ['admin', 'health'],
+    refetchInterval: 60_000,
+    retry: (count, error) => !isRefused(error) && count < 2,
+    queryFn: async () => {
+      const { data, error } = await client().rpc('admin_health');
+      if (error) throw error;
+      return data as unknown as AdminHealth;
+    },
+  });
+}
+
+export function useAdminMatch(matchId: string) {
+  return useQuery({
+    queryKey: ['admin', 'match', matchId],
+    retry: (count, error) => !isRefused(error) && count < 2,
+    queryFn: async () => {
+      const { data, error } = await client().rpc('admin_match', { p_match_id: matchId });
+      if (error) throw error;
+      return data as unknown as AdminMatch | null;
+    },
+  });
+}
+
+/** Compares the stored score with the balls; `rebuild` also writes it again when it is wrong. */
+export function useScoreCheck(matchId: string) {
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: async (action: AdminRequest['action']) => {
+      const { data, error } = await client().functions.invoke<AdminResponse>('admin', {
+        body: { action, matchId } satisfies AdminRequest,
+      });
+      // A refusal comes back as an error that holds the reply.
+      const response = (error as { context?: unknown } | null)?.context;
+      const reply =
+        response instanceof Response
+          ? ((await response.json().catch(() => null)) as AdminResponse | null)
+          : data;
+      if (typeof reply?.ok !== 'boolean') {
+        throw new Error('Couldn’t reach the server. Check your connection.');
+      }
+      if (!reply.ok) throw new Error(reply.message);
+      return reply;
+    },
+    onSuccess: async (reply) => {
+      if (!reply.rebuilt) return;
+      await queries.invalidateQueries({ queryKey: ['admin', 'match', matchId] });
+      await queries.invalidateQueries({ queryKey: ['admin', 'health'] });
+    },
+  });
+}
+
+export function useFreeLock(matchId: string) {
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await client().rpc('admin_free_lock', { p_match_id: matchId });
+      if (error) throw error;
+    },
+    onSuccess: () => queries.invalidateQueries({ queryKey: ['admin', 'match', matchId] }),
   });
 }
 

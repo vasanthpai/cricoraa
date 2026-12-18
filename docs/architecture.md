@@ -39,6 +39,10 @@ Offline outbox (IndexedDB) ── sync ──►                                
 - A phone that gains the lock starts from the server's events (loaded into the outbox, marked synced); the phone that kept it continues with its own copy. After a conflict the scorer can choose the server's version (the server log is never changed by it).
 - The home screen lists **In progress on this phone**: matches with events here and no result, from the cached setup and the outbox, so a restart leads straight back.
 
+### Admin checks
+
+When `submit-events` refuses someone who may score the match, it notes the match, reason and event number in `sync_refusals`, which System health lists. The `admin` edge function replays a match's stored events and compares the result with its snapshot (`handleAdmin` in `packages/sync`); Rebuild writes the snapshot again in one transaction, unless a ball arrived meanwhile. Events are never written there ([ADR 0021](adr/0021-platform-admins.md)).
+
 ### Live page
 
 `/m/:matchId` is public (no sign-in). It reads the match and its events as the anonymous role, so Row Level Security hides private matches ("This match isn't public"). The viewer's phone replays the events with the same engine and shows the header, chase and scorecard the scorer sees.

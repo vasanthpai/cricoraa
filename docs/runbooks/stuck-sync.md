@@ -1,10 +1,13 @@
 # Runbook: a match is stuck mid-sync
 
-Symptoms: the scorer's phone shows unsynced events; viewers see an old score.
+Symptoms: the scorer's phone shows unsynced events; viewers see an old score; System health shows a refused ball or a score behind.
 
 1. Ask the scorer to keep the app open on a working connection. Do not clear the browser data — the outbox holds the unsynced balls.
-2. Check the `submit-events` logs in Supabase (Edge Functions → Logs) for the match ID.
-   - **403 scorer lock:** another device holds the lock, or it expired. Hand the lock to this scorer (organizer screen, or update `matches.scorer_id` in Studio).
-   - **409 seq gap:** events arrived out of order. The client resends from the last accepted `seq`; if it doesn't, export the outbox (debug screen, planned) and file a bug.
-   - **422 invalid event:** the engine rejected an event. This is a bug: capture the event list and add a golden test (`golden-test` skill).
-3. Once fixed, confirm `match_snapshots.last_seq` matches the scorer's count of balls.
+2. Open **Admin → Matches** and paste the link of the match (or open it from **System health**). Look at "Refused in the last 30 days":
+   - **Another phone is the scoring phone:** the scorer can tap **Take over** on their own phone. If that fails, tap **Free the scoring phone** and ask them to open scoring again. Balls the old phone never sent are not added.
+   - **The phone and the server hold different balls:** the match was scored on two phones. The scorer chooses **Use the server's scoring** in the sync details, or carries on from the other phone.
+   - **The scoring rules refused a ball:** the engine rejected an event. This is a bug: capture the event list and add a golden test (`golden-test` skill).
+   - **The server failed:** see the `submit-events` logs in Supabase (Edge Functions → Logs). The phone keeps trying by itself.
+   - Nothing listed: the balls never reached the server. Check the phone's signal and that the scorer is signed in.
+3. Tap **Check the score**. If it is behind or wrong, tap **Rebuild the score**. This changes the score shown, never a ball.
+4. "Entry N can't be replayed" means the stored events and the engine disagree: file a bug with the match ID. Nothing is written.
