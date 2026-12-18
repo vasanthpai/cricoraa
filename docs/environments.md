@@ -43,6 +43,17 @@ The app uses Google and email sign-in (PKCE). Each hosted project needs:
 
 The session is kept in localStorage (`cricoraa.auth`) and survives an app restart. If the access token expires while the phone has no signal, the app keeps the scorer signed in with the stored user and refreshes the token when the signal returns. Signing out never deletes unsynced balls in the outbox.
 
+## Platform admins
+
+The admin panel (`/admin`) opens only for accounts in `platform_admins` ([ADR 0021](adr/0021-platform-admins.md)). Sign in to the app once, then run this in the Supabase SQL editor of that project (staging and production each have their own list):
+
+```sql
+insert into public.platform_admins (user_id)
+select id from auth.users where email = 'you@example.com';
+```
+
+It should say one row was inserted. Reload the app: "Admin panel" is on the Account page, and "Admin" is in the top menu on a computer. To remove an admin, delete the row. Turn on 2-step verification for the Google account.
+
 ## Rules
 
 - Never point local development at production.

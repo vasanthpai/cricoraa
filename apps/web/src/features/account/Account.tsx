@@ -4,6 +4,7 @@ import { FORM_PAGE } from '../../components/page';
 import { countUnsynced } from '../../lib/outbox';
 import { queryClient } from '../../lib/query-client';
 import { supabase } from '../../lib/supabase';
+import { useIsAdmin } from '../admin/api';
 import { useAuth } from '../auth/auth-context';
 import { displayName } from '../auth/stored-session';
 import { ThemePicker } from './ThemePicker';
@@ -13,6 +14,7 @@ export function Account() {
   const navigate = useNavigate();
   const [pending, setPending] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  const isAdmin = useIsAdmin(auth.status === 'signedIn' ? auth.user.id : null);
 
   if (auth.status !== 'signedIn' || !supabase) return null;
   const client = supabase;
@@ -43,6 +45,14 @@ export function Account() {
         <dd className="break-all">{auth.user.email}</dd>
       </dl>
       <ThemePicker />
+      {isAdmin && (
+        <Link
+          to="/admin"
+          className="bg-surface border-line rounded-button border px-4 py-3 text-center font-semibold"
+        >
+          Admin panel
+        </Link>
+      )}
       {pending !== null && pending > 0 && (
         <p role="alert" className="text-wicket text-sm">
           {pending} scored {pending === 1 ? 'ball has' : 'balls have'} not synced yet. They stay on

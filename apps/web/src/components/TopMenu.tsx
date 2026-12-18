@@ -1,4 +1,7 @@
 import { Link, NavLink } from 'react-router';
+import { useIsAdmin } from '../features/admin/api';
+import { useAuth } from '../features/auth/auth-context';
+import { DESKTOP, useMediaQuery } from '../lib/use-media-query';
 import { NAV } from './nav';
 
 const BAR = 'bg-surface border-line sticky top-0 z-10 hidden border-b lg:block';
@@ -20,7 +23,14 @@ function Logo() {
 
 /** The computer's menu: the sections on the left, a new match and the account on the right. */
 export function TopMenu() {
-  const sections = NAV.slice(0, 3);
+  const auth = useAuth();
+  // Hidden on phones, so only a computer asks.
+  const desktop = useMediaQuery(DESKTOP);
+  const isAdmin = useIsAdmin(auth.status === 'signedIn' ? auth.user.id : null, desktop);
+  const sections = [
+    ...NAV.slice(0, 3),
+    ...(isAdmin ? [{ to: '/admin', label: 'Admin', end: false }] : []),
+  ];
   const account = NAV[3]!;
   return (
     <header className={BAR}>

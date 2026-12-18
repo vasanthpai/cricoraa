@@ -1,6 +1,6 @@
 # Plan: admin panel v1
 
-- Status: proposed. The first five answers were approved on 2026-12-18; fixing a match (questions 6 and 7) waits for a yes
+- Status: approved 2026-12-18 with the recommended answers ([ADR 0021](../adr/0021-platform-admins.md)); PR 1 built
 - Date: 2026-12-18
 - Issue: #75. The blog (#81) is written in the admin panel but gets its own plan
 - Gate it serves: v0.2 is the first public release ([roadmap](../roadmap.md)). Once strangers use the app, we need to see that it works, help a scorer who is stuck, and take down a page that shouldn't be public
@@ -144,7 +144,7 @@ An admin panel is where a privacy promise is easiest to break, so the limits are
 | 5   | `feat(db)` + `feat(web)`: hide and show public pages, "Report this page", Privacy page                                                           | yes (DB)       |
 | 6   | `feat(web)` + `ci`: Promotion, the Sentry line, the outside check of the site                                                                    | yes (a secret) |
 
-Each PR updates data-model.md and the runbooks it replaces. An ADR records the admin role once this plan is approved.
+Each PR updates data-model.md and the runbooks it replaces. [ADR 0021](../adr/0021-platform-admins.md) records the admin role.
 
 **Tests:** for every admin function, pgTAP checks that a signed-out visitor, an ordinary user and an organizer are all refused. Rebuild is tested by damaging a snapshot and getting the same score back. Playwright signs in an admin and a non-admin.
 
@@ -174,10 +174,5 @@ All three are on the [roadmap](../roadmap.md) and should be done before v0.2 is 
 3. **Private matches:** technical details only, unless help was asked for.
 4. **Sentry:** the count in the panel, the details by link.
 5. **Hiding public pages:** in v1.
-
-## Open questions
-
-6. **May an admin fix a match only when asked?**
-   - _Recommended:_ yes, with "Get help" and 24 hours, as above. It protects you too: when a team claims a score was changed for a rival, the record shows who asked, who did it and why.
-   - The alternative is that an admin can fix any public match at any time, still with a reason everyone can see. It's faster when the organizer can't be reached, but every disputed result becomes your problem.
-7. **Show support fixes to everyone, or only to the organizer?** _Recommended:_ everyone who can see the match. A hidden fix looks worse than a visible one when it is found.
+6. **An admin fixes a match only when asked:** "Get help", 24 hours. It protects the admin too: when a team claims a score was changed for a rival, the record shows who asked, who did it and why.
+7. **Everyone who can see the match sees a support fix.** A hidden fix looks worse than a visible one when it is found.
