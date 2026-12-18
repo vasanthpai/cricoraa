@@ -60,6 +60,10 @@ export function useMyTeams(userId: string) {
   });
 }
 
+/** The teams a tournament accepts from its organizer: only ones they own, not ones they captain. */
+export const ownedTeams = <T extends { role: TeamRole }>(teams: readonly T[] | undefined): T[] =>
+  (teams ?? []).filter((team) => team.role === 'owner');
+
 /** True for the team's owner and the account linked to its captain (as the database decides). */
 export function managesTeam(team: TeamWithSquad, userId: string | null): boolean {
   if (userId === null) return false;
