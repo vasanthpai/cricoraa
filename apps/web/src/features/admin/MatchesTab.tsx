@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { useAdminMatch, useFreeLock, useScoreCheck } from './api';
+import { FormError, PrimaryButton, TextAreaField } from '../teams/fields';
+import { useAdminMatch, useFinishFix, useFreeLock, useScoreCheck, useStartFix } from './api';
 import { ACTIONS, agoText, checkText, matchIdIn, refusalText, type AdminMatch } from './health';
 import { LevelBadge } from './LevelBadge';
 import { count } from './overview';
@@ -70,7 +71,10 @@ function MatchSupport({ matchId }: { matchId: string }) {
       aria-label="Match"
       className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start"
     >
-      <Details match={match.data} now={now} />
+      <div className="flex flex-col gap-4">
+        <Support match={match.data} now={now} />
+        <Details match={match.data} now={now} />
+      </div>
       <div className="flex flex-col gap-4 lg:row-span-2">
         <Score matchId={matchId} />
         {match.data.lock && (
@@ -115,9 +119,91 @@ function Details({ match, now }: { match: AdminMatch; now: number }) {
           Open the live page
         </Link>
       ) : (
-        <p className="text-ink-muted text-sm">Admins don’t see its teams or score.</p>
+        !match.help && (
+          <p className="text-ink-muted text-sm">Admins don’t see its teams or score.</p>
+        )
       )}
     </div>
+  );
+}
+
+/** Fixing the match itself: only when its people asked, and only with a reason. */
+function Support({ match, now }: { match: AdminMatch; now: number }) {
+  const start = useStartFix(match.matchId);
+  const finish = useFinishFix(match.matchId);
+  const [reason, setReason] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  if (!match.help) {
+    return (
+      <div className={CARD}>
+        <h2 className="font-semibold">Fix this match</h2>
+        <p className="text-ink-muted text-sm">
+          Nobody asked for help, so it can’t be changed. The organizer or scorer taps{' '}
+          <strong>Get help</strong> on the match’s page.
+        </p>
+      </div>
+    );
+  }
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (reason.trim().length < 3) return setError('Give a reason.');
+    setError(null);
+    start.mutate(reason, { onError: () => setError('Couldn’t start. Try again.') });
+  };
+  return (
+    <section aria-label="Fix this match" className={CARD}>
+      <h2 className="font-semibold">They asked for help {agoText(match.help.askedAt, now)}</h2>
+      <p>“{match.help.note}”</p>
+      {match.inTournament && match.status === 'completed' && (
+        <p className="text-extra text-sm">
+          This result counts in a tournament. A different result changes the table and who goes
+          through. If the next round has started, its teams stay until the organizer changes them.
+        </p>
+      )}
+      {match.fixing === null ? (
+        <form onSubmit={submit} className="flex w-full flex-col gap-3" noValidate>
+          <TextAreaField
+            label="Reason for the fix"
+            rows={2}
+            maxLength={200}
+            value={reason}
+            placeholder="Over 4, ball 2 was a six, as both captains agreed"
+            onChange={(event) => setReason(event.target.value)}
+          />
+          <p className="text-ink-muted text-sm">
+            Everyone who can see the match sees this once you change something.
+          </p>
+          <FormError message={error} />
+          <PrimaryButton type="submit" disabled={start.isPending}>
+            Start fixing
+          </PrimaryButton>
+        </form>
+      ) : (
+        <>
+          <p className="text-sm">
+            <span className="text-ink-muted">Your reason:</span> {match.fixing}
+          </p>
+          <p className="text-ink-muted text-sm">
+            Change a ball from the scorecard in scoring, or the toss and XIs on the match’s page.
+            Finish when you’re done, so the scorer can carry on.
+          </p>
+          {finish.isError && <FormError message={finish.error.message} />}
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/matches/${match.matchId}`} className={MAIN}>
+              Open the match
+            </Link>
+            <button
+              type="button"
+              className={PLAIN}
+              disabled={finish.isPending}
+              onClick={() => finish.mutate()}
+            >
+              {finish.isPending ? 'Finishing…' : 'Finish and give it back'}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 

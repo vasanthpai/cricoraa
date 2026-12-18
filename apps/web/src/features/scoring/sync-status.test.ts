@@ -25,8 +25,13 @@ describe('syncStatus', () => {
   });
 
   it('says scoring moved to the other phone, with the balls that can’t be added', () => {
-    const held = syncStatus({ kind: 'lockHeld', pending: 2, lastSeenAt: null }, true);
+    const held = syncStatus(
+      { kind: 'lockHeld', pending: 2, lastSeenAt: null, holder: 'you' },
+      true,
+    );
     expect(held.text).toBe('Scoring moved to your other phone');
+    const support = { kind: 'lockHeld', pending: 0, lastSeenAt: null, holder: 'support' } as const;
+    expect(syncStatus(support, true).text).toBe('Scoring moved to Cricoraa support');
     expect(held.detail).toMatch(/2 balls scored here weren’t sent/);
   });
 });

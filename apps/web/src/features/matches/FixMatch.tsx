@@ -10,21 +10,26 @@ import {
   useSwapPlayer,
   type MatchDetails,
 } from './api';
-import { tookPart, tossProblem } from './fix-match';
+import { helpOpenUntil, tookPart, tossProblem } from './fix-match';
+import { HelpForm, HelpOpen, SupportNotice } from './GetHelp';
 import type { Toss } from './setup';
 import { TossStep } from './setup-steps';
 
 type Props = { match: MatchDetails; state: MatchState | null; events: MatchEvent[] };
 
-/** A wrong toss or a wrong name in the XI, put right by the organizer or the scorer. */
-export function FixMatch(props: Props) {
-  const [open, setOpen] = useState<'toss' | 'player' | null>(null);
+/**
+ * A wrong toss or a wrong name in the XI, put right by the organizer, the scorer or, when they
+ * asked for help, support.
+ */
+export function FixMatch({ asSupport, ...props }: Props & { asSupport: boolean }) {
+  const [open, setOpen] = useState<'toss' | 'player' | 'help' | null>(null);
+  const helping = helpOpenUntil(props.match) !== null;
   const [done, setDone] = useState<string | null>(null);
   const finish = (message: string) => {
     setOpen(null);
     setDone(message);
   };
-  const toggle = (which: 'toss' | 'player', label: string) => (
+  const toggle = (which: 'toss' | 'player' | 'help', label: string) => (
     <button
       type="button"
       aria-expanded={open === which}
@@ -40,10 +45,12 @@ export function FixMatch(props: Props) {
 
   return (
     <section aria-label="Fix a mistake" className="flex flex-col gap-3">
+      {asSupport ? <SupportNotice match={props.match} /> : <HelpOpen match={props.match} />}
       <div className="flex flex-wrap items-center gap-x-5">
         <span className="text-ink-muted text-sm">Something wrong?</span>
         {toggle('toss', 'Change the toss')}
         {toggle('player', 'Swap a player')}
+        {!asSupport && !helping && toggle('help', 'Get help')}
       </div>
       {done && (
         <p role="status" className="bg-surface-muted rounded-card px-4 py-3 text-sm">
@@ -52,6 +59,7 @@ export function FixMatch(props: Props) {
       )}
       {open === 'toss' && <TossForm {...props} onDone={finish} />}
       {open === 'player' && <PlayerForm {...props} onDone={finish} />}
+      {open === 'help' && <HelpForm match={props.match} onDone={finish} />}
     </section>
   );
 }

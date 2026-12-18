@@ -148,6 +148,32 @@ export async function replaceWithServerEvents(
   });
 }
 
+/**
+ * The server has more than this phone, such as a fix by support: take its events, unless
+ * something scored here is still waiting to be sent. Returns whether it did.
+ */
+export async function adoptNewerEvents(
+  matchId: string,
+  rows: { seq: number; clientId: string; event: MatchEvent }[],
+  at: number,
+): Promise<boolean> {
+  return db.transaction('rw', db.outbox, async () => {
+    const held = await matchRange(matchId).toArray();
+    if (rows.length <= held.length || held.some((row) => row.syncedAt === null)) return false;
+    await replaceWithServerEvents(matchId, rows, at);
+    return true;
+  });
+}
+
+/** Removes a match from this phone: support is done with it, and it isn't theirs to keep. */
+export async function forgetMatch(matchId: string): Promise<void> {
+  await db.transaction('rw', db.outbox, db.matches, db.settings, async () => {
+    await matchRange(matchId).delete();
+    await db.matches.delete(matchId);
+    await db.settings.bulkDelete([lockKey(matchId), goneKey(matchId)]);
+  });
+}
+
 /** Matches with events on this phone. */
 export async function matchIdsOnPhone(): Promise<string[]> {
   const keys = (await db.outbox.orderBy('[matchId+seq]').keys()) as unknown as [string, number][];

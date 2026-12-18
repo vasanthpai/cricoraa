@@ -11,3 +11,11 @@ Symptoms: the scorer's phone shows unsynced events; viewers see an old score; Sy
    - Nothing listed: the balls never reached the server. Check the phone's signal and that the scorer is signed in.
 3. Tap **Check the score**. If it is behind or wrong, tap **Rebuild the score**. This changes the score shown, never a ball.
 4. "Entry N can't be replayed" means the stored events and the engine disagree: file a bug with the match ID. Nothing is written.
+
+## Something was scored wrong
+
+1. The scorer can correct it: tap the ball in **Scorecard → Overs**, or **Change the toss** / **Swap a player** on the match page.
+2. If they can't, ask them to tap **Get help** on the match page and say what is wrong. System health lists the request under "Asked for help".
+3. Open the match in **Admin → Matches**, check the facts with both teams, write the reason (everyone will see it) and tap **Start fixing**.
+4. Wait until the scorer's phone shows "✓ Synced", then take over scoring and correct the ball. Check the score.
+5. Tap **Finish and give it back**. The scorer's phone picks up the corrected score.

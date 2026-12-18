@@ -8,8 +8,9 @@ import {
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { appendEvent, db, loadEvents } from '../../lib/outbox';
-import { restoreFromServer, sync } from '../../lib/sync-client';
+import { catchUpWithServer, restoreFromServer, sync } from '../../lib/sync-client';
 import { fetchMatch, matchKeys, type MatchDetails } from '../matches/api';
+import { helpOpenUntil } from '../matches/fix-match';
 import { battingFirst } from '../matches/setup';
 import type { Names, Roster } from './session';
 
@@ -83,6 +84,8 @@ export type ScoringSession = {
   adoptServerScoring: () => Promise<string | null>;
 };
 
+const HELP_POLL_MS = 10_000;
+
 /**
  * `continuing`: this phone was already the scoring phone, so its own events are current. Any
  * other phone starts from the server's events (scoring was handed or taken over to it).
@@ -112,6 +115,28 @@ export function useScoringSession(matchId: string, continuing: boolean) {
       cancelled = true;
     };
   }, [matchId, continuing]);
+
+  // Support may have fixed the match since this phone last scored it: pick that up when scoring
+  // opens, when the scorer comes back to the app, and every few seconds while help is open.
+  const loaded = events !== null;
+  const helping = match.data ? helpOpenUntil(match.data) !== null : false;
+  useEffect(() => {
+    if (!loaded) return;
+    let cancelled = false;
+    const catchUp = async () => {
+      if (document.visibilityState !== 'visible' || saving.current) return;
+      const newer = await catchUpWithServer(matchId);
+      if (newer && !cancelled) setEvents(newer);
+    };
+    void catchUp();
+    document.addEventListener('visibilitychange', catchUp);
+    const timer = helping ? setInterval(() => void catchUp(), HELP_POLL_MS) : undefined;
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', catchUp);
+      clearInterval(timer);
+    };
+  }, [loaded, helping, matchId]);
 
   const adoptServerScoring = useCallback(async (): Promise<string | null> => {
     const restored = await restoreFromServer(matchId).catch(() => null);

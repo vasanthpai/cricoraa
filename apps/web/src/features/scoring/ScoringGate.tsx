@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { supabase } from '../../lib/supabase';
 import { sync } from '../../lib/sync-client';
 import type { Claim } from '../../lib/sync';
-import { clock } from './sync-status';
+import { clock, HOLDER } from './sync-status';
 
 /** How often a waiting phone checks whether scoring was handed to it. */
 const RECHECK_MS = 15_000;
@@ -69,15 +69,28 @@ export function ScoringGate({
       )}
       {claim.kind === 'held' && (
         <section aria-label="Another phone is scoring" className="flex flex-col gap-4">
-          <h1 className="text-xl font-bold">Your other phone is scoring this match</h1>
-          <p>
-            To score here, hand over on that phone: tap the sync line under its score, then{' '}
-            <strong>Hand over scoring</strong>. This screen opens scoring by itself when it does.
-          </p>
+          <h1 className="text-xl font-bold">
+            {claim.holder === 'support'
+              ? 'Cricoraa support is correcting this match'
+              : claim.holder === 'scorer'
+                ? 'Another scorer’s phone is scoring this match'
+                : 'Your other phone is scoring this match'}
+          </h1>
+          {claim.holder === 'support' ? (
+            <p>You asked for help. This screen opens scoring by itself when they have finished.</p>
+          ) : (
+            <p>
+              To score here, hand over on that phone: tap the sync line under its score, then{' '}
+              <strong>Hand over scoring</strong>. This screen opens scoring by itself when it does.
+            </p>
+          )}
           <ServerScore matchId={matchId} />
           {claim.lastSeenAt && (
             <p className="text-ink-muted text-sm">
-              That phone last sent balls at {clock(claim.lastSeenAt)} ({ago(claim.lastSeenAt)}).
+              {claim.holder === 'support'
+                ? 'Support was last active'
+                : 'That phone last sent balls'}{' '}
+              at {clock(claim.lastSeenAt)} ({ago(claim.lastSeenAt)}).
             </p>
           )}
           {!confirming ? (
@@ -86,7 +99,9 @@ export function ScoringGate({
               onClick={() => setConfirming(true)}
               className="border-wicket text-wicket rounded-button min-h-12 border-2 font-semibold"
             >
-              Other phone off or lost? Take over scoring
+              {claim.holder === 'support'
+                ? 'Can’t wait? Take scoring back'
+                : 'Other phone off or lost? Take over scoring'}
             </button>
           ) : (
             <section
@@ -94,18 +109,24 @@ export function ScoringGate({
               aria-label="Take over scoring?"
               className="bg-surface border-wicket rounded-card flex flex-col gap-3 border-2 p-4"
             >
-              <h2 className="text-lg font-bold">Take over scoring from your other phone?</h2>
-              {claim.lastSeenAt && (
+              <h2 className="text-lg font-bold">Take over scoring from {HOLDER[claim.holder]}?</h2>
+              {claim.lastSeenAt && claim.holder !== 'support' && (
                 <p>
-                  Your other phone last sent balls at <strong>{clock(claim.lastSeenAt)}</strong> (
+                  That phone last sent balls at <strong>{clock(claim.lastSeenAt)}</strong> (
                   {ago(claim.lastSeenAt)}).
                 </p>
               )}
-              <p>Only do this if that phone is switched off, lost or broken.</p>
-              <p>
-                Balls it scored after that weren’t sent and will be lost. That phone won’t be able
-                to score this match any more.
-              </p>
+              {claim.holder === 'support' ? (
+                <p>What they have saved stays. Anything they were still changing is lost.</p>
+              ) : (
+                <>
+                  <p>Only do this if that phone is switched off, lost or broken.</p>
+                  <p>
+                    Balls it scored after that weren’t sent and will be lost. That phone won’t be
+                    able to score this match any more.
+                  </p>
+                </>
+              )}
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"

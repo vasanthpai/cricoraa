@@ -1,4 +1,4 @@
-import type { SyncState } from '../../lib/sync';
+import type { LockHolder, SyncState } from '../../lib/sync';
 
 /** The sync line under the scoring screen's top bar, in a scorer's words. */
 export type SyncStatus = {
@@ -6,6 +6,13 @@ export type SyncStatus = {
   tone: 'ok' | 'waiting' | 'problem';
   /** Shown when the line is tapped: what happened and what to do. */
   detail: string;
+};
+
+/** Who has the match when this phone can't score it. */
+export const HOLDER: Record<LockHolder, string> = {
+  you: 'your other phone',
+  scorer: 'another scorer’s phone',
+  support: 'Cricoraa support',
 };
 
 const balls = (n: number) => `${n} ${n === 1 ? 'ball' : 'balls'}`;
@@ -52,10 +59,10 @@ export function syncStatus(state: SyncState | undefined, online: boolean): SyncS
       };
     case 'lockHeld':
       return {
-        text: 'Scoring moved to your other phone',
+        text: `Scoring moved to ${HOLDER[state.holder]}`,
         tone: 'problem',
         detail:
-          'Your other phone is scoring this match now. ' +
+          'This phone can’t score this match now. ' +
           (state.pending > 0
             ? `${balls(state.pending)} scored here ${state.pending === 1 ? 'wasn’t' : 'weren’t'} sent and can’t be added.`
             : ''),

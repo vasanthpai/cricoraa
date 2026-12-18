@@ -65,7 +65,8 @@ export async function fetchMatch(matchId: string) {
     .select(
       `id, status, visibility, ground, toss, playing_conditions, created_at, created_by, assigned_scorer_id, tournament_id, tournaments(name, slug), ${TEAMS_WITH_SQUADS},
        match_players(team_id, is_captain, is_keeper, players(id, name, nickname)),
-       match_changes(id, kind, before, after, changed_at)`,
+       match_changes(id, kind, before, after, changed_at, by_support),
+       support_requests(note, until), support_fixes(id, reason, fixed_at)`,
     )
     .eq('id', matchId)
     .maybeSingle();
@@ -126,6 +127,27 @@ export function useSwapPlayer(matchId: string) {
         p_out: outId,
         p_in: inId,
       });
+      if (error) throw error;
+    },
+    onSuccess: useRefreshMatch(matchId),
+  });
+}
+
+/** Opens the match to Cricoraa support for 24 hours (ADR 0021). */
+export function useAskForHelp(matchId: string) {
+  return useMutation({
+    mutationFn: async (note: string) => {
+      const { error } = await client().rpc('ask_for_help', { p_match_id: matchId, p_note: note });
+      if (error) throw error;
+    },
+    onSuccess: useRefreshMatch(matchId),
+  });
+}
+
+export function useStopHelp(matchId: string) {
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await client().rpc('stop_help', { p_match_id: matchId });
       if (error) throw error;
     },
     onSuccess: useRefreshMatch(matchId),

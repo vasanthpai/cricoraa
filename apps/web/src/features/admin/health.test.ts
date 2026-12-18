@@ -5,7 +5,8 @@ const NOW = Date.parse('2026-12-18T10:00:00Z');
 const ID = '30000000-0000-0000-0000-000000000001';
 const fine: AdminHealth = {
   checkedAt: '2026-12-18T10:00:00Z',
-  counts: { quiet: 0, behind: 0, stuck: 0 },
+  counts: { help: 0, quiet: 0, behind: 0, stuck: 0 },
+  help: [],
   quiet: [],
   unfinished: 0,
   refused: [],
@@ -27,13 +28,36 @@ const refusal = {
 describe('system health', () => {
   it('is all fine when nothing is wrong', () => {
     const lines = healthLines(fine, NOW);
-    expect(lines.map((l) => l.level)).toEqual(['good', 'good', 'good', 'good']);
+    expect(lines.map((l) => l.level)).toEqual(['good', 'good', 'good', 'good', 'good']);
     expect(lines.every((l) => l.advice === undefined)).toBe(true);
+  });
+
+  it('lists who asked for help, in their own words', () => {
+    const help = [
+      {
+        matchId: ID,
+        note: 'Ball 2 was a six',
+        askedAt: '2026-12-18T09:00:00Z',
+        until: '2026-12-19T09:00:00Z',
+      },
+    ];
+    const asked = line(
+      { help, counts: { help: 1, quiet: 0, behind: 0, stuck: 0 } },
+      'Asked for help',
+    );
+    expect(asked).toMatchObject({
+      level: 'watch',
+      summary: '1 match is waiting for help.',
+      matches: [{ matchId: ID, text: '“Ball 2 was a six”, 1 hour ago' }],
+    });
   });
 
   it('a refused ball is a problem until balls arrive again', () => {
     expect(
-      line({ refused: [refusal], counts: { quiet: 0, behind: 0, stuck: 1 } }, 'Refused balls'),
+      line(
+        { refused: [refusal], counts: { help: 0, quiet: 0, behind: 0, stuck: 1 } },
+        'Refused balls',
+      ),
     ).toMatchObject({
       level: 'bad',
       matches: [
@@ -55,7 +79,7 @@ describe('system health', () => {
   it('a quiet match is worth a look; an old unfinished one only a mention', () => {
     const quiet = [{ matchId: ID, lastBallAt: '2026-12-18T09:20:00Z' }];
     expect(
-      line({ quiet, counts: { quiet: 12, behind: 0, stuck: 0 } }, 'Quiet live matches'),
+      line({ quiet, counts: { help: 0, quiet: 12, behind: 0, stuck: 0 } }, 'Quiet live matches'),
     ).toMatchObject({
       level: 'watch',
       summary: '12 matches had no ball for 30 minutes.',

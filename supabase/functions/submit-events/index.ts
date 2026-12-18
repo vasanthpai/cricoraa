@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
   }
 
   const store = {
-    async loadMatch(matchId: string) {
+    async loadMatch(matchId: string, userId: string) {
       const { data, error } = await admin
         .from('matches')
         .select(
@@ -54,7 +54,17 @@ Deno.serve(async (req) => {
         .maybeSingle();
       if (error) throw error;
       if (!data) return null;
+      let isSupport = false;
+      if (data.created_by !== userId && data.assigned_scorer_id !== userId) {
+        const { data: supports, error: supportError } = await admin.rpc('supports_match', {
+          p_match_id: matchId,
+          p_user_id: userId,
+        });
+        if (supportError) throw supportError;
+        isSupport = supports === true;
+      }
       return {
+        isSupport,
         playingConditions: data.playing_conditions,
         createdBy: data.created_by,
         assignedScorerId: data.assigned_scorer_id,

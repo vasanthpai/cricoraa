@@ -1,6 +1,6 @@
 # Plan: admin panel v1
 
-- Status: approved 2026-12-18 with the recommended answers ([ADR 0021](../adr/0021-platform-admins.md)); PRs 1 to 3 built
+- Status: approved 2026-12-18 with the recommended answers ([ADR 0021](../adr/0021-platform-admins.md)); PRs 1 to 4 built
 - Date: 2026-12-18
 - Issue: #75. The blog (#81) is written in the admin panel but gets its own plan
 - Gate it serves: v0.2 is the first public release ([roadmap](../roadmap.md)). Once strangers use the app, we need to see that it works, help a scorer who is stuck, and take down a page that shouldn't be public
@@ -126,7 +126,7 @@ An admin panel is where a privacy promise is easiest to break, so the limits are
 
 - **Reading:** security definer functions that check `is_platform_admin()` first: `admin_overview(days)`, `admin_health()`, `admin_match(id)`, `admin_highlights()`. No new read policies on existing tables, so a mistake here can't open data to other users.
 - **Writing:** an `admin` edge function for Check and Rebuild (it needs the engine) and for asking Sentry. `admin_hide`, `admin_show` and `admin_free_lock` are database functions.
-- **Fixes:** `support_until` on `matches`, set only by its organizer or scorer, is checked on the server for every fix. A fix goes through the same checks and the same transaction as a scorer's ball, and is marked as made by support.
+- **Fixes:** a row in `support_requests`, made only by the match's organizer or scorer, is checked on the server for every fix (not a column on `matches`, which is public). The admin gives a reason first, then uses the same scoring screen, lock, checks and transaction as a scorer. What they save is counted in `support_fixes` by the database, so it can't stay hidden.
 - **Toss and XI:** `change_toss` and `swap_player` are database functions for the organizer and the assigned scorer. Each change is recorded with the old value, because these live on the match and not in the event log.
 - **Secrets:** a read-only Sentry token, kept only in Supabase's function secrets. You set it yourself; it never goes in the repo, the browser or a chat. Without it, the Sentry line says "not connected" and everything else works.
 - **Hidden pages:** `hidden_at` and `hidden_reason` on `tournaments` and `matches`, checked by `can_read_match` and `can_read_tournament`. Every table that follows those functions is covered, and the link preview is checked too.
@@ -141,6 +141,7 @@ An admin panel is where a privacy promise is easiest to break, so the limits are
 | 2   | `feat(db)` + `feat(web)`: change the toss and swap a player in the XI, for the organizer and the scorer. Helps everyone, so it comes early       | yes (DB)       |
 | 3   | `feat(db)` + `feat(functions)`: `sync_refusals`, System health from our own data, Matches with Check, Rebuild and Free the lock, `admin_actions` | yes (DB)       |
 | 4   | `feat(db)` + `feat(functions)`: "Get help", Fix this match, "Corrected by Cricoraa support"                                                      | yes (DB)       |
+| 4b  | `feat(db)` + `feat(functions)`: move a player's balls to the right player, with the XI, in one step                                              | yes (DB)       |
 | 5   | `feat(db)` + `feat(web)`: hide and show public pages, "Report this page", Privacy page                                                           | yes (DB)       |
 | 6   | `feat(web)` + `ci`: Promotion, the Sentry line, the outside check of the site                                                                    | yes (a secret) |
 
