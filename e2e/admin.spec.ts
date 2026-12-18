@@ -34,5 +34,4 @@ test('only an admin finds and opens the admin panel', async ({ page, request }) 
   await expect(page.getByRole('row')).toHaveCount(31);
   const desktop = (page.viewportSize()?.width ?? 0) >= 1024;
   await expect(page.getByRole('link', { name: 'Admin', exact: true })).toHaveCount(desktop ? 1 : 0);
-  await page.screenshot({ path: `${process.env.SHOTS}/admin-${desktop}.png` });
 });
