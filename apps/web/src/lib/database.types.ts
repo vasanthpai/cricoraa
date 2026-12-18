@@ -115,6 +115,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"match_changes": {
+                  Row: {
+                    "after": NonNullable<Json>,"before": NonNullable<Json>,"changed_at": string,"changed_by": string | null,"id": number,"kind": string,"match_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "after": NonNullable<Json>,"before": NonNullable<Json>,"changed_at"?: string,"changed_by"?: string | null,"id"?: never,"kind": string,"match_id": string
+                  }
+                  Update: {
+                    "after"?: NonNullable<Json>,"before"?: NonNullable<Json>,"changed_at"?: string,"changed_by"?: string | null,"id"?: never,"kind"?: string,"match_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "match_changes_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: false
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"match_events": {
                   Row: {
                     "client_id": string,"created_at": string,"created_by": string,"id": number,"match_id": string,"payload": NonNullable<Json>,"seq": number,"type": string
@@ -548,6 +568,9 @@ isOneToOne: false
 "can_read_tournament":
 { Args: { "p_tournament_id": string }; Returns: boolean
                            },
+"change_toss":
+{ Args: { "p_device_id": string,"p_match_id": string,"p_toss": Json }; Returns: undefined
+                           },
 "create_match":
 { Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
                            },
@@ -590,6 +613,37 @@ isOneToOne: false
 "manages_player":
 { Args: { "p_player_id": string }; Returns: boolean
                            },
+"match_to_fix":
+{ Args: { "p_device_id": string,"p_match_id": string }; Returns: {
+              "assigned_scorer_id": string | null,
+"away_team_id": string,
+"bracket_key": string | null,
+"conditions_version": number,
+"created_at": string,
+"created_by": string,
+"ground": string | null,
+"group_id": string | null,
+"home_team_id": string,
+"id": string,
+"match_number": number | null,
+"playing_conditions": NonNullable<Json>,
+"round": number | null,
+"scheduled_at": string | null,
+"scorer_device_id": string | null,
+"scorer_id": string | null,
+"scorer_lock_expires_at": string | null,
+"stage_id": string | null,
+"status": string,
+"toss": Json | null,
+"tournament_id": string | null,
+"visibility": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "matches"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "owns_image":
 { Args: { "p_name": string }; Returns: boolean
                            },
@@ -628,6 +682,9 @@ isOneToOne: false
                            },
 "submit_match_events":
 { Args: { "p_device_id": string,"p_events": Json,"p_match_id": string,"p_next_seq": number,"p_result"?: Json,"p_state": Json,"p_user_id": string }; Returns: number
+                           },
+"swap_player":
+{ Args: { "p_device_id": string,"p_in": string,"p_match_id": string,"p_out": string }; Returns: undefined
                            },
 "take_scorer_lock":
 { Args: { "p_device_id": string,"p_force"?: boolean,"p_match_id": string }; Returns: Json

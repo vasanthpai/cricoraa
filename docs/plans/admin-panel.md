@@ -1,6 +1,6 @@
 # Plan: admin panel v1
 
-- Status: approved 2026-12-18 with the recommended answers ([ADR 0021](../adr/0021-platform-admins.md)); PR 1 built
+- Status: approved 2026-12-18 with the recommended answers ([ADR 0021](../adr/0021-platform-admins.md)); PRs 1 and 2 built
 - Date: 2026-12-18
 - Issue: #75. The blog (#81) is written in the admin panel but gets its own plan
 - Gate it serves: v0.2 is the first public release ([roadmap](../roadmap.md)). Once strangers use the app, we need to see that it works, help a scorer who is stuck, and take down a page that shouldn't be public

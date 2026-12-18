@@ -1,0 +1,190 @@
+import type { MatchState } from '@cricoraa/engine';
+import type { MatchEvent } from '@cricoraa/schema';
+import { useState, type FormEvent } from 'react';
+import { useOnline } from '../../lib/use-online';
+import { FormError, OfflineNotice, PrimaryButton, SelectField } from '../teams/fields';
+import {
+  fixErrorMessage,
+  useChangeToss,
+  useSwapChoices,
+  useSwapPlayer,
+  type MatchDetails,
+} from './api';
+import { tookPart, tossProblem } from './fix-match';
+import type { Toss } from './setup';
+import { TossStep } from './setup-steps';
+
+type Props = { match: MatchDetails; state: MatchState | null; events: MatchEvent[] };
+
+/** A wrong toss or a wrong name in the XI, put right by the organizer or the scorer. */
+export function FixMatch(props: Props) {
+  const [open, setOpen] = useState<'toss' | 'player' | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const finish = (message: string) => {
+    setOpen(null);
+    setDone(message);
+  };
+  const toggle = (which: 'toss' | 'player', label: string) => (
+    <button
+      type="button"
+      aria-expanded={open === which}
+      onClick={() => {
+        setDone(null);
+        setOpen(open === which ? null : which);
+      }}
+      className="text-brand min-h-11 text-sm font-semibold"
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <section aria-label="Fix a mistake" className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-x-5">
+        <span className="text-ink-muted text-sm">Something wrong?</span>
+        {toggle('toss', 'Change the toss')}
+        {toggle('player', 'Swap a player')}
+      </div>
+      {done && (
+        <p role="status" className="bg-surface-muted rounded-card px-4 py-3 text-sm">
+          {done}
+        </p>
+      )}
+      {open === 'toss' && <TossForm {...props} onDone={finish} />}
+      {open === 'player' && <PlayerForm {...props} onDone={finish} />}
+    </section>
+  );
+}
+
+const CARD = 'bg-surface border-line rounded-card flex flex-col gap-4 border p-4 md:max-w-xl';
+
+function TossForm({ match, state, onDone }: Props & { onDone: (message: string) => void }) {
+  const online = useOnline();
+  const change = useChangeToss(match.id);
+  const [toss, setToss] = useState<Partial<Toss>>(match.toss ?? {});
+  const [error, setError] = useState<string | null>(null);
+  const names = { home: match.home.name, away: match.away.name };
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const problem = tossProblem(toss, state, names);
+    setError(problem);
+    if (problem) return;
+    change.mutate(toss as Toss, {
+      onSuccess: () => onDone('Toss changed.'),
+      onError: (cause) => setError(fixErrorMessage(cause)),
+    });
+  };
+
+  return (
+    <form onSubmit={submit} aria-label="Change the toss" className={CARD} noValidate>
+      <OfflineNotice />
+      <TossStep names={names} toss={toss} onToss={setToss} />
+      <FormError message={error} />
+      <PrimaryButton type="submit" disabled={!online || change.isPending}>
+        {change.isPending ? 'Saving…' : 'Save the toss'}
+      </PrimaryButton>
+    </form>
+  );
+}
+
+function PlayerForm({
+  match,
+  state,
+  events,
+  onDone,
+}: Props & { onDone: (message: string) => void }) {
+  const online = useOnline();
+  const swap = useSwapPlayer(match.id);
+  const squads = useSwapChoices(match);
+  const [outId, setOutId] = useState('');
+  const [inId, setInId] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const teams = [match.home, match.away];
+  const out = match.match_players.find((entry) => entry.players.id === outId);
+  const playing = new Set(match.match_players.map((entry) => entry.players.id));
+  const bench = out
+    ? (squads.data ?? []).filter((p) => p.teamId === out.team_id && !playing.has(p.id))
+    : [];
+  const role = out?.is_captain ? 'captain' : out?.is_keeper ? 'keeper' : null;
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const incoming = bench.find((p) => p.id === inId);
+    if (!out || !incoming) return setError('Choose who goes out and who comes in.');
+    setError(null);
+    swap.mutate(
+      { outId, inId },
+      {
+        onSuccess: () => onDone(`${incoming.name} is in the XI instead of ${out.players.name}.`),
+        onError: (cause) => setError(fixErrorMessage(cause)),
+      },
+    );
+  };
+
+  return (
+    <form onSubmit={submit} aria-label="Swap a player" className={CARD} noValidate>
+      <OfflineNotice />
+      <p className="text-ink-muted text-sm">
+        For a wrong name in the XI. Players who have batted, bowled or taken a catch can’t be
+        swapped.
+      </p>
+      <label className="flex flex-col gap-1 text-sm font-semibold">
+        Player out
+        <select
+          value={outId}
+          onChange={(event) => {
+            setOutId(event.target.value);
+            setInId('');
+          }}
+          className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
+        >
+          <option value="">Choose a player</option>
+          {teams.map((team) => (
+            <optgroup key={team.id} label={team.name}>
+              {match.match_players
+                .filter((entry) => entry.team_id === team.id)
+                .sort((a, b) => a.players.name.localeCompare(b.players.name))
+                .map(({ players: p }) => {
+                  const played = tookPart(p.id, state, events);
+                  return (
+                    <option key={p.id} value={p.id} disabled={played}>
+                      {p.name}
+                      {played && ' (has played)'}
+                    </option>
+                  );
+                })}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      {out && squads.isSuccess && bench.length === 0 ? (
+        <p className="text-ink-muted text-sm">
+          Nobody else is in this {match.tournament_id ? 'tournament squad' : 'squad'}. Add the right
+          player {match.tournament_id ? 'on the tournament’s Teams tab' : 'on the team’s page'}{' '}
+          first.
+        </p>
+      ) : (
+        <SelectField
+          label="Player in"
+          empty={out ? 'Choose a player' : 'First choose who goes out'}
+          options={Object.fromEntries(bench.map((p) => [p.id, p.name]))}
+          value={inId}
+          disabled={!out}
+          onChange={(event) => setInId(event.target.value)}
+        />
+      )}
+      {role && (
+        <p className="text-ink-muted text-sm">
+          {out!.players.name} is the {role}, so the new player becomes {role}.
+        </p>
+      )}
+      {squads.isError && <FormError message="Couldn’t load the squads. Check your connection." />}
+      <FormError message={error} />
+      <PrimaryButton type="submit" disabled={!online || swap.isPending}>
+        {swap.isPending ? 'Saving…' : 'Swap the player'}
+      </PrimaryButton>
+    </form>
+  );
+}

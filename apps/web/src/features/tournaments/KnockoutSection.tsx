@@ -15,7 +15,7 @@ import type { BracketMatch, KnockoutView } from './bracket';
 import { DateGroundForm } from './FixtureCard';
 import { UnlockTeams } from './Groups';
 import { whenText } from './labels';
-import { DrawOfLots } from './PointsTable';
+import { DrawOfLots, drawKey } from './PointsTable';
 import { shuffle } from './structure';
 import { levelTeams, type GroupTable } from './table';
 
@@ -60,7 +60,7 @@ export function KnockoutSection({
       )}
       {level.map((teams) => (
         <DrawOfLots
-          key={teams.join()}
+          key={drawKey(teams)}
           tournament={t}
           teams={teams.map((id) => ({ id, name: teamName(id) }))}
           canEdit={canEdit}

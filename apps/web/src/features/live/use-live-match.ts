@@ -3,6 +3,7 @@ import { parseMatchEvent, parsePlayingConditions, type MatchEvent } from '@crico
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { fetchMatch, type MatchDetails } from '../matches/api';
+import { namesUnknownPlayer } from '../matches/fix-match';
 
 /** A backup in case the Realtime connection drops (bad mobile networks do that). */
 const POLL_MS = 30_000;
@@ -28,6 +29,7 @@ export function useLiveMatch(matchId: string): LiveMatch {
   const [match, setMatch] = useState<MatchDetails | null | undefined>(undefined);
   const [events, setEvents] = useState<MatchEvent[]>([]);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const held = useRef<MatchDetails | null>(null);
   const lastSeq = useRef(-1);
   const fetching = useRef(false);
   const again = useRef(false);
@@ -58,9 +60,18 @@ export function useLiveMatch(matchId: string): LiveMatch {
           .maybeSingle();
         if (cancelled) return;
         if (data && data.length > 0) {
-          lastSeq.current = data.at(-1)!.seq;
           const fresh = data.map((row) => parseMatchEvent(row.payload));
-          setEvents((held) => [...held, ...fresh]);
+          // The XI was fixed after this page opened: get the new name before showing the ball.
+          if (held.current && namesUnknownPlayer(fresh, held.current)) {
+            const found = await fetchMatch(matchId).catch(() => null);
+            if (cancelled) return;
+            if (found) {
+              held.current = found;
+              setMatch(found);
+            }
+          }
+          lastSeq.current = data.at(-1)!.seq;
+          setEvents((shown) => [...shown, ...fresh]);
         }
         if (snapshot) setUpdatedAt(snapshot.updated_at);
       } finally {
@@ -75,6 +86,7 @@ export function useLiveMatch(matchId: string): LiveMatch {
     void fetchMatch(matchId)
       .then((found) => {
         if (cancelled) return;
+        held.current = found;
         setMatch(found);
         if (found) void fetchNew();
       })

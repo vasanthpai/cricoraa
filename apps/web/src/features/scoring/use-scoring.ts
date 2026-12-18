@@ -5,22 +5,24 @@ import {
   type MatchEvent,
   type TeamSide,
 } from '@cricoraa/schema';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { appendEvent, db, loadEvents } from '../../lib/outbox';
 import { restoreFromServer, sync } from '../../lib/sync-client';
-import { fetchMatch, type MatchDetails } from '../matches/api';
+import { fetchMatch, matchKeys, type MatchDetails } from '../matches/api';
 import { battingFirst } from '../matches/setup';
 import type { Names, Roster } from './session';
 
 /**
- * The match setup for scoring. Its rules, teams and XIs never change after the match is
- * created, so a copy saved on the phone opens at once (no waiting on a slow or absent network)
- * and is refreshed from the server in the background. The first open needs the server.
+ * The match setup for scoring. Its rules and teams never change after the match is created, and
+ * its toss and XIs only when a mistake is fixed, so a copy saved on the phone opens at once (no
+ * waiting on a slow or absent network) and is refreshed from the server in the background. The
+ * first open needs the server.
  */
 function useScoringMatch(matchId: string) {
+  const queryClient = useQueryClient();
   return useQuery({
-    queryKey: ['scoring', 'match', matchId],
+    queryKey: matchKeys.scoring(matchId),
     queryFn: async (): Promise<MatchDetails | null> => {
       const refresh = async () => {
         const match = await fetchMatch(matchId);
@@ -29,7 +31,10 @@ function useScoringMatch(matchId: string) {
       };
       const saved = await db.matches.get(matchId);
       if (saved) {
-        void refresh().catch(() => undefined);
+        // A fix made on another phone before this one took over shows as soon as it is here.
+        void refresh()
+          .then((match) => match && queryClient.setQueryData(matchKeys.scoring(matchId), match))
+          .catch(() => undefined);
         return saved.match as MatchDetails;
       }
       return refresh();

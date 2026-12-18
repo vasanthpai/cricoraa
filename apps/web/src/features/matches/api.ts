@@ -1,5 +1,6 @@
 import type { PlayingConditions } from '@cricoraa/schema';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { db, deviceId } from '../../lib/outbox';
 import { supabase } from '../../lib/supabase';
 import type { Toss, XiSelection } from './setup';
 
@@ -11,6 +12,7 @@ function client() {
 export const matchKeys = {
   mine: (userId: string) => ['matches', 'mine', userId] as const,
   detail: (matchId: string) => ['matches', 'detail', matchId] as const,
+  scoring: (matchId: string) => ['scoring', 'match', matchId] as const,
 };
 
 const TEAMS =
@@ -61,8 +63,9 @@ export async function fetchMatch(matchId: string) {
   const { data, error } = await client()
     .from('matches')
     .select(
-      `id, status, visibility, ground, toss, playing_conditions, created_at, tournament_id, tournaments(name, slug), ${TEAMS_WITH_SQUADS},
-       match_players(team_id, is_captain, is_keeper, players(id, name, nickname))`,
+      `id, status, visibility, ground, toss, playing_conditions, created_at, created_by, assigned_scorer_id, tournament_id, tournaments(name, slug), ${TEAMS_WITH_SQUADS},
+       match_players(team_id, is_captain, is_keeper, players(id, name, nickname)),
+       match_changes(id, kind, before, after, changed_at)`,
     )
     .eq('id', matchId)
     .maybeSingle();
@@ -82,6 +85,84 @@ export function useMatch(matchId: string) {
     queryKey: matchKeys.detail(matchId),
     queryFn: () => fetchMatch(matchId),
   });
+}
+
+/**
+ * After a fix: the new match everywhere this phone keeps it, also the copy scoring opens with
+ * when there is no signal.
+ */
+function useRefreshMatch(matchId: string) {
+  const queryClient = useQueryClient();
+  return async () => {
+    const match = await fetchMatch(matchId);
+    if (!match) return;
+    await db.matches.put({ matchId, match, savedAt: Date.now() });
+    queryClient.setQueryData(matchKeys.detail(matchId), match);
+    queryClient.setQueryData(matchKeys.scoring(matchId), match);
+    void queryClient.invalidateQueries({ queryKey: ['tournaments', 'fixtures'] });
+  };
+}
+
+export function useChangeToss(matchId: string) {
+  return useMutation({
+    mutationFn: async (toss: Toss) => {
+      const { error } = await client().rpc('change_toss', {
+        p_match_id: matchId,
+        p_device_id: await deviceId(),
+        p_toss: toss,
+      });
+      if (error) throw error;
+    },
+    onSuccess: useRefreshMatch(matchId),
+  });
+}
+
+export function useSwapPlayer(matchId: string) {
+  return useMutation({
+    mutationFn: async ({ outId, inId }: { outId: string; inId: string }) => {
+      const { error } = await client().rpc('swap_player', {
+        p_match_id: matchId,
+        p_device_id: await deviceId(),
+        p_out: outId,
+        p_in: inId,
+      });
+      if (error) throw error;
+    },
+    onSuccess: useRefreshMatch(matchId),
+  });
+}
+
+/** Who may come into the XIs: the tournament squads, or the teams' squads in a quick match. */
+export function useSwapChoices(match: MatchDetails) {
+  return useQuery({
+    queryKey: [...matchKeys.detail(match.id), 'squads'],
+    queryFn: async () => {
+      const teamIds = [match.home.id, match.away.id];
+      const { data, error } = match.tournament_id
+        ? await client()
+            .from('tournament_players')
+            .select('team_id, players(id, name)')
+            .eq('tournament_id', match.tournament_id)
+            .in('team_id', teamIds)
+        : await client()
+            .from('team_players')
+            .select('team_id, players(id, name)')
+            .in('team_id', teamIds);
+      if (error) throw error;
+      return data
+        .map((row) => ({ teamId: row.team_id, id: row.players.id, name: row.players.name }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    },
+  });
+}
+
+/** The database's reason when it is one of ours. */
+export function fixErrorMessage(error: unknown): string {
+  if (!navigator.onLine) return 'You’re offline. Connect to change the match.';
+  if (error && typeof error === 'object' && 'code' in error && 'message' in error) {
+    if (error.code === '22023' || error.code === '42501') return String(error.message) + '.';
+  }
+  return 'Couldn’t change the match. Check your connection and try again.';
 }
 
 export type NewMatch = {

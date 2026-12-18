@@ -20,7 +20,7 @@ import { fixtureContext } from './calculator';
 import { FixtureCard } from './FixtureCard';
 import { GroupList, PlaceTeams, UnlockTeams } from './Groups';
 import { KnockoutSection } from './KnockoutSection';
-import { DrawOfLots } from './PointsTable';
+import { DrawOfLots, drawKey } from './PointsTable';
 import { groupsProblem, knockoutRounds, leagueText, teamsInto, throughText } from './structure';
 import { carriedOver, levelTeams, type GroupTable } from './table';
 import { byRound, leagueFixtures, type FixtureRow } from './tournament-form';
@@ -298,7 +298,7 @@ function PlaceQualified({
     <div className="flex flex-col gap-4">
       {levelTeams(previous.id, tables, from.qualifiers).map((teams) => (
         <DrawOfLots
-          key={teams.join()}
+          key={drawKey(teams)}
           tournament={t}
           teams={teams.map((id) => ({ id, name: teamName(id) }))}
           canEdit

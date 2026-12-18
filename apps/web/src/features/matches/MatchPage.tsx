@@ -12,6 +12,8 @@ import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
 import { battingFirst, describeConditions, type Side } from './setup';
 import { useMatch } from './api';
+import { FixMatch } from './FixMatch';
+import { useAuth } from '../auth/auth-context';
 
 /** A created match: rules, toss and XIs, the way into scoring, and the scorecard so far. */
 export function MatchPage() {
@@ -19,6 +21,8 @@ export function MatchPage() {
   const match = useMatch(matchId);
   const events = useEventsOnThisPhone(matchId);
   const scored = events.length > 0;
+  const auth = useAuth();
+  const userId = auth.status === 'signedIn' ? auth.user.id : null;
 
   if (match.isPending) return <p className="text-ink-muted p-6">Loading match…</p>;
   if (!match.data) {
@@ -98,6 +102,9 @@ export function MatchPage() {
           )}
         </div>
       </div>
+      {toss && (match.data.created_by === userId || match.data.assigned_scorer_id === userId) && (
+        <FixMatch match={match.data} state={stateOf(conditions, events)} events={events} />
+      )}
       {scored && (
         <section aria-label="Scorecard so far" className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
@@ -105,7 +112,7 @@ export function MatchPage() {
             <ShareSummary
               match={match.data}
               events={events}
-              result={resultOf(conditions, events)}
+              result={stateOf(conditions, events)?.result ?? null}
             />
           </div>
           <ScorecardView
@@ -156,7 +163,7 @@ function useEventsOnThisPhone(matchId: string): MatchEvent[] {
   return events;
 }
 
-const resultOf = (conditions: PlayingConditions, events: MatchEvent[]) => {
+const stateOf = (conditions: PlayingConditions, events: MatchEvent[]) => {
   const replayed = replay(parsePlayingConditions(conditions), events);
-  return replayed.ok ? replayed.value.result : null;
+  return replayed.ok ? replayed.value : null;
 };
