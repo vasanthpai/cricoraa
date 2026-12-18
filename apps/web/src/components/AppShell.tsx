@@ -17,7 +17,7 @@ export function AppShell() {
       <TopMenu />
       {offline && (
         <p className="bg-surface-muted text-ink-muted px-4 py-2 text-center text-sm">
-          Offline — your scoring is saved on this phone.
+          Offline — your scoring is saved on this device.
         </p>
       )}
       <div className="flex-1 pb-20 lg:pb-0">

@@ -97,4 +97,7 @@ test('set up a T5 match with new teams and reach the match page', async ({ page,
   await expect(
     page.getByRole('region', { name: 'Your matches' }).getByRole('link', { name: /LIO v TIG/ }),
   ).toBeVisible();
+  // A computer has room for the user's tournaments too; a phone has them in the navigation.
+  const desktop = (page.viewportSize()?.width ?? 0) >= 1024;
+  await expect(page.getByRole('region', { name: 'Your tournaments' })).toHaveCount(desktop ? 1 : 0);
 });

@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router';
+import { COLUMNS, PAGE } from '../../components/page';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import {
@@ -54,34 +55,38 @@ export function TeamDetail() {
   const role = isOwner ? 'You own this team' : canEdit ? 'You captain this team' : null;
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+    <main className={PAGE}>
       <Link to="/teams" className="text-brand text-sm font-semibold">
         ← Teams
       </Link>
       <TeamHeader team={team.data} canEdit={canEdit} isOwner={isOwner} />
       {role && <p className="text-ink-muted -mt-3 text-sm">{role}</p>}
       {(canEdit || playsHere) && <OfflineNotice />}
-      <section aria-label="Squad" className="flex flex-col gap-3">
-        <h2 className="font-semibold">
-          Squad <span className="text-ink-muted font-normal">({squad.length})</span>
-        </h2>
-        {squad.length === 0 && <p className="text-ink-muted">No players yet.</p>}
-        <ul className="flex flex-col gap-2">
-          {squad.map((player) => (
-            <SquadRow
-              key={player.id}
-              teamId={teamId}
-              player={player}
-              isCaptain={player.id === captainId}
-              access={squadRowAccess(player, userId, canEdit)}
-            />
-          ))}
-        </ul>
-        {canEdit && <AddPlayerForm teamId={teamId} />}
-      </section>
-      {canEdit && <SquadInvite teamId={teamId} teamName={team.data.name} />}
-      {canEdit && <TeamTournaments teamId={teamId} />}
-      {isOwner && <HandOver teamId={teamId} teamName={team.data.name} />}
+      <div className={`${COLUMNS} lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}>
+        <section aria-label="Squad" className="flex flex-col gap-3">
+          <h2 className="font-semibold">
+            Squad <span className="text-ink-muted font-normal">({squad.length})</span>
+          </h2>
+          {squad.length === 0 && <p className="text-ink-muted">No players yet.</p>}
+          <ul className="grid items-start gap-2 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            {squad.map((player) => (
+              <SquadRow
+                key={player.id}
+                teamId={teamId}
+                player={player}
+                isCaptain={player.id === captainId}
+                access={squadRowAccess(player, userId, canEdit)}
+              />
+            ))}
+          </ul>
+        </section>
+        <div className="flex flex-col gap-6">
+          {canEdit && <AddPlayerForm teamId={teamId} />}
+          {canEdit && <SquadInvite teamId={teamId} teamName={team.data.name} />}
+          {canEdit && <TeamTournaments teamId={teamId} />}
+          {isOwner && <HandOver teamId={teamId} teamName={team.data.name} />}
+        </div>
+      </div>
     </main>
   );
 }

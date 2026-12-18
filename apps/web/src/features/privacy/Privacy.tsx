@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 /** What Cricoraa collects. Keep in step with lib/telemetry.ts and docs/environments.md. */
 export function Privacy() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 p-6">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 p-6 md:max-w-2xl lg:py-10">
       <h1 className="text-2xl font-bold">Privacy</h1>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">What you enter</h2>

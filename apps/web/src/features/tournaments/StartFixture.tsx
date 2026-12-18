@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { FORM_PAGE } from '../../components/page';
 import { useOnline } from '../../lib/use-online';
 import { xiProblem, xisClash, type Side, type Toss, type XiSelection } from '../matches/setup';
 import { TossStep, XiPicker } from '../matches/setup-steps';
@@ -74,7 +75,7 @@ export function StartFixture() {
   };
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+    <main className={FORM_PAGE}>
       <header className="flex flex-col gap-1">
         <p className="text-ink-muted text-sm">
           {t.name} · Match {fixture.match_number} · step {step + 1} of {STEPS.length}

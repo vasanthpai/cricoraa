@@ -1,6 +1,7 @@
 import { parsePlayingConditions, type MatchEvent, type PlayingConditions } from '@cricoraa/schema';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { COLUMNS, PAGE } from '../../components/page';
 import { loadEvents } from '../../lib/outbox';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
@@ -42,7 +43,7 @@ export function MatchPage() {
       .sort((a, b) => a.players.name.localeCompare(b.players.name));
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+    <main className={PAGE}>
       <header className="bg-hero text-hero-ink rounded-card flex flex-col gap-1 p-5">
         <h1 className="text-2xl font-bold">
           {home.name} v {away.name}
@@ -57,41 +58,46 @@ export function MatchPage() {
           ← {match.data.tournaments?.name ?? 'Tournament'}
         </Link>
       )}
-      {toss && (
-        <p className="bg-surface border-line rounded-card border p-4">
-          {team[toss.winner].name} won the toss and chose to {toss.choice}.{' '}
-          <strong className="text-score">{team[battingFirst(toss)].name} bat first.</strong>
-        </p>
-      )}
-      {match.data.visibility === 'public' ? (
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-ink-muted text-sm">Anyone with the link can watch live.</p>
-          <ShareLiveLink matchId={match.data.id} text={`${home.name} v ${away.name}, live`} />
+      <div className={`${COLUMNS} lg:grid-cols-2`}>
+        {toss && (
+          <p className="bg-surface border-line rounded-card border p-4">
+            {team[toss.winner].name} won the toss and chose to {toss.choice}.{' '}
+            <strong className="text-score">{team[battingFirst(toss)].name} bat first.</strong>
+          </p>
+        )}
+        <div className="flex flex-col gap-6 lg:gap-4">
+          {match.data.visibility === 'public' ? (
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-ink-muted text-sm">Anyone with the link can watch live.</p>
+              <ShareLiveLink matchId={match.data.id} text={`${home.name} v ${away.name}, live`} />
+            </div>
+          ) : (
+            <p className="text-ink-muted text-sm">Only you can see this match.</p>
+          )}
+          {match.data.status === 'completed' && !toss ? (
+            // Decided without play (a walkover, or abandoned before the toss).
+            <p className="text-ink-muted text-sm">
+              This match has a result without being played. It can be changed on the tournament
+              page.
+            </p>
+          ) : match.data.tournament_id && !toss ? (
+            // A tournament fixture nobody has started: the XIs and toss come first.
+            <Link
+              to={`/tournaments/${match.data.tournament_id}/fixtures/${match.data.id}/start`}
+              className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+            >
+              Pick the XIs and toss
+            </Link>
+          ) : (
+            <Link
+              to={`/matches/${match.data.id}/score`}
+              className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+            >
+              {scored ? 'Continue scoring' : 'Start scoring'}
+            </Link>
+          )}
         </div>
-      ) : (
-        <p className="text-ink-muted text-sm">Only you can see this match.</p>
-      )}
-      {match.data.status === 'completed' && !toss ? (
-        // Decided without play (a walkover, or abandoned before the toss).
-        <p className="text-ink-muted text-sm">
-          This match has a result without being played. It can be changed on the tournament page.
-        </p>
-      ) : match.data.tournament_id && !toss ? (
-        // A tournament fixture nobody has started: the XIs and toss come first.
-        <Link
-          to={`/tournaments/${match.data.tournament_id}/fixtures/${match.data.id}/start`}
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
-        >
-          Pick the XIs and toss
-        </Link>
-      ) : (
-        <Link
-          to={`/matches/${match.data.id}/score`}
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
-        >
-          {scored ? 'Continue scoring' : 'Start scoring'}
-        </Link>
-      )}
+      </div>
       {scored && (
         <section aria-label="Scorecard so far" className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
@@ -105,6 +111,7 @@ export function MatchPage() {
           <ScorecardView
             cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}
             match={match.data}
+            sideCommentary
             commentary={commentary(
               parsePlayingConditions(conditions),
               events,
@@ -114,22 +121,28 @@ export function MatchPage() {
         </section>
       )}
       {/* Before the first ball, the XIs; after it, the scorecard's Squads tab shows them. */}
-      {!scored &&
-        toss &&
-        (['home', 'away'] as const).map((side) => (
-          <section key={side} aria-label={`${team[side].name} XI`} className="flex flex-col gap-2">
-            <h2 className="font-semibold">{team[side].name} XI</h2>
-            <ol className="bg-surface border-line rounded-card flex flex-col gap-1 border p-4">
-              {xi(side).map((entry) => (
-                <li key={entry.players.id}>
-                  {entry.players.name}
-                  {entry.is_captain && <span className="text-ink-muted"> (c)</span>}
-                  {entry.is_keeper && <span className="text-ink-muted"> (wk)</span>}
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+      {!scored && toss && (
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+          {(['home', 'away'] as const).map((side) => (
+            <section
+              key={side}
+              aria-label={`${team[side].name} XI`}
+              className="flex flex-col gap-2"
+            >
+              <h2 className="font-semibold">{team[side].name} XI</h2>
+              <ol className="bg-surface border-line rounded-card flex flex-col gap-1 border p-4">
+                {xi(side).map((entry) => (
+                  <li key={entry.players.id}>
+                    {entry.players.name}
+                    {entry.is_captain && <span className="text-ink-muted"> (c)</span>}
+                    {entry.is_keeper && <span className="text-ink-muted"> (wk)</span>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      )}
     </main>
   );
 }

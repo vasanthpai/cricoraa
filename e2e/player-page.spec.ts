@@ -65,4 +65,10 @@ test('a player page: details, team, career figures and recent form, for anyone',
   await expect(page.getByRole('region', { name: 'Bowling' })).toContainText('Best0/10');
   await expect(page.getByRole('region', { name: 'Batting' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Recent form' })).toContainText('0/10 (0.2)');
+
+  // Picked, but yet to bat: not the same as never having played.
+  await page.goto('/teams');
+  await page.getByRole('link', { name: /Lions/ }).first().click();
+  await page.getByRole('link', { name: 'Liyakat', exact: true }).click();
+  await expect(page.getByText('In the XI for 1 match, but yet to bat')).toBeVisible();
 });

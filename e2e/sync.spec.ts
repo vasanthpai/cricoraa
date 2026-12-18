@@ -57,7 +57,7 @@ test('scored balls reach the server, and its live score matches the screen', asy
 
   // After a restart the home screen leads back to the match.
   await page.goto('/');
-  const inProgress = page.getByRole('region', { name: 'In progress on this phone' });
+  const inProgress = page.getByRole('region', { name: 'In progress on this device' });
   await expect(inProgress).toContainText('Lions 5/0 (0.3 ov)');
   await inProgress.getByRole('link', { name: /Continue scoring/ }).click();
   await expect(page.getByText('Lions 5/0')).toBeVisible();

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { FORM_PAGE } from '../../components/page';
 import { countUnsynced } from '../../lib/outbox';
 import { queryClient } from '../../lib/query-client';
 import { supabase } from '../../lib/supabase';
@@ -33,7 +34,7 @@ export function Account() {
   };
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+    <main className={FORM_PAGE}>
       <h1 className="text-2xl font-bold">Account</h1>
       <dl className="bg-surface border-line rounded-card grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border p-4">
         <dt className="text-ink-muted">Name</dt>
@@ -45,7 +46,7 @@ export function Account() {
       {pending !== null && pending > 0 && (
         <p role="alert" className="text-wicket text-sm">
           {pending} scored {pending === 1 ? 'ball has' : 'balls have'} not synced yet. They stay on
-          this phone and sync when you sign back in with this account.
+          this device and sync when you sign back in with this account.
         </p>
       )}
       {pending !== null && pending > 0 && (
