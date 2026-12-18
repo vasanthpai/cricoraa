@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
-import { imageUrl } from '../../lib/images';
+import { CARD_GRID, PAGE } from '../../components/page';
 import { useAuth } from '../auth/auth-context';
 import { useMyTournaments } from './api';
-import { datesText, STATUS_LABEL } from './labels';
+import { TournamentCard } from './TournamentCard';
 
 export function Tournaments() {
   const auth = useAuth();
@@ -14,14 +14,16 @@ function TournamentsFor({ ownerId }: { ownerId: string }) {
   const tournaments = useMyTournaments(ownerId);
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
-      <h1 className="text-2xl font-bold">Tournaments</h1>
-      <Link
-        to="/tournaments/new"
-        className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
-      >
-        New tournament
-      </Link>
+    <main className={PAGE}>
+      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <h1 className="text-2xl font-bold">Tournaments</h1>
+        <Link
+          to="/tournaments/new"
+          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+        >
+          New tournament
+        </Link>
+      </div>
       <section aria-label="Your tournaments" className="flex flex-col gap-2">
         {tournaments.isPending && <p className="text-ink-muted">Loading tournaments…</p>}
         {tournaments.isError && !tournaments.data && (
@@ -35,32 +37,10 @@ function TournamentsFor({ ownerId }: { ownerId: string }) {
           </p>
         )}
         {tournaments.data && tournaments.data.length > 0 && (
-          <ul className="flex flex-col gap-2">
+          <ul className={`${CARD_GRID} lg:grid-cols-3`}>
             {tournaments.data.map((t) => (
               <li key={t.id}>
-                <Link
-                  to={`/tournaments/${t.id}`}
-                  className="bg-surface border-line rounded-card flex flex-col gap-1 border p-4"
-                >
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-3 font-semibold">
-                      {t.logo_path && (
-                        <img
-                          src={imageUrl(t.logo_path)}
-                          alt=""
-                          loading="lazy"
-                          className="size-8 shrink-0 object-contain"
-                        />
-                      )}
-                      {t.name}
-                    </span>
-                    <span className="text-ink-muted text-sm">{STATUS_LABEL[t.status]}</span>
-                  </span>
-                  <span className="text-ink-muted text-sm">
-                    {t.teamCount} {t.teamCount === 1 ? 'team' : 'teams'}
-                    {datesText(t.starts_on, t.ends_on) && ` · ${datesText(t.starts_on, t.ends_on)}`}
-                  </span>
-                </Link>
+                <TournamentCard tournament={t} />
               </li>
             ))}
           </ul>

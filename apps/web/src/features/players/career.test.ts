@@ -6,6 +6,7 @@ import {
   careerBallsPerOver,
   fieldingFigures,
   formText,
+  noFiguresText,
   type Appearance,
 } from './career';
 
@@ -108,5 +109,13 @@ describe('career figures', () => {
     expect(bowlingFigures(figures({}), 6)).toBe(null);
     expect(battingFigures(figures({}))).toBe(null);
     expect(fieldingFigures(figures({}))).toBe(null);
+  });
+});
+
+describe('noFiguresText', () => {
+  it('tells a player never picked from one in the XI who has yet to do anything', () => {
+    expect(noFiguresText(0)).toBe('No matches yet.');
+    expect(noFiguresText(1)).toBe('In the XI for 1 match, but yet to bat, bowl or take a catch.');
+    expect(noFiguresText(3)).toContain('3 matches');
   });
 });

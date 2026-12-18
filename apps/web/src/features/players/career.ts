@@ -44,6 +44,12 @@ export function formText(f: PlayerStats, ballsPerOver: number): string {
   return parts.length > 0 ? parts.join(' · ') : 'Fielded';
 }
 
+/** For a player without figures: never picked, or picked but yet to bat, bowl or field a ball. */
+export function noFiguresText(namedIn: number): string {
+  if (namedIn === 0) return 'No matches yet.';
+  return `In the XI for ${plural(namedIn, 'match', 'matches')}, but yet to bat, bowl or take a catch.`;
+}
+
 /**
  * Overs in the career figures: the matches' own over length when they all agree, else six
  * (box cricket can bowl 5-ball overs; mixing them, a six-ball over is the common measure).

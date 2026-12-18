@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { CARD_GRID, COLUMNS, PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
@@ -18,48 +19,52 @@ function TeamsFor({ ownerId }: { ownerId: string }) {
   const teams = useMyTeams(ownerId);
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+    <main className={PAGE}>
       <h1 className="text-2xl font-bold">Teams</h1>
       <OfflineNotice />
-      <NewTeamForm ownerId={ownerId} />
-      <section aria-label="Your teams" className="flex flex-col gap-2">
-        {teams.isPending && <p className="text-ink-muted">Loading teams…</p>}
-        {teams.isError && !teams.data && (
-          <p role="alert" className="text-wicket">
-            Couldn’t load your teams. Check your connection.
-          </p>
-        )}
-        {teams.data?.length === 0 && (
-          <p className="text-ink-muted">No teams yet. Add the first one above.</p>
-        )}
-        {teams.data && teams.data.length > 0 && (
-          <ul className="flex flex-col gap-2">
-            {teams.data.map((team) => (
-              <li key={team.id}>
-                <Link
-                  to={`/teams/${team.id}`}
-                  className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4"
-                >
-                  <span className="flex min-w-0 items-center gap-3 font-semibold">
-                    <TeamBadge team={team} />
-                    <span>
-                      {team.name}
-                      {team.short_name && (
-                        <span className="text-ink-muted ml-2 text-sm">{team.short_name}</span>
-                      )}
-                    </span>
-                  </span>
-                  <span className="text-ink-muted shrink-0 text-right text-sm">
-                    {team.role === 'captain' && <span className="block">Captain</span>}
-                    {team.squadSize} {team.squadSize === 1 ? 'player' : 'players'}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      <PlaysFor userId={ownerId} managed={new Set(teams.data?.map((team) => team.id))} />
+      <div className={`${COLUMNS} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]`}>
+        <NewTeamForm ownerId={ownerId} />
+        <div className="flex flex-col gap-6">
+          <section aria-label="Your teams" className="flex flex-col gap-2">
+            {teams.isPending && <p className="text-ink-muted">Loading teams…</p>}
+            {teams.isError && !teams.data && (
+              <p role="alert" className="text-wicket">
+                Couldn’t load your teams. Check your connection.
+              </p>
+            )}
+            {teams.data?.length === 0 && (
+              <p className="text-ink-muted">No teams yet. Add the first one with the form.</p>
+            )}
+            {teams.data && teams.data.length > 0 && (
+              <ul className={CARD_GRID}>
+                {teams.data.map((team) => (
+                  <li key={team.id}>
+                    <Link
+                      to={`/teams/${team.id}`}
+                      className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4"
+                    >
+                      <span className="flex min-w-0 items-center gap-3 font-semibold">
+                        <TeamBadge team={team} />
+                        <span>
+                          {team.name}
+                          {team.short_name && (
+                            <span className="text-ink-muted ml-2 text-sm">{team.short_name}</span>
+                          )}
+                        </span>
+                      </span>
+                      <span className="text-ink-muted shrink-0 text-right text-sm">
+                        {team.role === 'captain' && <span className="block">Captain</span>}
+                        {team.squadSize} {team.squadSize === 1 ? 'player' : 'players'}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <PlaysFor userId={ownerId} managed={new Set(teams.data?.map((team) => team.id))} />
+        </div>
+      </div>
     </main>
   );
 }
@@ -72,7 +77,7 @@ function PlaysFor({ userId, managed }: { userId: string; managed: Set<string> })
   return (
     <section aria-label="Teams you play for" className="flex flex-col gap-2">
       <h2 className="font-semibold">Teams you play for</h2>
-      <ul className="flex flex-col gap-2">
+      <ul className={CARD_GRID}>
         {shown.map((team) => (
           <li key={team.id}>
             <Link

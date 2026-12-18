@@ -34,6 +34,8 @@ export type PlayerPage = {
     isCaptain: boolean;
   }[];
   career: PlayerStats | null;
+  /** Started matches with the player in the XI, also those where they did nothing yet. */
+  namedIn: number;
   /** Newest first. */
   appearances: Appearance[];
 };
@@ -160,6 +162,7 @@ export function usePlayerPage(playerId: string) {
           s.teams ? [{ ...s.teams, isCaptain: s.is_captain }] : [],
         ),
         career: r.value.career,
+        namedIn: matches.length,
         appearances,
       };
     },

@@ -7,6 +7,7 @@ import {
 } from '@cricoraa/schema';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { CARD_GRID, FORM_PAGE } from '../../components/page';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { bowlingPlan, conditionsFrom, describeConditions, rulesFormFor } from '../matches/setup';
@@ -143,7 +144,7 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
   };
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+    <main className={FORM_PAGE}>
       <header className="flex flex-col gap-1">
         <p className="text-ink-muted text-sm">
           New tournament · step {step + 1} of {STEPS.length}
@@ -365,7 +366,7 @@ function TeamsPicker({
         squad; you can change squads later.
       </p>
       {teams.isPending && <p className="text-ink-muted">Loading teams…</p>}
-      <fieldset className="flex flex-col gap-2">
+      <fieldset className={CARD_GRID}>
         <legend className="sr-only">Your teams</legend>
         {teams.data?.map((team) => (
           <label

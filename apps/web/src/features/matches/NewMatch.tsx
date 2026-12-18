@@ -1,6 +1,7 @@
 import type { PresetKey } from '@cricoraa/schema';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { FORM_PAGE } from '../../components/page';
 import { formatOf, track } from '../../lib/telemetry';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
@@ -123,7 +124,7 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
     );
 
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6">
+    <main className={FORM_PAGE}>
       <header className="flex flex-col gap-1">
         <p className="text-ink-muted text-sm">
           Step {step + 1} of {STEPS.length}

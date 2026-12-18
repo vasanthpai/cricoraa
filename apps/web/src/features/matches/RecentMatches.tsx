@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { CARD_GRID } from '../../components/page';
 import { useMatchesToScore, useMyMatches } from './api';
 
 const STATUS: Record<string, string> = {
@@ -48,7 +49,7 @@ export function RecentMatches({ userId }: { userId: string }) {
   return (
     <section aria-label="Your matches" className="flex flex-col gap-2">
       <h2 className="font-semibold">Your matches</h2>
-      <ul className="flex flex-col gap-2">
+      <ul className={CARD_GRID}>
         {matches.data.map((match) => (
           <li key={match.id}>
             <Link

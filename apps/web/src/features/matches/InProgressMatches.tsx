@@ -31,8 +31,8 @@ export function InProgressMatches() {
 
   if (matches.length === 0) return null;
   return (
-    <section aria-label="In progress on this phone" className="flex flex-col gap-2">
-      <h2 className="font-semibold">In progress on this phone</h2>
+    <section aria-label="In progress on this device" className="flex flex-col gap-2">
+      <h2 className="font-semibold">In progress on this device</h2>
       {matches.map((m) => (
         <Link
           key={m.matchId}

@@ -9,6 +9,7 @@ import {
   careerBallsPerOver,
   fieldingFigures,
   formText,
+  noFiguresText,
   type Figure,
 } from './career';
 
@@ -45,7 +46,7 @@ export function PlayerPage() {
     );
   }
 
-  const { player, teams, career, appearances } = page.data;
+  const { player, teams, career, namedIn, appearances } = page.data;
   const details = playerDetailsText(player);
   const ballsPerOver = careerBallsPerOver(appearances);
   const batting = career && battingFigures(career);
@@ -78,7 +79,7 @@ export function PlayerPage() {
       )}
 
       {!career ? (
-        <p className="text-ink-muted">No matches yet.</p>
+        <p className="text-ink-muted">{noFiguresText(namedIn)}</p>
       ) : (
         <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-8">
           <div className="flex flex-col gap-5">
