@@ -47,8 +47,8 @@ export function LivePage() {
   const comms = state ? commentary(state.conditions, events, roster) : [];
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8">
-      <header className="bg-hero text-hero-ink flex flex-col gap-1 px-4 pt-4 pb-5">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8 md:max-w-3xl lg:max-w-[85rem] lg:px-6 lg:pt-6">
+      <header className="bg-hero text-hero-ink lg:rounded-card flex flex-col gap-1 px-4 pt-4 pb-5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="flex shrink-0 gap-1">
@@ -92,11 +92,15 @@ export function LivePage() {
       )}
       {state && state.innings.length > 0 && (
         <div className="flex flex-col gap-3 px-4">
-          <ShareSummary match={match} events={events} result={state.result} />
+          <div className="grid lg:justify-start">
+            <ShareSummary match={match} events={events} result={state.result} />
+          </div>
           <ScorecardView
             cards={scorecard(state.conditions, events, roster)}
             match={match}
             commentary={comms}
+            sideCommentary
+            linkPlayers
           />
         </div>
       )}
@@ -125,7 +129,7 @@ function LiveScore({
   return (
     <>
       {(state.innings.length > 0 || !state.result) && (
-        <Header state={state} names={names} roster={roster} log={log} />
+        <Header state={state} names={names} roster={roster} log={log} wide />
       )}
       {state.result && (
         <p className="text-score bg-surface border-line rounded-card mx-4 border p-3 text-center text-lg font-bold">

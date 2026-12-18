@@ -42,9 +42,26 @@ test('a viewer without an account follows the live score as balls are scored', a
   // A freshly started local Realtime server can miss the very first change while it sets up
   // replication; the page's 30-second backup poll covers that, as it would for a dropped
   // connection. Once Realtime is running, each ball arrives well before the poll could.
-  await expect(viewer.getByText('Lions 4/0')).toBeVisible({ timeout: 45_000 });
+  await expect(
+    viewer.getByRole('region', { name: 'Score', exact: true }).getByText('Lions 4/0'),
+  ).toBeVisible({ timeout: 45_000 });
   await page.getByRole('button', { name: '1 run', exact: true }).click();
-  await expect(viewer.getByText('Lions 5/0')).toBeVisible({ timeout: 10_000 });
+  await expect(
+    viewer.getByRole('region', { name: 'Score', exact: true }).getByText('Lions 5/0'),
+  ).toBeVisible({ timeout: 10_000 });
+
+  // On a computer the commentary is beside the scorecard; on a phone it has its own tab.
+  const desktop = (viewer.viewportSize()?.width ?? 0) >= 1024;
+  await expect(viewer.getByRole('tab', { name: 'Commentary' })).toHaveCount(desktop ? 0 : 1);
+  await expect(viewer.getByRole('region', { name: 'Commentary' })).toHaveCount(desktop ? 1 : 0);
+  await expect(viewer.getByRole('link', { name: 'Sign in' })).toHaveCount(desktop ? 1 : 0);
+
+  // Names open player pages here, but never on the scoring screen.
+  await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
+  await expect(page.getByRole('table', { name: /batting/ })).toContainText('Lalit');
+  await expect(page.getByRole('link', { name: 'Lalit' })).toHaveCount(0);
+  await viewer.getByRole('link', { name: 'Lalit', exact: true }).click();
+  await expect(viewer.getByRole('heading', { name: 'Lalit', level: 1 })).toBeVisible();
 
   // A link to a match that doesn't exist (or is private) shows nothing about it.
   await viewer.goto('/m/00000000-0000-4000-8000-000000000000');

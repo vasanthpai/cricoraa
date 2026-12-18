@@ -1,6 +1,7 @@
 import { rateMinimums, suggestAwards } from '@cricoraa/engine';
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
 import { ImageShareSheet } from '../../components/ImageShareSheet';
 import { useFixtures, usePublicTournament, type TournamentDetails } from './api';
@@ -68,7 +69,7 @@ function Summary({ tournament: t }: { tournament: TournamentDetails }) {
   const makePng = useCallback(() => tournamentCardPng(card), [card]);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-6">
+    <main className={`${PAGE} min-h-dvh`}>
       <header className="flex flex-col gap-1">
         <Link to={`/t/${t.slug}`} className="text-brand text-sm font-semibold">
           ← {t.name}
@@ -91,7 +92,7 @@ function Summary({ tournament: t }: { tournament: TournamentDetails }) {
         type="button"
         onClick={() => setSharing(true)}
         disabled={!stats.data && stats.fetchStatus !== 'idle'}
-        className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold disabled:opacity-60"
+        className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold disabled:opacity-60 lg:self-start"
       >
         Share summary card
       </button>
@@ -106,31 +107,43 @@ function Summary({ tournament: t }: { tournament: TournamentDetails }) {
           onClose={() => setSharing(false)}
         />
       )}
-      <Awards tournament={t} players={players} minimums={minimums} canEdit={false} names={names} />
-      {tables.length > 0 && (
-        <section aria-label="Final table" className="flex flex-col gap-2">
-          <h2 className="text-lg font-bold">{tables.length > 1 ? 'Tables' : 'Table'}</h2>
-          <PointsTables tournament={t} tables={tables} canEdit={false} />
-        </section>
-      )}
-      {stats.isError ? (
-        <p role="alert" className="text-wicket">
-          Couldn’t load the stats. Check your connection.
-        </p>
-      ) : stats.data && players.length > 0 ? (
-        <>
-          <Leaderboards
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+        <div className="flex min-w-0 flex-col gap-6">
+          <Awards
+            tournament={t}
             players={players}
             minimums={minimums}
-            ballsPerOver={ballsPerOver}
+            canEdit={false}
             names={names}
-            limit={5}
           />
-          <Records stats={stats.data} ballsPerOver={ballsPerOver} names={names} />
-        </>
-      ) : (
-        stats.fetchStatus !== 'idle' && <p className="text-ink-muted">Adding up every ball…</p>
-      )}
+          {tables.length > 0 && (
+            <section aria-label="Final table" className="flex flex-col gap-2">
+              <h2 className="text-lg font-bold">{tables.length > 1 ? 'Tables' : 'Table'}</h2>
+              <PointsTables tournament={t} tables={tables} canEdit={false} />
+            </section>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-col gap-6">
+          {stats.isError ? (
+            <p role="alert" className="text-wicket">
+              Couldn’t load the stats. Check your connection.
+            </p>
+          ) : stats.data && players.length > 0 ? (
+            <>
+              <Leaderboards
+                players={players}
+                minimums={minimums}
+                ballsPerOver={ballsPerOver}
+                names={names}
+                limit={5}
+              />
+              <Records stats={stats.data} ballsPerOver={ballsPerOver} names={names} />
+            </>
+          ) : (
+            stats.fetchStatus !== 'idle' && <p className="text-ink-muted">Adding up every ball…</p>
+          )}
+        </div>
+      </div>
       <p className="text-ink-muted text-center text-xs">
         Run on{' '}
         <Link to="/" className="text-brand font-semibold">

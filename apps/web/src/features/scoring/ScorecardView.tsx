@@ -1,5 +1,7 @@
 import { parsePlayingConditions } from '@cricoraa/schema';
 import { useState } from 'react';
+import { Link } from 'react-router';
+import { DESKTOP, useMediaQuery } from '../../lib/use-media-query';
 import { CommentaryFeed } from '../commentary/CommentaryFeed';
 import type { CommentaryLine } from '../commentary/commentary';
 import type { MatchDetails } from '../matches/api';
@@ -20,6 +22,8 @@ export function ScorecardView({
   onEditBall,
   match,
   commentary,
+  sideCommentary = false,
+  linkPlayers = false,
 }: {
   cards: InningsCard[];
   /** When given, balls in the Overs tab can be tapped to edit them (by event position). */
@@ -28,8 +32,15 @@ export function ScorecardView({
   match?: MatchDetails;
   /** Adds the Commentary tab. */
   commentary?: CommentaryLine[];
+  /** On a computer, shows the commentary beside the scorecard instead of in a tab. */
+  sideCommentary?: boolean;
+  /** Links names to player pages. Never while scoring: a stray tap would leave the match. */
+  linkPlayers?: boolean;
 }) {
-  const [tab, setTab] = useState<Tab>('card');
+  const [picked, setTab] = useState<Tab>('card');
+  const desktop = useMediaQuery(DESKTOP);
+  const beside = sideCommentary && desktop && commentary !== undefined;
+  const tab: Tab = beside && picked === 'comms' ? 'card' : picked;
   // Innings the viewer opened or closed; the rest follow the default (only the latest open).
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const latest = cards.at(-1)?.title;
@@ -37,7 +48,7 @@ export function ScorecardView({
 
   const tabs: [Tab, string][] = [
     ['card', 'Scorecard'],
-    ...(commentary ? ([['comms', 'Commentary']] as [Tab, string][]) : []),
+    ...(commentary && !beside ? ([['comms', 'Commentary']] as [Tab, string][]) : []),
     ['overs', 'Overs'],
     ...(match
       ? ([
@@ -47,8 +58,8 @@ export function ScorecardView({
       : []),
   ];
 
-  return (
-    <div className="flex flex-col gap-4">
+  const card = (
+    <div className="flex min-w-0 flex-col gap-4">
       <div
         role="tablist"
         aria-label="Scorecard view"
@@ -88,7 +99,7 @@ export function ScorecardView({
                 onToggle={() => setToggled({ ...toggled, [card.title]: !isOpen(card.title) })}
               >
                 {tab === 'card' ? (
-                  <Card card={card} />
+                  <Card card={card} linkPlayers={linkPlayers} />
                 ) : (
                   <Overs card={card} onEditBall={onEditBall} />
                 )}
@@ -100,6 +111,16 @@ export function ScorecardView({
       {tab === 'comms' && commentary && <CommentaryFeed lines={commentary} />}
       {tab === 'squads' && match && <Squads match={match} />}
       {tab === 'info' && match && <Info match={match} />}
+    </div>
+  );
+  if (!beside) return card;
+  return (
+    <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start gap-8">
+      {card}
+      <section aria-label="Commentary" className="flex min-w-0 flex-col gap-3">
+        <h2 className="flex min-h-11 items-center text-lg font-bold">Commentary</h2>
+        <CommentaryFeed lines={commentary} />
+      </section>
     </div>
   );
 }
@@ -153,7 +174,9 @@ function InningsSection({
   );
 }
 
-const th = 'text-ink-muted px-1 py-2 text-right text-xs font-semibold uppercase tracking-wide';
+const heading = 'text-ink-muted px-1 py-2 text-xs font-semibold uppercase tracking-wide';
+const th = `${heading} text-right`;
+const thLeft = `${heading} text-left`;
 const td = 'px-1 py-2 text-right font-score';
 
 function HowOut({ parts }: { parts: DismissalPart[] }) {
@@ -177,13 +200,22 @@ function HowOut({ parts }: { parts: DismissalPart[] }) {
   );
 }
 
-function Card({ card }: { card: InningsCard }) {
+function PlayerName({ id, name, link }: { id: string; name: string; link: boolean }) {
+  if (!link) return name;
+  return (
+    <Link to={`/p/${id}`} className="hover:underline">
+      {name}
+    </Link>
+  );
+}
+
+function Card({ card, linkPlayers }: { card: InningsCard; linkPlayers: boolean }) {
   return (
     <>
       <table className="w-full text-sm" aria-label={`${card.title} batting`}>
         <thead>
           <tr>
-            <th className={`${th} text-left`}>Batter</th>
+            <th className={thLeft}>Batter</th>
             <th className={th}>R</th>
             <th className={th}>B</th>
             <th className={th}>4s</th>
@@ -195,7 +227,9 @@ function Card({ card }: { card: InningsCard }) {
           {card.batting.map((b) => (
             <tr key={b.playerId} className="border-line border-t">
               <td className="px-1 py-2 align-top">
-                <span className="font-semibold">{b.name}</span>
+                <span className="font-semibold">
+                  <PlayerName id={b.playerId} name={b.name} link={linkPlayers} />
+                </span>
                 <HowOut parts={b.howOutParts} />
               </td>
               <td className={`${td} text-base font-bold`}>
@@ -249,7 +283,7 @@ function Card({ card }: { card: InningsCard }) {
         <table className="mt-1 w-full text-sm" aria-label={`${card.title} bowling`}>
           <thead>
             <tr>
-              <th className={`${th} text-left`}>Bowler</th>
+              <th className={thLeft}>Bowler</th>
               <th className={th}>O</th>
               <th className={th}>M</th>
               <th className={th}>R</th>
@@ -262,7 +296,9 @@ function Card({ card }: { card: InningsCard }) {
           <tbody>
             {card.bowling.map((b) => (
               <tr key={b.playerId} className="border-line border-t">
-                <td className="text-bowler px-1 py-2 font-semibold">{b.name}</td>
+                <td className="text-bowler px-1 py-2 font-semibold">
+                  <PlayerName id={b.playerId} name={b.name} link={linkPlayers} />
+                </td>
                 <td className={td}>{b.overs}</td>
                 <td className={td}>{b.maidens}</td>
                 <td className={td}>{b.runs}</td>
@@ -360,8 +396,8 @@ function Squads({ match }: { match: MatchDetails }) {
           <table className="w-full text-sm" aria-label={`${team.name} playing XI`}>
             <thead>
               <tr>
-                <th className={`${th} w-8 text-left`}>#</th>
-                <th className={`${th} text-left`}>Playing XI</th>
+                <th className={`${thLeft} w-8`}>#</th>
+                <th className={thLeft}>Playing XI</th>
               </tr>
             </thead>
             <tbody>

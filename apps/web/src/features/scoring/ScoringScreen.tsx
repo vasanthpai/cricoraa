@@ -342,11 +342,14 @@ export function Header({
   names,
   roster,
   log,
+  wide = false,
 }: {
   state: MatchState;
   names: Names;
   roster: ScoringSession['roster'];
   log: LoggedBall[];
+  /** The live page on a computer: the score on the left, who is in on the right. */
+  wide?: boolean;
 }) {
   const board = scoreboard(state);
   const inn = state.innings.at(-1);
@@ -380,43 +383,54 @@ export function Header({
   const bowler = inn.bowlerId ? inn.bowlers[inn.bowlerId] : null;
 
   return (
-    <section aria-label="Score" className="border-line flex flex-col gap-2 border-b px-4 pt-2 pb-3">
-      <div className="flex items-baseline justify-between">
-        <p className="font-score text-4xl font-bold">
-          {roster[board.battingSide].name} {board.runs}/{board.wickets}
+    <section
+      aria-label="Score"
+      className={`border-line flex flex-col gap-2 border-b px-4 pt-2 pb-3 ${
+        wide ? 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:pb-6' : ''
+      }`}
+    >
+      <div className="flex flex-col gap-2">
+        <div
+          className={`flex items-baseline justify-between ${wide ? 'lg:justify-start lg:gap-5' : ''}`}
+        >
+          <p className={`font-score text-4xl font-bold ${wide ? 'lg:text-score lg:text-6xl' : ''}`}>
+            {roster[board.battingSide].name} {board.runs}/{board.wickets}
+          </p>
+          <p className="font-score text-xl">{board.overs} ov</p>
+        </div>
+        <p className="text-ink-muted text-sm">
+          {board.superOver && <strong className="text-ink">Super over · </strong>}
+          RR {board.runRate}
+          {state.result && ` · Match over: ${resultText(state.result, roster)}`}
+          {board.chase &&
+            ` · Need ${board.chase.need}${board.chase.ballsLeft !== null ? ` off ${board.chase.ballsLeft}` : ''} · RRR ${board.chase.requiredRate}`}
+          {reduced && !state.result && ` · ${reduced}`}
+          {board.freeHit && <strong className="text-extra"> · FREE HIT</strong>}
         </p>
-        <p className="font-score text-xl">{board.overs} ov</p>
       </div>
-      <p className="text-ink-muted text-sm">
-        {board.superOver && <strong className="text-ink">Super over · </strong>}
-        RR {board.runRate}
-        {state.result && ` · Match over: ${resultText(state.result, roster)}`}
-        {board.chase &&
-          ` · Need ${board.chase.need}${board.chase.ballsLeft !== null ? ` off ${board.chase.ballsLeft}` : ''} · RRR ${board.chase.requiredRate}`}
-        {reduced && !state.result && ` · ${reduced}`}
-        {board.freeHit && <strong className="text-extra"> · FREE HIT</strong>}
-      </p>
-      <div className="flex flex-col text-base">
-        {batter(inn.strikerId, true)}
-        {batter(inn.nonStrikerId, false)}
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-col text-base">
+          {batter(inn.strikerId, true)}
+          {batter(inn.nonStrikerId, false)}
+        </div>
+        {bowler && inn.bowlerId && (
+          <p className="text-ink-muted px-2 text-sm">
+            ● {names[inn.bowlerId] ?? inn.bowlerId}{' '}
+            {Math.floor(bowler.legalBalls / state.conditions.ballsPerOver)}.
+            {bowler.legalBalls % state.conditions.ballsPerOver}-{bowler.runs}-{bowler.wickets}
+          </p>
+        )}
+        <ol aria-label="This over" className="flex flex-wrap gap-2 px-2">
+          {over.map((ball, i) => (
+            <li
+              key={i}
+              className={`rounded-button flex size-9 items-center justify-center border-2 text-sm font-bold ${ballStyle(ball.label)}`}
+            >
+              {ball.label}
+            </li>
+          ))}
+        </ol>
       </div>
-      {bowler && inn.bowlerId && (
-        <p className="text-ink-muted px-2 text-sm">
-          ● {names[inn.bowlerId] ?? inn.bowlerId}{' '}
-          {Math.floor(bowler.legalBalls / state.conditions.ballsPerOver)}.
-          {bowler.legalBalls % state.conditions.ballsPerOver}-{bowler.runs}-{bowler.wickets}
-        </p>
-      )}
-      <ol aria-label="This over" className="flex flex-wrap gap-2 px-2">
-        {over.map((ball, i) => (
-          <li
-            key={i}
-            className={`rounded-button flex size-9 items-center justify-center border-2 text-sm font-bold ${ballStyle(ball.label)}`}
-          >
-            {ball.label}
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

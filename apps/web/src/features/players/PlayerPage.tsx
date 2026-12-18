@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router';
+import { PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
 import { playerDetailsText } from '../teams/team-form';
 import { usePlayerPage } from './api';
@@ -52,7 +53,7 @@ export function PlayerPage() {
   const fielding = career && fieldingFigures(career);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 p-6">
+    <main className={`${PAGE} min-h-dvh`}>
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold">{player.name}</h1>
         {player.nickname && <p className="text-ink-muted">“{player.nickname}”</p>}
@@ -79,36 +80,40 @@ export function PlayerPage() {
       {!career ? (
         <p className="text-ink-muted">No matches yet.</p>
       ) : (
-        <>
-          {batting && <FigureTable title="Batting" figures={batting} />}
-          {bowling && <FigureTable title="Bowling" figures={bowling} />}
-          {fielding && <FigureTable title="Fielding" figures={fielding} />}
-          <section aria-label="Recent form" className="flex flex-col gap-2">
-            <h2 className="font-semibold">Recent form</h2>
-            <ol className="bg-surface border-line rounded-card divide-line divide-y border">
-              {appearances.slice(0, RECENT).map((a) => (
-                <li key={a.matchId}>
-                  <Link to={`/m/${a.matchId}`} className="flex flex-col gap-0.5 px-4 py-3">
-                    <span className="font-score tabular-nums">
-                      {formText(a.figures, a.ballsPerOver)}
-                    </span>
-                    <span className="text-ink-muted text-sm">
-                      v {a.opponent} · {dateText(a.playedAt)}
-                      {a.tournament && ` · ${a.tournament}`}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-          {ballsPerOver !== 6 || appearances.some((a) => a.ballsPerOver !== 6) ? (
-            <p className="text-ink-muted text-xs">
-              {ballsPerOver === 6
-                ? 'Matches with different over lengths: career overs and economy count 6-ball overs.'
-                : `Overs have ${ballsPerOver} balls.`}
-            </p>
-          ) : null}
-        </>
+        <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-8">
+          <div className="flex flex-col gap-5">
+            {batting && <FigureTable title="Batting" figures={batting} />}
+            {bowling && <FigureTable title="Bowling" figures={bowling} />}
+            {fielding && <FigureTable title="Fielding" figures={fielding} />}
+          </div>
+          <div className="flex flex-col gap-5">
+            <section aria-label="Recent form" className="flex flex-col gap-2">
+              <h2 className="font-semibold">Recent form</h2>
+              <ol className="bg-surface border-line rounded-card divide-line divide-y border">
+                {appearances.slice(0, RECENT).map((a) => (
+                  <li key={a.matchId}>
+                    <Link to={`/m/${a.matchId}`} className="flex flex-col gap-0.5 px-4 py-3">
+                      <span className="font-score tabular-nums">
+                        {formText(a.figures, a.ballsPerOver)}
+                      </span>
+                      <span className="text-ink-muted text-sm">
+                        v {a.opponent} · {dateText(a.playedAt)}
+                        {a.tournament && ` · ${a.tournament}`}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            {ballsPerOver !== 6 || appearances.some((a) => a.ballsPerOver !== 6) ? (
+              <p className="text-ink-muted text-xs">
+                {ballsPerOver === 6
+                  ? 'Matches with different over lengths: career overs and economy count 6-ball overs.'
+                  : `Overs have ${ballsPerOver} balls.`}
+              </p>
+            ) : null}
+          </div>
+        </div>
       )}
 
       <p className="text-ink-muted text-center text-xs">
