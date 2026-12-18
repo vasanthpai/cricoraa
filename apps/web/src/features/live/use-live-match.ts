@@ -61,8 +61,13 @@ export function useLiveMatch(matchId: string): LiveMatch {
         if (cancelled) return;
         if (data && data.length > 0) {
           const fresh = data.map((row) => parseMatchEvent(row.payload));
-          // The XI was fixed after this page opened: get the new name before showing the ball.
-          if (held.current && namesUnknownPlayer(fresh, held.current)) {
+          // The XI was fixed after this page opened: get the new name before showing the ball. A
+          // corrected ball may come with a note from support.
+          if (
+            held.current &&
+            (fresh.some((event) => event.type === 'correction') ||
+              namesUnknownPlayer(fresh, held.current))
+          ) {
             const found = await fetchMatch(matchId).catch(() => null);
             if (cancelled) return;
             if (found) {

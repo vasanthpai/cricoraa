@@ -131,14 +131,14 @@ isOneToOne: false
                   ]
                 },"match_changes": {
                   Row: {
-                    "after": NonNullable<Json>,"before": NonNullable<Json>,"changed_at": string,"changed_by": string | null,"id": number,"kind": string,"match_id": string
+                    "after": NonNullable<Json>,"before": NonNullable<Json>,"by_support": boolean,"changed_at": string,"changed_by": string | null,"id": number,"kind": string,"match_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "after": NonNullable<Json>,"before": NonNullable<Json>,"changed_at"?: string,"changed_by"?: string | null,"id"?: never,"kind": string,"match_id": string
+                    "after": NonNullable<Json>,"before": NonNullable<Json>,"by_support"?: boolean,"changed_at"?: string,"changed_by"?: string | null,"id"?: never,"kind": string,"match_id": string
                   }
                   Update: {
-                    "after"?: NonNullable<Json>,"before"?: NonNullable<Json>,"changed_at"?: string,"changed_by"?: string | null,"id"?: never,"kind"?: string,"match_id"?: string
+                    "after"?: NonNullable<Json>,"before"?: NonNullable<Json>,"by_support"?: boolean,"changed_at"?: string,"changed_by"?: string | null,"id"?: never,"kind"?: string,"match_id"?: string
                   }
                   Relationships: [
                     {
@@ -379,6 +379,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"support_fixes": {
+                  Row: {
+                    "admin_id": string | null,"finished_at": string | null,"fixed_at": string | null,"fixes": number,"id": number,"match_id": string,"reason": string,"started_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "admin_id"?: string | null,"finished_at"?: string | null,"fixed_at"?: string | null,"fixes"?: number,"id"?: never,"match_id": string,"reason": string,"started_at"?: string
+                  }
+                  Update: {
+                    "admin_id"?: string | null,"finished_at"?: string | null,"fixed_at"?: string | null,"fixes"?: number,"id"?: never,"match_id"?: string,"reason"?: string,"started_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_fixes_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: false
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"support_requests": {
+                  Row: {
+                    "asked_at": string,"asked_by": string | null,"match_id": string,"note": string,"until": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "asked_at"?: string,"asked_by"?: string | null,"match_id": string,"note": string,"until"?: string
+                  }
+                  Update: {
+                    "asked_at"?: string,"asked_by"?: string | null,"match_id"?: string,"note"?: string,"until"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "support_requests_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: true
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"sync_refusals": {
                   Row: {
                     "first_at": string,"last_at": string,"match_id": string,"reason": string,"seq": number,"times": number
@@ -593,6 +633,9 @@ isOneToOne: false
 "add_knockout_matches":
 { Args: { "p_matches": Json,"p_stage_id": string }; Returns: number
                            },
+"admin_finish_fix":
+{ Args: { "p_match_id": string }; Returns: undefined
+                           },
 "admin_free_lock":
 { Args: { "p_match_id": string }; Returns: boolean
                            },
@@ -608,6 +651,12 @@ isOneToOne: false
 "admin_rebuild_score":
 { Args: { "p_admin_id": string,"p_last_seq": number,"p_match_id": string,"p_result"?: Json,"p_state": Json }; Returns: undefined
                            },
+"admin_start_fix":
+{ Args: { "p_match_id": string,"p_reason": string }; Returns: undefined
+                           },
+"ask_for_help":
+{ Args: { "p_match_id": string,"p_note": string }; Returns: string
+                           },
 "can_read_match":
 { Args: { "p_match_id": string }; Returns: boolean
                            },
@@ -616,6 +665,12 @@ isOneToOne: false
                            },
 "change_toss":
 { Args: { "p_device_id": string,"p_match_id": string,"p_toss": Json }; Returns: undefined
+                           },
+"close_help":
+{ Args: { "p_match_id": string }; Returns: undefined
+                           },
+"count_support_fix":
+{ Args: { "p_match_id": string,"p_user_id": string }; Returns: undefined
                            },
 "create_match":
 { Args: { "p_away_team_id": string,"p_away_xi": Json,"p_ground"?: string,"p_home_team_id": string,"p_home_xi": Json,"p_playing_conditions": Json,"p_toss": Json,"p_visibility"?: string }; Returns: string
@@ -640,6 +695,9 @@ isOneToOne: false
                            },
 "edits_tournament_squad":
 { Args: { "p_team_id": string,"p_tournament_id": string }; Returns: boolean
+                           },
+"help_is_open":
+{ Args: { "p_match_id": string }; Returns: boolean
                            },
 "in_tournament_squad":
 { Args: { "p_player_id": string,"p_tournament_id": string }; Returns: boolean
@@ -729,8 +787,14 @@ isOneToOne: false
 "start_fixture":
 { Args: { "p_away_xi": Json,"p_home_xi": Json,"p_match_id": string,"p_toss": Json }; Returns: undefined
                            },
+"stop_help":
+{ Args: { "p_match_id": string }; Returns: undefined
+                           },
 "submit_match_events":
 { Args: { "p_device_id": string,"p_events": Json,"p_match_id": string,"p_next_seq": number,"p_result"?: Json,"p_state": Json,"p_user_id": string }; Returns: number
+                           },
+"supports_match":
+{ Args: { "p_match_id": string,"p_user_id": string }; Returns: boolean
                            },
 "swap_player":
 { Args: { "p_device_id": string,"p_in": string,"p_match_id": string,"p_out": string }; Returns: undefined

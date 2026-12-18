@@ -94,6 +94,7 @@ test('an admin finds a stuck match, rebuilds its score and frees the scoring pho
   await page.goto('/admin/health');
   const checks = page.getByRole('list', { name: 'Checks' });
   await expect(checks.getByRole('heading')).toHaveText([
+    'Asked for help',
     'Refused balls',
     'Scores behind',
     'Quiet live matches',
@@ -128,4 +129,92 @@ test('an admin finds a stuck match, rebuilds its score and frees the scoring pho
   await page.reload();
   await expect(match.getByRole('heading', { name: 'Private match' })).toBeVisible();
   await expect(match).not.toContainText('Lions');
+});
+
+test('support fixes a ball when the organizer asks, and everyone sees it', async ({
+  page,
+  request,
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  await signInWithCode(page, request, uniqueEmail('asks'));
+  await setUpMatch(page);
+  const matchPath = new URL(page.url()).pathname;
+  const matchId = matchPath.split('/').at(-1)!;
+  await page.getByRole('link', { name: 'Start scoring' }).click();
+  const pick = (group: string, name: string) =>
+    page.getByRole('region', { name: group, exact: true }).getByRole('button', { name }).click();
+  await pick('Striker', 'Lalit');
+  await pick('Non-striker', 'Lokesh');
+  await pick('Opening bowler', 'Tarun');
+  await page.getByRole('button', { name: 'Start innings' }).click();
+  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+
+  const viewer = await (await browser.newContext()).newPage();
+  await viewer.goto(`/m/${matchId}`);
+  await expect(viewer.getByText('Lions 4/0').first()).toBeVisible();
+
+  // Nobody asked yet: the admin can look at the technical details, not change anything.
+  const admin = await (await browser.newContext()).newPage();
+  const email = uniqueEmail('helper');
+  await signInWithCode(admin, request, email);
+  makeAdmin(email);
+  await admin.goto(`/admin/matches?match=${matchId}`);
+  await expect(admin.getByText('Nobody asked for help, so it can’t be changed.')).toBeVisible();
+
+  await page.getByRole('link', { name: '← Match' }).click();
+  await page.getByRole('button', { name: 'Get help' }).click();
+  await page.getByLabel('What went wrong?').fill('The first ball was a six, not a four');
+  await page.getByRole('button', { name: 'Ask for help' }).click();
+  await expect(page.getByText('You asked Cricoraa support for help')).toBeVisible();
+
+  // The admin finds the request, says why, and changes the ball as the scorer would.
+  await admin.goto('/admin/health');
+  await expect(admin.getByRole('list', { name: 'Checks' })).toContainText('waiting for help');
+  await admin.goto(`/admin/matches?match=${matchId}`);
+  const support = admin.getByRole('region', { name: 'Fix this match' });
+  await expect(support).toContainText('The first ball was a six, not a four');
+  await support.getByLabel('Reason for the fix').fill('Both captains agreed it was a six');
+  await support.getByRole('button', { name: 'Start fixing' }).click();
+  await support.getByRole('link', { name: 'Open the match' }).click();
+  await expect(admin.getByText('You’re here as Cricoraa support')).toBeVisible();
+  await admin.getByRole('link', { name: 'Open scoring to fix it' }).click();
+  await admin.getByRole('button', { name: 'Other phone off or lost? Take over scoring' }).click();
+  await admin.getByRole('button', { name: 'Take over', exact: true }).click();
+  await expect(admin.getByText('Lions 4/0')).toBeVisible();
+  await admin.getByRole('button', { name: 'Scorecard', exact: true }).click();
+  await admin.getByRole('tab', { name: 'Overs' }).click();
+  await admin.getByRole('button', { name: 'Edit over 1 delivery 1: 4' }).click();
+  await admin.getByRole('button', { name: 'Six' }).click();
+  await admin.getByRole('button', { name: 'Save change' }).click();
+  await expect(admin.getByText('Ball 0.1 changed')).toBeVisible();
+  await admin.getByRole('button', { name: 'Back to scoring' }).click();
+  await expect(admin.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+
+  // Meanwhile the scorer's phone waits.
+  await page.getByRole('link', { name: 'Continue scoring' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Cricoraa support is correcting this match' }),
+  ).toBeVisible();
+
+  await admin.goto(`/admin/matches?match=${matchId}`);
+  await support.getByRole('button', { name: 'Finish and give it back' }).click();
+  await expect(admin.getByText('Nobody asked for help, so it can’t be changed.')).toBeVisible();
+  await admin.goto(matchPath);
+  await expect(admin.getByRole('button', { name: 'Swap a player' })).toHaveCount(0);
+
+  // The scorer carries on from the corrected score.
+  await page.reload();
+  await expect(page.getByText('Lions 6/0')).toBeVisible();
+  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await expect(page.getByText('Lions 10/0')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+
+  // The viewer, who never reloaded, sees the score and why it changed.
+  await expect(viewer.getByText('Lions 10/0').first()).toBeVisible();
+  await viewer.getByRole('tab', { name: 'Info' }).click();
+  await expect(
+    viewer.getByText('Corrected by Cricoraa support: Both captains agreed it was a six'),
+  ).toBeVisible();
 });

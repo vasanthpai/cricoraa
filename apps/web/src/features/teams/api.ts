@@ -117,7 +117,12 @@ export function useCreateTeam(ownerId: string) {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: teamKeys.mine(ownerId) }),
+    onSuccess: async () => {
+      // A first load still on its way was read before this team existed, and a refresh would wait
+      // for it instead of asking again.
+      await queryClient.cancelQueries({ queryKey: teamKeys.mine(ownerId) });
+      await queryClient.invalidateQueries({ queryKey: teamKeys.mine(ownerId) });
+    },
   });
 }
 

@@ -170,6 +170,15 @@ describe('submit-events', () => {
     expect(r.body).toEqual({ ok: true, lastSeq: 1 });
   });
 
+  it('accepts support that was asked in, only with the lock', async () => {
+    const store = new FakeStore();
+    store.match = { ...store.match!, isSupport: true };
+    expect((await submit(store, outgoing(0, 1), OTHER)).status).toBe(403);
+    store.match.scorerId = OTHER;
+    const r = await submit(store, outgoing(0, 2), OTHER);
+    expect(r.body).toEqual({ ok: true, lastSeq: 1 });
+  });
+
   it('an assigned scorer still needs the lock', async () => {
     const store = new FakeStore();
     store.match = { ...store.match!, assignedScorerId: OTHER };

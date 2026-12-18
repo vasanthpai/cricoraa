@@ -5,7 +5,7 @@ import { DESKTOP, useMediaQuery } from '../../lib/use-media-query';
 import { CommentaryFeed } from '../commentary/CommentaryFeed';
 import type { CommentaryLine } from '../commentary/commentary';
 import type { MatchDetails } from '../matches/api';
-import { matchChangeText } from '../matches/fix-match';
+import { corrections } from '../matches/fix-match';
 import { battingFirst, describeConditions } from '../matches/setup';
 import { ballStyle } from './describe-ball';
 import { extrasText, type InningsCard } from './scorecard';
@@ -439,9 +439,7 @@ function Squads({ match }: { match: MatchDetails }) {
 
 /** Format, local rules, toss, ground and date. */
 function Info({ match }: { match: MatchDetails }) {
-  // A copy saved on the phone by an older version has no list of changes.
-  const changes = [...((match.match_changes as MatchDetails['match_changes'] | undefined) ?? [])];
-  changes.sort((a, b) => a.id - b.id);
+  const corrected = corrections(match);
   const conditions = parsePlayingConditions(match.playing_conditions);
   const team = { home: match.home, away: match.away };
   const rows: [string, string][] = [
@@ -480,14 +478,14 @@ function Info({ match }: { match: MatchDetails }) {
           </div>
         ))}
       </dl>
-      {changes.length > 0 && (
+      {corrected.length > 0 && (
         <div className="border-line border-t pt-3 text-sm">
           <h3 className="font-semibold">Corrected after the match was set up</h3>
           <ul className="text-ink-muted mt-1 flex flex-col gap-1">
-            {changes.map((change) => (
-              <li key={change.id}>
-                {matchChangeText(change, match)} ·{' '}
-                {new Date(change.changed_at).toLocaleString('en-IN', {
+            {corrected.map((correction) => (
+              <li key={correction.key}>
+                {correction.text} ·{' '}
+                {new Date(correction.at).toLocaleString('en-IN', {
                   day: 'numeric',
                   month: 'short',
                   hour: 'numeric',

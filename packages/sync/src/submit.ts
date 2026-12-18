@@ -15,6 +15,8 @@ export type StoredMatch = {
   createdBy: string;
   /** A scorer the organizer sent a link to (fixtures only); they score as the creator does. */
   assignedScorerId?: string | null;
+  /** The caller is an admin the match's people asked for help, and gave a reason (ADR 0021). */
+  isSupport?: boolean;
   scorerId: string | null;
   scorerDeviceId: string | null;
   /** ISO time. */
@@ -31,7 +33,7 @@ export type SaveOutcome =
 
 /** The database, as `submit-events` uses it (Supabase in Deno, a fake in tests). */
 export interface SubmitStore {
-  loadMatch(matchId: string): Promise<StoredMatch | null>;
+  loadMatch(matchId: string, userId: string): Promise<StoredMatch | null>;
   loadEvents(matchId: string): Promise<StoredEvent[]>;
   /** One transaction: the events, the snapshot and the lock renewal (submit_match_events). */
   save(args: {
@@ -87,9 +89,9 @@ export async function handleSubmit(
     return failure('badRequest', parsed.error.issues[0]?.message ?? 'Bad request');
   const { matchId, deviceId, events } = parsed.data;
 
-  const match = await store.loadMatch(matchId);
+  const match = await store.loadMatch(matchId, userId);
   if (!match) return failure('notFound', 'Match not found.');
-  if (match.createdBy !== userId && match.assignedScorerId !== userId) {
+  if (match.createdBy !== userId && match.assignedScorerId !== userId && !match.isSupport) {
     return failure(
       'notScorer',
       'Only the person who created this match, or its scorer, can score it.',

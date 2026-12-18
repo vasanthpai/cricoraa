@@ -49,6 +49,7 @@ export type MatchChange = {
   before: unknown;
   after: unknown;
   changed_at: string;
+  by_support?: boolean;
 };
 
 /** "Toss: was Lions, chose to bat" or "Dev came in for Manoj (Lions)". */
@@ -63,6 +64,32 @@ export function matchChangeText(
   const out = change.before as { name: string; teamId: string };
   const team = out.teamId === match.home.id ? match.home : match.away;
   return `${(change.after as { name: string }).name} replaced ${out.name} in the ${team.name} XI`;
+}
+
+/** When the help asked for ends, or null when support has no way in (only its people are told). */
+export function helpOpenUntil(match: MatchDetails, now = Date.now()): string | null {
+  // A copy saved on the phone by an older version doesn't know about help.
+  const until = (match.support_requests as MatchDetails['support_requests'] | undefined)?.until;
+  return until && Date.parse(until) > now ? until : null;
+}
+
+/** Everything put right after the match was set up, oldest first, for everyone to see. */
+export function corrections(match: MatchDetails): { key: string; text: string; at: string }[] {
+  // Copies saved on the phone by older versions have neither list.
+  const changes = (match.match_changes as MatchDetails['match_changes'] | undefined) ?? [];
+  const fixes = (match.support_fixes as MatchDetails['support_fixes'] | undefined) ?? [];
+  return [
+    ...changes.map((change) => ({
+      key: `change-${change.id}`,
+      text: `${matchChangeText(change, match)}${change.by_support ? ' (by Cricoraa support)' : ''}`,
+      at: change.changed_at,
+    })),
+    ...fixes.map((fix) => ({
+      key: `fix-${fix.id}`,
+      text: `Corrected by Cricoraa support: ${fix.reason}`,
+      at: fix.fixed_at ?? '',
+    })),
+  ].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 }
 
 /** Players named in the events who aren't in the match as this phone knows it. */

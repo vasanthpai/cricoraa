@@ -2,10 +2,16 @@ import { parseMatchEvent, type MatchEvent } from '@cricoraa/schema';
 import type { SubmitResponse } from '@cricoraa/sync';
 import { useSyncExternalStore } from 'react';
 import { env } from './env';
-import { replaceWithServerEvents } from './outbox';
+import { adoptNewerEvents, loadEvents, replaceWithServerEvents } from './outbox';
 import { supabase } from './supabase';
 import { reportError, track } from './telemetry';
-import { createSync, NotAllowedError, type SyncState, type SyncTransport } from './sync';
+import {
+  createSync,
+  NotAllowedError,
+  type LockHolder,
+  type SyncState,
+  type SyncTransport,
+} from './sync';
 
 /** The app's sync, talking to the real `submit-events` and scorer lock. */
 const transport: SyncTransport = {
@@ -47,8 +53,12 @@ const transport: SyncTransport = {
         throw new NotAllowedError(error.message);
       throw error;
     }
-    const lock = data as { granted?: boolean; lastSeenAt?: string } | null;
-    return { granted: lock?.granted === true, lastSeenAt: lock?.lastSeenAt ?? null };
+    const lock = data as { granted?: boolean; lastSeenAt?: string; holder?: LockHolder } | null;
+    return {
+      granted: lock?.granted === true,
+      lastSeenAt: lock?.lastSeenAt ?? null,
+      holder: lock?.holder ?? 'you',
+    };
   },
   async releaseLock(matchId, deviceId) {
     if (!supabase) throw new Error('Supabase is not configured');
@@ -83,11 +93,7 @@ export function useSyncState(matchId: string): SyncState | undefined {
   return useSyncExternalStore(sync.subscribe, () => sync.state(matchId));
 }
 
-/**
- * Loads the server's events for a match into this phone's outbox, replacing what the phone has
- * for it. Returns the events, or null when the server has none or can't be reached.
- */
-export async function restoreFromServer(matchId: string): Promise<MatchEvent[] | null> {
+async function serverEvents(matchId: string) {
   if (!supabase) return null;
   const { data, error } = await supabase
     .from('match_events')
@@ -95,12 +101,35 @@ export async function restoreFromServer(matchId: string): Promise<MatchEvent[] |
     .eq('match_id', matchId)
     .order('seq');
   if (error || !data || data.length === 0) return null;
-  const rows = data.map((row) => ({
+  return data.map((row) => ({
     seq: row.seq,
     clientId: row.client_id,
     event: parseMatchEvent(row.payload),
   }));
+}
+
+/**
+ * Loads the server's events for a match into this phone's outbox, replacing what the phone has
+ * for it. Returns the events, or null when the server has none or can't be reached.
+ */
+export async function restoreFromServer(matchId: string): Promise<MatchEvent[] | null> {
+  const rows = await serverEvents(matchId);
+  if (!rows) return null;
   await replaceWithServerEvents(matchId, rows, Date.now());
+  sync.reset(matchId);
+  return rows.map((row) => row.event);
+}
+
+/**
+ * Picks up entries the server has and this phone doesn't: support fixed the match. Returns the
+ * events now on the phone, or null when nothing changed (also offline, or with balls waiting).
+ */
+export async function catchUpWithServer(matchId: string): Promise<MatchEvent[] | null> {
+  if (!navigator.onLine) return null;
+  const held = await loadEvents(matchId);
+  if (held.length === 0) return null;
+  const rows = await serverEvents(matchId).catch(() => null);
+  if (!rows || !(await adoptNewerEvents(matchId, rows, Date.now()))) return null;
   sync.reset(matchId);
   return rows.map((row) => row.event);
 }

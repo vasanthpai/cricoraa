@@ -37,7 +37,9 @@ export function Privacy() {
           When our server refuses a ball, it keeps the match ID, the reason and the time for 30
           days, but not the ball or who sent it. To fix a match that is stuck, we can see its
           technical details, such as when the last ball arrived. We don’t see the teams or the score
-          of a private match.
+          of a private match, unless its organizer or scorer taps “Get help”. Support can then open
+          that match and its tournament for 24 hours, and everyone who can see the match sees what
+          support corrected.
         </p>
       </section>
       <section className="flex flex-col gap-2">

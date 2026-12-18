@@ -17,6 +17,9 @@ import {
  * accepts them. Each ball is already saved on the phone before this runs; a failure here never
  * loses a ball, it only delays it. See docs/architecture.md ("Sync").
  */
+/** Whose phone holds the scorer lock: another of yours, the match's other scorer, or support. */
+export type LockHolder = 'you' | 'scorer' | 'support';
+
 export type SyncState =
   | { kind: 'synced' }
   | { kind: 'syncing'; pending: number }
@@ -26,7 +29,7 @@ export type SyncState =
   /** The server holds different events: this match was scored on another phone. */
   | { kind: 'conflict'; message: string }
   /** Another phone is scoring; it was last heard from at `lastSeenAt` (ISO time, if known). */
-  | { kind: 'lockHeld'; pending: number; lastSeenAt: string | null }
+  | { kind: 'lockHeld'; pending: number; lastSeenAt: string | null; holder: LockHolder }
   /** This phone handed scoring over; scoring here again takes the lock back if it is free. */
   | { kind: 'handedOver' }
   | { kind: 'signedOut'; pending: number }
@@ -42,7 +45,7 @@ export interface SyncTransport {
     matchId: string,
     deviceId: string,
     force?: boolean,
-  ): Promise<{ granted: boolean; lastSeenAt?: string | null }>;
+  ): Promise<{ granted: boolean; lastSeenAt?: string | null; holder?: LockHolder }>;
   /** Gives the lock up so the creator's other phone can take it at once. Throws when offline. */
   releaseLock(matchId: string, deviceId: string): Promise<boolean>;
 }
@@ -64,7 +67,7 @@ export type Claim =
   /** `continuing`: this phone was already the scoring phone, so its own copy is current. */
   | { kind: 'granted'; continuing: boolean }
   /** Another phone is scoring: hand over from it, or take over on purpose. */
-  | { kind: 'held'; lastSeenAt: string | null }
+  | { kind: 'held'; lastSeenAt: string | null; holder: LockHolder }
   /** No signal and this phone wasn't the scoring phone: it can't know who is scoring. */
   | { kind: 'unknown' }
   /** Not the match creator, or no such match. */
@@ -179,19 +182,25 @@ export function createSync({
           // Renews this phone's own lock (it lapses after a long offline spell). Another phone
           // that took over keeps it: this phone is then shut out.
           let lastSeenAt: string | null = null;
+          let holder: LockHolder = 'you';
           if (!triedLock) {
             triedLock = true;
             try {
               const lock = await transport.takeLock(matchId, phone);
               if (lock.granted) continue;
               lastSeenAt = lock.lastSeenAt ?? null;
-            } catch {
-              retryLater(matchId);
-              return set(matchId, { kind: 'offline', pending: rows.length });
+              holder = lock.holder ?? 'you';
+            } catch (error) {
+              if (!isNotAllowed(error)) {
+                retryLater(matchId);
+                return set(matchId, { kind: 'offline', pending: rows.length });
+              }
+              // No longer this account's to score: the help ended, or the scorer was changed.
+              holder = 'scorer';
             }
           }
           await rememberLock(matchId, false);
-          return set(matchId, { kind: 'lockHeld', pending: rows.length, lastSeenAt });
+          return set(matchId, { kind: 'lockHeld', pending: rows.length, lastSeenAt, holder });
         }
         case 'notSignedIn':
           return set(matchId, { kind: 'signedOut', pending: rows.length });
@@ -232,7 +241,7 @@ export function createSync({
      */
     async claim(matchId: string, force = false): Promise<Claim> {
       const continuing = await holdsLock(matchId);
-      let lock: { granted: boolean; lastSeenAt?: string | null };
+      let lock: Awaited<ReturnType<SyncTransport['takeLock']>>;
       try {
         lock = await transport.takeLock(matchId, await deviceId(), force);
       } catch (error) {
@@ -240,7 +249,13 @@ export function createSync({
         return continuing ? { kind: 'granted', continuing } : { kind: 'unknown' };
       }
       await rememberLock(matchId, lock.granted);
-      if (!lock.granted) return { kind: 'held', lastSeenAt: lock.lastSeenAt ?? null };
+      if (!lock.granted) {
+        return {
+          kind: 'held',
+          lastSeenAt: lock.lastSeenAt ?? null,
+          holder: lock.holder ?? 'you',
+        };
+      }
       states.delete(matchId);
       return { kind: 'granted', continuing };
     },

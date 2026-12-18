@@ -36,6 +36,7 @@ import {
 } from './session';
 import { ballStyle } from './describe-ball';
 import { EditBall } from './EditBall';
+import { HOLDER } from './sync-status';
 import { InterruptionSheet } from './InterruptionSheet';
 import { canEndAllOut, reducedText } from './interruptions';
 import { ScoringGate } from './ScoringGate';
@@ -113,8 +114,12 @@ function Scorer({ session }: { session: ScoringSession }) {
   if (syncState?.kind === 'lockHeld') {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 p-6">
-        <h1 className="text-xl font-bold">Scoring moved to your other phone</h1>
-        <p>This phone can’t score this match any more.</p>
+        <h1 className="text-xl font-bold">Scoring moved to {HOLDER[syncState.holder]}</h1>
+        <p>
+          {syncState.holder === 'support'
+            ? 'They are correcting it, as you asked. Open scoring again when they have finished.'
+            : 'This phone can’t score this match any more.'}
+        </p>
         {syncState.pending > 0 && (
           <p role="alert" className="text-wicket font-semibold">
             {syncState.pending === 1

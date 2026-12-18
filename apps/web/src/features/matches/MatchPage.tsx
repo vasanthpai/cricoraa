@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { COLUMNS, PAGE } from '../../components/page';
 import { loadEvents } from '../../lib/outbox';
+import { catchUpWithServer } from '../../lib/sync-client';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
@@ -12,6 +13,7 @@ import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
 import { battingFirst, describeConditions, type Side } from './setup';
 import { useMatch } from './api';
+import { helpOpenUntil } from './fix-match';
 import { FixMatch } from './FixMatch';
 import { useAuth } from '../auth/auth-context';
 
@@ -39,6 +41,9 @@ export function MatchPage() {
   }
 
   const { home, away, toss, playing_conditions: conditions } = match.data;
+  const mine = match.data.created_by === userId || match.data.assigned_scorer_id === userId;
+  // Only the match's people and an admin they asked in are told about the help.
+  const asSupport = !mine && helpOpenUntil(match.data) !== null;
   const team: Record<Side, { id: string; name: string }> = { home, away };
   const xi = (side: Side) =>
     match
@@ -97,13 +102,18 @@ export function MatchPage() {
               to={`/matches/${match.data.id}/score`}
               className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
             >
-              {scored ? 'Continue scoring' : 'Start scoring'}
+              {asSupport ? 'Open scoring to fix it' : scored ? 'Continue scoring' : 'Start scoring'}
             </Link>
           )}
         </div>
       </div>
-      {toss && (match.data.created_by === userId || match.data.assigned_scorer_id === userId) && (
-        <FixMatch match={match.data} state={stateOf(conditions, events)} events={events} />
+      {toss && (mine || asSupport) && (
+        <FixMatch
+          match={match.data}
+          state={stateOf(conditions, events)}
+          events={events}
+          asSupport={asSupport}
+        />
       )}
       {scored && (
         <section aria-label="Scorecard so far" className="flex flex-col gap-2">
@@ -154,11 +164,20 @@ export function MatchPage() {
   );
 }
 
-/** Events scored for this match on this phone (other phones' balls arrive with sync, week 4). */
+/** Events scored for this match on this phone, with anything support added since. */
 function useEventsOnThisPhone(matchId: string): MatchEvent[] {
   const [events, setEvents] = useState<MatchEvent[]>([]);
   useEffect(() => {
-    void loadEvents(matchId).then(setEvents);
+    let cancelled = false;
+    void (async () => {
+      const held = await loadEvents(matchId);
+      if (!cancelled) setEvents(held);
+      const newer = await catchUpWithServer(matchId);
+      if (newer && !cancelled) setEvents(newer);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [matchId]);
   return events;
 }

@@ -7,7 +7,14 @@ import {
 } from '@cricoraa/schema';
 import { describe, expect, it } from 'vitest';
 import type { MatchDetails } from './api';
-import { matchChangeText, namesUnknownPlayer, tookPart, tossProblem } from './fix-match';
+import {
+  corrections,
+  helpOpenUntil,
+  matchChangeText,
+  namesUnknownPlayer,
+  tookPart,
+  tossProblem,
+} from './fix-match';
 
 const conditions = parsePlayingConditions(getPreset('t5'));
 const start = { type: 'inningsStart', battingSide: 'home', strikerId: 'h1', nonStrikerId: 'h2' };
@@ -71,6 +78,45 @@ const match = {
   away: { id: 'A', name: 'Tigers' },
   match_players: ['h1', 'h2', 'a1'].map((id) => ({ players: { id } })),
 } as unknown as MatchDetails;
+
+describe('help from support', () => {
+  const match = (parts: object) =>
+    ({
+      home: { id: 't1', name: 'Lions' },
+      away: { id: 't2', name: 'Tigers' },
+      ...parts,
+    }) as MatchDetails;
+
+  it('is open until its time is up, and unknown to older copies', () => {
+    const until = '2026-12-19T09:00:00Z';
+    const asked = match({ support_requests: { note: 'Help', until } });
+    expect(helpOpenUntil(asked, Date.parse('2026-12-19T08:59:00Z'))).toBe(until);
+    expect(helpOpenUntil(asked, Date.parse(until))).toBeNull();
+    expect(helpOpenUntil(match({ support_requests: null }))).toBeNull();
+    expect(helpOpenUntil(match({}))).toBeNull();
+  });
+
+  it('is listed with the other corrections, oldest first, with its reason', () => {
+    const toss = { kind: 'toss', before: { winner: 'home', choice: 'bat' }, after: {} };
+    const list = corrections(
+      match({
+        match_changes: [
+          { ...toss, id: 2, changed_at: '2026-12-18T12:00:00+00:00', by_support: true },
+          { ...toss, id: 1, changed_at: '2026-12-18T10:00:00+00:00', by_support: false },
+        ],
+        support_fixes: [
+          { id: 1, reason: 'Over 4 had a six', fixed_at: '2026-12-18T11:00:00+00:00' },
+        ],
+      }),
+    );
+    expect(list.map((c) => c.text)).toEqual([
+      'Toss corrected: it said Lions won and chose to bat',
+      'Corrected by Cricoraa support: Over 4 had a six',
+      'Toss corrected: it said Lions won and chose to bat (by Cricoraa support)',
+    ]);
+    expect(corrections(match({}))).toEqual([]);
+  });
+});
 
 describe('matchChangeText', () => {
   it('says what was changed', () => {

@@ -10,14 +10,18 @@ import {
   type SubmitStore,
 } from '@cricoraa/sync';
 import {
+  adoptNewerEvents,
   appendEvent,
   db,
   deviceId,
+  forgetMatch,
+  loadEvents,
   markSynced,
   matchIdsOnPhone,
   replaceWithServerEvents,
+  unsyncedEvents,
 } from './outbox';
-import { backoff, createSync, type SyncTransport } from './sync';
+import { backoff, createSync, NotAllowedError, type SyncTransport } from './sync';
 
 const MATCH = '30000000-0000-0000-0000-000000000001';
 const USER = '00000000-0000-0000-0000-0000000000a1';
@@ -302,7 +306,11 @@ describe('sync', () => {
     server.match.scorerDeviceId = OTHER_PHONE;
     server.match.scorerLockExpiresAt = '2026-12-09T09:00:00Z';
     const sync = createSync({ transport: net.transport });
-    expect(await sync.claim(MATCH)).toEqual({ kind: 'held', lastSeenAt: '2026-12-09T09:55:00Z' });
+    expect(await sync.claim(MATCH)).toEqual({
+      kind: 'held',
+      lastSeenAt: '2026-12-09T09:55:00Z',
+      holder: 'you',
+    });
     expect(server.match.scorerDeviceId).toBe(OTHER_PHONE);
   });
 
@@ -324,6 +332,7 @@ describe('sync', () => {
       kind: 'lockHeld',
       pending: 4,
       lastSeenAt: '2026-12-09T09:55:00Z',
+      holder: 'you',
     });
     net.down = true;
     expect(await sync.claim(MATCH)).toEqual({ kind: 'unknown' });
@@ -337,6 +346,32 @@ describe('sync', () => {
     await sync.claim(MATCH);
     net.down = true;
     expect(await sync.claim(MATCH)).toEqual({ kind: 'granted', continuing: true });
+  });
+
+  it('stops when the match is no longer this account’s to score, instead of trying for ever', async () => {
+    await score();
+    server.match.scorerDeviceId = OTHER_PHONE;
+    const takeLock = () => Promise.reject(new NotAllowedError('not yours'));
+    const sync = createSync({ transport: { ...net.transport, takeLock } });
+    expect(await sync.sync(MATCH)).toMatchObject({ kind: 'lockHeld', holder: 'scorer' });
+  });
+
+  it('picks up what support added, but never over balls still waiting here', async () => {
+    const row = (seq: number) => ({
+      seq,
+      clientId: crypto.randomUUID(),
+      event: { type: 'undo' } as const,
+    });
+    const onServer = [row(0), row(1), row(2)];
+    await replaceWithServerEvents(MATCH, onServer.slice(0, 2), 1);
+    expect(await adoptNewerEvents(MATCH, onServer.slice(0, 2), 2)).toBe(false);
+    expect(await adoptNewerEvents(MATCH, onServer, 2)).toBe(true);
+    expect(await loadEvents(MATCH)).toHaveLength(3);
+    await appendEvent(MATCH, { type: 'undo' });
+    expect(await adoptNewerEvents(MATCH, [...onServer, row(3), row(4)], 3)).toBe(false);
+    expect(await unsyncedEvents(MATCH)).toHaveLength(1);
+    await forgetMatch(MATCH);
+    expect(await loadEvents(MATCH)).toHaveLength(0);
   });
 
   it('hands over: sends what is waiting, then frees the lock for the other phone', async () => {

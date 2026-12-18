@@ -3,11 +3,15 @@ import { count, matchesText } from './overview';
 
 export type RefusalReason = Refusal['reason'];
 
+export type HelpRequest = { matchId: string; note: string; askedAt: string; until: string };
+
 /** What `admin_health` returns: match ids and times, never who or what score. */
 export type AdminHealth = {
   checkedAt: string;
   /** How many there are; the lists below hold the newest 10. `stuck`: refused, no ball since. */
-  counts: { quiet: number; behind: number; stuck: number };
+  counts: { help: number; quiet: number; behind: number; stuck: number };
+  /** Open requests for help, longest waiting first. */
+  help: HelpRequest[];
   /** Live, but no ball for 30 minutes (and less than a day). */
   quiet: { matchId: string; lastBallAt: string }[];
   /** Live, but no ball for a day: nobody finished them. */
@@ -26,7 +30,7 @@ export type AdminHealth = {
   migration: string | null;
 };
 
-/** What `admin_match` returns. `teams` is null for a private match. */
+/** What `admin_match` returns. `teams` is null for a private match nobody asked help for. */
 export type AdminMatch = {
   matchId: string;
   status: 'scheduled' | 'live' | 'completed' | 'abandoned';
@@ -35,9 +39,14 @@ export type AdminMatch = {
   teams: [string, string] | null;
   events: number;
   lastBallAt: string | null;
+  inTournament: boolean;
+  /** The open request for help; null when support may not change the match. */
+  help: Omit<HelpRequest, 'matchId'> | null;
+  /** The reason this admin gave, while they may change the match. */
+  fixing: string | null;
   lock: { until: string | null } | null;
   refused: { reason: RefusalReason; seq: number; times: number; lastAt: string }[];
-  actions: { action: 'rebuildScore' | 'freeLock'; at: string; mine: boolean }[];
+  actions: { action: 'rebuildScore' | 'freeLock' | 'startFix'; at: string; mine: boolean }[];
 };
 
 export const REASONS: Record<RefusalReason, string> = {
@@ -51,6 +60,7 @@ export const REASONS: Record<RefusalReason, string> = {
 export const ACTIONS: Record<AdminMatch['actions'][number]['action'], string> = {
   rebuildScore: 'Score rebuilt',
   freeLock: 'Scoring phone freed',
+  startFix: 'Fix started',
 };
 
 export type Level = 'good' | 'watch' | 'bad';
@@ -108,7 +118,7 @@ function refusedLine({ refused, counts: { stuck } }: AdminHealth, now: number): 
 
 /** One line per check, for the System health tab. */
 export function healthLines(health: AdminHealth, now: number): HealthLine[] {
-  const { quiet, unfinished, behind, counts } = health;
+  const { help, quiet, unfinished, behind, counts } = health;
   const lastBalls = (matches: { matchId: string; lastBallAt: string }[]) =>
     matches.map((m) => ({ matchId: m.matchId, text: `Last ball ${agoText(m.lastBallAt, now)}` }));
   const megabytes = health.databaseBytes / 1_000_000;
@@ -119,6 +129,20 @@ export function healthLines(health: AdminHealth, now: number): HealthLine[] {
       : ` ${matchesText(unfinished)} had no ball for a day and ${unfinished === 1 ? 'was' : 'were'} never finished.`;
 
   return [
+    {
+      title: 'Asked for help',
+      level: help.length > 0 ? 'watch' : 'good',
+      summary:
+        help.length === 0
+          ? 'Nobody is waiting for help.'
+          : `${matchesText(counts.help)} ${counts.help === 1 ? 'is' : 'are'} waiting for help.`,
+      advice:
+        help.length === 0 ? undefined : 'Each request closes by itself 24 hours after it was made.',
+      matches: help.map((h) => ({
+        matchId: h.matchId,
+        text: `“${h.note}”, ${agoText(h.askedAt, now)}`,
+      })),
+    },
     refusedLine(health, now),
     {
       title: 'Scores behind',

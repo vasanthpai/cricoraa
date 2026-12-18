@@ -1,6 +1,9 @@
 import type { AdminRequest, AdminResponse } from '@cricoraa/sync';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { forgetMatch } from '../../lib/outbox';
 import { supabase } from '../../lib/supabase';
+import { sync } from '../../lib/sync-client';
+import { matchKeys } from '../matches/api';
 import type { AdminHealth, AdminMatch } from './health';
 import type { AdminOverview } from './overview';
 
@@ -93,6 +96,45 @@ export function useScoreCheck(matchId: string) {
     },
     onSuccess: async (reply) => {
       if (!reply.rebuilt) return;
+      await queries.invalidateQueries({ queryKey: ['admin', 'match', matchId] });
+      await queries.invalidateQueries({ queryKey: ['admin', 'health'] });
+    },
+  });
+}
+
+/** The admin's reason opens the match to them; everyone sees it once they change something. */
+export function useStartFix(matchId: string) {
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: async (reason: string) => {
+      const { error } = await client().rpc('admin_start_fix', {
+        p_match_id: matchId,
+        p_reason: reason,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => queries.invalidateQueries({ queryKey: ['admin', 'match', matchId] }),
+  });
+}
+
+/** Gives the match back to its scorer and removes it from this computer. */
+export function useFinishFix(matchId: string) {
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const state = await sync.sync(matchId);
+      // Taken back by the scorer: what wasn't sent never will be.
+      if (state.kind !== 'synced' && state.kind !== 'lockHeld') {
+        throw new Error('A change hasn’t reached the server yet. Open scoring to see why.');
+      }
+      const { error } = await client().rpc('admin_finish_fix', { p_match_id: matchId });
+      if (error) throw new Error('Couldn’t finish. Check your connection and try again.');
+      await forgetMatch(matchId);
+      sync.reset(matchId);
+    },
+    onSuccess: async () => {
+      queries.removeQueries({ queryKey: matchKeys.detail(matchId) });
+      queries.removeQueries({ queryKey: matchKeys.scoring(matchId) });
       await queries.invalidateQueries({ queryKey: ['admin', 'match', matchId] });
       await queries.invalidateQueries({ queryKey: ['admin', 'health'] });
     },

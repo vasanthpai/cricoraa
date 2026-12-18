@@ -101,3 +101,20 @@ test('set up a T5 match with new teams and reach the match page', async ({ page,
   const desktop = (page.viewportSize()?.width ?? 0) >= 1024;
   await expect(page.getByRole('region', { name: 'Your tournaments' })).toHaveCount(desktop ? 1 : 0);
 });
+
+test('a team added while the list is still loading shows up', async ({ page, request }) => {
+  await signInWithCode(page, request, uniqueEmail('slow-list'));
+  // The first list is read before the team exists, and arrives after it was added.
+  let first = true;
+  await page.route(/\/rest\/v1\/teams\?/, async (route) => {
+    if (route.request().method() !== 'GET' || !first) return route.continue();
+    first = false;
+    const response = await route.fetch();
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.fulfill({ response }).catch(() => undefined);
+  });
+  await page.goto('/matches/new');
+  await page.getByLabel('New team name').fill('Lions');
+  await page.getByRole('button', { name: '+ Add team' }).click();
+  await expect(page.getByRole('option', { name: 'Lions (0)' }).first()).toBeAttached();
+});

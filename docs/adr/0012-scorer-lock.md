@@ -30,4 +30,5 @@ Letting a second phone score while the first held the lock, or take the lock onc
 - A phone that was taken over is shut out ("Scoring moved to your other phone"). Balls it never sent are not added.
 - An expired lock no longer passes to another phone by itself. The scoring phone renews its own lock after any offline spell.
 - Offline, only the phone that last held the lock may open scoring. The app remembers this in its local settings.
+- Cricoraa support may hold the lock while the match's people have asked for help ([ADR 0021](0021-platform-admins.md)). The scorer's phone then waits, can take scoring back at any time, and picks up the corrected score by itself.
 - A phone that gains the lock starts from the server's events. The phone that kept it continues with its own copy, including balls not yet sent.
