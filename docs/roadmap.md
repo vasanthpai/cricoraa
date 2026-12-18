@@ -99,6 +99,6 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Fixture scorers: the organizer sends a link to score one match; the scorer starts it and scores it
 - [x] Player pages: role, batting and bowling style, career stats, recent form (#74)
 - [x] Desktop layout: top menu, stats cards, two columns; the scorer stays phone-first ([ADR 0020](adr/0020-desktop-layout.md))
-- [ ] Admin panel v1 (planning document first) (#75)
+- [ ] Admin panel v1: [plan](plans/admin-panel.md), waiting for approval (#75)
 - [ ] Blog with match stories and stats articles (planning document first) (#81)
 - [ ] Match card image in the live link preview (#62)
