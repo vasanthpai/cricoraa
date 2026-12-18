@@ -33,6 +33,12 @@ export function Privacy() {
           the app, the app version, the browser, and the match ID if it happened during a match. It
           doesn’t include your name, email, players’ names or the contents of your requests.
         </p>
+        <p>
+          When our server refuses a ball, it keeps the match ID, the reason and the time for 30
+          days, but not the ball or who sent it. To fix a match that is stuck, we can see its
+          technical details, such as when the last ball arrived. We don’t see the teams or the score
+          of a private match.
+        </p>
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Usage counts</h2>

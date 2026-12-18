@@ -54,6 +54,8 @@ select id from auth.users where email = 'you@example.com';
 
 It should say one row was inserted. Reload the app: "Admin panel" is on the Account page, and "Admin" is in the top menu on a computer. To remove an admin, delete the row. Turn on 2-step verification for the Google account.
 
+When a project moves to a paid Supabase plan, raise `DATABASE_LIMIT_MB` in `apps/web/src/features/admin/health.ts` so the size check stays right.
+
 ## Rules
 
 - Never point local development at production.

@@ -198,6 +198,52 @@ describe('submit-events', () => {
     expect(r.body).toEqual({ ok: true, lastSeq: 2 });
   });
 
+  describe('what the admin panel hears about', () => {
+    it('a refused ball, with its number', async () => {
+      const store = new FakeStore();
+      await submit(store, outgoing(0, 2));
+      const bad = { clientId: clientId(9), seq: 2, event: { type: 'nonsense' } };
+      expect((await submit(store, [bad])).refusal).toEqual({
+        matchId: MATCH,
+        reason: 'rejected',
+        seq: 2,
+      });
+    });
+
+    it('a gap, with the number the phone sent', async () => {
+      const r = await submit(new FakeStore(), outgoing(1, 3));
+      expect(r.refusal).toMatchObject({ reason: 'outOfOrder', seq: 1 });
+    });
+
+    it('another phone holding the lock, but not this phone’s own lapsed one', async () => {
+      const store = new FakeStore();
+      const r = await submit(store, outgoing(0, 1), CREATOR, PHONE_B);
+      expect(r.refusal).toMatchObject({ reason: 'lockHeld', seq: 0 });
+      store.match!.scorerLockExpiresAt = '2026-12-09T09:59:59Z';
+      expect((await submit(store, outgoing(0, 1))).refusal).toBeUndefined();
+      store.match!.scorerDeviceId = null;
+      expect((await submit(store, outgoing(0, 1), CREATOR, PHONE_B)).refusal).toBeUndefined();
+    });
+
+    it('a crash, which the phone is told to retry', async () => {
+      const store = new FakeStore();
+      store.loadEvents = () => Promise.reject(new Error('database is down'));
+      const r = await submit(store, outgoing(0, 1));
+      expect(r).toMatchObject({
+        status: 500,
+        refusal: { reason: 'serverError', seq: 0 },
+        error: new Error('database is down'),
+      });
+      expect(JSON.stringify(r.body)).not.toContain('database');
+    });
+
+    it('nothing from strangers', async () => {
+      const r = await submit(new FakeStore(), outgoing(0, 1), OTHER);
+      expect(r.status).toBe(403);
+      expect(r.refusal).toBeUndefined();
+    });
+  });
+
   it('reports a missing match', async () => {
     const store = new FakeStore();
     store.match = null;

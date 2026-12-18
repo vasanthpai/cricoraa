@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "format_presets": {
+            "admin_actions": {
+                  Row: {
+                    "action": string,"admin_id": string | null,"created_at": string,"id": number,"match_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"admin_id"?: string | null,"created_at"?: string,"id"?: never,"match_id"?: string | null
+                  }
+                  Update: {
+                    "action"?: string,"admin_id"?: string | null,"created_at"?: string,"id"?: never,"match_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"format_presets": {
                   Row: {
                     "conditions": NonNullable<Json>,"key": string,"name": string,"schema_version": number,"sort_order": number,"status": string,"updated_at": string
                   }
@@ -365,6 +379,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"sync_refusals": {
+                  Row: {
+                    "first_at": string,"last_at": string,"match_id": string,"reason": string,"seq": number,"times": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "first_at"?: string,"last_at"?: string,"match_id": string,"reason": string,"seq": number,"times"?: number
+                  }
+                  Update: {
+                    "first_at"?: string,"last_at"?: string,"match_id"?: string,"reason"?: string,"seq"?: number,"times"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sync_refusals_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: false
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"team_contacts": {
                   Row: {
                     "name": string | null,"phone": string | null,"team_id": string,"updated_at": string
@@ -559,8 +593,20 @@ isOneToOne: false
 "add_knockout_matches":
 { Args: { "p_matches": Json,"p_stage_id": string }; Returns: number
                            },
+"admin_free_lock":
+{ Args: { "p_match_id": string }; Returns: boolean
+                           },
+"admin_health":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_match":
+{ Args: { "p_match_id": string }; Returns: Json
+                           },
 "admin_overview":
 { Args: { "p_days"?: number }; Returns: Json
+                           },
+"admin_rebuild_score":
+{ Args: { "p_admin_id": string,"p_last_seq": number,"p_match_id": string,"p_result"?: Json,"p_state": Json }; Returns: undefined
                            },
 "can_read_match":
 { Args: { "p_match_id": string }; Returns: boolean
@@ -649,6 +695,9 @@ isOneToOne: false
                            },
 "owns_tournament":
 { Args: { "p_tournament_id": string }; Returns: boolean
+                           },
+"record_sync_refusal":
+{ Args: { "p_match_id": string,"p_reason": string,"p_seq": number }; Returns: undefined
                            },
 "release_scorer_lock":
 { Args: { "p_device_id": string,"p_match_id": string }; Returns: boolean

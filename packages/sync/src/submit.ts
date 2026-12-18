@@ -4,6 +4,7 @@ import {
   STATUS,
   SubmitRequestSchema,
   type OutgoingEvent,
+  type SubmitRequest,
   type SubmitErrorCode,
   type SubmitResponse,
 } from './protocol';
@@ -43,7 +44,21 @@ export interface SubmitStore {
   }): Promise<SaveOutcome>;
 }
 
-export type SubmitReply = { status: number; body: SubmitResponse };
+/** Why someone who may score a match was refused, kept for the admin panel (`sync_refusals`). */
+export type Refusal = {
+  matchId: string;
+  reason: 'rejected' | 'outOfOrder' | 'lockHeld' | 'badRequest' | 'serverError';
+  seq: number;
+};
+
+export type SubmitReply = {
+  status: number;
+  body: SubmitResponse;
+  /** Set only for the match's own scorers: a stranger can't fill the admin's list. */
+  refusal?: Refusal;
+  /** What was thrown, for the server's log. */
+  error?: unknown;
+};
 
 const reply = (body: SubmitResponse): SubmitReply => ({
   status: body.ok ? 200 : STATUS[body.code],
@@ -80,6 +95,39 @@ export async function handleSubmit(
       'Only the person who created this match, or its scorer, can score it.',
     );
   }
+
+  let answer: SubmitReply;
+  try {
+    answer = await storeEvents(parsed.data, userId, match, store, now);
+  } catch (error) {
+    answer = { ...failure('serverError', 'Something went wrong. Try again.'), error };
+  }
+  if (answer.body.ok) return answer;
+  const { code, seq = Math.min(...events.map((e) => e.seq)) } = answer.body;
+  switch (code) {
+    case 'notScorer':
+      // A lock that lapsed while this phone was offline is renewed by the phone itself. Only
+      // another phone holding it is worth knowing about.
+      return match.scorerDeviceId !== null && match.scorerDeviceId !== deviceId
+        ? { ...answer, refusal: { matchId, reason: 'lockHeld', seq } }
+        : answer;
+    case 'rejected':
+    case 'outOfOrder':
+    case 'badRequest':
+    case 'serverError':
+      return { ...answer, refusal: { matchId, reason: code, seq } };
+    default:
+      return answer;
+  }
+}
+
+async function storeEvents(
+  { matchId, deviceId, events }: SubmitRequest,
+  userId: string,
+  match: StoredMatch,
+  store: SubmitStore,
+  now: Date,
+): Promise<SubmitReply> {
   const lockHeld =
     match.scorerId === userId &&
     match.scorerDeviceId === deviceId &&

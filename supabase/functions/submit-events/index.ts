@@ -107,6 +107,16 @@ Deno.serve(async (req) => {
 
   try {
     const reply = await handleSubmit(body, userData.user?.id ?? null, store, new Date());
+    if (reply.error) console.error(reply.error);
+    if (reply.refusal) {
+      // For the admin panel's System health. The phone gets its answer even if this fails.
+      const { error } = await admin.rpc('record_sync_refusal', {
+        p_match_id: reply.refusal.matchId,
+        p_reason: reply.refusal.reason,
+        p_seq: reply.refusal.seq,
+      });
+      if (error) console.error(error);
+    }
     return json(reply.body, reply.status);
   } catch (error) {
     console.error(error);

@@ -82,7 +82,7 @@ const router = createBrowserRouter([
               },
               { path: '/account', element: <Account /> },
               {
-                path: '/admin',
+                path: '/admin/:tab?',
                 element: (
                   <Suspense fallback={<p className="text-ink-muted p-6">Loading…</p>}>
                     <AdminPage />

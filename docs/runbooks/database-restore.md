@@ -4,7 +4,7 @@ Last resort. Prefer a forward-fix migration or rebuilding derived data.
 
 ## Rebuild derived data (most cases)
 
-`match_snapshots` and statistics are derived from `match_events`. Re-run the replay for affected matches (an admin script arrives in v0.2) instead of restoring.
+`match_snapshots` and statistics are derived from `match_events`. Instead of restoring, open each affected match in **Admin → Matches** and tap **Check the score**, then **Rebuild the score**. **System health** lists the matches whose score is behind their balls.
 
 ## Restore from backup
 
