@@ -100,7 +100,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Player pages: role, batting and bowling style, career stats, recent form (#74)
 - [x] Desktop layout: top menu, stats cards, two columns; the scorer stays phone-first ([ADR 0020](adr/0020-desktop-layout.md))
 - [ ] Admin panel v1: [plan](plans/admin-panel.md) (#75)
-- [ ] Change the toss or swap a player in the XI after the match is created ([plan](plans/admin-panel.md#gaps-found-while-planning))
+- [x] Change the toss or swap a player in the XI after the match is created ([plan](plans/admin-panel.md#gaps-found-while-planning))
 - [ ] Delete my account, with an ADR (before v0.2 goes public)
 - [ ] Daily backups of production and one practised restore (before the first real tournament)
 - [ ] Blog with match stories and stats articles (planning document first) (#81)

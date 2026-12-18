@@ -162,7 +162,7 @@ function PointsTable({
       )}
       {table.needsDraw.map((teams) => (
         <DrawOfLots
-          key={teams.join()}
+          key={drawKey(teams)}
           tournament={t}
           teams={teams.map((id) => ({ id, name: name(id) }))}
           canEdit={canEdit}
@@ -207,6 +207,12 @@ function NrrFigures({
     </details>
   );
 }
+
+/**
+ * The same teams in any order are the same draw. Teams added together come back from the database
+ * in no fixed order, and a key that changed on a refresh would clear the places already picked.
+ */
+export const drawKey = (teams: readonly string[]) => [...teams].sort().join();
 
 /** Teams nothing separates: the organizer draws lots on the ground and records the order. */
 export function DrawOfLots({
