@@ -1,4 +1,5 @@
 import { PlayerPage } from './features/players/PlayerPage';
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter, Outlet, RouterProvider } from 'react-router';
 import { PublicLayout } from './components/PublicLayout';
 import { AppShell } from './components/AppShell';
@@ -26,6 +27,9 @@ import { TournamentPage } from './features/tournaments/TournamentPage';
 import { Tournaments } from './features/tournaments/Tournaments';
 import { Teams } from './features/teams/Teams';
 import { Home } from './routes/Home';
+
+// Its own download, so scorers never fetch it (also left out of the offline copy, vite.config).
+const AdminPage = lazy(() => import('./features/admin/AdminPage'));
 
 /** Home is public, but signed-in users see it inside the app shell with the navigation. */
 function HomeLayout() {
@@ -77,6 +81,14 @@ const router = createBrowserRouter([
                 element: <StartFixture />,
               },
               { path: '/account', element: <Account /> },
+              {
+                path: '/admin',
+                element: (
+                  <Suspense fallback={<p className="text-ink-muted p-6">Loading…</p>}>
+                    <AdminPage />
+                  </Suspense>
+                ),
+              },
             ],
           },
         ],

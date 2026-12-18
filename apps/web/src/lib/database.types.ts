@@ -251,6 +251,20 @@ isOneToOne: false
       referencedColumns: ["id","tournament_id"]
     }
                   ]
+                },"platform_admins": {
+                  Row: {
+                    "added_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "added_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"players": {
                   Row: {
                     "batting_style": string | null,"bowling_style": string | null,"created_at": string,"id": string,"jersey_number": number | null,"name": string,"nickname": string | null,"owner_id": string,"profile_id": string | null,"role": string | null
@@ -525,6 +539,9 @@ isOneToOne: false
 "add_knockout_matches":
 { Args: { "p_matches": Json,"p_stage_id": string }; Returns: number
                            },
+"admin_overview":
+{ Args: { "p_days"?: number }; Returns: Json
+                           },
 "can_read_match":
 { Args: { "p_match_id": string }; Returns: boolean
                            },
@@ -563,6 +580,9 @@ isOneToOne: false
                            },
 "invite_preview":
 { Args: { "p_token": string }; Returns: Json
+                           },
+"is_platform_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "is_team_manager":
 { Args: { "p_team_id": string }; Returns: boolean

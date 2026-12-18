@@ -70,6 +70,8 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        // Admins only, and useless offline: phones don't download it with the app.
+        globIgnores: ['**/node_modules/**/*', '**/AdminPage-*.js'],
       },
     }),
     uploadSourceMaps &&
