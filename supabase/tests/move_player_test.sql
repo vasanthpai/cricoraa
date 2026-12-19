@@ -10,7 +10,7 @@ insert into public.platform_admins (user_id) values ('00000000-0000-0000-0000-00
 insert into public.teams (id, name, owner_id) values
   ('10000000-0000-0000-0000-000000000001', 'Lions', '00000000-0000-0000-0000-0000000000b2'),
   ('10000000-0000-0000-0000-000000000002', 'Tigers', '00000000-0000-0000-0000-0000000000b2');
-insert into public.players (id, name, created_by)
+insert into public.players (id, name, owner_id)
 select ('20000000-0000-0000-0000-00000000000' || n)::uuid, 'Player ' || n, '00000000-0000-0000-0000-0000000000b2'
   from generate_series(1, 5) n;
 -- 1, 2 and 3 are Lions, 4 and 5 are Tigers; 3 and 5 aren't playing.
@@ -26,8 +26,9 @@ insert into public.match_players (match_id, team_id, player_id, is_captain) valu
   ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', true),
   ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000002', false),
   ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000004', false);
-insert into public.match_events (match_id, seq, client_id, type, payload) values
-  ('30000000-0000-0000-0000-000000000001', 0, gen_random_uuid(), 'inningsStart', '{"type":"inningsStart"}');
+insert into public.match_events (match_id, seq, client_id, type, payload, created_by) values
+  ('30000000-0000-0000-0000-000000000001', 0, gen_random_uuid(), 'inningsStart', '{"type":"inningsStart"}',
+   '00000000-0000-0000-0000-0000000000b2');
 
 create function pg_temp.move(p_out int, p_in int, device text default 'a', next_seq int default 1) returns void language sql as $$
   select public.admin_move_player('30000000-0000-0000-0000-000000000001',

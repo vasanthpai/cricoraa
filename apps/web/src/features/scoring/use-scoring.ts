@@ -119,7 +119,13 @@ export function useScoringSession(matchId: string, continuing: boolean) {
   // Support may have fixed the match since this phone last scored it: pick that up when scoring
   // opens, when the scorer comes back to the app, and every few seconds while help is open.
   const loaded = events !== null;
-  const helping = match.data ? helpOpenUntil(match.data) !== null : false;
+  // A ref, not a dependency: the match often says help has ended while a catch-up is on its way.
+  // Restarting the effect then would drop entries already saved on the phone, and the screen
+  // would keep the old score.
+  const helping = useRef(false);
+  useEffect(() => {
+    helping.current = match.data ? helpOpenUntil(match.data) !== null : false;
+  }, [match.data]);
   useEffect(() => {
     if (!loaded) return;
     let cancelled = false;
@@ -130,13 +136,15 @@ export function useScoringSession(matchId: string, continuing: boolean) {
     };
     void catchUp();
     document.addEventListener('visibilitychange', catchUp);
-    const timer = helping ? setInterval(() => void catchUp(), HELP_POLL_MS) : undefined;
+    const timer = setInterval(() => {
+      if (helping.current) void catchUp();
+    }, HELP_POLL_MS);
     return () => {
       cancelled = true;
       document.removeEventListener('visibilitychange', catchUp);
       clearInterval(timer);
     };
-  }, [loaded, helping, matchId]);
+  }, [loaded, matchId]);
 
   const adoptServerScoring = useCallback(async (): Promise<string | null> => {
     const restored = await restoreFromServer(matchId).catch(() => null);
