@@ -1,5 +1,43 @@
 # Changelog
 
+## [0.2.0](https://github.com/vasanthpai/cricoraa/compare/v0.1.0...v0.2.0) (2026-12-19)
+
+
+### Features
+
+* **db:** one team per player, by record and by account ([#111](https://github.com/vasanthpai/cricoraa/issues/111)) ([f4a9051](https://github.com/vasanthpai/cricoraa/commit/f4a905162b4ec790316388363bfed8763be3fbb0))
+* **db:** tournaments, stages, groups, squads and fixtures ([#96](https://github.com/vasanthpai/cricoraa/issues/96)) ([eeaacc4](https://github.com/vasanthpai/cricoraa/commit/eeaacc4602599b1bfb7ddd6de50bbf0fa183ec20))
+* **engine:** points table with tie-breakers and round-robin fixtures ([#95](https://github.com/vasanthpai/cricoraa/issues/95)) ([ce1987d](https://github.com/vasanthpai/cricoraa/commit/ce1987d5ce0330fe5467236d72f91acb54163f30))
+* **engine:** tournament rules, awarded results and match NRR figures ([#94](https://github.com/vasanthpai/cricoraa/issues/94)) ([57df3ed](https://github.com/vasanthpai/cricoraa/commit/57df3edb507ab8adf7c6ca54730d1f7b0a92f80b))
+* **engine:** tournament stats, impact score and award suggestions ([#105](https://github.com/vasanthpai/cricoraa/issues/105)) ([83de7dc](https://github.com/vasanthpai/cricoraa/commit/83de7dcc81107e1946625275ced39813c0bf66ac))
+* **web:** admin role and overview ([#122](https://github.com/vasanthpai/cricoraa/issues/122)) ([44486ec](https://github.com/vasanthpai/cricoraa/commit/44486ecd10e92b48f0f4404ffee8094caeb87a6a))
+* **web:** admin system health and match support ([#124](https://github.com/vasanthpai/cricoraa/issues/124)) ([b0b7726](https://github.com/vasanthpai/cricoraa/commit/b0b7726e38e19253ae197675b1dc1355dc7c924c))
+* **web:** change the toss or swap a player after a match is created ([#123](https://github.com/vasanthpai/cricoraa/issues/123)) ([4cbd8a3](https://github.com/vasanthpai/cricoraa/commit/4cbd8a38035f7ab0a5265168ea86b0a9786566af))
+* **web:** create tournaments, manage squads and fixtures, start a match ([#97](https://github.com/vasanthpai/cricoraa/issues/97)) ([c6ad9b7](https://github.com/vasanthpai/cricoraa/commit/c6ad9b7ffdae485445c5465f332592f16232a714))
+* **web:** fixture scorers, a link to score one match ([#112](https://github.com/vasanthpai/cricoraa/issues/112)) ([f55271c](https://github.com/vasanthpai/cricoraa/commit/f55271c68e20d68989df9f3aaf4c314995198b53))
+* **web:** get help, and support fixes a match when asked ([#125](https://github.com/vasanthpai/cricoraa/issues/125)) ([206d67d](https://github.com/vasanthpai/cricoraa/commit/206d67dfb34b5ccd58a07bee17912164818cfec2))
+* **web:** going through and knockouts ([#101](https://github.com/vasanthpai/cricoraa/issues/101)) ([5dfcc83](https://github.com/vasanthpai/cricoraa/commit/5dfcc83e6b3c934a43e12cdd81bf3d4824728350))
+* **web:** groups and custom tournament structure ([#100](https://github.com/vasanthpai/cricoraa/issues/100)) ([e8da27d](https://github.com/vasanthpai/cricoraa/commit/e8da27d60e178c804350fb9f6f431219d7db7714))
+* **web:** home, teams, match and form pages on desktop ([#120](https://github.com/vasanthpai/cricoraa/issues/120)) ([68b13aa](https://github.com/vasanthpai/cricoraa/commit/68b13aa2ef2e7fd5ae0be2b719bc308c252c4c9f))
+* **web:** invite links to join a squad and claim a player record ([#109](https://github.com/vasanthpai/cricoraa/issues/109)) ([adbbf3b](https://github.com/vasanthpai/cricoraa/commit/adbbf3bb955380e0c07de98159dd1c804db88ef4))
+* **web:** leaderboards, awards and the tournament summary ([#106](https://github.com/vasanthpai/cricoraa/issues/106)) ([a8cc4b5](https://github.com/vasanthpai/cricoraa/commit/a8cc4b55192eedfcaf9a45d0e204a215d19c20b7))
+* **web:** live match, player and summary pages on desktop ([#119](https://github.com/vasanthpai/cricoraa/issues/119)) ([e165d2e](https://github.com/vasanthpai/cricoraa/commit/e165d2efd152c573ac99ccaaa600c0e1860ec940))
+* **web:** logos and details for tournaments, teams and players ([#102](https://github.com/vasanthpai/cricoraa/issues/102)) ([68e5218](https://github.com/vasanthpai/cricoraa/commit/68e5218eccc17f44eb5d200c26a546e7bf938005))
+* **web:** match calculator, what a team needs to finish above another ([#104](https://github.com/vasanthpai/cricoraa/issues/104)) ([161d88f](https://github.com/vasanthpai/cricoraa/commit/161d88f244ca04ff23cadda4dac2668eade1666a))
+* **web:** player pages with career stats and recent form ([#113](https://github.com/vasanthpai/cricoraa/issues/113)) ([7a2bb65](https://github.com/vasanthpai/cricoraa/commit/7a2bb658d1d373bce792da4185a95d0ce3719062))
+* **web:** points table, public tournament page and results without play ([#99](https://github.com/vasanthpai/cricoraa/issues/99)) ([27c63f7](https://github.com/vasanthpai/cricoraa/commit/27c63f77c66f3a68a1b2816b0014fe93e39c8f9f))
+* **web:** rain revisions and early finishes on the scoring screen ([#103](https://github.com/vasanthpai/cricoraa/issues/103)) ([6f6e205](https://github.com/vasanthpai/cricoraa/commit/6f6e205b797636eb66358c0bcbde7fe8e6b3477e))
+* **web:** team roles, hand-over links and tournament squads by the teams ([#110](https://github.com/vasanthpai/cricoraa/issues/110)) ([9f54aef](https://github.com/vasanthpai/cricoraa/commit/9f54aef19cfdfa9a6db693c08836f28afb153d23))
+* **web:** top menu on desktop, bottom navigation on phones and tablets ([#115](https://github.com/vasanthpai/cricoraa/issues/115)) ([0a0c544](https://github.com/vasanthpai/cricoraa/commit/0a0c54402f8f95a7df68c52a7f5def1a56c4b4e8))
+* **web:** tournament page on desktop with stats cards and the table beside the fixtures ([#116](https://github.com/vasanthpai/cricoraa/issues/116)) ([341e63e](https://github.com/vasanthpai/cricoraa/commit/341e63e06f0362f764256325c0fa9812bf7c0b93))
+
+
+### Bug fixes
+
+* **deps:** override glob and minimatch to patched versions ([#91](https://github.com/vasanthpai/cricoraa/issues/91)) ([042f6dd](https://github.com/vasanthpai/cricoraa/commit/042f6dd2480cafe24b0b3ee26cdef8b8662311ce))
+* **web:** keep teams in the same order on every load ([#108](https://github.com/vasanthpai/cricoraa/issues/108)) ([ddef057](https://github.com/vasanthpai/cricoraa/commit/ddef057ddd8a30162b3193bd837380818d992bff))
+* **web:** let captains create quick matches with their team ([#126](https://github.com/vasanthpai/cricoraa/issues/126)) ([8f2aa0a](https://github.com/vasanthpai/cricoraa/commit/8f2aa0a2253a37ac87a9609c9a7f654b4779beea))
+
 ## 0.1.0 (2026-12-11)
 
 
