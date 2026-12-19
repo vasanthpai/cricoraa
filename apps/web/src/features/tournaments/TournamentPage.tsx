@@ -8,7 +8,7 @@ import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { ShareLink, tournamentUrl } from '../live/ShareLiveLink';
 import { describeConditions } from '../matches/setup';
-import { useMyTeams, useTeam } from '../teams/api';
+import { ownedTeams, useMyTeams, useTeam } from '../teams/api';
 import { FormError, OfflineNotice } from '../teams/fields';
 import {
   canEditTournamentSquad,
@@ -663,7 +663,7 @@ function AddTeam({
   const grouped = stage !== undefined && stage.groups.length > 1;
   const [error, setError] = useState<string | null>(null);
   const entered = new Set(t.teams.map((team) => team.id));
-  const available = (teams.data ?? []).filter((team) => !entered.has(team.id));
+  const available = ownedTeams(teams.data).filter((team) => !entered.has(team.id));
 
   const add = async (event: FormEvent) => {
     event.preventDefault();

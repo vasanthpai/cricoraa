@@ -1,7 +1,7 @@
 -- create_match: one transaction, clear errors. Run with `supabase test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(14);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'scorer@example.com'),
@@ -109,12 +109,29 @@ select is(
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000b2","role":"authenticated"}';
 select throws_ok(
   $$ select pg_temp.try_match('{}', '{}') $$,
-  '42501', 'Both teams must be yours', 'only the teams'' owner creates their match'
+  '42501', 'You can only use teams you own or captain', 'strangers can''t use these teams'
 );
 select is(
   (select count(*)::int from public.matches),
   0,
   'and cannot see the private match'
+);
+
+-- The captain of one team, who owns the other, can.
+reset role;
+update public.teams set owner_id = '00000000-0000-0000-0000-0000000000b2'
+ where id = '10000000-0000-0000-0000-000000000002';
+update public.players set profile_id = '00000000-0000-0000-0000-0000000000b2'
+ where id = '20000000-0000-0000-0000-000000000001';
+update public.team_players set is_captain = true
+ where team_id = '10000000-0000-0000-0000-000000000001'
+   and player_id = '20000000-0000-0000-0000-000000000001';
+set local role authenticated;
+select lives_ok(
+  $$ select pg_temp.try_match(
+    '{"players":["20000000-0000-0000-0000-000000000001","20000000-0000-0000-0000-000000000002"],"captain":"20000000-0000-0000-0000-000000000001"}',
+    '{"players":["20000000-0000-0000-0000-000000000003","20000000-0000-0000-0000-000000000004"],"captain":"20000000-0000-0000-0000-000000000003"}') $$,
+  'a captain can play a quick match with their team'
 );
 
 select * from finish();

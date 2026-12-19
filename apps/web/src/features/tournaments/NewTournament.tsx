@@ -12,7 +12,7 @@ import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { bowlingPlan, conditionsFrom, describeConditions, rulesFormFor } from '../matches/setup';
 import { Choice, FormatStep } from '../matches/setup-steps';
-import { saveErrorMessage, useCreateTeam, useMyTeams } from '../teams/api';
+import { ownedTeams, saveErrorMessage, useCreateTeam, useMyTeams } from '../teams/api';
 import { FormError, OfflineNotice, PrimaryButton, TextField } from '../teams/fields';
 import { suggestShortName, validateTeam } from '../teams/team-form';
 import {
@@ -368,7 +368,7 @@ function TeamsPicker({
       {teams.isPending && <p className="text-ink-muted">Loading teams…</p>}
       <fieldset className={CARD_GRID}>
         <legend className="sr-only">Your teams</legend>
-        {teams.data?.map((team) => (
+        {ownedTeams(teams.data).map((team) => (
           <label
             key={team.id}
             className="bg-surface border-line rounded-card flex items-center gap-3 border p-3"

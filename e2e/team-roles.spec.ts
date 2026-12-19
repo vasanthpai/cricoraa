@@ -124,3 +124,62 @@ test('team roles: the captain manages the squad, squads go final, the team is ha
   await kiran.goto(eaglesUrl);
   await expect(kiran.getByText('You captain this team')).toBeVisible();
 });
+
+test('a captain plays a quick match with their team, but enters only own teams in a tournament', async ({
+  page,
+  browser,
+  request,
+}) => {
+  test.setTimeout(90_000);
+  await signInWithCode(page, request, uniqueEmail('owner'));
+  await makeTeam(page, 'Eagles', ['Kiran', 'Bilal']);
+  await page.getByRole('button', { name: 'Make an invite link' }).click();
+  const link = await page.getByLabel('Invite link').inputValue();
+  const kiran = await signInFromLink(browser, request, link, uniqueEmail('captain'), {
+    before: 'Join Eagles on Cricoraa?',
+    after: 'Join Eagles?',
+  });
+  await kiran.getByRole('radio', { name: 'Kiran' }).check();
+  await kiran.getByRole('checkbox', { name: /18 or older/ }).check();
+  await kiran.getByRole('button', { name: 'Join Eagles' }).click();
+  await expect(kiran.getByText('You', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Edit team' }).click();
+  const edit = page.getByRole('form', { name: 'Edit team' });
+  await edit.getByLabel('Captain').selectOption({ label: 'Kiran' });
+  await edit.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('You own this team')).toBeVisible();
+
+  await makeTeam(kiran, 'Lions', ['Lalit', 'Lokesh']);
+  await kiran.goto('/matches/new');
+  const teamPicker = (side: string) => kiran.getByRole('combobox', { name: side });
+  await teamPicker('Home team').selectOption({ label: 'Eagles (2)' });
+  await teamPicker('Away team').selectOption({ label: 'Lions (2)' });
+  await kiran.getByRole('button', { name: 'Next' }).click();
+  await choose(kiran, 'T5');
+  await kiran.getByRole('button', { name: 'Change rules' }).click();
+  await kiran.getByLabel('Players per side').fill('2');
+  await kiran.getByRole('checkbox', { name: 'Limit how many overs a bowler can bowl' }).uncheck();
+  await kiran.getByRole('button', { name: 'Next' }).click();
+  for (const [captain, other] of [
+    ['Kiran', 'Bilal'],
+    ['Lalit', 'Lokesh'],
+  ] as const) {
+    for (const name of [captain, other]) await kiran.getByRole('checkbox', { name }).check();
+    await kiran.getByLabel('Captain').selectOption({ label: captain });
+    await kiran.getByRole('button', { name: 'Next' }).click();
+  }
+  await choose(kiran, 'Eagles');
+  await choose(kiran, 'Bat');
+  await kiran.getByRole('button', { name: 'Create match' }).click();
+  await expect(kiran.getByRole('heading', { name: 'Eagles v Lions' })).toBeVisible();
+
+  // A tournament takes only teams its organizer owns, so it doesn't offer Eagles.
+  await kiran.goto('/tournaments/new');
+  await kiran.getByLabel('Tournament name').fill('Captain Cup');
+  await kiran.getByRole('button', { name: 'Next' }).click();
+  await choose(kiran, 'T5');
+  await kiran.getByRole('button', { name: 'Next' }).click();
+  await kiran.getByRole('button', { name: 'Next' }).click();
+  await expect(kiran.getByRole('checkbox', { name: 'Lions' })).toBeVisible();
+  await expect(kiran.getByRole('checkbox', { name: 'Eagles' })).toHaveCount(0);
+});
