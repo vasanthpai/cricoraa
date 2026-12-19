@@ -164,6 +164,12 @@ async function storeEvents(
     } catch {
       return failure('rejected', `Event ${e.seq} is not a valid event.`, { seq: e.seq });
     }
+    // The playing XI has to change with it, so only the server writes it (movePlayer).
+    if (incoming.at(-1)!.type === 'replacePlayer') {
+      return failure('rejected', 'A player is replaced by support, not by a phone.', {
+        seq: e.seq,
+      });
+    }
   }
 
   const result = replay(conditions, [...previous, ...incoming]);

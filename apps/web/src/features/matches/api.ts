@@ -1,6 +1,7 @@
 import type { PlayingConditions } from '@cricoraa/schema';
+import type { MovePlayerRequest, MovePlayerResponse } from '@cricoraa/sync';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { db, deviceId } from '../../lib/outbox';
+import { db, deviceId, unsyncedEvents } from '../../lib/outbox';
 import { supabase } from '../../lib/supabase';
 import type { Toss, XiSelection } from './setup';
 
@@ -133,6 +134,43 @@ export function useSwapPlayer(matchId: string) {
   });
 }
 
+/** A reason the admin can act on, already in words. */
+class MoveRefused extends Error {}
+
+/**
+ * Support only: the right player comes into the XI and gets everything scored under the wrong
+ * name (ADR 0022). The server replays the match, so this goes through the edge function.
+ */
+export function useMovePlayer(matchId: string) {
+  return useMutation({
+    mutationFn: async ({ outId, inId }: { outId: string; inId: string }) => {
+      // They would name the wrong player, after the server has moved on.
+      if ((await unsyncedEvents(matchId)).length > 0) {
+        throw new MoveRefused('Your last changes are still being sent. Try again in a moment.');
+      }
+      const body: MovePlayerRequest = {
+        action: 'movePlayer',
+        matchId,
+        deviceId: await deviceId(),
+        outId,
+        inId,
+      };
+      const { data, error } = await client().functions.invoke<MovePlayerResponse>('admin', {
+        body,
+      });
+      // A refusal comes back as an error that holds the reply.
+      const response = (error as { context?: unknown } | null)?.context;
+      const reply =
+        response instanceof Response
+          ? ((await response.json().catch(() => null)) as MovePlayerResponse | null)
+          : data;
+      if (reply?.ok) return;
+      throw reply?.message ? new MoveRefused(reply.message) : (error ?? new Error('No reply'));
+    },
+    onSuccess: useRefreshMatch(matchId),
+  });
+}
+
 /** Opens the match to Cricoraa support for 24 hours (ADR 0021). */
 export function useAskForHelp(matchId: string) {
   return useMutation({
@@ -181,6 +219,7 @@ export function useSwapChoices(match: MatchDetails) {
 /** The database's reason when it is one of ours. */
 export function fixErrorMessage(error: unknown): string {
   if (!navigator.onLine) return 'You’re offline. Connect to change the match.';
+  if (error instanceof MoveRefused) return error.message;
   if (error && typeof error === 'object' && 'code' in error && 'message' in error) {
     if (error.code === '22023' || error.code === '42501') return String(error.message) + '.';
   }

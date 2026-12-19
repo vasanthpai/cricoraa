@@ -2,10 +2,26 @@ import type { MatchEvent, PlayingConditions, ScoringEvent } from '@cricoraa/sche
 import { applyEvent, createMatch } from './apply-event';
 import { fail, ok, type EngineResult, type MatchState } from './types';
 
+/** Every field of an event that names a player ends in `Id`. */
+function renamePlayer(event: ScoringEvent, from: string, to: string): ScoringEvent {
+  return JSON.parse(JSON.stringify(event), (key, value: unknown) =>
+    key.endsWith('Id') && value === from ? to : value,
+  ) as ScoringEvent;
+}
+
+function namesPlayer(events: readonly ScoringEvent[], playerId: string): boolean {
+  return events.some((event) =>
+    Object.entries({ ...event, ...(event.type === 'ball' ? event.wicket : {}) }).some(
+      ([key, value]) => key.endsWith('Id') && value === playerId,
+    ),
+  );
+}
+
 /**
- * Resolve `undo` and `correction` events into the events in effect. Each scoring event or
+ * Resolve `undo`, `correction` and `replacePlayer` events into the events in effect. Each scoring event or
  * correction is one step: `undo` reverses the latest step, so an undo straight after a
- * correction brings back the events it replaced.
+ * correction brings back the events it replaced. `replacePlayer` is not a step: it renames the
+ * player in everything so far, also in what an undo could still bring back.
  */
 export function resolveEvents(events: readonly MatchEvent[]): EngineResult<ScoringEvent[]> {
   const list: ScoringEvent[] = [];
@@ -24,6 +40,18 @@ export function resolveEvents(events: readonly MatchEvent[]): EngineResult<Scori
       const removed = list.splice(e.from);
       list.push(...e.events);
       steps.push({ added: e.events.length, removed });
+    } else if (e.type === 'replacePlayer') {
+      const known = [list, ...steps.map((step) => step.removed)];
+      if (known.some((events) => namesPlayer(events, e.byId))) {
+        return fail('playerAlreadyNamed', 'The right player already took part in this match.');
+      }
+      for (const events of known) {
+        events.splice(
+          0,
+          events.length,
+          ...events.map((event) => renamePlayer(event, e.playerId, e.byId)),
+        );
+      }
     } else {
       list.push(e);
       steps.push({ added: 1, removed: [] });

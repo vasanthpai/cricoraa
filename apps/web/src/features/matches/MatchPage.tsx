@@ -1,9 +1,9 @@
 import { parsePlayingConditions, type MatchEvent, type PlayingConditions } from '@cricoraa/schema';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { COLUMNS, PAGE } from '../../components/page';
 import { loadEvents } from '../../lib/outbox';
-import { catchUpWithServer } from '../../lib/sync-client';
+import { catchUpWithServer, readServerEvents } from '../../lib/sync-client';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
@@ -21,10 +21,13 @@ import { useAuth } from '../auth/auth-context';
 export function MatchPage() {
   const { matchId = '' } = useParams();
   const match = useMatch(matchId);
-  const events = useEventsOnThisPhone(matchId);
-  const scored = events.length > 0;
   const auth = useAuth();
   const userId = auth.status === 'signedIn' ? auth.user.id : null;
+  const mine = match.data?.created_by === userId || match.data?.assigned_scorer_id === userId;
+  // Only the match's people and an admin they asked in are told about the help.
+  const asSupport = !!match.data && !mine && helpOpenUntil(match.data) !== null;
+  const { events, refresh } = useMatchEvents(matchId, asSupport);
+  const scored = events.length > 0;
 
   if (match.isPending) return <p className="text-ink-muted p-6">Loading match…</p>;
   if (!match.data) {
@@ -41,9 +44,6 @@ export function MatchPage() {
   }
 
   const { home, away, toss, playing_conditions: conditions } = match.data;
-  const mine = match.data.created_by === userId || match.data.assigned_scorer_id === userId;
-  // Only the match's people and an admin they asked in are told about the help.
-  const asSupport = !mine && helpOpenUntil(match.data) !== null;
   const team: Record<Side, { id: string; name: string }> = { home, away };
   const xi = (side: Side) =>
     match
@@ -113,6 +113,7 @@ export function MatchPage() {
           state={stateOf(conditions, events)}
           events={events}
           asSupport={asSupport}
+          onMoved={refresh}
         />
       )}
       {scored && (
@@ -165,21 +166,25 @@ export function MatchPage() {
 }
 
 /** Events scored for this match on this phone, with anything support added since. */
-function useEventsOnThisPhone(matchId: string): MatchEvent[] {
+function useMatchEvents(matchId: string, asSupport: boolean) {
   const [events, setEvents] = useState<MatchEvent[]>([]);
+  const [round, setRound] = useState(0);
   useEffect(() => {
     let cancelled = false;
     void (async () => {
       const held = await loadEvents(matchId);
-      if (!cancelled) setEvents(held);
+      // Support has no copy until they score, and it isn't theirs to keep: only look.
+      const shown = held.length === 0 && asSupport ? await readServerEvents(matchId) : held;
+      if (!cancelled) setEvents(shown);
       const newer = await catchUpWithServer(matchId);
       if (newer && !cancelled) setEvents(newer);
     })();
     return () => {
       cancelled = true;
     };
-  }, [matchId]);
-  return events;
+  }, [matchId, asSupport, round]);
+  const refresh = useCallback(() => setRound((n) => n + 1), []);
+  return { events, refresh };
 }
 
 const stateOf = (conditions: PlayingConditions, events: MatchEvent[]) => {

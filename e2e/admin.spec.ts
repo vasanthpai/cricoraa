@@ -218,3 +218,88 @@ test('support fixes a ball when the organizer asks, and everyone sees it', async
     viewer.getByText('Corrected by Cricoraa support: Both captains agreed it was a six'),
   ).toBeVisible();
 });
+
+test('support gives a wrong name’s balls to the right player, and the scorer goes on', async ({
+  page,
+  request,
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  await signInWithCode(page, request, uniqueEmail('wrong-name'));
+  await setUpMatch(page, { bench: ['Laxman', 'Tilak'] });
+  const matchPath = new URL(page.url()).pathname;
+  const matchId = matchPath.split('/').at(-1)!;
+  await page.getByRole('link', { name: 'Start scoring' }).click();
+  const pick = (group: string, name: string) =>
+    page.getByRole('region', { name: group, exact: true }).getByRole('button', { name }).click();
+  await pick('Striker', 'Lalit');
+  await pick('Non-striker', 'Lokesh');
+  await pick('Opening bowler', 'Tarun');
+  await page.getByRole('button', { name: 'Start innings' }).click();
+  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await page.getByRole('button', { name: 'Six', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+  const viewer = await (await browser.newContext()).newPage();
+  await viewer.goto(`/m/${matchId}`);
+  await expect(viewer.getByText('Lions 10/0').first()).toBeVisible();
+
+  // Lalit has batted, so the organizer can't swap him and is sent to support.
+  await page.getByRole('link', { name: '← Match' }).click();
+  await page.getByRole('button', { name: 'Swap a player' }).click();
+  await expect(page.getByRole('option', { name: 'Lalit (has played)' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Get help' }).click();
+  await page.getByLabel('What went wrong?').fill('It was Laxman batting, not Lalit');
+  await page.getByRole('button', { name: 'Ask for help' }).click();
+  await expect(page.getByText('You asked Cricoraa support for help')).toBeVisible();
+
+  const admin = await (await browser.newContext()).newPage();
+  const email = uniqueEmail('mover');
+  await signInWithCode(admin, request, email);
+  makeAdmin(email);
+  await admin.goto(`/admin/matches?match=${matchId}`);
+  const support = admin.getByRole('region', { name: 'Fix this match' });
+  await support.getByLabel('Reason for the fix').fill('Laxman opened, not Lalit');
+  await support.getByRole('button', { name: 'Start fixing' }).click();
+  await support.getByRole('link', { name: 'Open the match' }).click();
+  const move = async () => {
+    await admin.getByRole('button', { name: 'Swap a player' }).click();
+    await admin.getByLabel('Player out').selectOption({ label: 'Lalit (has played)' });
+    await admin.getByLabel('Player in').selectOption({ label: 'Laxman' });
+    await expect(admin.getByText('becomes Laxman’s. The score doesn’t change.')).toBeVisible();
+    await admin.getByRole('button', { name: 'Move everything to the new player' }).click();
+  };
+
+  // The scorer's phone still has the match, and may hold balls nobody else knows about.
+  await move();
+  await expect(admin.getByText('Another phone is scoring this match')).toBeVisible();
+  await admin.getByRole('link', { name: 'Open scoring to fix it' }).click();
+  await admin.getByRole('button', { name: 'Other phone off or lost? Take over scoring' }).click();
+  await admin.getByRole('button', { name: 'Take over', exact: true }).click();
+  await expect(admin.getByText('Lions 10/0')).toBeVisible();
+  await admin.getByRole('link', { name: '← Match' }).click();
+  await move();
+  await expect(
+    admin.getByText('Laxman is in the XI instead of Lalit, with everything scored'),
+  ).toBeVisible();
+
+  // The viewer, who never reloaded, sees the right name with the same score, and why.
+  await viewer.getByRole('tab', { name: 'Scorecard' }).click();
+  await expect(viewer.getByRole('row', { name: /Laxman.* 10\* / })).toBeVisible();
+  await expect(viewer.getByText('Lalit')).toHaveCount(0);
+  await viewer.getByRole('tab', { name: 'Info' }).click();
+  await expect(
+    viewer.getByText('Laxman replaced Lalit in the Lions XI, with everything scored'),
+  ).toBeVisible();
+
+  // The scorer goes on, and Undo still takes back the last ball, not the name.
+  await admin.goto(`/admin/matches?match=${matchId}`);
+  await support.getByRole('button', { name: 'Finish and give it back' }).click();
+  await expect(admin.getByText('Nobody asked for help, so it can’t be changed.')).toBeVisible();
+  await page.goto(`${matchPath}/score`);
+  await expect(page.getByText('Lions 10/0')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo 6 by Laxman' }).click();
+  await expect(page.getByText('Lions 4/0')).toBeVisible();
+  await expect(page.getByText('Laxman').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
+  await expect(viewer.getByText('Lions 4/0').first()).toBeVisible();
+});

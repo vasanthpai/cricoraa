@@ -253,6 +253,15 @@ describe('submit-events', () => {
     });
   });
 
+  it('a phone can’t replace a player: the playing XI has to change with it', async () => {
+    const store = new FakeStore();
+    await submit(store, outgoing(0, 2));
+    const event = { type: 'replacePlayer', playerId: 'h1', byId: 'h9' };
+    const r = await submit(store, [{ clientId: clientId(8), seq: 2, event }]);
+    expect(r.body).toMatchObject({ code: 'rejected', seq: 2 });
+    expect(store.events).toHaveLength(2);
+  });
+
   it('reports a missing match', async () => {
     const store = new FakeStore();
     store.match = null;
