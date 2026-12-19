@@ -60,6 +60,8 @@ How the app repairs the tail (`apps/web/src/features/scoring/edit-ball.ts`). Lat
 
 The scorer sees a before → after preview of every total and figure that changed, then saves one `correction`. The app's Undo label reads "Undo edit" while the correction is the latest step.
 
+`replacePlayer { playerId, byId }` is for a wrong name in the XI who has already played: everything so far under `playerId`, also balls an undo could still bring back, belongs to `byId`. It is not a step, so `undo` after it reverses the ball before. It is refused if `byId` already took part (`playerAlreadyNamed`). No score changes. Only the server writes it, together with the XI ([ADR 0022](adr/0022-replace-player-event.md)).
+
 ## Super overs
 
 When the match is tied and `superOverOnTie` is on, the result waits for a super over. The side that batted second bats first; in each repeat the side that batted second in the previous super over bats first. A super-over innings ends after `superOver.wickets` wickets, its overs, or when the target (first super-over score + 1) is reached. If it is tied again the organizer's `ifTiedAgain` applies: `repeat` (up to `maxSuperOvers`), `tie`, or `boundaryCount` (fours and sixes by batters across the whole match, super overs included; level is a tie). Unless `sameBowlerAgain` is on, whoever bowled the previous super over for a side can't bowl the next one. Rain revisions don't apply to super overs. The result is `win` with margin `{ type: 'superOver', round }` or `{ type: 'boundaryCount' }`.

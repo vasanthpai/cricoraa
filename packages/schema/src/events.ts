@@ -141,7 +141,7 @@ export const SwapStrikeEventSchema = z.object({ type: z.literal('swapStrike') })
 /** Voids the previous effective event. Events are never deleted, only voided. */
 export const UndoEventSchema = z.object({ type: z.literal('undo') });
 
-/** Events that score the match (everything except `undo` and `correction`). */
+/** Events that score the match (everything except `undo`, `correction` and `replacePlayer`). */
 export const ScoringEventSchema = z.discriminatedUnion('type', [
   BallEventSchema,
   InningsStartEventSchema,
@@ -169,10 +169,22 @@ export const CorrectionEventSchema = z.object({
   events: z.array(ScoringEventSchema).max(5000),
 });
 
+/**
+ * The wrong name was picked, and that player has batted, bowled or fielded: everything scored so
+ * far under `playerId` belongs to `byId`, who wasn't in the match yet (ADR 0022). Not a step:
+ * `undo` after it reverses the step before. Written by the server together with the playing XI.
+ */
+export const ReplacePlayerEventSchema = z.object({
+  type: z.literal('replacePlayer'),
+  playerId: PlayerIdSchema,
+  byId: PlayerIdSchema,
+});
+
 export const MatchEventSchema = z.discriminatedUnion('type', [
   ...ScoringEventSchema.options,
   UndoEventSchema,
   CorrectionEventSchema,
+  ReplacePlayerEventSchema,
 ]);
 
 export type MatchEvent = z.infer<typeof MatchEventSchema>;
