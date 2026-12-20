@@ -64,10 +64,10 @@ export async function fetchMatch(matchId: string) {
   const { data, error } = await client()
     .from('matches')
     .select(
-      `id, status, visibility, ground, toss, playing_conditions, created_at, created_by, assigned_scorer_id, tournament_id, tournaments(name, slug), ${TEAMS_WITH_SQUADS},
+      `id, status, visibility, ground, toss, playing_conditions, created_at, created_by, assigned_scorer_id, tournament_id, tournaments(name, slug, hidden_pages(reason, hidden_at)), ${TEAMS_WITH_SQUADS},
        match_players(team_id, is_captain, is_keeper, players(id, name, nickname)),
        match_changes(id, kind, before, after, changed_at, by_support),
-       support_requests(note, until), support_fixes(id, reason, fixed_at)`,
+       support_requests(note, until), support_fixes(id, reason, fixed_at), hidden_pages(reason, hidden_at)`,
     )
     .eq('id', matchId)
     .maybeSingle();

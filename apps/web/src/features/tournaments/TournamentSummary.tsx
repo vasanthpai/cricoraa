@@ -1,6 +1,8 @@
 import { rateMinimums, suggestAwards } from '@cricoraa/engine';
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { PageNotAvailable } from '../../components/PageNotAvailable';
+import { PublicFooter } from '../../components/PublicFooter';
 import { PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
 import { ImageShareSheet } from '../../components/ImageShareSheet';
@@ -21,12 +23,11 @@ export function TournamentSummary() {
   if (tournament.isPending) {
     return <p className="text-ink-muted mx-auto max-w-md p-6">Loading the summary…</p>;
   }
+  if (tournament.data === null) return <PageNotAvailable />;
   if (!tournament.data) {
     return (
       <main className="mx-auto flex max-w-md flex-col gap-4 p-6">
-        <h1 className="text-xl font-bold">
-          {tournament.isError ? 'Couldn’t load this tournament' : 'This tournament isn’t public'}
-        </h1>
+        <h1 className="text-xl font-bold">Couldn’t load this tournament</h1>
         <Link to="/" className="text-brand font-semibold">
           Go to Cricoraa
         </Link>
@@ -144,12 +145,7 @@ function Summary({ tournament: t }: { tournament: TournamentDetails }) {
           )}
         </div>
       </div>
-      <p className="text-ink-muted text-center text-xs">
-        Run on{' '}
-        <Link to="/" className="text-brand font-semibold">
-          Cricoraa
-        </Link>
-      </p>
+      <PublicFooter>Run on</PublicFooter>
     </main>
   );
 }

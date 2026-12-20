@@ -65,6 +65,6 @@ test('a viewer without an account follows the live score as balls are scored', a
 
   // A link to a match that doesn't exist (or is private) shows nothing about it.
   await viewer.goto('/m/00000000-0000-4000-8000-000000000000');
-  await expect(viewer.getByRole('heading', { name: 'This match isn’t public' })).toBeVisible();
+  await expect(viewer.getByRole('heading', { name: 'This page isn’t available' })).toBeVisible();
   await viewerContext.close();
 });

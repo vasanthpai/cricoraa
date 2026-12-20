@@ -46,7 +46,12 @@ export type AdminMatch = {
   fixing: string | null;
   lock: { until: string | null } | null;
   refused: { reason: RefusalReason; seq: number; times: number; lastAt: string }[];
-  actions: { action: 'rebuildScore' | 'freeLock' | 'startFix'; at: string; mine: boolean }[];
+  /** Newest first. */
+  actions: {
+    action: 'rebuildScore' | 'freeLock' | 'startFix' | 'hidePage' | 'showPage';
+    at: string;
+    mine: boolean;
+  }[];
 };
 
 export const REASONS: Record<RefusalReason, string> = {
@@ -61,6 +66,8 @@ export const ACTIONS: Record<AdminMatch['actions'][number]['action'], string> = 
   rebuildScore: 'Score rebuilt',
   freeLock: 'Scoring phone freed',
   startFix: 'Fix started',
+  hidePage: 'Hidden from the public',
+  showPage: 'Shown again',
 };
 
 export type Level = 'good' | 'watch' | 'bad';

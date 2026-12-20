@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { contactEmail } from '../../lib/contact';
 
 /** What Cricoraa collects. Keep in step with lib/telemetry.ts and docs/environments.md. */
 export function Privacy() {
@@ -25,6 +26,24 @@ export function Privacy() {
           leave a team at any time, and the team can unlink an account that claimed the wrong name.
           The balls you played stay in the scorecards.
         </p>
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">Public pages</h2>
+        <p>
+          We can take a public match or tournament off the public pages, for example when it shows
+          someone’s phone number. Its organizer still sees it and the reason, nothing is deleted,
+          and we can show it again. We keep a record of what we hid, when and why.
+        </p>
+        {contactEmail && (
+          <p>
+            If a page shows something it shouldn’t, tap “Report this page” at the bottom of it, or
+            write to{' '}
+            <a href={`mailto:${contactEmail}`} className="text-brand font-semibold">
+              {contactEmail}
+            </a>
+            .
+          </p>
+        )}
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Error reports</h2>

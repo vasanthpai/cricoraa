@@ -249,7 +249,7 @@ test('walkovers, the points table, a draw of lots and the public page', async ({
 
   // A link to a tournament that doesn't exist (or is private) shows nothing about it.
   await viewer.goto('/t/no-such-cup-zzzz');
-  await expect(viewer.getByRole('heading', { name: 'This tournament isn’t public' })).toBeVisible();
+  await expect(viewer.getByRole('heading', { name: 'This page isn’t available' })).toBeVisible();
   await viewerContext.close();
 });
 

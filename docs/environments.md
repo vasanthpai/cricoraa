@@ -13,12 +13,13 @@ Both cloud environments fit Supabase's free plan (two active projects). Free pro
 
 The web app reads build-time variables (see `apps/web/.env.example`):
 
-| Variable                                      | Purpose                                                             |
-| --------------------------------------------- | ------------------------------------------------------------------- |
-| `VITE_APP_ENV`                                | `local`, `preview`, `staging` or `production`                       |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Public Supabase connection (safe in the browser; RLS protects data) |
-| `VITE_SENTRY_DSN`, `VITE_POSTHOG_KEY`         | Monitoring (staging and production)                                 |
-| `VITE_POSTHOG_HOST`                           | PostHog region, e.g. `https://eu.i.posthog.com` (the default)       |
+| Variable                                               | Purpose                                                                                                                 |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `VITE_APP_ENV`                                         | `local`, `preview`, `staging` or `production`                                                                           |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`          | Public Supabase connection (safe in the browser; RLS protects data)                                                     |
+| `VITE_SENTRY_DSN`, `VITE_POSTHOG_KEY`                  | Monitoring (staging and production)                                                                                     |
+| `VITE_POSTHOG_HOST`                                    | PostHog region, e.g. `https://eu.i.posthog.com` (the default)                                                           |
+| `VITE_CONTACT_EMAIL` (GitHub variable `CONTACT_EMAIL`) | Where "Report this page" writes to. Everyone can read it, so don't use a personal address. Unset: the link doesn't show |
 
 ## Monitoring (Sentry and PostHog)
 

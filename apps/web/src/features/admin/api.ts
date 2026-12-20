@@ -6,6 +6,7 @@ import { sync } from '../../lib/sync-client';
 import { matchKeys } from '../matches/api';
 import type { AdminHealth, AdminMatch } from './health';
 import type { AdminOverview } from './overview';
+import type { AdminPageInfo, HiddenPageRow, PageKey } from './pages';
 
 function client() {
   if (!supabase) throw new Error('Supabase is not configured');
@@ -59,6 +60,60 @@ export function useAdminHealth() {
       if (error) throw error;
       return data as unknown as AdminHealth;
     },
+  });
+}
+
+export function useAdminPage({ kind, key }: PageKey) {
+  return useQuery({
+    queryKey: ['admin', 'pages', kind, key],
+    retry: (count, error) => !isRefused(error) && count < 2,
+    queryFn: async () => {
+      const { data, error } = await client().rpc('admin_page', { p_kind: kind, p_key: key });
+      if (error) throw error;
+      return data as unknown as AdminPageInfo | null;
+    },
+  });
+}
+
+export function useHiddenPages() {
+  return useQuery({
+    queryKey: ['admin', 'pages', 'hidden'],
+    retry: (count, error) => !isRefused(error) && count < 2,
+    queryFn: async () => {
+      const { data, error } = await client().rpc('admin_hidden_pages');
+      if (error) throw error;
+      return data as unknown as HiddenPageRow[];
+    },
+  });
+}
+
+/** Takes a public match or tournament down, or puts it back. Its own people still see it. */
+export function useHidePage() {
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ page, reason }: { page: AdminPageInfo; reason: string }) => {
+      const { error } = await client().rpc('admin_hide_page', {
+        p_kind: page.kind,
+        p_id: page.id,
+        p_reason: reason,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => queries.invalidateQueries({ queryKey: ['admin'] }),
+  });
+}
+
+export function useShowPage() {
+  const queries = useQueryClient();
+  return useMutation({
+    mutationFn: async (page: AdminPageInfo) => {
+      const { error } = await client().rpc('admin_show_page', {
+        p_kind: page.kind,
+        p_id: page.id,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => queries.invalidateQueries({ queryKey: ['admin'] }),
   });
 }
 
