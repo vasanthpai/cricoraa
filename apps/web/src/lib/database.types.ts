@@ -645,6 +645,9 @@ isOneToOne: false
 "admin_match":
 { Args: { "p_match_id": string }; Returns: Json
                            },
+"admin_move_player":
+{ Args: { "p_admin_id": string,"p_device_id": string,"p_in": string,"p_match_id": string,"p_next_seq": number,"p_out": string,"p_result"?: Json,"p_state": Json }; Returns: undefined
+                           },
 "admin_overview":
 { Args: { "p_days"?: number }; Returns: Json
                            },

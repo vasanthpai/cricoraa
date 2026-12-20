@@ -1,13 +1,14 @@
 // admin: checks a match's stored score against its balls, and writes it again when it is wrong.
+// Also moves a wrong name's balls to the right player when a match asked for help (ADR 0022).
 //
-// The logic is `handleAdmin` in @cricoraa/sync (tested with Vitest), with the same engine as the
+// The logic is `handleAdmin` and `handleMovePlayer` in @cricoraa/sync (tested with Vitest), with the same engine as the
 // phones. Whether the caller is an admin is the database's answer, never the request's. The answer
 // says only whether the score matches, so a private match stays private (ADR 0021).
 //
 // `pnpm build:functions` bundles the engine into ../_shared/engine.js before serve/deploy.
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { handleAdmin } from '../_shared/engine.js';
+import { handleAdmin, handleMovePlayer } from '../_shared/engine.js';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -93,10 +94,36 @@ Deno.serve(async (req) => {
         if (error) throw error;
         return true;
       },
+      async move(args: {
+        matchId: string;
+        deviceId: string;
+        outId: string;
+        inId: string;
+        nextSeq: number;
+        state: { result: unknown };
+      }) {
+        const { error } = await service.rpc('admin_move_player', {
+          p_match_id: args.matchId,
+          p_admin_id: userId,
+          p_device_id: args.deviceId,
+          p_out: args.outId,
+          p_in: args.inId,
+          p_next_seq: args.nextSeq,
+          p_state: args.state,
+          p_result: args.state.result,
+        });
+        if (!error) return { kind: 'saved' };
+        if (error.code === 'CR409') return { kind: 'stale' };
+        if (error.code === '22023' || error.code === '42501') {
+          return { kind: 'refused', message: `${error.message}.` };
+        }
+        throw error;
+      },
     };
 
     const body = await req.json().catch(() => null);
-    const reply = await handleAdmin(body, isAdmin === true, store);
+    const handle = body?.action === 'movePlayer' ? handleMovePlayer : handleAdmin;
+    const reply = await handle(body, isAdmin === true, store);
     return json(reply.body, reply.status);
   } catch (error) {
     console.error(error);

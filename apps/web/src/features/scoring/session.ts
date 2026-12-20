@@ -363,7 +363,7 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
   const steps: MatchEvent['type'][] = [];
   for (const e of events) {
     if (e.type === 'undo') steps.pop();
-    else steps.push(e.type);
+    else if (e.type !== 'replacePlayer') steps.push(e.type);
   }
   if (steps.at(-1) === 'correction') return 'edit';
   const last = resolved.value.at(-1);

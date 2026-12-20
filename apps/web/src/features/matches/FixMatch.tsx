@@ -6,6 +6,7 @@ import { FormError, OfflineNotice, PrimaryButton, SelectField } from '../teams/f
 import {
   fixErrorMessage,
   useChangeToss,
+  useMovePlayer,
   useSwapChoices,
   useSwapPlayer,
   type MatchDetails,
@@ -21,7 +22,11 @@ type Props = { match: MatchDetails; state: MatchState | null; events: MatchEvent
  * A wrong toss or a wrong name in the XI, put right by the organizer, the scorer or, when they
  * asked for help, support.
  */
-export function FixMatch({ asSupport, ...props }: Props & { asSupport: boolean }) {
+export function FixMatch({
+  asSupport,
+  onMoved,
+  ...props
+}: Props & { asSupport: boolean; onMoved: () => void }) {
   const [open, setOpen] = useState<'toss' | 'player' | 'help' | null>(null);
   const helping = helpOpenUntil(props.match) !== null;
   const [done, setDone] = useState<string | null>(null);
@@ -58,7 +63,9 @@ export function FixMatch({ asSupport, ...props }: Props & { asSupport: boolean }
         </p>
       )}
       {open === 'toss' && <TossForm {...props} onDone={finish} />}
-      {open === 'player' && <PlayerForm {...props} onDone={finish} />}
+      {open === 'player' && (
+        <PlayerForm {...props} asSupport={asSupport} onMoved={onMoved} onDone={finish} />
+      )}
       {open === 'help' && <HelpForm match={props.match} onDone={finish} />}
     </section>
   );
@@ -100,10 +107,13 @@ function PlayerForm({
   match,
   state,
   events,
+  asSupport,
+  onMoved,
   onDone,
-}: Props & { onDone: (message: string) => void }) {
+}: Props & { asSupport: boolean; onMoved: () => void; onDone: (message: string) => void }) {
   const online = useOnline();
   const swap = useSwapPlayer(match.id);
+  const move = useMovePlayer(match.id);
   const squads = useSwapChoices(match);
   const [outId, setOutId] = useState('');
   const [inId, setInId] = useState('');
@@ -115,6 +125,10 @@ function PlayerForm({
   const bench = out
     ? (squads.data ?? []).filter((p) => p.teamId === out.team_id && !playing.has(p.id))
     : [];
+  // Only support can choose someone who has played: their part in the match moves too.
+  const moving = !!out && tookPart(outId, state, events);
+  const saving = swap.isPending || move.isPending;
+  const incomingName = bench.find((p) => p.id === inId)?.name;
   const role = out?.is_captain ? 'captain' : out?.is_keeper ? 'keeper' : null;
 
   const submit = (event: FormEvent) => {
@@ -122,10 +136,17 @@ function PlayerForm({
     const incoming = bench.find((p) => p.id === inId);
     if (!out || !incoming) return setError('Choose who goes out and who comes in.');
     setError(null);
-    swap.mutate(
+    (moving ? move : swap).mutate(
       { outId, inId },
       {
-        onSuccess: () => onDone(`${incoming.name} is in the XI instead of ${out.players.name}.`),
+        onSuccess: () => {
+          if (moving) onMoved();
+          onDone(
+            `${incoming.name} is in the XI instead of ${out.players.name}${
+              moving ? ', with everything scored under that name' : ''
+            }.`,
+          );
+        },
         onError: (cause) => setError(fixErrorMessage(cause)),
       },
     );
@@ -135,8 +156,9 @@ function PlayerForm({
     <form onSubmit={submit} aria-label="Swap a player" className={CARD} noValidate>
       <OfflineNotice />
       <p className="text-ink-muted text-sm">
-        For a wrong name in the XI. Players who have batted, bowled or taken a catch can’t be
-        swapped.
+        {asSupport
+          ? 'For a wrong name in the XI. If that player has played, everything scored under the name moves to the right player.'
+          : 'For a wrong name in the XI. Players who have batted, bowled or taken a catch can’t be swapped. If one of them is wrong, tap Get help.'}
       </p>
       <label className="flex flex-col gap-1 text-sm font-semibold">
         Player out
@@ -157,7 +179,7 @@ function PlayerForm({
                 .map(({ players: p }) => {
                   const played = tookPart(p.id, state, events);
                   return (
-                    <option key={p.id} value={p.id} disabled={played}>
+                    <option key={p.id} value={p.id} disabled={played && !asSupport}>
                       {p.name}
                       {played && ' (has played)'}
                     </option>
@@ -188,10 +210,16 @@ function PlayerForm({
           {out!.players.name} is the {role}, so the new player becomes {role}.
         </p>
       )}
+      {moving && (
+        <p className="text-extra text-sm">
+          {out.players.name} has played. Every ball, wicket and catch under that name becomes{' '}
+          {incomingName ?? 'the new player'}’s. The score doesn’t change.
+        </p>
+      )}
       {squads.isError && <FormError message="Couldn’t load the squads. Check your connection." />}
       <FormError message={error} />
-      <PrimaryButton type="submit" disabled={!online || swap.isPending}>
-        {swap.isPending ? 'Saving…' : 'Swap the player'}
+      <PrimaryButton type="submit" disabled={!online || saving}>
+        {saving ? 'Saving…' : moving ? 'Move everything to the new player' : 'Swap the player'}
       </PrimaryButton>
     </form>
   );

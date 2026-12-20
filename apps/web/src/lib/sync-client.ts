@@ -108,6 +108,12 @@ async function serverEvents(matchId: string) {
   }));
 }
 
+/** What the server has, for support reading a match this device doesn't keep a copy of. */
+export async function readServerEvents(matchId: string): Promise<MatchEvent[]> {
+  const rows = await serverEvents(matchId).catch(() => null);
+  return rows?.map((row) => row.event) ?? [];
+}
+
 /**
  * Loads the server's events for a match into this phone's outbox, replacing what the phone has
  * for it. Returns the events, or null when the server has none or can't be reached.

@@ -360,6 +360,11 @@ describe('lastEventLabel', () => {
     };
     expect(lastEventLabel(events([open, four]), names)).toBe('4 by Lalit');
     expect(lastEventLabel(events([open, ball(0)]), names)).toBe('dot ball');
+    // Moving a wrong name's balls isn't a step: Undo still means the ball, with the right name.
+    const moved = { type: 'replacePlayer', playerId: open.strikerId, byId: 'h9' } as const;
+    expect(lastEventLabel(events([open, four, moved]), { ...names, h9: 'Laxman' })).toBe(
+      '4 by Laxman',
+    );
     expect(lastEventLabel(events([...firstOver, ...over('a2').slice(0, 1)]), names)).toBe(
       'Tejas to bowl',
     );

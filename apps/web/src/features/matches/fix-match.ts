@@ -63,7 +63,10 @@ export function matchChangeText(
   }
   const out = change.before as { name: string; teamId: string };
   const team = out.teamId === match.home.id ? match.home : match.away;
-  return `${(change.after as { name: string }).name} replaced ${out.name} in the ${team.name} XI`;
+  const incoming = change.after as { name: string; withBalls?: boolean };
+  return `${incoming.name} replaced ${out.name} in the ${team.name} XI${
+    incoming.withBalls ? ', with everything scored under that name' : ''
+  }`;
 }
 
 /** When the help asked for ends, or null when support has no way in (only its people are told). */
@@ -102,11 +105,13 @@ export function namesUnknownPlayer(
     .flatMap((event) => (event.type === 'correction' ? event.events : [event]))
     .some((event) => {
       const ids =
-        event.type === 'batterIn' || event.type === 'bowlerChange'
-          ? [event.playerId]
-          : event.type === 'inningsStart'
-            ? [event.strikerId, event.nonStrikerId, event.bowlerId]
-            : [];
+        event.type === 'replacePlayer'
+          ? [event.byId]
+          : event.type === 'batterIn' || event.type === 'bowlerChange'
+            ? [event.playerId]
+            : event.type === 'inningsStart'
+              ? [event.strikerId, event.nonStrikerId, event.bowlerId]
+              : [];
       return ids.some((id) => id !== null && !known.has(id));
     });
 }

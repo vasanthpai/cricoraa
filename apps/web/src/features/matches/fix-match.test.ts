@@ -133,6 +133,17 @@ describe('matchChangeText', () => {
         match,
       ),
     ).toBe('Dev replaced Manoj in the Lions XI');
+    expect(
+      matchChangeText(
+        {
+          ...at,
+          kind: 'player',
+          before: { name: 'Manoj', teamId: 'H' },
+          after: { name: 'Dev', withBalls: true },
+        },
+        match,
+      ),
+    ).toBe('Dev replaced Manoj in the Lions XI, with everything scored under that name');
   });
 });
 
@@ -140,6 +151,8 @@ describe('namesUnknownPlayer', () => {
   it('notices a player swapped in after the viewer opened the page', () => {
     expect(namesUnknownPlayer(log({ ...start, bowlerId: 'a1' }), match)).toBe(false);
     expect(namesUnknownPlayer(log({ type: 'batterIn', playerId: 'h9' }), match)).toBe(true);
+    const moved = log({ type: 'replacePlayer', playerId: 'h1', byId: 'h9' });
+    expect(namesUnknownPlayer(moved, match)).toBe(true);
     expect(
       namesUnknownPlayer(
         log({ type: 'correction', from: 0, events: [{ ...start, bowlerId: 'a9' }] }),
