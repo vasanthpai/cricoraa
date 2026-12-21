@@ -174,6 +174,13 @@ export async function forgetMatch(matchId: string): Promise<void> {
   });
 }
 
+/** Empties this phone: the account is deleted, and its balls and matches go with it. */
+export async function forgetEverything(): Promise<void> {
+  await db.transaction('rw', db.outbox, db.matches, db.settings, async () => {
+    await Promise.all([db.outbox.clear(), db.matches.clear(), db.settings.clear()]);
+  });
+}
+
 /** Matches with events on this phone. */
 export async function matchIdsOnPhone(): Promise<string[]> {
   const keys = (await db.outbox.orderBy('[matchId+seq]').keys()) as unknown as [string, number][];

@@ -5,6 +5,7 @@ import { PublicLayout } from './components/PublicLayout';
 import { AppShell } from './components/AppShell';
 import { ErrorScreen } from './components/ErrorScreen';
 import { Account } from './features/account/Account';
+import { AccountDeleted, DeleteAccount } from './features/account/DeleteAccount';
 import { AuthCallback } from './features/auth/AuthCallback';
 import { useAuth } from './features/auth/auth-context';
 import { RequireAuth } from './features/auth/RequireAuth';
@@ -47,6 +48,7 @@ const router = createBrowserRouter([
       { path: '/auth/callback', element: <AuthCallback /> },
       { path: '/demo', element: <DemoScorer /> },
       { path: '/privacy', element: <Privacy /> },
+      { path: '/account-deleted', element: <AccountDeleted /> },
       // Public: anyone with the link follows the score, signed in or not.
       {
         element: <PublicLayout />,
@@ -81,6 +83,7 @@ const router = createBrowserRouter([
                 element: <StartFixture />,
               },
               { path: '/account', element: <Account /> },
+              { path: '/account/delete', element: <DeleteAccount /> },
               {
                 path: '/admin/:tab?',
                 element: (

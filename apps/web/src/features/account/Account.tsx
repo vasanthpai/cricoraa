@@ -79,6 +79,9 @@ export function Account() {
       <Link to="/privacy" className="text-ink-muted text-center text-sm underline">
         Privacy: what Cricoraa collects
       </Link>
+      <Link to="/account/delete" className="text-ink-muted text-center text-sm underline">
+        Delete my account
+      </Link>
     </main>
   );
 }
