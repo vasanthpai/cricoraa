@@ -99,6 +99,7 @@ test('an admin finds a stuck match, rebuilds its score and frees the scoring pho
     'Scores behind',
     'Quiet live matches',
     'Database size',
+    'New errors',
   ]);
   await expect(checks).toContainText('Another phone is the scoring phone');
 
