@@ -15,6 +15,7 @@ function client() {
 export const inviteKeys = {
   team: (teamId: string) => ['invites', 'team', teamId] as const,
   owner: (teamId: string) => ['invites', 'owner', teamId] as const,
+  tournament: (tournamentId: string) => ['invites', 'tournament', tournamentId] as const,
   scorer: (matchId: string) => ['invites', 'scorer', matchId] as const,
   preview: (token: string) => ['invites', 'preview', token] as const,
   playsFor: (userId: string) => ['teams', 'playsFor', userId] as const,
@@ -31,6 +32,9 @@ export const scorerShareText = (home: string, away: string) =>
 export const handOverShareText = (teamName: string) =>
   `Take over ${teamName} on Cricoraa: you’ll be its owner`;
 
+export const tournamentHandOverText = (tournament: string) =>
+  `Take over ${tournament} on Cricoraa: you’ll be its organizer`;
+
 /** "until Tue 22 Dec": short enough for a phone, with the weekday people plan by. */
 export function untilText(iso: string): string {
   const date = new Date(iso);
@@ -41,10 +45,11 @@ export type InvitePreview =
   | { status: 'unknown' }
   | {
       status: 'open' | 'expired' | 'revoked' | 'used';
-      /** `squad` joins the squad; `team_owner` hands the team over; `scorer` scores one match. */
-      kind: 'squad' | 'team_owner' | 'scorer';
+      /** `squad` joins the squad; `team_owner` hands the team over; `scorer` scores one match;
+       * `tournament_owner` hands the tournament over. */
+      kind: 'squad' | 'team_owner' | 'scorer' | 'tournament_owner';
       isOwner: boolean;
-      /** Null for a scorer link. */
+      /** Null for a scorer or tournament link. */
       team: {
         id: string;
         name: string;
@@ -61,6 +66,14 @@ export type InvitePreview =
         away: string;
         started: boolean;
         isScorer: boolean;
+      } | null;
+      /** A tournament hand-over's tournament, and the teams that come with it. */
+      tournament: {
+        id: string;
+        name: string;
+        logoPath: string | null;
+        isOwner: boolean;
+        teams: string[];
       } | null;
       expiresAt: string;
       signedIn: boolean;
@@ -199,6 +212,80 @@ export function useAcceptOwnerInvite(token: string) {
         queryClient.invalidateQueries({ queryKey: ['teams'] }),
         queryClient.invalidateQueries({ queryKey: ['invites'] }),
       ]),
+  });
+}
+
+/** The tournament's unused hand-over link, if any (only its organizer can read it). */
+export function useTournamentOwnerInvite(tournamentId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: inviteKeys.tournament(tournamentId),
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('invites')
+        .select('id, expires_at, include_teams')
+        .eq('tournament_id', tournamentId)
+        .eq('kind', 'tournament_owner')
+        .is('revoked_at', null)
+        .is('used_at', null)
+        .gt('expires_at', new Date().toISOString())
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useCreateTournamentOwnerInvite(tournamentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (includeTeams: boolean) => {
+      const { data, error } = await client()
+        .rpc('create_tournament_owner_invite', {
+          p_tournament_id: tournamentId,
+          p_include_teams: includeTeams,
+        })
+        .single();
+      if (error) throw error;
+      return { token: data.token, expiresAt: data.expires_at };
+    },
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: inviteKeys.tournament(tournamentId) }),
+  });
+}
+
+export function useRevokeTournamentOwnerInvite(tournamentId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await client().rpc('revoke_tournament_owner_invite', {
+        p_tournament_id: tournamentId,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: inviteKeys.tournament(tournamentId) }),
+  });
+}
+
+/** Tournament, matches and maybe teams change hands, so everything shown is fetched again. */
+export function useAcceptTournamentOwnerInvite(token: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (adult: boolean) => {
+      const { data, error } = await client().rpc('accept_tournament_owner_invite', {
+        p_token: token,
+        p_adult: adult,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () =>
+      Promise.all(
+        ['tournaments', 'matches', 'teams', 'invites'].map((key) =>
+          queryClient.invalidateQueries({ queryKey: [key] }),
+        ),
+      ),
   });
 }
 

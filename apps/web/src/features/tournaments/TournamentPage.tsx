@@ -31,6 +31,7 @@ import { champion } from './bracket';
 import { FixturesTab } from './FixturesTab';
 import { ballText, datesText, RULES_PRESET_LABEL, STATUS_LABEL } from './labels';
 import { Groups } from './Groups';
+import { HandOverTournament } from './HandOverTournament';
 import { PointsTables } from './PointsTable';
 import { overview } from './overview';
 import { groupTables } from './table';
@@ -249,6 +250,7 @@ export function TournamentView({
             .map((stage) => stage.name)}
         />
       )}
+      {isOwner && <HandOverTournament tournament={t} />}
     </>
   );
 }
