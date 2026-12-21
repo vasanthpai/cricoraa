@@ -674,6 +674,9 @@ isOneToOne: false
 "admin_hide_page":
 { Args: { "p_id": string,"p_kind": string,"p_reason": string }; Returns: undefined
                            },
+"admin_highlights":
+{ Args: { "p_this_month": boolean }; Returns: Json
+                           },
 "admin_match":
 { Args: { "p_match_id": string }; Returns: Json
                            },

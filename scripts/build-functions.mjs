@@ -8,7 +8,7 @@ await build({
     contents: `
       export * from '@cricoraa/engine';
       export { parseMatchEvent, parsePlayingConditions } from '@cricoraa/schema';
-      export { handleAdmin, handleMovePlayer, handleSubmit } from '@cricoraa/sync';
+      export { handleAdmin, handleErrors, handleMovePlayer, handleSubmit } from '@cricoraa/sync';
     `,
     resolveDir: fileURLToPath(new URL('../apps/web', import.meta.url)),
     loader: 'ts',

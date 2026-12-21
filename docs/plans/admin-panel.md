@@ -101,7 +101,7 @@ The admin can help with **any mistake in a match**, but not secretly and not by 
 - Totals: matches, balls, runs, sixes and wickets, all time and this month.
 - Highlights: highest total, highest score, best bowling and the busiest tournaments.
 - **Only public matches count here**, and hidden ones don't.
-- A button copies the text.
+- A button copies the text, without names unless you add them on purpose.
 
 ## Who is an admin
 

@@ -1,11 +1,13 @@
-import type { AdminRequest, AdminResponse } from '@cricoraa/sync';
+import type { AdminRequest, AdminResponse, ErrorsRequest, ErrorsResponse } from '@cricoraa/sync';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { forgetMatch } from '../../lib/outbox';
+import { env } from '../../lib/env';
 import { supabase } from '../../lib/supabase';
 import { sync } from '../../lib/sync-client';
 import { matchKeys } from '../matches/api';
 import type { AdminHealth, AdminMatch } from './health';
 import type { AdminOverview } from './overview';
+import type { AdminHighlights } from './promotion';
 import type { AdminPageInfo, HiddenPageRow, PageKey } from './pages';
 
 function client() {
@@ -59,6 +61,35 @@ export function useAdminHealth() {
       const { data, error } = await client().rpc('admin_health');
       if (error) throw error;
       return data as unknown as AdminHealth;
+    },
+  });
+}
+
+/** Open errors in Sentry, asked by our server. Apart from the other checks: Sentry can be slow. */
+export function useNewErrors() {
+  return useQuery({
+    queryKey: ['admin', 'errors'],
+    refetchInterval: 5 * 60_000,
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await client().functions.invoke<ErrorsResponse>('admin', {
+        body: { action: 'errors', environment: env.appEnv } satisfies ErrorsRequest,
+      });
+      if (error) throw error;
+      if (!data?.ok) throw new Error('No answer');
+      return data.errors;
+    },
+  });
+}
+
+export function useAdminHighlights(thisMonth: boolean) {
+  return useQuery({
+    queryKey: ['admin', 'highlights', thisMonth],
+    retry: (count, error) => !isRefused(error) && count < 2,
+    queryFn: async () => {
+      const { data, error } = await client().rpc('admin_highlights', { p_this_month: thisMonth });
+      if (error) throw error;
+      return data as unknown as AdminHighlights;
     },
   });
 }

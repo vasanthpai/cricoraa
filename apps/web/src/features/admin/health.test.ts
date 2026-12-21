@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agoText, checkText, healthLines, matchIdIn, type AdminHealth } from './health';
+import { agoText, checkText, errorsLine, healthLines, matchIdIn, type AdminHealth } from './health';
 
 const NOW = Date.parse('2026-12-18T10:00:00Z');
 const ID = '30000000-0000-0000-0000-000000000001';
@@ -24,6 +24,28 @@ const refusal = {
   lastAt: '2026-12-18T09:50:00Z',
   continued: false,
 };
+
+describe('new errors', () => {
+  it('asks for a look only when there are some', () => {
+    expect(errorsLine({ kind: 'counted', count: 0, more: false })).toMatchObject({ level: 'good' });
+    expect(errorsLine({ kind: 'counted', count: 1, more: false })).toMatchObject({
+      level: 'watch',
+      summary: '1 open error in the last 24 hours.',
+    });
+    expect(errorsLine({ kind: 'counted', count: 100, more: true }).summary).toBe(
+      '100 or more open errors in the last 24 hours.',
+    );
+  });
+
+  it('never says fine when nobody looked', () => {
+    expect(errorsLine({ kind: 'notConnected' }).level).toBe('off');
+    expect(errorsLine(null).level).toBe('off');
+    expect(errorsLine({ kind: 'unreachable', status: 401 })).toMatchObject({
+      level: 'off',
+      summary: 'Sentry refused our token.',
+    });
+  });
+});
 
 describe('system health', () => {
   it('is all fine when nothing is wrong', () => {

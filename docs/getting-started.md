@@ -96,4 +96,8 @@ The **Release** workflow keeps a release PR open. When v0.1 is ready, merge it: 
 ## Monitoring (optional until v0.1 ships)
 
 - **Sentry** (errors): create a React project; set `SENTRY_DSN`, `SENTRY_ORG` and `SENTRY_PROJECT`, and an auth token with release and source map rights as the secret `SENTRY_AUTH_TOKEN`.
+- **Sentry in the admin panel** (optional): the "New errors" line in System health needs its own read-only token, kept in Supabase and nowhere else.
+  1. In Sentry: **Settings → Developer Settings → Custom Integrations → Create New Integration → Internal Integration**. Name it "Cricoraa admin", set **Issue & Event** to **Read**, leave everything else at "No Access", save, and create a token on its page.
+  2. In Supabase, in the staging project and again in production: **Edge Functions → Secrets**. Add `SENTRY_READ_TOKEN` (the token), `SENTRY_ORG` and `SENTRY_PROJECT` (the short names in Sentry's addresses). If the Sentry organization is stored in the EU, also `SENTRY_URL` = `https://de.sentry.io`.
+  3. No deploy is needed. Open **Admin → System health**.
 - **PostHog** (product analytics): create a project; set `POSTHOG_KEY` and `POSTHOG_HOST`, and turn on "Discard client IP data". What each sends: [environments.md](environments.md#monitoring-sentry-and-posthog).

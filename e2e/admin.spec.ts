@@ -379,3 +379,45 @@ test('an admin hides a public match and a tournament, and shows them again', asy
   await expect(notice).toContainText('Its matches are hidden too');
   await expect(page.getByRole('button', { name: 'Share' })).toHaveCount(0);
 });
+
+test('an admin copies a post about public matches, with names only on purpose', async ({
+  page,
+  request,
+}) => {
+  const email = uniqueEmail('promoter');
+  await signInWithCode(page, request, email);
+  await setUpMatch(page);
+  const matchId = /[0-9a-f-]{36}/.exec(page.url())![0];
+  // A finished match, as the server stores it.
+  psql(
+    `insert into public.match_events (match_id, seq, client_id, type, payload, created_by)
+     select id, 0, gen_random_uuid(), 'inningsStart', '{}', created_by
+       from public.matches where id = '${matchId}';
+     insert into public.match_snapshots (match_id, last_seq, result, state)
+     select '${matchId}', 0, '{"kind":"win"}', jsonb_build_object('innings', jsonb_build_array(
+       jsonb_build_object('battingSide', 'home', 'runs', 60, 'wickets', 1, 'legalBalls', 30,
+         'superOver', null, 'bowlers', '{}'::jsonb, 'batters', jsonb_build_object(p.id,
+           jsonb_build_object('runs', 50, 'balls', 20, 'sixes', 3, 'status', 'notOut')))))
+       from public.match_players mp join public.players p on p.id = mp.player_id
+      where mp.match_id = '${matchId}' and p.name = 'Lalit'`,
+  );
+  makeAdmin(email);
+  await page.goto('/admin/promotion');
+  const highlights = page.getByRole('region', { name: 'Highlights' });
+  await expect(highlights.getByText('Highest total')).toBeVisible();
+  const post = page.getByRole('region', { name: 'Post' });
+  await expect(post).toContainText('Cricket on Cricoraa in');
+  await expect(post).toContainText('Highest score:');
+  // Other tests finish matches too, so only the shape of the names is certain.
+  await expect(post.getByText(/Highest score: .*\(.+ against .+\)/)).toHaveCount(0);
+  await post.getByRole('checkbox', { name: /Add names/ }).check();
+  await expect(post.getByText(/Highest score: .*\(.+ against .+\)/)).toBeVisible();
+  await page.getByRole('button', { name: 'All time' }).click();
+  await expect(post).toContainText('Cricket on Cricoraa so far');
+
+  // No token on a test server: the check says so instead of saying that all is fine.
+  await page.goto('/admin/health');
+  await expect(page.getByRole('list', { name: 'Checks' })).toContainText(
+    'Sentry isn’t connected here',
+  );
+});

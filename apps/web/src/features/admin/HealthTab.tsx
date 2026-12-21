@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
-import { useAdminHealth } from './api';
-import { agoText, healthLines } from './health';
+import { useAdminHealth, useNewErrors } from './api';
+import { agoText, errorsLine, healthLines } from './health';
 import { LevelBadge } from './LevelBadge';
 
 const ELSEWHERE = [
@@ -12,6 +12,7 @@ const ELSEWHERE = [
 /** Is anything broken right now? Refreshes every minute. */
 export function HealthTab() {
   const health = useAdminHealth();
+  const errors = useNewErrors();
   if (health.isPending) return <p className="text-ink-muted">Checking…</p>;
   if (!health.data) {
     return (
@@ -21,6 +22,8 @@ export function HealthTab() {
     );
   }
   const now = health.dataUpdatedAt;
+  const lines = healthLines(health.data, now);
+  if (!errors.isPending) lines.push(errorsLine(errors.isError ? null : errors.data));
   return (
     <>
       {health.isError && (
@@ -30,7 +33,7 @@ export function HealthTab() {
         </p>
       )}
       <ul aria-label="Checks" className="grid gap-3 lg:grid-cols-2 lg:items-start">
-        {healthLines(health.data, now).map((line) => (
+        {lines.map((line) => (
           <li
             key={line.title}
             className="bg-surface border-line rounded-card flex flex-col gap-2 border px-4 py-3"

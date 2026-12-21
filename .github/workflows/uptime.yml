@@ -1,0 +1,24 @@
+name: Uptime
+
+# Opens production from outside, as a visitor would: the admin panel can't say that the site is
+# down. GitHub emails a failure to the person who last changed the schedule. Runs can start late.
+# No environment here: production's needs an approval for every run, and nothing is secret.
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+
+jobs:
+  production:
+    name: Site, database and scoring answer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/uptime.mjs https://cricoraa.pages.dev

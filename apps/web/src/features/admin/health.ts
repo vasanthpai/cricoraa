@@ -1,4 +1,4 @@
-import type { Refusal, ScoreCheck } from '@cricoraa/sync';
+import type { NewErrors, Refusal, ScoreCheck } from '@cricoraa/sync';
 import { count, matchesText } from './overview';
 
 export type RefusalReason = Refusal['reason'];
@@ -70,7 +70,8 @@ export const ACTIONS: Record<AdminMatch['actions'][number]['action'], string> = 
   showPage: 'Shown again',
 };
 
-export type Level = 'good' | 'watch' | 'bad';
+/** `off`: not checked, which is never the same as fine. */
+export type Level = 'good' | 'watch' | 'bad' | 'off';
 export type HealthLine = {
   title: string;
   level: Level;
@@ -120,6 +121,39 @@ function refusedLine({ refused, counts: { stuck } }: AdminHealth, now: number): 
       matchId: r.matchId,
       text: `${refusalText(r, now)}${r.continued ? '. Balls have arrived since.' : ''}`,
     })),
+  };
+}
+
+/** The Sentry line. `null`: our own server didn't answer. */
+export function errorsLine(errors: NewErrors | null): HealthLine {
+  const title = 'New errors';
+  if (errors?.kind === 'notConnected') {
+    return {
+      title,
+      level: 'off',
+      summary: 'Sentry isn’t connected here.',
+      advice: 'Errors are still collected: look in Sentry. To connect it, see getting-started.md.',
+    };
+  }
+  if (errors?.kind !== 'counted') {
+    const refused = errors?.status === 401 || errors?.status === 403;
+    return {
+      title,
+      level: 'off',
+      summary: refused ? 'Sentry refused our token.' : 'Couldn’t ask Sentry.',
+      advice: refused ? 'Make a new token and save it in Supabase.' : 'Look in Sentry itself.',
+    };
+  }
+  const { count: open, more } = errors;
+  return {
+    title,
+    level: open > 0 ? 'watch' : 'good',
+    summary:
+      open === 0
+        ? 'No open error in the last 24 hours.'
+        : `${count(open)}${more ? ' or more' : ''} open ${open === 1 ? 'error' : 'errors'} in the last 24 hours.`,
+    advice:
+      open === 0 ? undefined : 'Open Sentry (below) to see them. Resolve one there to clear it.',
   };
 }
 
