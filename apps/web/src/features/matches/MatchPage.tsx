@@ -1,6 +1,7 @@
 import { parsePlayingConditions, type MatchEvent, type PlayingConditions } from '@cricoraa/schema';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { HiddenNotice } from '../../components/HiddenNotice';
 import { COLUMNS, PAGE } from '../../components/page';
 import { loadEvents } from '../../lib/outbox';
 import { catchUpWithServer, readServerEvents } from '../../lib/sync-client';
@@ -44,6 +45,7 @@ export function MatchPage() {
   }
 
   const { home, away, toss, playing_conditions: conditions } = match.data;
+  const hidden = match.data.hidden_pages ?? match.data.tournaments?.hidden_pages;
   const team: Record<Side, { id: string; name: string }> = { home, away };
   const xi = (side: Side) =>
     match
@@ -62,6 +64,9 @@ export function MatchPage() {
           {match.data.ground && ` · ${match.data.ground}`}
         </p>
       </header>
+      {hidden && (
+        <HiddenNotice page={hidden} what={match.data.hidden_pages ? 'match' : 'tournament'} />
+      )}
       {match.data.tournament_id && (
         <Link to={`/tournaments/${match.data.tournament_id}`} className="text-brand font-semibold">
           ← {match.data.tournaments?.name ?? 'Tournament'}
@@ -75,7 +80,7 @@ export function MatchPage() {
           </p>
         )}
         <div className="flex flex-col gap-6 lg:gap-4">
-          {match.data.visibility === 'public' ? (
+          {hidden ? null : match.data.visibility === 'public' ? (
             <div className="flex items-center justify-between gap-3">
               <p className="text-ink-muted text-sm">Anyone with the link can watch live.</p>
               <ShareLiveLink matchId={match.data.id} text={`${home.name} v ${away.name}, live`} />

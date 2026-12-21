@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "admin_actions": {
                   Row: {
-                    "action": string,"admin_id": string | null,"created_at": string,"id": number,"match_id": string | null
+                    "action": string,"admin_id": string | null,"created_at": string,"id": number,"match_id": string | null,"reason": string | null,"tournament_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "action": string,"admin_id"?: string | null,"created_at"?: string,"id"?: never,"match_id"?: string | null
+                    "action": string,"admin_id"?: string | null,"created_at"?: string,"id"?: never,"match_id"?: string | null,"reason"?: string | null,"tournament_id"?: string | null
                   }
                   Update: {
-                    "action"?: string,"admin_id"?: string | null,"created_at"?: string,"id"?: never,"match_id"?: string | null
+                    "action"?: string,"admin_id"?: string | null,"created_at"?: string,"id"?: never,"match_id"?: string | null,"reason"?: string | null,"tournament_id"?: string | null
                   }
                   Relationships: [
                     
@@ -100,6 +100,32 @@ isOneToOne: false
       columns: ["stage_id"]
 isOneToOne: false
       referencedRelation: "stages"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"hidden_pages": {
+                  Row: {
+                    "hidden_at": string,"id": number,"match_id": string | null,"reason": string,"tournament_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hidden_at"?: string,"id"?: never,"match_id"?: string | null,"reason": string,"tournament_id"?: string | null
+                  }
+                  Update: {
+                    "hidden_at"?: string,"id"?: never,"match_id"?: string | null,"reason"?: string,"tournament_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "hidden_pages_match_id_fkey"
+      columns: ["match_id"]
+isOneToOne: true
+      referencedRelation: "matches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "hidden_pages_tournament_id_fkey"
+      columns: ["tournament_id"]
+isOneToOne: true
+      referencedRelation: "tournaments"
       referencedColumns: ["id"]
     }
                   ]
@@ -642,6 +668,12 @@ isOneToOne: false
 "admin_health":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"admin_hidden_pages":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_hide_page":
+{ Args: { "p_id": string,"p_kind": string,"p_reason": string }; Returns: undefined
+                           },
 "admin_match":
 { Args: { "p_match_id": string }; Returns: Json
                            },
@@ -651,8 +683,14 @@ isOneToOne: false
 "admin_overview":
 { Args: { "p_days"?: number }; Returns: Json
                            },
+"admin_page":
+{ Args: { "p_key": string,"p_kind": string }; Returns: Json
+                           },
 "admin_rebuild_score":
 { Args: { "p_admin_id": string,"p_last_seq": number,"p_match_id": string,"p_result"?: Json,"p_state": Json }; Returns: undefined
+                           },
+"admin_show_page":
+{ Args: { "p_id": string,"p_kind": string }; Returns: undefined
                            },
 "admin_start_fix":
 { Args: { "p_match_id": string,"p_reason": string }; Returns: undefined

@@ -91,9 +91,15 @@ function MatchSupport({ matchId }: { matchId: string }) {
 }
 
 function Details({ match, now }: { match: AdminMatch; now: number }) {
+  const hidden =
+    match.actions.find((a) => a.action === 'hidePage' || a.action === 'showPage')?.action ===
+    'hidePage';
   const rows: [string, ReactNode][] = [
     ['Status', match.status],
-    ['Visible to', match.visibility === 'public' ? 'everyone' : 'the organizer and scorer only'],
+    [
+      'Visible to',
+      match.visibility === 'public' && !hidden ? 'everyone' : 'the organizer and scorer only',
+    ],
     ['Created', agoText(match.createdAt, now)],
     ['Entries stored', count(match.events)],
     ['Last entry', match.lastBallAt ? agoText(match.lastBallAt, now) : 'none yet'],
@@ -115,9 +121,16 @@ function Details({ match, now }: { match: AdminMatch; now: number }) {
         ))}
       </dl>
       {match.visibility === 'public' ? (
-        <Link to={`/m/${match.matchId}`} className="text-brand font-semibold">
-          Open the live page
-        </Link>
+        <div className="flex flex-wrap gap-x-5">
+          {!hidden && (
+            <Link to={`/m/${match.matchId}`} className="text-brand font-semibold">
+              Open the live page
+            </Link>
+          )}
+          <Link to={`/admin/pages?page=/m/${match.matchId}`} className="text-brand font-semibold">
+            {hidden ? 'Show it again' : 'Hide this page'}
+          </Link>
+        </div>
       ) : (
         !match.help && (
           <p className="text-ink-muted text-sm">Admins don’t see its teams or score.</p>

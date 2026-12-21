@@ -54,6 +54,7 @@ jobs:
           VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
           VITE_POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           # Source maps go to Sentry (and are then deleted) only when the token is set.
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}

@@ -79,6 +79,11 @@ export function useLiveMatch(matchId: string): LiveMatch {
           setEvents((shown) => [...shown, ...fresh]);
         }
         if (snapshot) setUpdatedAt(snapshot.updated_at);
+        else if (lastSeq.current >= 0) {
+          // There was a score and now there isn't: the match was made private or taken down.
+          const found = await fetchMatch(matchId).catch(() => held.current);
+          if (!cancelled && !found) setMatch(null);
+        }
       } finally {
         fetching.current = false;
         if (again.current && !cancelled) {

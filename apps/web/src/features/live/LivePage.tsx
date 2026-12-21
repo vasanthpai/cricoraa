@@ -2,6 +2,8 @@ import type { MatchState } from '@cricoraa/engine';
 import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { PageNotAvailable } from '../../components/PageNotAvailable';
+import { PublicFooter } from '../../components/PublicFooter';
 import { TeamBadge } from '../../components/TeamBadge';
 import { Celebration } from '../commentary/Celebration';
 import { commentary } from '../commentary/commentary';
@@ -25,19 +27,7 @@ export function LivePage() {
   const live = useLiveMatch(matchId);
 
   if (live.status === 'loading') return <p className="text-ink-muted p-6">Loading the score…</p>;
-  if (live.status === 'unavailable') {
-    return (
-      <main className="mx-auto flex max-w-md flex-col gap-4 p-6">
-        <h1 className="text-xl font-bold">This match isn’t public</h1>
-        <p className="text-ink-muted">
-          The link may be wrong, or the scorer made the match private.
-        </p>
-        <Link to="/" className="text-brand font-semibold">
-          Go to Cricoraa
-        </Link>
-      </main>
-    );
-  }
+  if (live.status === 'unavailable') return <PageNotAvailable />;
 
   const { match, events, state, updatedAt } = live;
   const roster = rosterOf(match);
@@ -104,12 +94,7 @@ export function LivePage() {
           />
         </div>
       )}
-      <p className="text-ink-muted px-4 text-center text-xs">
-        Scored live on{' '}
-        <Link to="/" className="text-brand font-semibold">
-          Cricoraa
-        </Link>
-      </p>
+      <PublicFooter>Scored live on</PublicFooter>
     </main>
   );
 }

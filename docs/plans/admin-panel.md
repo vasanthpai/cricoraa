@@ -125,11 +125,11 @@ An admin panel is where a privacy promise is easiest to break, so the limits are
 ## How it is built
 
 - **Reading:** security definer functions that check `is_platform_admin()` first: `admin_overview(days)`, `admin_health()`, `admin_match(id)`, `admin_highlights()`. No new read policies on existing tables, so a mistake here can't open data to other users.
-- **Writing:** an `admin` edge function for Check and Rebuild (it needs the engine) and for asking Sentry. `admin_hide`, `admin_show` and `admin_free_lock` are database functions.
+- **Writing:** an `admin` edge function for Check and Rebuild (it needs the engine) and for asking Sentry. `admin_hide_page`, `admin_show_page` and `admin_free_lock` are database functions.
 - **Fixes:** a row in `support_requests`, made only by the match's organizer or scorer, is checked on the server for every fix (not a column on `matches`, which is public). The admin gives a reason first, then uses the same scoring screen, lock, checks and transaction as a scorer. What they save is counted in `support_fixes` by the database, so it can't stay hidden.
 - **Toss and XI:** `change_toss` and `swap_player` are database functions for the organizer and the assigned scorer. Each change is recorded with the old value, because these live on the match and not in the event log.
 - **Secrets:** a read-only Sentry token, kept only in Supabase's function secrets. You set it yourself; it never goes in the repo, the browser or a chat. Without it, the Sentry line says "not connected" and everything else works.
-- **Hidden pages:** `hidden_at` and `hidden_reason` on `tournaments` and `matches`, checked by `can_read_match` and `can_read_tournament`. Every table that follows those functions is covered, and the link preview is checked too.
+- **Hidden pages:** a row in `hidden_pages` (not columns on `tournaments`: an organizer may update those and could undo it), checked by `can_read_match` and `can_read_tournament`. Every table that follows those functions is covered, and so is the link preview. Hiding a tournament hides its matches too.
 - **Cost:** the overview counts rows when opened. That is fine for thousands of matches. If it becomes slow, a nightly summary table comes next, not before.
 - Super admin, support staff and editor roles are not built. `platform_admins` can gain a `role` column when the blog or a helper needs one.
 

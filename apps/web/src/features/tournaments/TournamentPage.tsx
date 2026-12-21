@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
+import { HiddenNotice } from '../../components/HiddenNotice';
 import { PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
 import { imageUrl } from '../../lib/images';
@@ -120,6 +121,7 @@ export function TournamentView({
 
   return (
     <>
+      {t.hidden_pages && <HiddenNotice page={t.hidden_pages} what="tournament" />}
       <header className="flex flex-col gap-1">
         {t.banner_path && (
           <img
@@ -130,7 +132,7 @@ export function TournamentView({
         )}
         <div className="flex items-center justify-between gap-3">
           <p className="text-ink-muted text-sm">{STATUS_LABEL[t.status]}</p>
-          {t.visibility === 'public' && (
+          {t.visibility === 'public' && !t.hidden_pages && (
             <ShareLink
               url={tournamentUrl(t.slug)}
               what="tournamentLink"

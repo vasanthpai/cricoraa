@@ -303,3 +303,79 @@ test('support gives a wrong name’s balls to the right player, and the scorer g
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
   await expect(viewer.getByText('Lions 4/0').first()).toBeVisible();
 });
+
+test('an admin hides a public match and a tournament, and shows them again', async ({
+  page,
+  request,
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const organizer = uniqueEmail('hidden');
+  await signInWithCode(page, request, organizer);
+  await setUpMatch(page);
+  const matchPath = new URL(page.url()).pathname;
+  const matchId = matchPath.split('/').at(-1)!;
+  const slug = `hide-me-${matchId.slice(0, 8)}`;
+  psql(
+    `insert into public.tournaments (name, slug, owner_id, playing_conditions, rules, visibility)
+     select 'Hide Me Cup', '${slug}', m.created_by, m.playing_conditions,
+            '{"schemaVersion":1,"name":"Standard"}', 'public'
+       from public.matches m where m.id = '${matchId}'`,
+  );
+  const viewer = await (await browser.newContext()).newPage();
+  const gone = viewer.getByRole('heading', { name: 'This page isn’t available' });
+  await viewer.goto(`/m/${matchId}`);
+  await expect(viewer.getByRole('heading', { name: 'Lions v Tigers' })).toBeVisible();
+  if (process.env.VITE_CONTACT_EMAIL) {
+    await expect(viewer.getByRole('link', { name: 'Report this page' })).toHaveAttribute(
+      'href',
+      new RegExp(`^mailto:.*${matchId}`),
+    );
+  }
+
+  const admin = await (await browser.newContext()).newPage();
+  const email = uniqueEmail('moderator');
+  await signInWithCode(admin, request, email);
+  makeAdmin(email);
+  const find = async (link: string) => {
+    await admin.goto('/admin/pages');
+    await admin.getByLabel('Link to a match or tournament').fill(link);
+    await admin.getByRole('button', { name: 'Find' }).click();
+  };
+  await find(`Please look: https://cricoraa.example/m/${matchId}`);
+  const found = admin.getByRole('region', { name: 'Page', exact: true });
+  await expect(found.getByRole('heading', { name: 'Lions v Tigers' })).toBeVisible();
+  await found.getByRole('button', { name: 'Hide this match' }).click();
+  await expect(found.getByText('Give a reason.')).toBeVisible();
+  await found.getByLabel('Reason for hiding it').fill('The ground name is a home address');
+  await found.getByRole('button', { name: 'Hide this match' }).click();
+  await expect(found.getByRole('button', { name: 'Show it again' })).toBeVisible();
+
+  await viewer.reload();
+  await expect(gone).toBeVisible();
+  // The organizer still has the match, and reads why.
+  await page.reload();
+  const notice = page.getByRole('region', { name: 'Hidden by Cricoraa' });
+  await expect(notice).toContainText('The ground name is a home address');
+  await expect(page.getByRole('link', { name: 'Start scoring' })).toBeVisible();
+
+  await admin
+    .getByRole('region', { name: 'Hidden now' })
+    .getByRole('button', { name: /Lions v Tigers.*home address/ })
+    .first()
+    .click();
+  await found.getByRole('button', { name: 'Show it again' }).click();
+  await expect(found.getByRole('button', { name: 'Hide this match' })).toBeVisible();
+  await viewer.reload();
+  await expect(viewer.getByRole('heading', { name: 'Lions v Tigers' })).toBeVisible();
+
+  await find(`/t/${slug}`);
+  await found.getByLabel('Reason for hiding it').fill('It uses a real club’s name');
+  await found.getByRole('button', { name: 'Hide this tournament and its matches' }).click();
+  await expect(found.getByRole('button', { name: 'Show it again' })).toBeVisible();
+  await viewer.goto(`/t/${slug}`);
+  await expect(gone).toBeVisible();
+  await page.goto(`/t/${slug}`);
+  await expect(notice).toContainText('Its matches are hidden too');
+  await expect(page.getByRole('button', { name: 'Share' })).toHaveCount(0);
+});

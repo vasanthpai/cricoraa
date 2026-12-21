@@ -1,4 +1,6 @@
 import { Link, useParams } from 'react-router';
+import { PageNotAvailable } from '../../components/PageNotAvailable';
+import { PublicFooter } from '../../components/PublicFooter';
 import { PAGE } from '../../components/page';
 import { useAuth } from '../auth/auth-context';
 import { usePublicTournament } from './api';
@@ -13,17 +15,12 @@ export function PublicTournament() {
   if (tournament.isPending) {
     return <p className="text-ink-muted mx-auto max-w-md p-6">Loading tournament…</p>;
   }
+  if (tournament.data === null) return <PageNotAvailable />;
   if (!tournament.data) {
     return (
       <main className="mx-auto flex max-w-md flex-col gap-4 p-6">
-        <h1 className="text-xl font-bold">
-          {tournament.isError ? 'Couldn’t load this tournament' : 'This tournament isn’t public'}
-        </h1>
-        <p className="text-ink-muted">
-          {tournament.isError
-            ? 'Check your connection and try again.'
-            : 'The link may be wrong, or the organizer made it private.'}
-        </p>
+        <h1 className="text-xl font-bold">Couldn’t load this tournament</h1>
+        <p className="text-ink-muted">Check your connection and try again.</p>
         <Link to="/" className="text-brand font-semibold">
           Go to Cricoraa
         </Link>
@@ -40,12 +37,7 @@ export function PublicTournament() {
           </Link>
         )}
       </TournamentView>
-      <p className="text-ink-muted text-center text-xs">
-        Run on{' '}
-        <Link to="/" className="text-brand font-semibold">
-          Cricoraa
-        </Link>
-      </p>
+      <PublicFooter>Run on</PublicFooter>
     </main>
   );
 }

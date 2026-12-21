@@ -54,6 +54,7 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
       `id, name, slug, status, visibility, starts_on, ends_on, ground, owner_id, squads_final_at,
        playing_conditions, rules, draws, champion_team_id,
        logo_path, banner_path, organizer_name, ball_type, prizes, rules_notes,
+       hidden_pages(reason, hidden_at),
        stages(id, kind, name, sort_order, rounds, settings, playing_conditions,
          groups(id, name, sort_order, group_teams(team_id)),
          stage_entrants(entrant, team_id),

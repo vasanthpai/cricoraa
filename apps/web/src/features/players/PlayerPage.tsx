@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router';
+import { PublicFooter } from '../../components/PublicFooter';
 import { PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
 import { playerDetailsText } from '../teams/team-form';
@@ -117,12 +118,7 @@ export function PlayerPage() {
         </div>
       )}
 
-      <p className="text-ink-muted text-center text-xs">
-        Figures from the matches you can see on{' '}
-        <Link to="/" className="text-brand font-semibold">
-          Cricoraa
-        </Link>
-      </p>
+      <PublicFooter>Figures from the matches you can see on</PublicFooter>
     </main>
   );
 }

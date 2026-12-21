@@ -6,11 +6,13 @@ import { useAdminAccess } from './api';
 import { HealthTab } from './HealthTab';
 import { MatchesTab } from './MatchesTab';
 import { OverviewTab } from './OverviewTab';
+import { PagesTab } from './PagesTab';
 
 const TABS = [
   { to: '/admin', label: 'Overview' },
   { to: '/admin/health', label: 'System health' },
   { to: '/admin/matches', label: 'Matches' },
+  { to: '/admin/pages', label: 'Pages' },
 ];
 
 /** The admin panel (#75). Loaded only when opened; the database checks who is asking. */
@@ -64,7 +66,15 @@ export default function AdminPage() {
         </p>
       )}
       {access.data &&
-        (tab === 'health' ? <HealthTab /> : tab === 'matches' ? <MatchesTab /> : <OverviewTab />)}
+        (tab === 'health' ? (
+          <HealthTab />
+        ) : tab === 'matches' ? (
+          <MatchesTab />
+        ) : tab === 'pages' ? (
+          <PagesTab />
+        ) : (
+          <OverviewTab />
+        ))}
     </main>
   );
 }
