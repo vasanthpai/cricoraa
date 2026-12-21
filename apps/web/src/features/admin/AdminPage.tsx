@@ -7,12 +7,14 @@ import { HealthTab } from './HealthTab';
 import { MatchesTab } from './MatchesTab';
 import { OverviewTab } from './OverviewTab';
 import { PagesTab } from './PagesTab';
+import { PromotionTab } from './PromotionTab';
 
 const TABS = [
   { to: '/admin', label: 'Overview' },
   { to: '/admin/health', label: 'System health' },
   { to: '/admin/matches', label: 'Matches' },
   { to: '/admin/pages', label: 'Pages' },
+  { to: '/admin/promotion', label: 'Promotion' },
 ];
 
 /** The admin panel (#75). Loaded only when opened; the database checks who is asking. */
@@ -72,6 +74,8 @@ export default function AdminPage() {
           <MatchesTab />
         ) : tab === 'pages' ? (
           <PagesTab />
+        ) : tab === 'promotion' ? (
+          <PromotionTab />
         ) : (
           <OverviewTab />
         ))}

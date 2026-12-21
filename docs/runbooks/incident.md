@@ -1,5 +1,13 @@
 # Runbook: incident response
 
+## An email says "Uptime" failed
+
+Open the run: its error line names what didn't answer. Then open the site yourself.
+
+- **The site:** see Cloudflare's status page and the last deploy ([rollback.md](rollback.md)).
+- **The database** or **Scoring:** see the Supabase dashboard. A paused project shows a Restore button (the free plan pauses after a quiet week). Balls stay safe on the scorers' phones.
+- Everything works again: a short outage. Note the time, nothing more to do.
+
 ## During
 
 1. Confirm the impact: what's broken, for whom, since when (Sentry, PostHog, user messages).

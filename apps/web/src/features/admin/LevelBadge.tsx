@@ -4,6 +4,7 @@ const LEVELS: Record<Level, { text: string; className: string }> = {
   good: { text: '✓ Fine', className: 'text-boundary border-boundary' },
   watch: { text: '! Look', className: 'text-extra border-extra' },
   bad: { text: '✕ Problem', className: 'text-wicket border-wicket' },
+  off: { text: '– Not checked', className: 'text-ink-muted border-line' },
 };
 
 /** A word and a sign, never colour alone. */
