@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
+import { psql } from './support/db';
 import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth';
 import { setUpMatch } from './support/match';
 
@@ -11,10 +11,6 @@ function makeAdmin(email: string) {
   psql(
     `insert into public.platform_admins (user_id) select id from auth.users where email = '${email}'`,
   );
-}
-
-function psql(sql: string) {
-  execFileSync('docker', ['exec', 'supabase_db_cricoraa', 'psql', '-U', 'postgres', '-c', sql]);
 }
 
 test('only an admin finds and opens the admin panel', async ({ page, request }) => {

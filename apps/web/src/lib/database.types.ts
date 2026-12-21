@@ -662,6 +662,9 @@ isOneToOne: false
 "account_clash":
 { Args: { "p_player_id": string,"p_profile_id": string }; Returns: string
                            },
+"account_deletion_preview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "add_fixtures":
 { Args: { "p_fixtures": Json,"p_stage_id": string }; Returns: number
                            },
@@ -719,6 +722,9 @@ isOneToOne: false
 "change_toss":
 { Args: { "p_device_id": string,"p_match_id": string,"p_toss": Json }; Returns: undefined
                            },
+"clear_erased_sign_ins":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "close_help":
 { Args: { "p_match_id": string }; Returns: undefined
                            },
@@ -753,6 +759,14 @@ isOneToOne: false
                            },
 "edits_tournament_squad":
 { Args: { "p_team_id": string,"p_tournament_id": string }; Returns: boolean
+                           },
+"erase_account":
+{ Args: { "p_keep_name": boolean,"p_user_id": string }; Returns: undefined
+                           },
+"goes_with_account":
+{ Args: { "p_user_id": string }; Returns: {
+              "id": string,"kind": string
+            }[]
                            },
 "help_is_open":
 { Args: { "p_match_id": string }; Returns: boolean
@@ -809,6 +823,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"orphan_images":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
 "owns_image":
 { Args: { "p_name": string }; Returns: boolean
                            },
