@@ -1,6 +1,6 @@
 # 0023. Deleting an account erases the person and keeps the cricket
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-21
 
 ## Context
@@ -39,7 +39,7 @@ Teams, players, tournaments, matches and events all need an account ID (`owner_i
 ## Consequences
 
 - Anyone can leave at any time, and other teams keep their results and tables.
-- A public tournament whose organizer left can't be changed by anyone. **Handing over a tournament** comes in a small PR of its own first, with the same kind of link as for a team, so an organizer can leave it in good hands.
+- A public tournament whose organizer left can't be changed by anyone. **Handing over a tournament** comes in a small PR of its own first, with the same kind of link as for a team, so an organizer can leave it in good hands. They can include the teams they own in it.
 - A name can still stand in text that someone typed, such as a tournament's notes or a post. The organizer or an admin removes those when asked.
 - Backups keep deleted data until they expire. The Privacy page says so, and a restore must be followed by deleting those accounts again ([runbook](../runbooks/database-restore.md)).
 - For up to an hour, a phone that was signed in elsewhere may still show what it had loaded. It can't sign in again.

@@ -131,14 +131,14 @@ isOneToOne: true
                   ]
                 },"invites": {
                   Row: {
-                    "created_at": string,"created_by": string,"expires_at": string,"id": string,"kind": string,"match_id": string | null,"revoked_at": string | null,"team_id": string | null,"token_hash": string,"used_at": string | null,"used_by": string | null
+                    "created_at": string,"created_by": string,"expires_at": string,"id": string,"include_teams": boolean,"kind": string,"match_id": string | null,"revoked_at": string | null,"team_id": string | null,"token_hash": string,"tournament_id": string | null,"used_at": string | null,"used_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string,"expires_at": string,"id"?: string,"kind"?: string,"match_id"?: string | null,"revoked_at"?: string | null,"team_id"?: string | null,"token_hash": string,"used_at"?: string | null,"used_by"?: string | null
+                    "created_at"?: string,"created_by"?: string,"expires_at": string,"id"?: string,"include_teams"?: boolean,"kind"?: string,"match_id"?: string | null,"revoked_at"?: string | null,"team_id"?: string | null,"token_hash": string,"tournament_id"?: string | null,"used_at"?: string | null,"used_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string,"expires_at"?: string,"id"?: string,"kind"?: string,"match_id"?: string | null,"revoked_at"?: string | null,"team_id"?: string | null,"token_hash"?: string,"used_at"?: string | null,"used_by"?: string | null
+                    "created_at"?: string,"created_by"?: string,"expires_at"?: string,"id"?: string,"include_teams"?: boolean,"kind"?: string,"match_id"?: string | null,"revoked_at"?: string | null,"team_id"?: string | null,"token_hash"?: string,"tournament_id"?: string | null,"used_at"?: string | null,"used_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -152,6 +152,12 @@ isOneToOne: false
       columns: ["team_id"]
 isOneToOne: false
       referencedRelation: "teams"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invites_tournament_id_fkey"
+      columns: ["tournament_id"]
+isOneToOne: false
+      referencedRelation: "tournaments"
       referencedColumns: ["id"]
     }
                   ]
@@ -650,6 +656,9 @@ isOneToOne: false
 "accept_squad_invite":
 { Args: { "p_adult": boolean,"p_name"?: string,"p_player_id"?: string,"p_role"?: string,"p_token": string }; Returns: string
                            },
+"accept_tournament_owner_invite":
+{ Args: { "p_adult": boolean,"p_token": string }; Returns: string
+                           },
 "account_clash":
 { Args: { "p_player_id": string,"p_profile_id": string }; Returns: string
                            },
@@ -737,6 +746,11 @@ isOneToOne: false
 "create_tournament":
 { Args: { "p_ends_on"?: string,"p_ground"?: string,"p_name": string,"p_playing_conditions": Json,"p_rounds"?: number,"p_rules": Json,"p_slug": string,"p_stages"?: Json,"p_starts_on"?: string,"p_visibility"?: string }; Returns: string
                            },
+"create_tournament_owner_invite":
+{ Args: { "p_include_teams"?: boolean,"p_tournament_id": string }; Returns: {
+              "expires_at": string,"token": string
+            }[]
+                           },
 "edits_tournament_squad":
 { Args: { "p_team_id": string,"p_tournament_id": string }; Returns: boolean
                            },
@@ -751,6 +765,9 @@ isOneToOne: false
                            },
 "invite_preview":
 { Args: { "p_token": string }; Returns: Json
+                           },
+"invite_teams":
+{ Args: { "p_invite_id": string }; Returns: string[]
                            },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -812,6 +829,9 @@ isOneToOne: false
                            },
 "revoke_squad_invite":
 { Args: { "p_team_id": string }; Returns: undefined
+                           },
+"revoke_tournament_owner_invite":
+{ Args: { "p_tournament_id": string }; Returns: undefined
                            },
 "save_entrants":
 { Args: { "p_matches": Json,"p_stage_id": string,"p_teams": (string)[] }; Returns: undefined

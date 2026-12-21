@@ -14,6 +14,7 @@ import {
   type InvitePreview,
 } from './invites';
 import { PLAYER_NAME_MAX, PLAYER_ROLES } from './team-form';
+import { TournamentLink } from './TournamentLink';
 
 /**
  * `/join/<token>`: public, so the team's name shows before signing in. A squad link joins the
@@ -43,6 +44,18 @@ export function JoinTeam() {
       <Shell>
         <h1 className="text-xl font-bold">This link doesn’t work</h1>
         <p className="text-ink-muted">Check it was copied whole, or ask the team for a new one.</p>
+      </Shell>
+    );
+  }
+  if (data.tournament) {
+    return (
+      <Shell>
+        <TournamentLink
+          token={token}
+          status={data.status}
+          tournament={data.tournament}
+          signedIn={userId !== null}
+        />
       </Shell>
     );
   }
