@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { psql } from './support/db';
 import { localSupabase, signInWithCode, uniqueEmail } from './support/local-auth';
+import { setUpMatch } from './support/match';
 
 test.skip(!localSupabase, 'needs a local Supabase');
 
@@ -112,4 +113,88 @@ test('a deleted account leaves no trace of the person anywhere in the database',
   await page.evaluate(() => localStorage.clear());
   await signInWithCode(page, request, email);
   expect(psql(`select id from auth.users where email = '${email}'`)).not.toBe(userId);
+});
+
+test('from the Account page: what goes, what stays, unsent balls first, then goodbye', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(90_000);
+  const email = uniqueEmail('goodbye');
+  await signInWithCode(page, request, email);
+  const userId = psql(`select id from auth.users where email = '${email}'`);
+  await setUpMatch(page);
+  const matchId = page.url().split('/').pop()!;
+  // Lalit is the person leaving.
+  psql(`update public.players set profile_id = '${userId}'
+    where owner_id = '${userId}' and name = 'Lalit'`);
+  psql(`insert into public.teams (name, owner_id) values ('Never played', '${userId}')`);
+
+  // A ball that can't reach the server yet.
+  await page.route('**/functions/v1/submit-events', (route) => route.abort());
+  await page.getByRole('link', { name: 'Start scoring' }).click();
+  const pick = (region: string, name: string) =>
+    page.getByRole('region', { name: region, exact: true }).getByRole('button', { name }).click();
+  await pick('Striker', 'Lalit');
+  await pick('Non-striker', 'Lokesh');
+  await pick('Opening bowler', 'Tarun');
+  await page.getByRole('button', { name: 'Start innings', exact: true }).click();
+  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await expect(page.getByText('4/0').first()).toBeVisible();
+
+  await page.goto('/account');
+  await page.getByRole('link', { name: 'Delete my account' }).click();
+  await expect(page.getByRole('region', { name: 'What is deleted' })).toContainText(
+    'Teams: Never played',
+  );
+  const staying = page.getByRole('region', { name: 'Hand these over first?' });
+  await expect(staying.getByRole('link', { name: /Lions/ })).toBeVisible();
+  await expect(staying.getByRole('link', { name: /Tigers/ })).toBeVisible();
+
+  const unsent = page.getByRole('region', { name: 'Balls not sent yet' });
+  const remove = page.getByRole('button', { name: 'Delete my account for good' });
+  await expect(unsent).toBeVisible();
+  await expect(remove).toBeDisabled();
+  await page.unroute('**/functions/v1/submit-events');
+  await unsent.getByRole('button', { name: 'Send now' }).click();
+  await expect(unsent).toBeHidden({ timeout: 15_000 });
+
+  await expect(page.getByRole('radio', { name: 'Show “Former player” instead' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Keep “Lalit”' })).not.toBeChecked();
+  await remove.click();
+  await expect(page.getByRole('alert')).toHaveText('Type DELETE to confirm.');
+  await page.getByLabel('Type DELETE to confirm').fill('delete');
+  await remove.click();
+
+  await expect(page.getByRole('heading', { name: 'Your account is deleted' })).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const open = indexedDB.open('cricoraa');
+        await new Promise((done) => (open.onsuccess = done));
+        const stores = [...open.result.objectStoreNames];
+        const counts = await Promise.all(
+          stores.map(
+            (name) =>
+              new Promise<number>((done) => {
+                const count = open.result.transaction(name).objectStore(name).count();
+                count.onsuccess = () => done(count.result);
+              }),
+          ),
+        );
+        open.result.close();
+        return [
+          counts.reduce((a, b) => a + b, 0),
+          Object.keys(localStorage).filter((key) => key.startsWith('cricoraa.auth')).length,
+        ];
+      }),
+    )
+    .toEqual([0, 0]);
+
+  // Signed out for good, and the public match goes on without the name.
+  await page.goto('/account');
+  await expect(page).toHaveURL(/\/sign-in$/);
+  await page.goto(`/m/${matchId}`);
+  await expect(page.getByText('Former player').first()).toBeVisible();
+  await expect(page.getByText('Lalit')).toHaveCount(0);
 });

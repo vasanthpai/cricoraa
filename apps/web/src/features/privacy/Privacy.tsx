@@ -15,8 +15,8 @@ export function Privacy() {
           numbers, can be seen by anyone.
         </p>
         <p>
-          A team’s contact name and phone number are kept apart and only the person who made the
-          team can see them. Pictures are made smaller on your phone before they are saved, which
+          A team’s contact name and phone number are kept apart and only the team’s owner and
+          captain can see them. Pictures are made smaller on your phone before they are saved, which
           also removes hidden details such as where a photo was taken.
         </p>
         <p>
@@ -26,6 +26,30 @@ export function Privacy() {
           leave a team at any time, and the team can unlink an account that claimed the wrong name.
           The balls you played stay in the scorecards.
         </p>
+      </section>
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-semibold">Deleting your account</h2>
+        <p>
+          On the Account page, “Delete my account” removes your name, email, picture and sign-in,
+          your teams’ contact details, and the matches, teams and tournaments nobody else is part
+          of. It happens at once and can’t be undone. Public matches stay, because they belong to
+          everyone who played in them; you choose whether they keep your name or show “Former
+          player”. What is left of your account is a random number that says nothing about you.
+        </p>
+        <p>
+          Copies we keep in case our database breaks can hold your details for a while longer, until
+          newer copies replace them. If we ever need such a copy, we delete your account from it
+          again.
+        </p>
+        {contactEmail && (
+          <p>
+            If you can’t sign in, or someone else wrote something about you, write to{' '}
+            <a href={`mailto:${contactEmail}`} className="text-brand font-semibold">
+              {contactEmail}
+            </a>
+            .
+          </p>
+        )}
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Public pages</h2>
