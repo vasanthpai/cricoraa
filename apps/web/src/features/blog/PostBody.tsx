@@ -174,7 +174,14 @@ export function StatsBlock({
                 <li key={i} className="flex items-center justify-between gap-3 py-2">
                   <div className="min-w-0">
                     <p className="font-semibold">
-                      {i + 1}. {text.who}
+                      {i + 1}.{' '}
+                      {row.player && row.playerId ? (
+                        <Link to={`/p/${row.playerId}`} className="underline">
+                          {text.who}
+                        </Link>
+                      ) : (
+                        text.who
+                      )}
                     </p>
                     <p className="text-ink-muted text-sm">
                       {row.matchId ? (

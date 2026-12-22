@@ -36,6 +36,43 @@ export function usePosts() {
   });
 }
 
+/**
+ * What readers see: published posts whose time has come. Admins could read drafts too (RLS), so
+ * the public list asks for published ones only.
+ */
+export function usePublishedPosts() {
+  return useQuery({
+    queryKey: [...blogKeys.all, 'published'],
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('posts')
+        .select(POST_COLUMNS)
+        .eq('status', 'published')
+        .lte('publish_at', new Date().toISOString())
+        .order('publish_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return data as Post[];
+    },
+  });
+}
+
+/** One post by its link: `null` when there is none, or the reader may not see it yet. */
+export function usePostBySlug(slug: string) {
+  return useQuery({
+    queryKey: [...blogKeys.all, 'slug', slug],
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('posts')
+        .select(POST_COLUMNS)
+        .eq('slug', slug)
+        .maybeSingle();
+      if (error) throw error;
+      return data as Post | null;
+    },
+  });
+}
+
 export function usePost(id: string | null) {
   return useQuery({
     queryKey: blogKeys.post(id ?? ''),

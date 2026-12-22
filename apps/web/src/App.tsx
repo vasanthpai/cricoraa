@@ -31,6 +31,14 @@ import { Home } from './routes/Home';
 
 // Its own download, so scorers never fetch it (also left out of the offline copy, vite.config).
 const AdminPage = lazy(() => import('./features/admin/AdminPage'));
+// Readers' pages: their own download too, and not part of the offline copy.
+const BlogIndex = lazy(() =>
+  import('./features/blog/BlogPages').then((m) => ({ default: m.BlogIndex })),
+);
+const BlogPost = lazy(() =>
+  import('./features/blog/BlogPages').then((m) => ({ default: m.BlogPost })),
+);
+const loading = <p className="text-ink-muted p-6">Loading…</p>;
 
 /** Home is public, but signed-in users see it inside the app shell with the navigation. */
 function HomeLayout() {
@@ -57,6 +65,22 @@ const router = createBrowserRouter([
           { path: '/t/:slug', element: <PublicTournament /> },
           { path: '/t/:slug/summary', element: <TournamentSummary /> },
           { path: '/p/:playerId', element: <PlayerPage /> },
+          {
+            path: '/blog',
+            element: (
+              <Suspense fallback={loading}>
+                <BlogIndex />
+              </Suspense>
+            ),
+          },
+          {
+            path: '/blog/:slug',
+            element: (
+              <Suspense fallback={loading}>
+                <BlogPost />
+              </Suspense>
+            ),
+          },
         ],
       },
       // Public, so the team's name shows before signing in; joining needs an account.

@@ -29,6 +29,8 @@ export function TopMenu() {
   const isAdmin = useIsAdmin(auth.status === 'signedIn' ? auth.user.id : null, desktop);
   const sections = [
     ...NAV.slice(0, 3),
+    // On a computer only: the phone's bottom bar keeps to the scorer's sections.
+    { to: '/blog', label: 'Blog', end: false },
     ...(isAdmin ? [{ to: '/admin', label: 'Admin', end: false }] : []),
   ];
   const account = NAV[3]!;
@@ -94,6 +96,9 @@ export function PublicBar() {
     <header className={BAR}>
       <div className={`${ROW} justify-between`}>
         <Logo />
+        <Link to="/blog" className="text-ink-muted hover:text-ink ml-auto font-semibold">
+          Blog
+        </Link>
         <Link
           to="/sign-in"
           className="border-line text-ink rounded-button border px-4 py-2 font-semibold"
