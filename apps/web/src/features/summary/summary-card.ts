@@ -10,9 +10,14 @@ type Palette = Record<
   string
 >;
 
-/** The card uses the theme the viewer has on, read from the design tokens. */
-export function palette(): Palette & { font: string; scoreFont: string } {
-  const css = getComputedStyle(document.documentElement);
+/**
+ * The card uses the theme the viewer has on, read from the design tokens; or the one of `from`,
+ * an element with its own `data-theme`.
+ */
+export function palette(
+  from: Element = document.documentElement,
+): Palette & { font: string; scoreFont: string } {
+  const css = getComputedStyle(from);
   const token = (name: string) => css.getPropertyValue(`--cr-${name}`).trim();
   return {
     bg: token('bg'),
@@ -100,6 +105,9 @@ export function wrapText(
   shown.forEach((text, i) => ctx.fillText(ellipsize(ctx, text, maxWidth), x, y + i * lineHeight));
   return y + (shown.length - 1) * lineHeight;
 }
+
+/** Shortens text with "…" until it fits (exported for the preview card). */
+export const fitWidth = ellipsize;
 
 export function roundRect(
   ctx: CanvasRenderingContext2D,
