@@ -27,6 +27,13 @@ describe('frameFor', () => {
       height: 200,
     });
   });
+  it('cuts covers to the link-preview size', () => {
+    expect(frameFor('cover', 4000, 3000)).toEqual({
+      source: { x: 0, y: (3000 - 2100) / 2, width: 4000, height: 2100 },
+      width: 1200,
+      height: 630,
+    });
+  });
 });
 
 it('publicImageUrl points at the public bucket', () => {

@@ -80,7 +80,7 @@ Filters for every block: a **tournament**, a **format** (overs per innings), a *
 - **`excluded_players` table:** players an admin left out of stats blocks. Admins only.
 - **`blog_stat(block jsonb)`**: a security definer function that answers one stats block from public matches only, with the rules above. Readable by anyone, so the post page and the Pages Function use the same answer. The figures come from match snapshots, like `admin_highlights`.
 - **Covers:** uploaded to `images/posts/<post id>/<random>.jpg`, made 1200×630 on the phone like the match card, and used as the link preview's picture.
-- **Markdown:** one small library on the blog pages, in the Pages Function and in the editor preview, with HTML switched off. The blog pages load separately, so scorers never download them.
+- **Markdown:** our own small reader (`apps/web/src/features/blog/markdown.ts`) instead of a library: headings, bold, italic, lists, quotes, links, pictures and stats blocks, nothing else. It never produces HTML from the text, links only go to the web, our pages or email, and pictures only over https. It has no dependencies, so the Pages Function can use the same file. The blog pages load separately, so scorers never download it.
 - **Pages Function `functions/blog/[slug].ts`:** reads the post as an anonymous visitor and writes its title, tags and HTML into the page. The app then takes over in the browser.
 
 ## PRs

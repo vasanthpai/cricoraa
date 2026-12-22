@@ -92,6 +92,14 @@ const router = createBrowserRouter([
                   </Suspense>
                 ),
               },
+              {
+                path: '/admin/:tab/:postId',
+                element: (
+                  <Suspense fallback={<p className="text-ink-muted p-6">Loading…</p>}>
+                    <AdminPage />
+                  </Suspense>
+                ),
+              },
             ],
           },
         ],

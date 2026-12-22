@@ -2,6 +2,8 @@ import { Link, NavLink, useParams } from 'react-router';
 import { PAGE } from '../../components/page';
 import { env } from '../../lib/env';
 import { useAuth } from '../auth/auth-context';
+import { BlogTab } from '../blog/BlogTab';
+import { PostEditor } from '../blog/PostEditor';
 import { useAdminAccess } from './api';
 import { HealthTab } from './HealthTab';
 import { MatchesTab } from './MatchesTab';
@@ -15,11 +17,12 @@ const TABS = [
   { to: '/admin/matches', label: 'Matches' },
   { to: '/admin/pages', label: 'Pages' },
   { to: '/admin/promotion', label: 'Promotion' },
+  { to: '/admin/blog', label: 'Blog' },
 ];
 
 /** The admin panel (#75). Loaded only when opened; the database checks who is asking. */
 export default function AdminPage() {
-  const { tab } = useParams();
+  const { tab, postId } = useParams();
   const auth = useAuth();
   const access = useAdminAccess(auth.status === 'signedIn' ? auth.user.id : null);
 
@@ -48,7 +51,7 @@ export default function AdminPage() {
             <NavLink
               key={item.to}
               to={item.to}
-              end
+              end={item.to !== '/admin/blog'}
               className={({ isActive }) =>
                 `rounded-tab shrink-0 border-b-2 px-3 py-2 text-sm font-semibold ${
                   isActive
@@ -76,6 +79,12 @@ export default function AdminPage() {
           <PagesTab />
         ) : tab === 'promotion' ? (
           <PromotionTab />
+        ) : tab === 'blog' ? (
+          postId ? (
+            <PostEditor id={postId === 'new' ? null : postId} />
+          ) : (
+            <BlogTab />
+          )
         ) : (
           <OverviewTab />
         ))}
