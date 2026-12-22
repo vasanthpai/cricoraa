@@ -130,6 +130,8 @@ A result without play (walkover, forfeit, awarded, abandoned before the first ba
 
 One public bucket, `images` (PNG, JPEG, WebP, at most 1 MB): `teams/<team id>/<random>.<ext>` and `tournaments/<tournament id>/<random>.<ext>`. Anyone can open a picture by its exact link; only the owner of the team or tournament uploads, lists and deletes (`owns_image`). Rows hold the path, not a link ([ADR 0018](adr/0018-images-and-private-contacts.md)).
 
+`matches/<match id>.jpg` is a match's card for link previews (#62): a 1200×630 JPEG under 250 KB that the scorer's phone uploads when a **public** match ends, and replaces if the result changes. Only the match's creator or assigned scorer may write it, and only while the match is public. The preview links it only for a match the visitor may read, so a hidden page doesn't show it. `orphan_images()` also lists cards whose match is gone.
+
 ## Conventions
 
 - UUID primary keys; `created_at timestamptz default now()`.

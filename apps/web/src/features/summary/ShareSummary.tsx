@@ -4,14 +4,17 @@ import { useCallback, useMemo, useState } from 'react';
 import { ImageShareSheet } from '../../components/ImageShareSheet';
 import type { MatchDetails } from '../matches/api';
 import { scorecard } from '../scoring/scorecard';
+import { useAuth } from '../auth/auth-context';
 import { rosterOf } from '../scoring/use-scoring';
+import { useMatchCardUpload } from './match-card';
 import { matchSummary, type MatchSummary } from './summary';
 import { summaryCardPng } from './summary-card';
 
 /**
  * "Share summary card": makes the match card as an image on this phone (works offline), shows
  * it, then shares the file to WhatsApp and the like, or downloads it where sharing files isn't
- * supported.
+ * supported. On the scorer's phone, a finished public match's card is also uploaded for the live
+ * link's preview.
  */
 export function ShareSummary({
   match,
@@ -39,6 +42,8 @@ export function ShareSummary({
       }),
     });
   }, [match, events, result]);
+  const auth = useAuth();
+  useMatchCardUpload(match, summary, auth.status === 'signedIn' ? auth.user.id : null);
 
   return (
     <>

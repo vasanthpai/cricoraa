@@ -61,4 +61,67 @@ describe('liveHead', () => {
     expect(await liveHead(config, 'x&select=*', page, fetchFn)).toBeNull();
     expect(fetchFn).not.toHaveBeenCalled();
   });
+
+  describe('the match card', () => {
+    const finished = {
+      home: { name: 'Lions' },
+      away: { name: 'Tigers' },
+      match_snapshots: {
+        state: {
+          conditions: { ballsPerOver: 6 },
+          innings: [],
+          result: { kind: 'noResult' },
+        },
+      },
+    };
+    const card = `https://db.example/storage/v1/object/public/images/matches/${id}.jpg`;
+    const fetchWith = (row: unknown, cardOk: boolean) =>
+      vi.fn(async (url: string) =>
+        url === card
+          ? ({ ok: cardOk, headers: new Headers({ etag: '"v1"' }) } as Response)
+          : ({ ok: true, json: async () => [row] } as Response),
+      );
+
+    it('shows the card of a finished match, with its version', async () => {
+      const fetchFn = fetchWith(finished, true);
+      const head = await liveHead(config, id, page, fetchFn as unknown as typeof fetch);
+      expect(head?.tags).toContain(`<meta property="og:image" content="${card}?v=%22v1%22">`);
+      expect(head?.tags).toContain('content="summary_large_image"');
+      expect(fetchFn).toHaveBeenCalledWith(card, { method: 'HEAD' });
+    });
+
+    it('keeps the text preview without a card', async () => {
+      const head = await liveHead(
+        config,
+        id,
+        page,
+        fetchWith(finished, false) as unknown as typeof fetch,
+      );
+      expect(head?.tags).not.toContain('og:image');
+      expect(head?.tags).toContain('content="summary"');
+    });
+
+    it('never shows a card while the match is still on', async () => {
+      const live = {
+        ...finished,
+        match_snapshots: { state: { ...finished.match_snapshots.state, result: null } },
+      };
+      const head = await liveHead(
+        config,
+        id,
+        page,
+        fetchWith(live, true) as unknown as typeof fetch,
+      );
+      expect(head?.tags).not.toContain('og:image');
+    });
+
+    it('nor for a match the visitor may not read', async () => {
+      const fetchFn = vi.fn(async (url: string) =>
+        url === card
+          ? ({ ok: true, headers: new Headers({ etag: '"v1"' }) } as Response)
+          : ({ ok: true, json: async () => [] } as Response),
+      );
+      expect(await liveHead(config, id, page, fetchFn as unknown as typeof fetch)).toBeNull();
+    });
+  });
 });
