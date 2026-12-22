@@ -70,8 +70,14 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
-        // Admins only, and useless offline: phones don't download it with the app.
-        globIgnores: ['**/node_modules/**/*', '**/AdminPage-*.js'],
+        // Admin and blog pages are useless offline: phones don't download them with the app.
+        // PostBody holds what the admin editor and the blog pages share.
+        globIgnores: [
+          '**/node_modules/**/*',
+          '**/AdminPage-*.js',
+          '**/BlogPages-*.js',
+          '**/PostBody-*.js',
+        ],
       },
     }),
     uploadSourceMaps &&

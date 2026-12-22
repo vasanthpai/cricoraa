@@ -42,7 +42,7 @@ export function ShareLink({
   className = BUTTON,
 }: {
   url: string;
-  what: 'liveLink' | 'tournamentLink' | 'inviteLink';
+  what: 'liveLink' | 'tournamentLink' | 'inviteLink' | 'blogPost';
   text: string;
   label: string;
   className?: string;

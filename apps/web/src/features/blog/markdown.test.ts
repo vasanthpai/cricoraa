@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseInline, parseMarkdown, safeHref, toHtml } from './markdown';
+import { mentionedPages, parseInline, parseMarkdown, safeHref, toHtml } from './markdown';
 
 describe('blog Markdown', () => {
   it('reads headings, paragraphs, lists, quotes and pictures', () => {
@@ -113,5 +113,20 @@ describe('blog Markdown', () => {
       (q) => `<p>${q.what}</p>`,
     );
     expect(html).toBe('<p>Intro</p>\n<p>sixes</p>');
+  });
+
+  it('lists the matches, tournaments and players a post links to, once each', () => {
+    const blocks = parseMarkdown(
+      [
+        'The [final](/m/abc) of the [Open Cup](/t/open-cup) and [the web](https://example.com).',
+        '- **[Asha](/p/p1)** made 45',
+        '- see the [final](/m/abc) again, or [all tournaments](/tournaments)',
+      ].join('\n'),
+    );
+    expect(mentionedPages(blocks)).toEqual([
+      { href: '/m/abc', text: 'final' },
+      { href: '/t/open-cup', text: 'Open Cup' },
+      { href: '/p/p1', text: 'Asha' },
+    ]);
   });
 });

@@ -316,3 +316,23 @@ export function toHtml(
     })
     .join('\n');
 }
+
+/** Our own pages that a post links to, in order and once each: matches, tournaments, players. */
+export function mentionedPages(blocks: Block[]): { href: string; text: string }[] {
+  const found = new Map<string, string>();
+  const visit = (nodes: Inline[]) => {
+    for (const node of nodes) {
+      if (node.type === 'link') {
+        if (/^\/(m|t|p)\/[^/?#]+$/.test(node.href) && !found.has(node.href)) {
+          found.set(node.href, inlineText(node.children));
+        }
+        visit(node.children);
+      } else if (node.type === 'strong' || node.type === 'em') visit(node.children);
+    }
+  };
+  for (const block of blocks) {
+    if (block.type === 'list') block.items.forEach(visit);
+    else if ('children' in block) visit(block.children);
+  }
+  return [...found].map(([href, text]) => ({ href, text }));
+}

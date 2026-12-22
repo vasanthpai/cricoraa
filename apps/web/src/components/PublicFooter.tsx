@@ -26,6 +26,9 @@ export function PublicFooter({ children }: { children: ReactNode }) {
             Report this page
           </a>
         )}
+        <Link to="/blog" className="py-2 underline">
+          Blog
+        </Link>
         <Link to="/privacy" className="py-2 underline">
           Privacy
         </Link>

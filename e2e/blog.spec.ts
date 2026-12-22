@@ -178,3 +178,71 @@ test('an admin sees who is left out of stats and puts them back', async ({ page,
   await row.getByRole('button', { name: 'Put back' }).click();
   await expect(row).toHaveCount(0);
 });
+
+test('anyone reads published posts on /blog; drafts and scheduled posts stay hidden', async ({
+  page,
+  browser,
+  request,
+}) => {
+  const tag = Math.random().toString(36).slice(2, 10);
+  const body = [
+    '## The final',
+    'Read about the [Open Cup](/t/no-such-cup) and its [final](/m/00000000-0000-0000-0000-000000000000).',
+    '',
+    '```stats',
+    'stat: matches',
+    'title: Matches on Cricoraa',
+    '```',
+    '',
+    '```stats',
+    'leaderboard: catches',
+    '```',
+  ].join('\n');
+  psql(`insert into public.posts (slug, title, summary, body, status, publish_at) values
+    ('out-${tag}', 'Out now ${tag}', 'A story for everyone.', $text$${body}$text$, 'published', now() - interval '1 minute'),
+    ('later-${tag}', 'Later ${tag}', '', 'Soon.', 'published', now() + interval '1 day'),
+    ('draft-${tag}', 'Draft ${tag}', '', 'Not yet.', 'draft', null)`);
+
+  // Someone without an account.
+  const reader = await (await browser.newContext()).newPage();
+  await reader.goto('/blog');
+  const posts = reader.getByRole('list', { name: 'Posts' });
+  await expect(posts.getByRole('heading', { name: `Out now ${tag}` })).toBeVisible();
+  await expect(posts.getByText(`Later ${tag}`)).toHaveCount(0);
+  await expect(posts.getByText(`Draft ${tag}`)).toHaveCount(0);
+
+  await posts.getByRole('link', { name: new RegExp(`Out now ${tag}`) }).click();
+  await expect(reader).toHaveURL(new RegExp(`/blog/out-${tag}$`));
+  await expect(reader).toHaveTitle(`Out now ${tag} · Cricoraa`);
+  await expect(reader.getByRole('heading', { level: 1 })).toHaveText(`Out now ${tag}`);
+  await expect(
+    reader.getByRole('region', { name: 'Matches on Cricoraa' }).getByText(/^[\d,]+$/),
+  ).toBeVisible();
+  // A broken block is the writer's business only.
+  await expect(reader.getByText(/Stats block:/)).toHaveCount(0);
+  const mentioned = reader.getByRole('navigation', { name: 'In this post' });
+  await expect(mentioned.getByRole('link')).toHaveText(['Open Cup', 'final']);
+  await expect(reader.getByRole('button', { name: 'Share this post' })).toBeVisible();
+  await expect(reader.locator('footer').getByRole('link', { name: 'Blog' })).toBeVisible();
+
+  for (const hidden of [`later-${tag}`, `draft-${tag}`]) {
+    await reader.goto(`/blog/${hidden}`);
+    await expect(reader.getByRole('heading', { name: 'This page isn’t available' })).toBeVisible();
+  }
+  await reader.close();
+
+  // An admin can open a draft to check it, and is told readers can't.
+  const email = uniqueEmail('blog-reader-admin');
+  await signInWithCode(page, request, email);
+  makeAdmin(email);
+  await page.goto(`/blog/draft-${tag}`);
+  await expect(page.getByRole('status')).toHaveText(/A draft: only admins can see this page/);
+  // The public list never shows drafts, even to admins.
+  await page.goto('/blog');
+  await expect(page.getByRole('list', { name: 'Posts' }).getByText(`Draft ${tag}`)).toHaveCount(0);
+  if (test.info().project.name === 'desktop-chrome') {
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blog' }),
+    ).toHaveAttribute('aria-current', 'page');
+  }
+});

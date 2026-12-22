@@ -20,7 +20,8 @@ export type TelemetryEvents = {
   match_completed: { format: string; result: string };
   sync_failed: { reason: string };
   share_clicked: {
-    what: 'liveLink' | 'summaryCard' | 'tournamentLink' | 'tournamentCard' | 'inviteLink';
+    what:
+      'liveLink' | 'summaryCard' | 'tournamentLink' | 'tournamentCard' | 'inviteLink' | 'blogPost';
   };
 };
 
