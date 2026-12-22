@@ -104,5 +104,5 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Hand over a tournament with a link, with its teams if wanted ([ADR 0023](adr/0023-delete-my-account.md))
 - [x] Delete my account ([ADR 0023](adr/0023-delete-my-account.md); before v0.2 goes public)
 - [ ] Daily backups of production and one practised restore (before the first real tournament)
-- [ ] Blog with match stories and stats articles (planning document first) (#81)
+- [ ] Blog with match stories and stats articles ([plan](plans/blog.md), #81)
 - [x] Match card image in the live link preview (#62)
