@@ -11,12 +11,13 @@ import { supabase } from './supabase';
 const CACHE_SECONDS = '31536000';
 const MAX_SOURCE_BYTES = 25 * 1024 * 1024;
 
-export type ImageKind = 'logo' | 'banner';
+/** A cover is a blog post's picture, the size of a link preview. */
+export type ImageKind = 'logo' | 'banner' | 'cover';
 
 const LOGO_MAX_SIDE = 320;
-const BANNER_WIDTH = 1200;
+const WIDE_WIDTH = 1200;
 /** Width over height. */
-const BANNER_RATIO = 3;
+const RATIO = { banner: 3, cover: 1200 / 630 };
 
 /** A message for the organizer about the picture they chose. */
 export class ImageProblem extends Error {}
@@ -30,7 +31,10 @@ export type Frame = {
   height: number;
 };
 
-/** Logos keep their shape and all of the picture; banners are cut to 3:1 around the middle. */
+/**
+ * Logos keep their shape and all of the picture; banners are cut to 3:1 and covers to 1200×630
+ * around the middle.
+ */
 export function frameFor(kind: ImageKind, width: number, height: number): Frame {
   if (kind === 'logo') {
     const scale = Math.min(1, LOGO_MAX_SIDE / Math.max(width, height));
@@ -40,15 +44,16 @@ export function frameFor(kind: ImageKind, width: number, height: number): Frame 
       height: Math.max(1, Math.round(height * scale)),
     };
   }
+  const ratio = RATIO[kind];
   const used = {
-    width: Math.min(width, height * BANNER_RATIO),
-    height: Math.min(height, width / BANNER_RATIO),
+    width: Math.min(width, height * ratio),
+    height: Math.min(height, width / ratio),
   };
-  const outWidth = Math.max(1, Math.round(Math.min(BANNER_WIDTH, used.width)));
+  const outWidth = Math.max(1, Math.round(Math.min(WIDE_WIDTH, used.width)));
   return {
     source: { x: (width - used.width) / 2, y: (height - used.height) / 2, ...used },
     width: outWidth,
-    height: Math.max(1, Math.round(outWidth / BANNER_RATIO)),
+    height: Math.max(1, Math.round(outWidth / ratio)),
   };
 }
 
@@ -81,9 +86,9 @@ const EXTENSION: Record<string, string> = {
   'image/png': 'png',
 };
 
-/** Uploads a picture to the team's or tournament's folder and returns its path. */
+/** Uploads a picture to the team's, tournament's or post's folder and returns its path. */
 export async function uploadImage(
-  folder: `${'teams' | 'tournaments'}/${string}`,
+  folder: `${'teams' | 'tournaments' | 'posts'}/${string}`,
   file: File,
   kind: ImageKind,
 ): Promise<string> {
