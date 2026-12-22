@@ -83,11 +83,13 @@ export function previewTags(p: {
   image?: string;
   /** The image is a banner, not a logo. */
   wide?: boolean;
+  /** Blog posts are articles; everything else is a page of the site. */
+  type?: 'website' | 'article';
 }): string {
   const esc = (s: string) =>
     s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return [
-    `<meta property="og:type" content="website">`,
+    `<meta property="og:type" content="${p.type ?? 'website'}">`,
     `<meta property="og:site_name" content="Cricoraa">`,
     `<meta property="og:title" content="${esc(p.title)}">`,
     `<meta property="og:description" content="${esc(p.description)}">`,

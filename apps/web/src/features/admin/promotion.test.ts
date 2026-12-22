@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { highlights, postText, type AdminHighlights } from './promotion';
+import { parseMarkdown } from '../blog/markdown';
+import { highlights, postMarkdown, postText, type AdminHighlights } from './promotion';
 
 const fixture = { matchId: 'm1', team: 'Lions', against: 'Tigers' };
 const december: AdminHighlights = {
@@ -48,4 +49,20 @@ it('adds the names when asked', () => {
 it('leaves out what hasn’t happened yet', () => {
   const none = { highestTotal: null, highestScore: null, bestBowling: null, busiest: [] };
   expect(highlights({ ...december, ...none })).toEqual([]);
+});
+
+it('starts a blog post from the same figures, with links and a live leaderboard', () => {
+  const markdown = postMarkdown(december, false);
+  expect(markdown).toContain('## Cricket on Cricoraa in December 2026');
+  expect(markdown).toContain('- **Highest score:** 54* off 22 balls, [see the page](/m/m1)');
+  expect(markdown).not.toContain('Lalit');
+  expect(postMarkdown(december, true)).toContain('(Lalit, Lions against Tigers)');
+  const blocks = parseMarkdown(markdown);
+  expect(blocks.at(-1)).toEqual({
+    type: 'stats',
+    query: { kind: 'leaderboard', what: 'runs', period: '2026-12', limit: 5 },
+  });
+  expect(postMarkdown({ ...december, from: null }, false)).toContain('period: all');
+  // The leading star of "54*" must not turn into italics.
+  expect(blocks.some((b) => b.type === 'list')).toBe(true);
 });

@@ -1,6 +1,6 @@
 # Plan: blog with match stories and stats articles
 
-- Status: approved 2026-12-22 with the recommended answers
+- Status: approved 2026-12-22 with the recommended answers; built in #134, #135, #136 and the PR that ticks it in the roadmap
 - Date: 2026-12-22
 - Issue: #81. Part of v0.2 League, the first public release ([roadmap](../roadmap.md))
 - Never: betting or fantasy tips ([product vision](../product-vision.md))

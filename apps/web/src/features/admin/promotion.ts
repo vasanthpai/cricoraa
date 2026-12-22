@@ -86,3 +86,35 @@ export function postText(h: AdminHighlights, site: string, withNames: boolean): 
     site,
   ].join('\n');
 }
+
+/**
+ * The same figures as a blog post to start from (Admin → Blog), with links to the pages and a
+ * live leaderboard for the period. Names only when asked for, as in `postText`.
+ */
+export function postMarkdown(h: AdminHighlights, withNames: boolean): string {
+  const month = h.from?.slice(0, 7);
+  const when = month
+    ? ` in ${new Date(`${h.from}T00:00:00Z`).toLocaleDateString('en-IN', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })}`
+    : ' so far';
+  return [
+    `## Cricket on Cricoraa${when}`,
+    '',
+    totals(h).join(' · '),
+    '',
+    ...highlights(h).map(
+      ({ label, figure, who, link }) =>
+        `- **${label}:** ${figure}${withNames ? ` (${who})` : ''}, [see the page](${link})`,
+    ),
+    '',
+    '```stats',
+    'leaderboard: runs',
+    `period: ${month ?? 'all'}`,
+    'limit: 5',
+    '```',
+    '',
+  ].join('\n');
+}
