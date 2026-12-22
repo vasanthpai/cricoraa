@@ -37,6 +37,26 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"excluded_players": {
+                  Row: {
+                    "excluded_at": string,"player_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "excluded_at"?: string,"player_id": string
+                  }
+                  Update: {
+                    "excluded_at"?: string,"player_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "excluded_players_player_id_fkey"
+      columns: ["player_id"]
+isOneToOne: true
+      referencedRelation: "players"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"format_presets": {
                   Row: {
                     "conditions": NonNullable<Json>,"key": string,"name": string,"schema_version": number,"sort_order": number,"status": string,"updated_at": string
@@ -350,6 +370,20 @@ isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
+                  ]
+                },"posts": {
+                  Row: {
+                    "author_id": string | null,"body": string,"cover_path": string | null,"created_at": string,"id": string,"publish_at": string | null,"slug": string,"status": string,"summary": string,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id"?: string | null,"body"?: string,"cover_path"?: string | null,"created_at"?: string,"id"?: string,"publish_at"?: string | null,"slug": string,"status"?: string,"summary"?: string,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "author_id"?: string | null,"body"?: string,"cover_path"?: string | null,"created_at"?: string,"id"?: string,"publish_at"?: string | null,"slug"?: string,"status"?: string,"summary"?: string,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"profiles": {
                   Row: {
@@ -712,6 +746,9 @@ isOneToOne: false
                            },
 "ask_for_help":
 { Args: { "p_match_id": string,"p_note": string }; Returns: string
+                           },
+"blog_stat":
+{ Args: { "p_block": Json }; Returns: Json
                            },
 "can_read_match":
 { Args: { "p_match_id": string }; Returns: boolean
