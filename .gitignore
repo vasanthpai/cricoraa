@@ -29,3 +29,6 @@ supabase/.branches/
 
 # Generated engine bundle for edge functions (pnpm build:functions)
 supabase/functions/_shared/engine.js
+
+# Local Cloudflare Pages runs (wrangler pages dev)
+.wrangler/

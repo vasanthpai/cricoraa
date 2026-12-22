@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAdminHighlights } from './api';
-import { highlights, postText, totals, type AdminHighlights } from './promotion';
+import { highlights, postMarkdown, postText, totals, type AdminHighlights } from './promotion';
 
 /** What can I post? Finished public matches only (docs/plans/admin-panel.md). */
 export function PromotionTab() {
@@ -48,6 +48,14 @@ function Found({ found }: { found: AdminHighlights }) {
   const [withNames, setWithNames] = useState(false);
   const [copied, setCopied] = useState<boolean | null>(null);
   const text = postText(found, window.location.origin, withNames);
+  const copy = (value: string) => {
+    // Missing outside https; then the text can still be selected by hand.
+    const copying = navigator.clipboard?.writeText(value) ?? Promise.reject(new Error());
+    void copying.then(
+      () => setCopied(true),
+      () => setCopied(false),
+    );
+  };
   return (
     <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
       <section aria-label="Highlights" className="flex flex-col gap-3">
@@ -95,20 +103,25 @@ function Found({ found }: { found: AdminHighlights }) {
             Add names. Only when the organizer agreed, and never someone who may be under 18.
           </span>
         </label>
-        <button
-          type="button"
-          onClick={() => {
-            // Missing outside https; then the text can still be selected by hand.
-            const copying = navigator.clipboard?.writeText(text) ?? Promise.reject(new Error());
-            void copying.then(
-              () => setCopied(true),
-              () => setCopied(false),
-            );
-          }}
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold"
-        >
-          Copy the text
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => copy(text)}
+            className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold"
+          >
+            Copy the text
+          </button>
+          <button
+            type="button"
+            onClick={() => copy(postMarkdown(found, withNames))}
+            className="bg-surface border-line rounded-button border px-4 py-3 font-semibold"
+          >
+            Copy as Markdown
+          </button>
+        </div>
+        <p className="text-ink-muted text-sm">
+          Markdown is for a blog post: paste it into a new post in Admin → Blog.
+        </p>
         <p role="status" className="text-sm">
           {copied === true && 'Copied.'}
           {copied === false && 'Couldn’t copy. Select the text and copy it yourself.'}
