@@ -13,7 +13,7 @@ function Logo() {
     <Link to="/" className="text-ink flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="bg-brand text-brand-ink rounded-button font-score flex size-9 items-center justify-center text-xl font-bold"
+        className="bg-brand text-brand-ink rounded-button cut font-score flex size-9 items-center justify-center text-xl font-bold"
       >
         C
       </span>
@@ -61,7 +61,7 @@ export function TopMenu() {
           </span>
           <Link
             to="/matches/new"
-            className="bg-brand text-brand-ink rounded-button px-4 py-2 font-semibold"
+            className="bg-brand text-brand-ink rounded-button cut px-4 py-2 font-semibold"
           >
             + New match
           </Link>

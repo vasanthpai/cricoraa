@@ -8,6 +8,23 @@ const expectTheme = (page: Page, theme: string) =>
 const expectMode = (page: Page, mode: string) =>
   expect(page.locator('html')).toHaveAttribute('data-mode', mode);
 
+/** Lalit and Lokesh open for Lions; Tarun bowls. */
+async function startInnings(page: Page) {
+  await page
+    .getByRole('region', { name: 'Striker', exact: true })
+    .getByRole('button', { name: 'Lalit' })
+    .click();
+  await page
+    .getByRole('region', { name: 'Non-striker' })
+    .getByRole('button', { name: 'Lokesh' })
+    .click();
+  await page
+    .getByRole('region', { name: 'Opening bowler' })
+    .getByRole('button', { name: 'Tarun' })
+    .click();
+  await page.getByRole('button', { name: 'Start innings' }).click();
+}
+
 test('a ?theme= link previews another look', async ({ page }) => {
   await page.goto('/');
   await expectTheme(page, 'floodlight');
@@ -91,6 +108,12 @@ test.describe('with a match', () => {
     await expectMode(page, 'dark');
     await sunlight.click();
     await expectMode(page, 'light');
+
+    // The TV look: the score sits in a padded panel and the wicket button is slanted.
+    await startInnings(page);
+    const panel = page.getByRole('region', { name: 'Score' }).locator('> div').first();
+    await expect(panel).toHaveCSS('padding-top', '16px');
+    await expect(page.getByRole('button', { name: 'WICKET' })).not.toHaveCSS('clip-path', 'none');
   });
 
   test('the scorer is light in sunlight, and the scorecard has squads, bench and info', async ({
@@ -112,20 +135,13 @@ test.describe('with a match', () => {
     await sunlight.click();
     await expectTheme(page, 'clubhouse');
 
-    await page
-      .getByRole('region', { name: 'Striker', exact: true })
-      .getByRole('button', { name: 'Lalit' })
-      .click();
-    await page
-      .getByRole('region', { name: 'Non-striker' })
-      .getByRole('button', { name: 'Lokesh' })
-      .click();
-    await page
-      .getByRole('region', { name: 'Opening bowler' })
-      .getByRole('button', { name: 'Tarun' })
-      .click();
-    await page.getByRole('button', { name: 'Start innings' }).click();
+    await startInnings(page);
     await page.getByRole('button', { name: 'Four' }).click();
+
+    // The other themes keep their look: no panel padding, no slanted buttons.
+    const panel = page.getByRole('region', { name: 'Score' }).locator('> div').first();
+    await expect(panel).toHaveCSS('padding-top', '0px');
+    await expect(page.getByRole('button', { name: 'WICKET' })).toHaveCSS('clip-path', 'none');
 
     // The current innings is open; it folds away and opens again.
     await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
