@@ -40,21 +40,47 @@ export function Home() {
 /** What to do now on the left, the user's matches and tournaments on the right. */
 function Dashboard({ userId, name }: { userId: string; name: string }) {
   const desktop = useMediaQuery(DESKTOP);
+  const today = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+  });
   return (
     <main className={PAGE}>
-      <div>
-        <h1 className="text-brand text-3xl font-bold">Cricoraa</h1>
-        <p className="text-ink-muted mt-1">Hi {name}.</p>
-      </div>
+      <header className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-wrap items-end justify-between gap-4 overflow-hidden">
+        <span
+          aria-hidden="true"
+          className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-56 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+        />
+        <div className="relative flex flex-col gap-2">
+          <p className="bg-accent text-accent-ink font-display self-start px-2 py-0.5 text-sm font-bold tracking-wider uppercase">
+            {today}
+          </p>
+          <h1 className="font-display text-4xl leading-none font-extrabold tracking-wide uppercase lg:text-5xl">
+            Hi {name.split(' ')[0]}
+          </h1>
+          <p className="text-panel-muted text-sm">
+            Your scoring, your matches and your tournaments.
+          </p>
+        </div>
+        <div className="relative flex flex-wrap gap-3">
+          <Link
+            to="/matches/new"
+            className="bg-accent text-accent-ink cut font-display px-4 py-2 text-lg font-bold tracking-wide uppercase"
+          >
+            <span aria-hidden="true">+ </span>New match
+          </Link>
+          <Link
+            to="/tournaments/new"
+            className="border-panel-ink font-display border-2 px-4 py-1.5 text-lg font-bold tracking-wide uppercase"
+          >
+            New tournament
+          </Link>
+        </div>
+      </header>
       <div className={`${COLUMNS} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]`}>
         <div className="flex flex-col gap-6">
           <InProgressMatches />
-          <Link
-            to="/matches/new"
-            className="bg-brand text-brand-ink rounded-button cut px-4 py-3 text-center font-semibold"
-          >
-            New match
-          </Link>
           <MatchesToScore userId={userId} />
           {desktop && <DemoLink />}
         </div>
@@ -75,12 +101,12 @@ function MyTournaments({ userId }: { userId: string }) {
   const tournaments = useMyTournaments(userId);
   if (!tournaments.data) return null;
   return (
-    <section aria-label="Your tournaments" className="flex flex-col gap-2">
+    <section aria-label="Your tournaments" className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-semibold">Your tournaments</h2>
+        <h2 className="text-lg font-bold">Your tournaments</h2>
         <Link
           to={tournaments.data.length > 0 ? '/tournaments' : '/tournaments/new'}
-          className="text-brand text-sm font-semibold"
+          className="text-brand font-display font-bold tracking-wide uppercase"
         >
           {tournaments.data.length > 0 ? 'See all' : 'Create one'}
         </Link>
@@ -104,9 +130,18 @@ function DemoLink() {
   return (
     <Link
       to="/demo"
-      className="bg-surface border-line text-ink rounded-button border px-4 py-3 text-center font-semibold"
+      className="border-line rounded-card flex items-center gap-4 border-2 border-dashed p-4"
     >
-      Try the demo scorer
+      <span
+        aria-hidden="true"
+        className="bg-brand text-brand-ink cut flex size-11 shrink-0 items-center justify-center text-lg"
+      >
+        ▶
+      </span>
+      <span className="flex flex-col">
+        <span className="font-display text-lg font-bold uppercase">Try the demo scorer</span>
+        <span className="text-ink-muted text-sm">Tap through a match without saving anything.</span>
+      </span>
     </Link>
   );
 }
