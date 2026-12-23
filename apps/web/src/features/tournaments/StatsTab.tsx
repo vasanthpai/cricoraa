@@ -239,7 +239,12 @@ export function Awards({
           an award once you confirm it.
         </p>
       )}
-      <ul className="flex flex-col gap-2">
+      {/* Read-only on the summary: side by side, like a row of trophies. */}
+      <ul
+        className={
+          canEdit ? 'flex flex-col gap-2' : 'grid gap-2 md:grid-cols-2 lg:grid-cols-4 lg:gap-3'
+        }
+      >
         {rows.map((row) => (
           <AwardCard
             key={row.award}
@@ -305,10 +310,10 @@ function AwardCard({
   };
 
   return (
-    <li className="bg-surface border-line rounded-card flex flex-col gap-1 border p-4">
-      <p className="text-ink-muted text-sm font-semibold">{row.title}</p>
+    <li className="bg-surface border-line border-l-brand rounded-card flex flex-col gap-1 border border-l-4 p-4">
+      <p className="text-ink-muted text-xs font-bold tracking-wider uppercase">{row.title}</p>
       {winner ? (
-        <p className="text-score text-lg font-bold">{who([winner])}</p>
+        <p className="font-display text-score text-xl font-bold">{who([winner])}</p>
       ) : (
         canEdit && <p className="text-ink-muted">Not given yet</p>
       )}
