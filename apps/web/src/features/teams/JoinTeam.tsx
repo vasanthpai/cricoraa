@@ -69,14 +69,28 @@ export function JoinTeam() {
     logo_path: invited.logoPath,
     colour: invited.colour,
   };
+  const handOver = data.kind === 'team_owner';
   const header = (title: string) => (
-    <div className="flex flex-col items-center gap-3 text-center">
-      <TeamBadge team={team} size="lg" />
-      <h1 className="text-xl font-bold">{title}</h1>
+    // The invite in a broadcast-style band, like the team and tournament pages.
+    <div className="bg-panel text-panel-ink p-panel rounded-card relative flex items-center gap-4 overflow-hidden">
+      <span
+        aria-hidden="true"
+        className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-40 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+      />
+      <span className="relative">
+        <TeamBadge team={team} size="lg" />
+      </span>
+      <div className="relative flex flex-col gap-1.5">
+        <span className="bg-accent text-accent-ink font-display self-start px-2.5 py-0.5 text-sm font-bold tracking-widest uppercase">
+          {handOver ? 'Hand-over link' : 'Invite link'}
+        </span>
+        <h1 className="font-display text-3xl leading-none font-extrabold tracking-wide uppercase">
+          {title}
+        </h1>
+      </div>
     </div>
   );
 
-  const handOver = data.kind === 'team_owner';
   if (data.status === 'used' || (handOver && data.isOwner)) {
     return (
       <Shell>
@@ -88,7 +102,7 @@ export function JoinTeam() {
         {data.isOwner && (
           <Link
             to={`/teams/${invited.id}`}
-            className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+            className="bg-brand text-brand-ink rounded-button cut font-display px-4 py-3 text-center text-lg font-bold tracking-wide uppercase"
           >
             Open the team
           </Link>
@@ -124,7 +138,7 @@ export function JoinTeam() {
         <Link
           to="/sign-in"
           onClick={() => rememberNext(localStorage, `/join/${token}`)}
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+          className="bg-brand text-brand-ink rounded-button cut font-display px-4 py-3 text-center text-lg font-bold tracking-wide uppercase"
         >
           {handOver ? 'Sign in to take over' : 'Sign in to join'}
         </Link>
@@ -148,7 +162,7 @@ export function JoinTeam() {
         {header(`You’re in the ${invited.name} squad`)}
         <Link
           to={`/teams/${invited.id}`}
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+          className="bg-brand text-brand-ink rounded-button cut font-display px-4 py-3 text-center text-lg font-bold tracking-wide uppercase"
         >
           Open the team
         </Link>
@@ -226,14 +240,17 @@ function JoinForm({
     <form onSubmit={submit} aria-label="Join the team" className="flex flex-col gap-4" noValidate>
       {unclaimed.length > 0 && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-semibold">Are you one of these?</legend>
+          <legend className="font-display mb-2 text-xl font-bold uppercase">
+            Are you one of these?
+          </legend>
           <p className="text-ink-muted -mt-1 text-sm">
             {teamName} already added these players. Pick yours to keep the matches you’ve played.
           </p>
           {[...unclaimed, { id: NONE, name: 'None of these', nickname: null }].map((option) => (
             <label
               key={option.id}
-              className="bg-surface border-line rounded-card flex items-center gap-3 border p-3"
+              // The picked player is outlined and marked, like the mockup's choice cards.
+              className="bg-surface border-line rounded-card has-checked:border-brand flex items-center gap-3 border-2 p-3 font-semibold has-checked:border-l-[6px]"
             >
               <input
                 type="radio"
@@ -396,7 +413,7 @@ function ScorerLink({
         {heading(`You’re scoring ${title}`)}
         <Link
           to={next(match.started)}
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+          className="bg-brand text-brand-ink rounded-button cut font-display px-4 py-3 text-center text-lg font-bold tracking-wide uppercase"
         >
           {match.started ? 'Open the match' : 'Start the match'}
         </Link>
@@ -425,7 +442,7 @@ function ScorerLink({
         <Link
           to="/sign-in"
           onClick={() => rememberNext(localStorage, `/join/${token}`)}
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+          className="bg-brand text-brand-ink rounded-button cut font-display px-4 py-3 text-center text-lg font-bold tracking-wide uppercase"
         >
           Sign in to score
         </Link>
