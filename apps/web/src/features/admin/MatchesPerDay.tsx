@@ -10,7 +10,7 @@ export function MatchesPerDay({ perDay }: { perDay: AdminOverview['perDay'] }) {
 
   return (
     <section aria-label="Matches per day" className="flex flex-col gap-2">
-      <h2 className="font-semibold">Matches started per day</h2>
+      <h2 className="text-lg font-bold">Matches started per day</h2>
       <div className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4">
         <p className="text-ink-muted text-sm" aria-live="polite">
           {day
