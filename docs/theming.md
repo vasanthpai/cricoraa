@@ -30,13 +30,21 @@ Themes are the only look setting. The layout is the same for everyone and adapts
 - `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `floodlight` until Broadcast has been checked on staging, then `broadcast`.
 - `VITE_THEME_PICKER=on` (GitHub variable `THEME_PICKER`): shows the Theme picker in Account; the choice is saved on the phone. Off by default.
 - `?theme=clubhouse` on any link previews a theme for that visit, even with the picker off.
+- `?mode=dark` (or `light`) previews a mode for that visit, for a theme that has it.
 - After Sentry/PostHog (#23) these can become remote feature flags.
 
 ## Light and dark
 
-With Broadcast, the app follows the phone's light or dark setting. The sun and moon button in the top bar, and the setting in Account, let a person choose light or dark instead; the choice is saved on the phone. The mode is set before the first paint, so the screen does not flash.
+With Broadcast, the app follows the phone's light or dark setting, and changes with it while open. A person can choose instead:
 
-**Sunlight mode:** the scoring screen uses a light look while Sunlight mode is on, which is the default, because dark screens wash out in bright sun: Broadcast light with Broadcast, and `clubhouse` with a theme that has no light mode. The sun button in the scorer's top bar switches it off for floodlit evening matches. Leaving the scorer brings back the app's theme and mode.
+- **Account → Light or dark:** Match my phone (the default), Light or Dark.
+- **The sun and moon button** in the computer's top bar (phones have no top bar).
+
+The choice is saved on the phone (`cricoraa:mode`). Both appear only for a theme with two modes.
+
+The look is chosen by one function, `chooseLook` in `apps/web/src/lib/early-look.ts`. A Vite plugin inlines it into `index.html` with the build's theme flags, so the theme and mode are set before the first paint and a light page never flashes dark; the app runs the same function again when it starts. The function must stay self-contained (a test runs its source on its own).
+
+**Sunlight mode:** the scoring screen uses a light look while Sunlight mode is on, which is the default, because dark screens wash out in bright sun: Broadcast light with Broadcast, and `clubhouse` with a theme that has no light mode. The sun button in the scorer's top bar switches it off for floodlit evening matches, which shows the theme's dark mode if it has one. Leaving the scorer brings back the app's theme and mode.
 
 ## Rules a test checks
 
