@@ -12,6 +12,16 @@ import { RecordResult, UndoResult } from './RecordResult';
 import { offFieldResult } from './table';
 import { isoFromLocal, localFromIso } from './tournament-form';
 
+/** A stage's or round's matches: one card, a row each, like the mockup's fixture list. */
+export const FIXTURE_LIST = 'bg-surface border-line rounded-card divide-line divide-y border';
+
+const STATUS_TONE: Record<string, string> = {
+  Live: 'text-wicket',
+  Result: 'text-ink',
+  'Toss done': 'text-brand',
+  'Not started': 'text-ink-muted',
+};
+
 function fixtureStatus(f: Fixture): string {
   if (f.status === 'completed') return 'Result';
   if (f.status === 'live') return 'Live';
@@ -70,13 +80,17 @@ export function FixtureCard({
   };
 
   return (
-    <li className="bg-surface border-line rounded-card flex flex-col gap-2 border p-4">
+    <li className="flex flex-col gap-1.5 px-4 py-3">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-ink-muted text-sm">
+        <span className="font-display text-ink-muted text-sm font-bold tracking-wide uppercase">
           Match {f.match_number}
           {label && ` · ${label}`}
         </span>
-        <span className="text-ink-muted text-sm">{fixtureStatus(f)}</span>
+        <span
+          className={`font-display text-sm font-bold tracking-wide uppercase ${STATUS_TONE[fixtureStatus(f)]}`}
+        >
+          {fixtureStatus(f)}
+        </span>
       </div>
       <div className="flex items-center gap-3">
         <span className="flex shrink-0 gap-1">
@@ -87,11 +101,7 @@ export function FixtureCard({
           {names.home} v {names.away}
         </p>
       </div>
-      {scores.map((score, i) => (
-        <p key={i} className="font-score tabular-nums">
-          {score}
-        </p>
-      ))}
+      {scores.length > 0 && <p className="font-score text-sm tabular-nums">{scores.join(' · ')}</p>}
       {result && <p className="text-score font-semibold">{resultText(result, rosterOf(names))}</p>}
       {note && <p className="text-sm">{note}</p>}
       <p className="text-ink-muted text-sm">
@@ -126,7 +136,7 @@ export function FixtureCard({
           onSave={save}
         />
       ) : (
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {isOwner && started ? (
             <Link to={`/matches/${f.id}`} className="text-brand font-semibold">
               Open match

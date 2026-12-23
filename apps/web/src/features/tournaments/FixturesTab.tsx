@@ -17,7 +17,7 @@ import {
   type GoingThrough,
 } from './bracket';
 import { fixtureContext } from './calculator';
-import { FixtureCard } from './FixtureCard';
+import { FIXTURE_LIST, FixtureCard } from './FixtureCard';
 import { GroupList, PlaceTeams, UnlockTeams } from './Groups';
 import { KnockoutSection } from './KnockoutSection';
 import { DrawOfLots, drawKey } from './PointsTable';
@@ -114,7 +114,7 @@ export function FixturesTab({
       {liveNow.length > 0 && (
         <section aria-label="Live now" className="flex flex-col gap-2">
           <h2 className="text-boundary text-sm font-semibold">● Live now</h2>
-          <ul className="flex flex-col gap-2">{liveNow.map(card)}</ul>
+          <ul className={FIXTURE_LIST}>{liveNow.map(card)}</ul>
         </section>
       )}
       {t.stages.slice(current).map((stage, i) => section(stage, current + i))}
@@ -257,7 +257,7 @@ function LeagueSection({
       {byRound(fixtures.filter((f) => f.status !== 'live')).map(([round, inRound]) => (
         <section key={round} aria-label={`Round ${round}`} className="flex flex-col gap-2">
           <h3 className="text-ink-muted text-sm font-semibold">Round {round}</h3>
-          <ul className="flex flex-col gap-2">{inRound.map(card)}</ul>
+          <ul className={FIXTURE_LIST}>{inRound.map(card)}</ul>
         </section>
       ))}
       {canEdit && fixtures.length > 0 && (
