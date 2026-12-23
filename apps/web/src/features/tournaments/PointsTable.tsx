@@ -54,6 +54,10 @@ function PointsTable({
   canEdit: boolean;
 }) {
   const { rows } = table;
+  // The top of each group goes through to the next stage: shaded, with a cut line under them.
+  const stage = t.stages.find((st) => st.id === table.stageId);
+  const through =
+    stage?.kind === 'league' ? Math.min(stage.settings.through.perGroup, rows.length - 1) : 0;
   const name = (id: string) => t.teams.find((team) => team.id === id)?.name ?? 'Team';
   // Phones are narrow: ties and no results get a column only once there are any.
   const columns: { key: keyof StandingsRow; short: string; long: string }[] = [
@@ -86,7 +90,7 @@ function PointsTable({
             Points table{heading && `, ${heading}`}: {table.played} matches played,{' '}
             {table.remaining} left
           </caption>
-          <thead className="text-ink-muted">
+          <thead className="text-ink-muted font-display text-sm tracking-wider uppercase">
             <tr>
               <th scope="col" className="px-1.5 py-2 text-left font-semibold">
                 <span className="sr-only">Place</span>
@@ -117,8 +121,20 @@ function PointsTable({
               const why = note(row, rows[i + 1]);
               return (
                 <Fragment key={row.teamId}>
-                  <tr className="border-line border-t">
-                    <td className="text-ink-muted px-1.5 py-3 tabular-nums">{row.position}</td>
+                  <tr
+                    className={`border-line border-t ${i < through ? 'bg-brand/10' : ''} ${
+                      i === through - 1 && !why
+                        ? 'border-b-brand border-b-2 [border-bottom-style:dashed]'
+                        : ''
+                    }`}
+                  >
+                    <td
+                      className={`font-display px-1.5 py-3 text-base font-extrabold tabular-nums ${
+                        i < through ? 'text-brand' : 'text-ink-muted'
+                      }`}
+                    >
+                      {row.position}
+                    </td>
                     <th scope="row" className="px-1.5 py-3 text-left font-semibold">
                       <span className="flex items-center gap-2">
                         <TeamBadge team={t.teams.find((team) => team.id === row.teamId)} />
@@ -130,11 +146,21 @@ function PointsTable({
                         {row[c.key] as number}
                       </td>
                     ))}
-                    <td className={cell}>{formatNrr(row.nrr)}</td>
-                    <td className={`${cell} font-bold`}>{row.points}</td>
+                    <td className={`${cell} ${row.nrr < 0 ? 'text-wicket' : ''}`}>
+                      {formatNrr(row.nrr)}
+                    </td>
+                    <td className={`${cell} font-display text-lg font-extrabold`}>{row.points}</td>
                   </tr>
                   {why && (
-                    <tr>
+                    <tr
+                      className={
+                        i === through - 1
+                          ? 'border-b-brand border-b-2 [border-bottom-style:dashed] bg-brand/10'
+                          : i < through - 1
+                            ? 'bg-brand/10'
+                            : undefined
+                      }
+                    >
                       <td />
                       <td
                         colSpan={columns.length + 3}
@@ -150,6 +176,9 @@ function PointsTable({
           </tbody>
         </table>
       </div>
+      {through > 0 && (
+        <p className="text-ink-muted text-sm">The top {through} go through to the next stage.</p>
+      )}
       <p className="text-ink-muted text-sm">
         {table.remaining === 0 && table.played > 0
           ? 'All matches are done.'
