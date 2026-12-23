@@ -94,7 +94,8 @@ select is(public.admin_match('30000000-0000-0000-0000-000000000001') -> 'teams',
   'a public match shows its teams');
 select ok(
   public.admin_match('30000000-0000-0000-0000-000000000002')::text not like '%Lions%'
-    and public.admin_match('30000000-0000-0000-0000-000000000002')::text not like '%77%',
+    -- Look for the snapshot's own key: its score (77) can also turn up inside a timestamp.
+    and public.admin_match('30000000-0000-0000-0000-000000000002')::text not like '%"runs"%',
   'a private match shows neither teams nor score');
 select is(public.admin_match(gen_random_uuid()), null, 'no such match');
 
