@@ -5,7 +5,9 @@ import {
   bowlingFigures,
   careerBallsPerOver,
   fieldingFigures,
+  formBars,
   formText,
+  headlineFigures,
   noFiguresText,
   type Appearance,
 } from './career';
@@ -117,5 +119,58 @@ describe('noFiguresText', () => {
     expect(noFiguresText(0)).toBe('No matches yet.');
     expect(noFiguresText(1)).toBe('In the XI for 1 match, but yet to bat, bowl or take a catch.');
     expect(noFiguresText(3)).toContain('3 matches');
+  });
+});
+
+describe('headline figures', () => {
+  it('gives six cards: matches, runs, average, strike rate, wickets and best', () => {
+    const p = figures({
+      matches: 14,
+      batting: { innings: 13, notOuts: 1, runs: 412, balls: 278 },
+      bowling: { innings: 6, legalBalls: 66, runs: 98, wickets: 6, best: { wickets: 3, runs: 18 } },
+    });
+    expect(headlineFigures(p)).toEqual([
+      { label: 'Matches', value: '14' },
+      { label: 'Runs', value: '412' },
+      { label: 'Average', value: '34.33' },
+      { label: 'Strike rate', value: '148.2' },
+      { label: 'Wickets', value: '6' },
+      { label: 'Best', value: '3/18' },
+    ]);
+  });
+
+  it('shows a dash for what the player hasn’t done yet', () => {
+    const p = figures({ bowling: { innings: 1, legalBalls: 6, runs: 9, wickets: 0 } });
+    expect(headlineFigures(p).map((f) => f.value)).toEqual(['1', '–', '–', '–', '0', '–']);
+  });
+});
+
+describe('form bars', () => {
+  const match = (id: string, batting: Partial<PlayerStats['batting']>): Appearance => ({
+    matchId: id,
+    playedAt: '2026-12-01T10:00:00Z',
+    opponent: 'Tigers',
+    tournament: null,
+    ballsPerOver: 6,
+    figures: figures({ batting }),
+  });
+
+  it('scales the runs to the best score and marks not outs', () => {
+    const bars = formBars([
+      match('a', { innings: 1, runs: 38, balls: 22, notOuts: 1 }),
+      match('b', { innings: 1, runs: 52, balls: 30 }),
+      match('c', { innings: 1, runs: 0, balls: 2 }),
+    ]);
+    expect(bars.map((b) => [b.label, Math.round(b.height * 100)])).toEqual([
+      ['38*', 73],
+      ['52', 100],
+      ['0', 0],
+    ]);
+  });
+
+  it('shows a dash for a match without an innings', () => {
+    expect(formBars([match('a', {})])).toEqual([
+      { matchId: 'a', label: '–', height: 0, opponent: 'Tigers' },
+    ]);
   });
 });
