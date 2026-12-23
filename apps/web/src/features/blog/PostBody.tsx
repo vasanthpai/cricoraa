@@ -36,7 +36,7 @@ function BlockView({
   switch (block.type) {
     case 'heading':
       return block.level === 2 ? (
-        <h2 className="mt-2 text-xl font-bold">
+        <h2 className="font-display mt-2 text-2xl font-bold uppercase">
           <Inlines nodes={block.children} />
         </h2>
       ) : (
@@ -52,7 +52,7 @@ function BlockView({
       );
     case 'quote':
       return (
-        <blockquote className="border-line text-ink-muted border-l-4 pl-4 italic">
+        <blockquote className="bg-surface border-accent font-display border-l-4 px-4 py-3 text-xl font-bold">
           <Inlines nodes={block.children} />
         </blockquote>
       );
