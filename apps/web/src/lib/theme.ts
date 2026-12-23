@@ -1,14 +1,8 @@
-import {
-  applyTheme,
-  DEFAULT_THEME,
-  isThemeId,
-  SUNLIGHT_THEME,
-  type ThemeId,
-} from '@cricoraa/themes';
+import { applyTheme, DEFAULT_THEME, isThemeId, sunlightLook, type ThemeId } from '@cricoraa/themes';
 import { useEffect, useSyncExternalStore } from 'react';
 
 /**
- * Which look the app uses (ADR 0014). Build flags pick the default and whether people may
+ * Which look the app uses (ADR 0014, ADR 0025). Build flags pick the default and whether people may
  * choose; a `?theme=` link previews any theme. After Sentry/PostHog (#23) these can become
  * remote feature flags.
  */
@@ -102,12 +96,20 @@ export function useSunlight(): boolean {
   return useSyncExternalStore(subscribe, sunlight);
 }
 
-/** On the scoring screen: the sunlight theme when it is on; the app's theme again on leaving. */
+/**
+ * On the scoring screen: a light look when sunlight is on (the theme's own light mode, or the
+ * sunlight theme); the app's theme again on leaving.
+ */
 export function useScorerTheme() {
   const on = useSunlight();
   useEffect(() => {
     const root = document.documentElement;
-    applyTheme(root, on ? SUNLIGHT_THEME : appTheme());
+    if (on) {
+      const look = sunlightLook(appTheme());
+      applyTheme(root, look.theme, look.mode);
+    } else {
+      applyTheme(root, appTheme());
+    }
     return () => applyTheme(root, appTheme());
   }, [on]);
 }

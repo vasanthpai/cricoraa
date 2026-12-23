@@ -5,6 +5,8 @@
  * apps/web/src/styles.css. Components reference tokens through Tailwind utilities (bg-surface,
  * text-score, border-line…) and never use raw colour values.
  * Colours are #rrggbb so a test can check their contrast. A new theme = a new block here.
+ * A theme with light and dark (Broadcast, ADR 0025) has a block for its shape and type, and one
+ * block per mode for its colours.
  */
 
 /* Floodlight: dark, like a night match. The default. */
@@ -19,6 +21,8 @@
   --cr-ink-muted: #9ba7bd;
   --cr-brand: #c8f53b;
   --cr-brand-ink: #0b1220;
+  --cr-accent: #c8f53b;
+  --cr-accent-ink: #0b1220;
   --cr-score: #c8f53b;
   --cr-boundary: #4fd1c5;
   --cr-wicket: #ff7a7a;
@@ -36,6 +40,7 @@
   --cr-radius-card: 1rem;
   --cr-radius-button: 0.75rem;
   --cr-radius-tab: 999px;
+  --cr-button-cut: 0px;
   --cr-font-sans: 'Saira', system-ui, sans-serif;
   --cr-font-score: 'Saira Condensed', 'Saira', system-ui, sans-serif;
   --cr-heading-case: uppercase;
@@ -53,6 +58,8 @@
   --cr-ink-muted: #59625a;
   --cr-brand: #1f5e3b;
   --cr-brand-ink: #fffcf6;
+  --cr-accent: #e9c46a;
+  --cr-accent-ink: #1d2a22;
   --cr-score: #1f5e3b;
   --cr-boundary: #2f5d8a;
   --cr-wicket: #8e2a2a;
@@ -70,6 +77,7 @@
   --cr-radius-card: 0.625rem;
   --cr-radius-button: 0.5rem;
   --cr-radius-tab: 0;
+  --cr-button-cut: 0px;
   --cr-font-sans: 'Public Sans', system-ui, sans-serif;
   --cr-font-score: 'Fraunces', Georgia, serif;
   --cr-heading-case: none;
@@ -87,6 +95,8 @@
   --cr-ink-muted: #565b66;
   --cr-brand: #1f4fe0;
   --cr-brand-ink: #ffffff;
+  --cr-accent: #ffd23f;
+  --cr-accent-ink: #111318;
   --cr-score: #111318;
   --cr-boundary: #1f4fe0;
   --cr-wicket: #c62828;
@@ -104,8 +114,78 @@
   --cr-radius-card: 1.25rem;
   --cr-radius-button: 0.75rem;
   --cr-radius-tab: 0.75rem;
+  --cr-button-cut: 0px;
   --cr-font-sans: 'Sora', system-ui, sans-serif;
   --cr-font-score: 'Oswald', 'Sora', system-ui, sans-serif;
   --cr-heading-case: uppercase;
   --cr-heading-tracking: 0.01em;
+}
+
+/* Broadcast: like a TV score graphic, in light and dark (ADR 0025). Shape and type here; the
+   colours come from the mode blocks below. */
+[data-theme='broadcast'] {
+  --cr-radius-card: 0.25rem;
+  --cr-radius-button: 0.125rem;
+  --cr-radius-tab: 0;
+  --cr-button-cut: 8px;
+  --cr-font-sans: 'Barlow', system-ui, sans-serif;
+  --cr-font-score: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --cr-heading-case: uppercase;
+  --cr-heading-tracking: 0.03em;
+}
+
+/* Broadcast light: blue brand, yellow call-outs, navy score panels. */
+[data-theme='broadcast'][data-mode='light'] {
+  color-scheme: light;
+  --cr-bg: #f4f6fa;
+  --cr-surface: #ffffff;
+  --cr-surface-muted: #eaeef5;
+  --cr-line: #dce2eb;
+  --cr-ink: #0d1b3e;
+  --cr-ink-muted: #4f5a73;
+  --cr-brand: #1f4fe0;
+  --cr-brand-ink: #ffffff;
+  --cr-accent: #ffd23f;
+  --cr-accent-ink: #0d1b3e;
+  --cr-score: #0d1b3e;
+  --cr-boundary: #0f7b6c;
+  --cr-wicket: #c81e1e;
+  --cr-extra: #b45309;
+  --cr-fielder: #1f4fe0;
+  --cr-bowler: #6d28d9;
+  --cr-hero: #0d1b3e;
+  --cr-hero-ink: #ffffff;
+  --cr-hero-muted: #b8c3dc;
+  --cr-hero-score: #ffffff;
+  --cr-tab-on: transparent;
+  --cr-tab-on-ink: #0d1b3e;
+  --cr-tab-on-line: #1f4fe0;
+}
+
+/* Broadcast dark: yellow brand on navy, for evenings and floodlit matches. */
+[data-theme='broadcast'][data-mode='dark'] {
+  color-scheme: dark;
+  --cr-bg: #0a1020;
+  --cr-surface: #111a2e;
+  --cr-surface-muted: #1a2540;
+  --cr-line: #26324d;
+  --cr-ink: #e8edf6;
+  --cr-ink-muted: #a3aec4;
+  --cr-brand: #ffd23f;
+  --cr-brand-ink: #0a1020;
+  --cr-accent: #ffd23f;
+  --cr-accent-ink: #0a1020;
+  --cr-score: #e8edf6;
+  --cr-boundary: #2dd4bf;
+  --cr-wicket: #ff6b5e;
+  --cr-extra: #fdba74;
+  --cr-fielder: #7cb4ff;
+  --cr-bowler: #c4b5fd;
+  --cr-hero: #060b16;
+  --cr-hero-ink: #e8edf6;
+  --cr-hero-muted: #9aa6bf;
+  --cr-hero-score: #ffffff;
+  --cr-tab-on: transparent;
+  --cr-tab-on-ink: #e8edf6;
+  --cr-tab-on-line: #ffd23f;
 }

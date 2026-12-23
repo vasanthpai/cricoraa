@@ -1,5 +1,8 @@
-/** The three looks (ADR 0014). Floodlight is the default; the others are picked by flag or URL. */
-export const THEMES = ['floodlight', 'clubhouse', 'matchday'] as const;
+/**
+ * The looks (ADR 0014, ADR 0025). Floodlight is the default until Broadcast has been checked on
+ * staging; the others are picked by flag or URL.
+ */
+export const THEMES = ['broadcast', 'floodlight', 'clubhouse', 'matchday'] as const;
 export type ThemeId = (typeof THEMES)[number];
 export type ColorMode = 'light' | 'dark';
 
@@ -7,11 +10,41 @@ export const DEFAULT_THEME: ThemeId = 'floodlight';
 /** The light theme the scorer gets in sunlight (dark screens wash out outdoors). */
 export const SUNLIGHT_THEME: ThemeId = 'clubhouse';
 
-export const THEME_INFO: Record<ThemeId, { name: string; mode: ColorMode; description: string }> = {
-  floodlight: { name: 'Floodlight', mode: 'dark', description: 'Dark, like a night match' },
-  clubhouse: { name: 'Clubhouse', mode: 'light', description: 'Classic scorebook' },
-  matchday: { name: 'Matchday', mode: 'light', description: 'Bold and bright' },
+/** A theme's modes; the first is the one it gets when no mode is asked for. */
+export const THEME_INFO: Record<
+  ThemeId,
+  { name: string; modes: readonly ColorMode[]; description: string }
+> = {
+  broadcast: {
+    name: 'Broadcast',
+    modes: ['light', 'dark'],
+    description: 'Like a TV score graphic, light or dark',
+  },
+  floodlight: { name: 'Floodlight', modes: ['dark'], description: 'Dark, like a night match' },
+  clubhouse: { name: 'Clubhouse', modes: ['light'], description: 'Classic scorebook' },
+  matchday: { name: 'Matchday', modes: ['light'], description: 'Bold and bright' },
 };
+
+/** Every look a test must check: each theme in each of its modes. */
+export const LOOKS: { theme: ThemeId; mode: ColorMode }[] = THEMES.flatMap((theme) =>
+  THEME_INFO[theme].modes.map((mode) => ({ theme, mode })),
+);
+
+/** The mode a theme shows: the wanted one if the theme has it, otherwise the theme's own. */
+export function themeMode(theme: ThemeId, wanted?: ColorMode | null): ColorMode {
+  const { modes } = THEME_INFO[theme];
+  return wanted && modes.includes(wanted) ? wanted : modes[0]!;
+}
+
+/**
+ * What the scorer sees in sunlight: the theme's own light mode if it has one, so the look stays
+ * the same outdoors; otherwise the sunlight theme.
+ */
+export function sunlightLook(theme: ThemeId): { theme: ThemeId; mode: ColorMode } {
+  return THEME_INFO[theme].modes.includes('light')
+    ? { theme, mode: 'light' }
+    : { theme: SUNLIGHT_THEME, mode: 'light' };
+}
 
 export const isThemeId = (value: unknown): value is ThemeId =>
   typeof value === 'string' && (THEMES as readonly string[]).includes(value);
@@ -26,6 +59,8 @@ export const TOKEN_NAMES = [
   'ink-muted',
   'brand',
   'brand-ink',
+  'accent',
+  'accent-ink',
   'score',
   'boundary',
   'wicket',
@@ -46,6 +81,7 @@ export const STYLE_TOKEN_NAMES = [
   'radius-card',
   'radius-button',
   'radius-tab',
+  'button-cut',
   'font-sans',
   'font-score',
   'heading-case',
@@ -65,6 +101,7 @@ export const CONTRAST_PAIRS: { text: string; on: string; min: number }[] = [
   { text: 'ink-muted', on: 'surface-muted', min: 4.5 },
   { text: 'brand-ink', on: 'brand', min: 4.5 },
   { text: 'brand', on: 'surface', min: 3 },
+  { text: 'accent-ink', on: 'accent', min: 4.5 },
   { text: 'score', on: 'surface', min: 3 },
   { text: 'boundary', on: 'surface', min: 4.5 },
   { text: 'wicket', on: 'surface', min: 4.5 },
@@ -77,11 +114,15 @@ export const CONTRAST_PAIRS: { text: string; on: string; min: number }[] = [
   { text: 'tab-on-ink', on: 'tab-on', min: 4.5 },
 ];
 
-/** Apply a theme to a root element (usually document.documentElement). */
+/**
+ * Apply a theme to a root element (usually document.documentElement), in the wanted mode if the
+ * theme has it.
+ */
 export function applyTheme(
   root: { setAttribute(name: string, value: string): void },
   theme: ThemeId,
+  mode?: ColorMode | null,
 ): void {
   root.setAttribute('data-theme', theme);
-  root.setAttribute('data-mode', THEME_INFO[theme].mode);
+  root.setAttribute('data-mode', themeMode(theme, mode));
 }

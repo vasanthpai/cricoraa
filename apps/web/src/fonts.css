@@ -1,4 +1,4 @@
-/* Self-hosted fonts for the three themes (latin only), so they work offline. A browser
+/* Self-hosted fonts for the themes (latin only), so they work offline. A browser
    downloads a file only when the active theme uses it; the service worker caches them. */
 @import '@fontsource/saira/latin-400.css';
 @import '@fontsource/public-sans/latin-400.css';
@@ -20,3 +20,10 @@
 @import '@fontsource/oswald/latin-500.css';
 @import '@fontsource/oswald/latin-600.css';
 @import '@fontsource/oswald/latin-700.css';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-800.css';

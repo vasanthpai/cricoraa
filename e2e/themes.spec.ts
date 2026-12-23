@@ -11,6 +11,10 @@ test('a ?theme= link previews another look', async ({ page }) => {
   await expectTheme(page, 'floodlight');
   await page.goto('/?theme=matchday');
   await expectTheme(page, 'matchday');
+  // Broadcast has two modes; until the mode switch lands it opens in light.
+  await page.goto('/?theme=broadcast');
+  await expectTheme(page, 'broadcast');
+  await expect(page.locator('html')).toHaveAttribute('data-mode', 'light');
 });
 
 test.describe('with a match', () => {
