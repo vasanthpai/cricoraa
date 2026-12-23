@@ -7,6 +7,7 @@ import { supabase } from '../../lib/supabase';
 import { useIsAdmin } from '../admin/api';
 import { useAuth } from '../auth/auth-context';
 import { displayName } from '../auth/stored-session';
+import { ModePicker } from './ModePicker';
 import { ThemePicker } from './ThemePicker';
 
 export function Account() {
@@ -45,6 +46,7 @@ export function Account() {
         <dd className="break-all">{auth.user.email}</dd>
       </dl>
       <ThemePicker />
+      <ModePicker />
       {isAdmin && (
         <Link
           to="/admin"

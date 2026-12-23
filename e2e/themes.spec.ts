@@ -5,20 +5,93 @@ import { setUpMatch } from './support/match';
 /** Waits for the page to show the theme (navigation and effects take a moment). */
 const expectTheme = (page: Page, theme: string) =>
   expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+const expectMode = (page: Page, mode: string) =>
+  expect(page.locator('html')).toHaveAttribute('data-mode', mode);
 
 test('a ?theme= link previews another look', async ({ page }) => {
   await page.goto('/');
   await expectTheme(page, 'floodlight');
   await page.goto('/?theme=matchday');
   await expectTheme(page, 'matchday');
-  // Broadcast has two modes; until the mode switch lands it opens in light.
+  await page.goto('/?theme=broadcast&mode=dark');
+  await expectTheme(page, 'broadcast');
+  await expectMode(page, 'dark');
+});
+
+test("Broadcast follows the phone's light or dark setting", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/?theme=broadcast');
+  await expectMode(page, 'dark');
+  // The phone switches at sunset, say: the app follows without a reload.
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expectMode(page, 'light');
+});
+
+test('the look is set before the app has loaded', async ({ page }) => {
+  // With the app's code blocked, only the script in the page itself can set the look.
+  await page.route(/\/assets\/.*\.js$/, (route) => route.abort());
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/?theme=broadcast');
   await expectTheme(page, 'broadcast');
-  await expect(page.locator('html')).toHaveAttribute('data-mode', 'light');
+  await expectMode(page, 'dark');
+});
+
+test('the sun and moon button switches the mode and remembers it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/blog?theme=broadcast');
+  await expectMode(page, 'light');
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await expectMode(page, 'dark');
+  await page.reload();
+  await expectMode(page, 'dark');
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expectMode(page, 'light');
+});
+
+test('a theme with one mode has no sun and moon button', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/blog');
+  await expectTheme(page, 'floodlight');
+  await expect(page.getByRole('banner')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Switch to (dark|light) mode/ })).toHaveCount(0);
 });
 
 test.describe('with a match', () => {
   test.skip(!localSupabase, 'needs a local Supabase');
+
+  test('Account lets a person pick light, dark or their phone', async ({ page, request }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await signInWithCode(page, request, uniqueEmail('modes'));
+    await page.goto('/account?theme=broadcast');
+    const picker = page.getByRole('group', { name: 'Light or dark' });
+    await expect(picker.getByRole('radio', { name: /Match my phone/ })).toBeChecked();
+    await expectMode(page, 'dark');
+    await picker.getByRole('radio', { name: /^Light/ }).check();
+    await expectMode(page, 'light');
+    await picker.getByRole('radio', { name: /Match my phone/ }).check();
+    await expectMode(page, 'dark');
+  });
+
+  test('with Broadcast the sun button switches the scorer between light and dark', async ({
+    page,
+    request,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await signInWithCode(page, request, uniqueEmail('broadcast-scorer'));
+    await setUpMatch(page);
+    await page.goto(`${page.url()}?theme=broadcast`);
+    await page.getByRole('link', { name: 'Start scoring' }).click();
+    const sunlight = page.getByRole('button', { name: 'Sunlight mode' });
+    await expect(sunlight).toHaveAttribute('aria-pressed', 'true');
+    await expectTheme(page, 'broadcast');
+    await expectMode(page, 'light');
+    await sunlight.click();
+    await expectTheme(page, 'broadcast');
+    await expectMode(page, 'dark');
+    await sunlight.click();
+    await expectMode(page, 'light');
+  });
 
   test('the scorer is light in sunlight, and the scorecard has squads, bench and info', async ({
     page,

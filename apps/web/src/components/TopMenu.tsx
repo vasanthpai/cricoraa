@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router';
 import { useIsAdmin } from '../features/admin/api';
 import { useAuth } from '../features/auth/auth-context';
 import { DESKTOP, useMediaQuery } from '../lib/use-media-query';
+import { ModeSwitch } from './ModeSwitch';
 import { NAV } from './nav';
 
 const BAR = 'bg-surface border-line sticky top-0 z-10 hidden border-b lg:block';
@@ -55,9 +56,12 @@ export function TopMenu() {
               {item.label}
             </NavLink>
           ))}
+          <span className="ml-auto">
+            <ModeSwitch />
+          </span>
           <Link
             to="/matches/new"
-            className="bg-brand text-brand-ink rounded-button ml-auto px-4 py-2 font-semibold"
+            className="bg-brand text-brand-ink rounded-button px-4 py-2 font-semibold"
           >
             + New match
           </Link>
@@ -99,6 +103,7 @@ export function PublicBar() {
         <Link to="/blog" className="text-ink-muted hover:text-ink ml-auto font-semibold">
           Blog
         </Link>
+        <ModeSwitch />
         <Link
           to="/sign-in"
           className="border-line text-ink rounded-button border px-4 py-2 font-semibold"
