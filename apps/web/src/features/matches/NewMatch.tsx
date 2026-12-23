@@ -1,7 +1,7 @@
 import type { PresetKey } from '@cricoraa/schema';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { FORM_PAGE } from '../../components/page';
+import { PAGE } from '../../components/page';
 import { formatOf, track } from '../../lib/telemetry';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
@@ -21,7 +21,7 @@ import {
   type Toss,
   type XiSelection,
 } from './setup';
-import { FormatStep, TossStep, XiPicker } from './setup-steps';
+import { FormatStep, SetupBand, SetupButtons, TossStep, XiPicker } from './setup-steps';
 
 const STEPS = ['Teams', 'Format', 'Home XI', 'Away XI', 'Toss'] as const;
 const emptyXi = (): XiSelection => ({ playerIds: [], captainId: null, keeperId: null });
@@ -124,92 +124,92 @@ function NewMatchFor({ ownerId }: { ownerId: string }) {
     );
 
   return (
-    <main className={FORM_PAGE}>
-      <header className="flex flex-col gap-1">
-        <p className="text-ink-muted text-sm">
-          Step {step + 1} of {STEPS.length}
-        </p>
-        <h1 className="text-2xl font-bold">
-          {step === 2
+    <main className={PAGE}>
+      <SetupBand
+        flow="New match"
+        steps={STEPS}
+        step={step}
+        title={
+          step === 2
             ? `${teamName(homeTeamId)} XI`
             : step === 3
               ? `${teamName(awayTeamId)} XI`
-              : STEPS[step]}
-        </h1>
-      </header>
+              : (STEPS[step] ?? '')
+        }
+      />
       <OfflineNotice />
 
-      {step === 0 && (
-        <TeamsStep
-          ownerId={ownerId}
-          homeTeamId={homeTeamId}
-          awayTeamId={awayTeamId}
-          onPick={pickTeam}
-          onCreated={pickNewTeam}
-        />
-      )}
-
-      <form onSubmit={next} aria-label={STEPS[step]} className="flex flex-col gap-6" noValidate>
-        {step === 1 && (
-          <FormatStep
-            presetKey={presetKey}
-            rules={rules}
-            errors={conditions.ok ? {} : conditions.errors}
-            summary={conditions.ok ? describeConditions(conditions.value) : null}
-            plan={plan}
-            onPreset={(key) => {
-              setPresetKey(key);
-              setRules(rulesFormFor(key));
-            }}
-            onRules={setRules}
-          />
-        )}
-        {step === 2 && (
-          <TeamXiStep teamId={homeTeamId} xi={homeXi} onChange={setHomeXi} size={playersPerSide} />
-        )}
-        {step === 3 && (
-          <TeamXiStep
-            teamId={awayTeamId}
-            xi={awayXi}
-            onChange={setAwayXi}
-            size={playersPerSide}
-            unavailable={homeXi.playerIds}
-          />
-        )}
-        {step === 4 && (
-          <TossStep
-            names={{ home: teamName(homeTeamId), away: teamName(awayTeamId) }}
-            toss={toss}
-            onToss={setToss}
-            visibility={visibility}
-            onVisibility={setVisibility}
-            ground={ground}
-            onGround={setGround}
+      {/* The format step uses the whole width; the others read better at form width. */}
+      <div className={`flex flex-col gap-6 ${step === 1 ? '' : 'w-full lg:max-w-2xl'}`}>
+        {step === 0 && (
+          <TeamsStep
+            ownerId={ownerId}
+            homeTeamId={homeTeamId}
+            awayTeamId={awayTeamId}
+            onPick={pickTeam}
+            onCreated={pickNewTeam}
           />
         )}
 
-        <FormError message={error} />
-        <div className="flex gap-3">
-          {step > 0 && (
-            <button
-              type="button"
-              onClick={back}
-              className="border-line rounded-button border px-4 py-3 font-semibold"
-            >
-              Back
-            </button>
+        <form onSubmit={next} aria-label={STEPS[step]} className="flex flex-col gap-6" noValidate>
+          {step === 1 && (
+            <FormatStep
+              presetKey={presetKey}
+              rules={rules}
+              errors={conditions.ok ? {} : conditions.errors}
+              summary={conditions.ok ? describeConditions(conditions.value) : null}
+              plan={plan}
+              onPreset={(key) => {
+                setPresetKey(key);
+                setRules(rulesFormFor(key));
+              }}
+              onRules={setRules}
+              titled
+            />
           )}
-          <div className="flex flex-1 flex-col">
-            {step < STEPS.length - 1 ? (
-              <PrimaryButton type="submit">Next</PrimaryButton>
-            ) : (
-              <PrimaryButton type="submit" disabled={!online || createMatch.isPending}>
-                {createMatch.isPending ? 'Creating…' : 'Create match'}
-              </PrimaryButton>
-            )}
+          {step === 2 && (
+            <TeamXiStep
+              teamId={homeTeamId}
+              xi={homeXi}
+              onChange={setHomeXi}
+              size={playersPerSide}
+            />
+          )}
+          {step === 3 && (
+            <TeamXiStep
+              teamId={awayTeamId}
+              xi={awayXi}
+              onChange={setAwayXi}
+              size={playersPerSide}
+              unavailable={homeXi.playerIds}
+            />
+          )}
+          {step === 4 && (
+            <TossStep
+              names={{ home: teamName(homeTeamId), away: teamName(awayTeamId) }}
+              toss={toss}
+              onToss={setToss}
+              visibility={visibility}
+              onVisibility={setVisibility}
+              ground={ground}
+              onGround={setGround}
+            />
+          )}
+
+          <FormError message={error} />
+          <div className={step === 1 ? 'lg:ml-auto lg:w-1/2 lg:pl-4' : ''}>
+            <SetupButtons onBack={step > 0 ? back : null}>
+              {step < STEPS.length - 1 ? (
+                <PrimaryButton type="submit">Next</PrimaryButton>
+              ) : (
+                <PrimaryButton type="submit" disabled={!online || createMatch.isPending}>
+                  {createMatch.isPending ? 'Creating…' : 'Create match'}
+                </PrimaryButton>
+              )}
+            </SetupButtons>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </main>
   );
 }
@@ -248,12 +248,12 @@ function TeamsStep({
   };
 
   const select = (side: Side, label: string, value: string) => (
-    <label className="flex flex-col gap-1 text-sm font-semibold">
+    <label className="text-ink-muted flex flex-col gap-1 text-sm font-bold tracking-wide uppercase">
       {label}
       <select
         value={value}
         onChange={(event) => onPick(side, event.target.value)}
-        className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
+        className="bg-surface border-line rounded-button text-ink border-2 px-3 py-3 text-base font-normal tracking-normal normal-case"
       >
         <option value="">Choose a team</option>
         {teams.data?.map((team) => (
@@ -286,7 +286,7 @@ function TeamsStep({
         <button
           type="submit"
           disabled={!online || createTeam.isPending}
-          className="text-brand self-start font-semibold disabled:opacity-60"
+          className="text-brand font-display self-start font-bold tracking-wide uppercase disabled:opacity-60"
         >
           + Add team
         </button>
@@ -357,7 +357,7 @@ function TeamXiStep({
           type="button"
           onClick={add}
           disabled={!online || addPlayer.isPending}
-          className="text-brand self-start font-semibold disabled:opacity-60"
+          className="text-brand font-display self-start font-bold tracking-wide uppercase disabled:opacity-60"
         >
           + Add player
         </button>

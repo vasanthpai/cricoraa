@@ -23,34 +23,91 @@ const MAX_GROUPS = 8;
 export function StructurePresets({
   picked,
   onPick,
+  titled = false,
 }: {
   picked: StructurePresetKey | null;
   onPick: (key: StructurePresetKey, form: StageForm[]) => void;
+  titled?: boolean;
 }) {
   return (
-    <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-sm font-semibold">Start from</legend>
-      {PRESET_KEYS.map((key) => (
-        <label
-          key={key}
-          className={`rounded-card bg-surface flex gap-3 border p-3 ${
-            picked === key ? 'border-brand' : 'border-line'
-          }`}
-        >
-          <input
-            type="radio"
-            name="structure"
-            checked={picked === key}
-            onChange={() => onPick(key, formFromPreset(key))}
-            className="mt-1 size-5"
-          />
-          <span className="flex flex-col gap-1">
-            <span className="font-semibold">{STRUCTURE_LABEL[key].title}</span>
-            <span className="text-ink-muted text-sm">{STRUCTURE_LABEL[key].detail}</span>
-          </span>
-        </label>
+    <div className="flex flex-col gap-3">
+      {titled && <h2 className="text-lg font-bold">How it’s played</h2>}
+      <fieldset className="flex flex-col gap-2">
+        <legend className={titled ? 'sr-only' : 'mb-2 text-sm font-semibold'}>Start from</legend>
+        {PRESET_KEYS.map((key) => (
+          <label
+            key={key}
+            className={`rounded-card bg-surface has-focus-visible:outline-brand relative flex cursor-pointer gap-3 border-2 p-3 has-focus-visible:outline-2 ${
+              picked === key ? 'border-brand border-l-[6px]' : 'border-line'
+            }`}
+          >
+            <input
+              type="radio"
+              name="structure"
+              checked={picked === key}
+              onChange={() => onPick(key, formFromPreset(key))}
+              className="absolute inset-0 cursor-pointer opacity-0"
+            />
+            <span className="flex flex-col gap-1">
+              <span className="font-display text-lg font-bold uppercase">
+                {STRUCTURE_LABEL[key].title}
+              </span>
+              <span className="text-ink-muted text-sm">{STRUCTURE_LABEL[key].detail}</span>
+              <StructureDiagram presetKey={key} />
+            </span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+  );
+}
+
+/** League rounds in blue, knockout rounds in yellow, each as long as it takes. */
+const DIAGRAM: Record<StructurePresetKey, { width: string; knockout: boolean }[]> = {
+  league: [{ width: 'w-32', knockout: false }],
+  leagueFinals: [
+    { width: 'w-32', knockout: false },
+    { width: 'w-8', knockout: true },
+  ],
+  groupsKnockouts: [
+    { width: 'w-14', knockout: false },
+    { width: 'w-14', knockout: false },
+    { width: 'w-8', knockout: true },
+    { width: 'w-4', knockout: true },
+  ],
+  secondRound: [
+    { width: 'w-10', knockout: false },
+    { width: 'w-10', knockout: false },
+    { width: 'w-10', knockout: false },
+    { width: 'w-10', knockout: false },
+    { width: 'w-10', knockout: false },
+    { width: 'w-10', knockout: false },
+    { width: 'w-8', knockout: true },
+    { width: 'w-4', knockout: true },
+  ],
+  playoffs: [
+    { width: 'w-32', knockout: false },
+    { width: 'w-6', knockout: true },
+    { width: 'w-6', knockout: true },
+    { width: 'w-4', knockout: true },
+  ],
+  straightKnockout: [
+    { width: 'w-16', knockout: true },
+    { width: 'w-8', knockout: true },
+    { width: 'w-4', knockout: true },
+  ],
+};
+
+function StructureDiagram({ presetKey }: { presetKey: StructurePresetKey }) {
+  return (
+    <span aria-hidden="true" className="mt-1 flex gap-1">
+      {DIAGRAM[presetKey].map((block, index) => (
+        <span
+          key={index}
+          className={`h-2.5 ${block.width} ${block.knockout ? 'bg-accent' : 'bg-brand'}`}
+        />
       ))}
-    </fieldset>
+    </span>
   );
 }
 
