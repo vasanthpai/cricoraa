@@ -2,17 +2,18 @@
 
 Each release ships to real people before the next one starts. v0.1 is a private beta for friends; **v0.2 is the first public release**. Each release has a gate that must be met before it ships.
 
-| Release            | Users                   | Scope                                                                                                                                                                                                                                                            | Gate                                                                                     |
-| ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **v0.1 Scorebook** | Friends (private beta)  | Sign-in, quick match with presets, ball-by-ball scoring with every extra and dismissal, undo, offline, scorecard, public live link, scorecard design, automatic commentary                                                                                       | 10 real matches scored with no lost balls and no wrong totals; 30+ golden tests          |
-| **v0.2 League**    | First real tournament   | Tournaments, squads, round-robin fixtures, groups and knockouts, team logos and details, every result type, points table with NRR and tie-breakers, public tournament page, team roles and invite links, one team per player, player pages, admin panel v1, blog | One full league finished on the app; table matches a hand calculation; 100+ golden tests |
-| **v0.3 Auction**   | League organizers       | Organizer, team owner and auctioneer roles; live auction room; players claim their profile and add a photo                                                                                                                                                       | One real auction run on it                                                               |
-| **v0.4 Organizer** | 2–3 organizers          | Registration with UPI tracking, automatic posters, exports, organizer branding, Android app (Capacitor), push notifications                                                                                                                                      | 3 tournaments run without help                                                           |
-| **v0.5 CricketIQ** | Organizers and captains | Qualification simulator, phase stats, AI match reports and commentary                                                                                                                                                                                            | Simulator correct on 20 test cases                                                       |
-| **v1.0 Pro**       | Paying organizers       | Plans and billing, branding, sponsor slots, premium themes                                                                                                                                                                                                       | First paying customer                                                                    |
-| **v1.x**           | Clubs and venues        | ClubOS, venue leagues, iOS app, wagon wheel, public stats page                                                                                                                                                                                                   | First monthly subscriber                                                                 |
+| Release            | Users                           | Scope                                                                                                                                                                                                                                                                                                        | Gate                                                                                     |
+| ------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| **v0.1 Scorebook** | Friends (private beta)          | Sign-in, quick match with presets, ball-by-ball scoring with every extra and dismissal, undo, offline, scorecard, public live link, scorecard design, automatic commentary                                                                                                                                   | 10 real matches scored with no lost balls and no wrong totals; 30+ golden tests          |
+| **v0.2 League**    | First real tournament           | Tournaments, squads, round-robin fixtures, groups and knockouts, team logos and details, every result type, points table with NRR and tie-breakers, public tournament page, team roles and invite links, one team per player, player pages, admin panel v1, blog, public matches on the home page            | One full league finished on the app; table matches a hand calculation; 100+ golden tests |
+| **v0.2.x Growth**  | Players, fans, first organizers | Streaming overlay, player cards and badges, ground QR code and big-screen scoreboard, change history, Android app (Capacitor), sign-in with a mobile number, the v0.1.x items                                                                                                                                | One tournament streamed with the overlay; the app on the Play Store                      |
+| **v0.3 Auction**   | League organizers               | Organizer, team owner and auctioneer roles; live auction room; players claim their profile and add a photo                                                                                                                                                                                                   | One real auction run on it                                                               |
+| **v0.4 Organizer** | 2–3 organizers                  | Registration with UPI tracking, match and tournament templates by the admin, tournament in 2 minutes, grounds with map location and time slots, captain reminders, automatic posters with templates, player import, exports, organizer branding, push notifications, tournaments near me, looking for a team | 3 tournaments run without help                                                           |
+| **v0.5 CricketIQ** | Organizers and captains         | Qualification simulator, phase stats, AI match reports and commentary                                                                                                                                                                                                                                        | Simulator correct on 20 test cases                                                       |
+| **v1.0 Pro**       | Paying organizers               | Plans and billing, branding, sponsor slots (overlay, big screen, posters), premium themes                                                                                                                                                                                                                    | First paying customer                                                                    |
+| **v1.x**           | Clubs and venues                | ClubOS, venue leagues, iOS app, wagon wheel, public stats page                                                                                                                                                                                                                                               | First monthly subscriber                                                                 |
 
-The auction moved up from v0.5 to v0.3, and the feature plan of December 2026 was added ([ADR 0013](adr/0013-feature-plan-december-2026.md)). Groups and knockouts moved up from v0.4 to v0.2 ([ADR 0017](adr/0017-tournament-structure.md)). Big items get a planning document or ADR before any code: admin panel, auction, roles and player sign-in, push notifications, player of the match.
+The auction moved up from v0.5 to v0.3, and the feature plan of December 2026 was added ([ADR 0013](adr/0013-feature-plan-december-2026.md)). Groups and knockouts moved up from v0.4 to v0.2 ([ADR 0017](adr/0017-tournament-structure.md)). The v0.2.x growth release was added and the Android app moved up from v0.4 ([ADR 0024](adr/0024-growth-before-billing.md), [plan](plans/growth-and-earning.md)). Big items get a planning document or ADR before any code: admin panel, auction, roles and player sign-in, push notifications, player of the match.
 
 ## v0.1 checklist
 
@@ -72,6 +73,8 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 ## v0.1.x — while friends use it
 
+These are done in v0.2.x ([plan](plans/growth-and-earning.md#when-v01x-happens)). #87 comes before the first real tournament.
+
 - [ ] Scoring screen gaps found by the robot: mid-over bowler change, retire and penalty between overs (#87, second half; rain and early finishes are done)
 - [ ] Charts: worm, Manhattan, partnerships, run rate, phase splits (#68)
 - [ ] Player of the match: impact score suggestion, scorer accepts or picks (#69)
@@ -106,3 +109,18 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [ ] Daily backups of production and one practised restore (before the first real tournament)
 - [x] Blog with match stories and stats articles ([plan](plans/blog.md), #81)
 - [x] Match card image in the live link preview (#62)
+- [ ] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player
+- [ ] New home page as the product page: mockup with 2–3 directions first, then how it works, what's different, screenshots, questions ([plan](plans/growth-and-earning.md#home-page))
+- [ ] Roles written down in an ADR: one person can wear several hats ([plan](plans/growth-and-earning.md#roles))
+
+## v0.2.x Growth
+
+[Plan](plans/growth-and-earning.md), [ADR 0024](adr/0024-growth-before-billing.md).
+
+- [ ] Streaming overlay for OBS: layouts, delay setting, big-moment banners
+- [ ] Player cards and milestone badges to share
+- [ ] Ground QR code poster and big-screen scoreboard
+- [ ] Change history on the match page
+- [ ] Android app on the Play Store (Capacitor)
+- [ ] Sign in with a mobile number: WhatsApp code, Google and email second (needs the domain; SMS waits for v1.0)
+- [ ] Visual admin panel and app polish: mockup first

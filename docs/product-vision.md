@@ -40,14 +40,14 @@ All five share one engine and one data model.
 
 ## Business model (hypotheses to validate)
 
-| Plan             | Price to test             | Includes                                                           |
-| ---------------- | ------------------------- | ------------------------------------------------------------------ |
-| Free             | ₹0                        | Unlimited scoring, public pages, points table, watermarked posters |
-| Tournament Pro   | ₹999–1,999 per tournament | Registration and payments, branding, simulator, reports            |
-| Organizer Annual | ₹4,999 per year           | Pro for every tournament that year                                 |
-| Auction add-on   | ₹499–999 per auction      | Live auction room                                                  |
-| Venue            | ₹1,499 per month          | Recurring box-cricket leagues                                      |
-| Club             | ₹499–999 per month        | ClubOS                                                             |
+| Plan             | Price to test             | Includes                                                                                                      |
+| ---------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Free             | ₹0                        | Unlimited scoring, public pages, points table, watermarked posters, streaming overlay with a Cricoraa mark    |
+| Tournament Pro   | ₹999–1,999 per tournament | Registration and payments, branding, sponsor logos on the overlay, big screen and posters, simulator, reports |
+| Organizer Annual | ₹4,999 per year           | Pro for every tournament that year                                                                            |
+| Auction add-on   | ₹499–999 per auction      | Live auction room                                                                                             |
+| Venue            | ₹1,499 per month          | Recurring box-cricket leagues                                                                                 |
+| Club             | ₹499–999 per month        | ClubOS                                                                                                        |
 
 ## Never
 
