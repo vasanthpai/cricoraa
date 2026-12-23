@@ -45,6 +45,11 @@
   --cr-panel-score: #c8f53b;
   --cr-panel-brand: #c8f53b;
   --cr-panel-extra: #e8c547;
+  --cr-six: #4fd1c5;
+  --cr-panel-four: #4fd1c5;
+  --cr-panel-six: #4fd1c5;
+  --cr-panel-wicket: #ff7a7a;
+  --cr-panel-row: #182540;
 
   --cr-radius-card: 1rem;
   --cr-radius-button: 0.75rem;
@@ -54,6 +59,7 @@
   --cr-button-focus-offset: 0px;
   --cr-panel-pad: 0px;
   --cr-heading-mark: none;
+  --cr-panel-stripe: 0;
   --cr-font-sans: 'Saira', system-ui, sans-serif;
   --cr-font-score: 'Saira Condensed', 'Saira', system-ui, sans-serif;
   --cr-heading-case: uppercase;
@@ -92,6 +98,11 @@
   --cr-panel-score: #1f5e3b;
   --cr-panel-brand: #1f5e3b;
   --cr-panel-extra: #7d5200;
+  --cr-six: #2f5d8a;
+  --cr-panel-four: #2f5d8a;
+  --cr-panel-six: #2f5d8a;
+  --cr-panel-wicket: #8e2a2a;
+  --cr-panel-row: #f1e9d8;
 
   --cr-radius-card: 0.625rem;
   --cr-radius-button: 0.5rem;
@@ -101,6 +112,7 @@
   --cr-button-focus-offset: 0px;
   --cr-panel-pad: 0px;
   --cr-heading-mark: none;
+  --cr-panel-stripe: 0;
   --cr-font-sans: 'Public Sans', system-ui, sans-serif;
   --cr-font-score: 'Fraunces', Georgia, serif;
   --cr-heading-case: none;
@@ -139,6 +151,11 @@
   --cr-panel-score: #111318;
   --cr-panel-brand: #1f4fe0;
   --cr-panel-extra: #a54b08;
+  --cr-six: #1f4fe0;
+  --cr-panel-four: #1f4fe0;
+  --cr-panel-six: #1f4fe0;
+  --cr-panel-wicket: #c62828;
+  --cr-panel-row: #eef0f4;
 
   --cr-radius-card: 1.25rem;
   --cr-radius-button: 0.75rem;
@@ -148,6 +165,7 @@
   --cr-button-focus-offset: 0px;
   --cr-panel-pad: 0px;
   --cr-heading-mark: none;
+  --cr-panel-stripe: 0;
   --cr-font-sans: 'Sora', system-ui, sans-serif;
   --cr-font-score: 'Oswald', 'Sora', system-ui, sans-serif;
   --cr-heading-case: uppercase;
@@ -171,6 +189,8 @@
   --cr-button-focus-offset: -4px;
   --cr-panel-pad: 1rem;
   --cr-heading-mark: inline-block;
+  /* The faint slanted stripe across a panel's right side. */
+  --cr-panel-stripe: 0.16;
   --cr-font-sans: 'Barlow', system-ui, sans-serif;
   --cr-font-score: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
   --cr-heading-case: uppercase;
@@ -209,6 +229,11 @@
   --cr-panel-score: #ffffff;
   --cr-panel-brand: #ffd23f;
   --cr-panel-extra: #fdba74;
+  --cr-six: #6d28d9;
+  --cr-panel-four: #2dd4bf;
+  --cr-panel-six: #c4b5fd;
+  --cr-panel-wicket: #ff6b5e;
+  --cr-panel-row: #16274f;
 }
 
 /* Broadcast dark: yellow brand on navy, for evenings and floodlit matches. */
@@ -243,4 +268,9 @@
   --cr-panel-score: #ffffff;
   --cr-panel-brand: #ffd23f;
   --cr-panel-extra: #fdba74;
+  --cr-six: #c4b5fd;
+  --cr-panel-four: #2dd4bf;
+  --cr-panel-six: #c4b5fd;
+  --cr-panel-wicket: #ff6b5e;
+  --cr-panel-row: #1f2a47;
 }

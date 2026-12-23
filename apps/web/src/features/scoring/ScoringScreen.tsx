@@ -34,7 +34,7 @@ import {
   type LoggedBall,
   type Names,
 } from './session';
-import { ballStyle } from './describe-ball';
+import { panelBallStyle } from './describe-ball';
 import { EditBall } from './EditBall';
 import { HOLDER } from './sync-status';
 import { InterruptionSheet } from './InterruptionSheet';
@@ -197,7 +197,7 @@ function Scorer({ session }: { session: ScoringSession }) {
   return (
     // The event count lets the robot scorer (e2e/robot) wait for each tap to be saved.
     <main className="mx-auto flex min-h-dvh max-w-md flex-col" data-event-count={events.length}>
-      <div className="flex items-center justify-between gap-2 px-4 pt-3 text-sm">
+      <div className="bg-surface border-line flex items-center justify-between gap-2 border-b px-4 py-1 text-sm">
         <Link to={`/matches/${match.id}`} className="text-brand font-semibold">
           ← Match
         </Link>
@@ -372,15 +372,17 @@ export function Header({
     const b = inn.batters[id];
     return (
       <p
-        className={`flex justify-between px-2 py-1 ${striker ? 'bg-surface-muted rounded-button font-semibold' : ''}`}
+        className={`bg-panel-row font-score flex justify-between px-3 py-1.5 text-lg ${
+          striker ? 'border-accent border-l-4 font-semibold' : 'pl-4'
+        }`}
         aria-label={striker ? 'Striker' : 'Non-striker'}
       >
         <span>
-          {striker ? '▶ ' : '   '}
           {names[id] ?? id}
+          {striker && <span aria-hidden="true">*</span>}
         </span>
         <span>
-          {b?.runs ?? 0} ({b?.balls ?? 0})
+          {b?.runs ?? 0} <span className="text-panel-muted">({b?.balls ?? 0})</span>
         </span>
       </p>
     );
@@ -390,74 +392,105 @@ export function Header({
   return (
     <section
       aria-label="Score"
-      className={`border-line flex flex-col gap-2 border-b px-4 pt-2 pb-3 ${
-        wide ? 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:pb-6' : ''
-      }`}
+      className={`border-line border-b px-4 pt-2 pb-3 ${wide ? 'lg:pb-6' : ''}`}
     >
-      {/* The score line sits in a TV-style panel in Broadcast; elsewhere the panel is the page. */}
-      <div className="bg-panel text-panel-ink p-panel rounded-card flex flex-col gap-2">
-        <div
-          className={`flex items-baseline justify-between ${wide ? 'lg:justify-start lg:gap-5' : ''}`}
-        >
-          <p
-            className={`font-score text-4xl font-bold ${wide ? 'lg:text-panel-score lg:text-6xl' : ''}`}
+      {/* A TV score box in Broadcast: the score, who is in and this over on one panel. In the
+          other themes the panel is the page, with no padding and no stripe. */}
+      <div
+        className={`bg-panel text-panel-ink p-panel rounded-card relative flex flex-col gap-3 overflow-hidden ${
+          wide ? 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-12' : ''
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-40 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+        />
+        <div className="relative flex flex-col gap-1">
+          <div
+            className={`flex items-baseline justify-between ${wide ? 'lg:justify-start lg:gap-5' : ''}`}
           >
-            {roster[board.battingSide].name} {board.runs}/{board.wickets}
-          </p>
-          <p className="font-score text-xl">{board.overs} ov</p>
-        </div>
-        <p className="text-panel-muted text-sm">
-          {board.superOver && <strong className="text-panel-ink">Super over · </strong>}
-          RR {board.runRate}
-          {state.result && ` · Match over: ${resultText(state.result, roster)}`}
-          {board.chase &&
-            ` · Need ${board.chase.need}${board.chase.ballsLeft !== null ? ` off ${board.chase.ballsLeft}` : ''} · RRR ${board.chase.requiredRate}`}
-          {reduced && !state.result && ` · ${reduced}`}
-          {board.freeHit && <strong className="text-panel-extra"> · FREE HIT</strong>}
-        </p>
-      </div>
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col text-base">
-          {batter(inn.strikerId, true)}
-          {batter(inn.nonStrikerId, false)}
-        </div>
-        {bowler && inn.bowlerId && (
-          <p className="text-ink-muted px-2 text-sm">
-            ● {names[inn.bowlerId] ?? inn.bowlerId}{' '}
-            {Math.floor(bowler.legalBalls / state.conditions.ballsPerOver)}.
-            {bowler.legalBalls % state.conditions.ballsPerOver}-{bowler.runs}-{bowler.wickets}
-          </p>
-        )}
-        <ol aria-label="This over" className="flex flex-wrap gap-2 px-2">
-          {over.map((ball, i) => (
-            <li
-              key={i}
-              className={`rounded-button flex size-9 items-center justify-center border-2 text-sm font-bold ${ballStyle(ball.label)}`}
+            <p
+              className={`font-display text-4xl font-bold tabular-nums ${wide ? 'lg:text-panel-score lg:text-6xl' : ''}`}
             >
-              {ball.label}
-            </li>
-          ))}
-        </ol>
+              {roster[board.battingSide].name} {board.runs}/{board.wickets}
+            </p>
+            <p className="font-score text-panel-muted text-xl">{board.overs} ov</p>
+          </div>
+          <p className="text-panel-muted text-sm">
+            {board.superOver && <strong className="text-panel-ink">Super over · </strong>}
+            RR {board.runRate}
+            {state.result && ` · Match over: ${resultText(state.result, roster)}`}
+            {board.chase && (
+              <>
+                {' · '}
+                <strong className="text-panel-brand font-display">
+                  Need {board.chase.need}
+                  {board.chase.ballsLeft !== null ? ` off ${board.chase.ballsLeft}` : ''}
+                </strong>
+                {` · RRR ${board.chase.requiredRate}`}
+              </>
+            )}
+            {reduced && !state.result && ` · ${reduced}`}
+            {board.freeHit && <strong className="text-panel-extra"> · FREE HIT</strong>}
+          </p>
+        </div>
+        <div className="relative flex flex-col gap-2">
+          <div className="flex flex-col gap-1 text-base">
+            {batter(inn.strikerId, true)}
+            {batter(inn.nonStrikerId, false)}
+          </div>
+          {bowler && inn.bowlerId && (
+            <p className="text-panel-muted text-sm">
+              ● {names[inn.bowlerId] ?? inn.bowlerId}{' '}
+              {Math.floor(bowler.legalBalls / state.conditions.ballsPerOver)}.
+              {bowler.legalBalls % state.conditions.ballsPerOver}-{bowler.runs}-{bowler.wickets}
+            </p>
+          )}
+          <div className="flex items-center gap-2">
+            <span aria-hidden="true" className="font-display text-panel-muted text-sm font-bold">
+              This over
+            </span>
+            <ol aria-label="This over" className="flex flex-wrap gap-2">
+              {over.map((ball, i) => (
+                <li
+                  key={i}
+                  className={`rounded-button font-score flex size-9 items-center justify-center border-2 text-base font-bold ${panelBallStyle(ball.label)}`}
+                >
+                  {ball.label}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
+/** Fours and sixes stand out on the pad, in the same colours as in this over. */
+const PAD_TONE = {
+  plain: 'border-line border',
+  four: 'border-boundary text-boundary border-2',
+  six: 'border-six text-six border-2',
+} as const;
+
 function PadButton({
   children,
   onClick,
   label,
+  tone = 'plain',
 }: {
   children: ReactNode;
   onClick: () => void;
   label?: string;
+  tone?: keyof typeof PAD_TONE;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="bg-surface border-line rounded-button font-score min-h-16 border text-2xl font-bold active:opacity-70"
+      className={`bg-surface rounded-button font-score min-h-16 text-3xl font-bold active:opacity-70 ${PAD_TONE[tone]}`}
     >
       {children}
     </button>
@@ -564,7 +597,7 @@ export function BallPad({
             key={kind}
             type="button"
             onClick={() => setExtra(kind)}
-            className="border-extra text-extra rounded-button min-h-14 border-2 text-sm font-bold"
+            className="border-extra text-extra rounded-button font-display min-h-14 border-2 text-base font-bold"
           >
             {EXTRA_BUTTONS[kind]}
           </button>
@@ -573,7 +606,7 @@ export function BallPad({
       <button
         type="button"
         onClick={() => setExtra('wicket')}
-        className="bg-wicket text-surface rounded-button cut min-h-16 text-xl font-bold tracking-wide"
+        className="bg-wicket text-surface rounded-button cut font-display min-h-16 text-2xl font-extrabold tracking-[0.14em]"
       >
         WICKET
       </button>
@@ -996,10 +1029,10 @@ function RunPad({
           {runs === 0 ? '•' : runs}
         </PadButton>
       ))}
-      <PadButton onClick={() => onRuns(4, true)} label="Four">
+      <PadButton onClick={() => onRuns(4, true)} label="Four" tone="four">
         4
       </PadButton>
-      <PadButton onClick={() => onRuns(6, true)} label="Six">
+      <PadButton onClick={() => onRuns(6, true)} label="Six" tone="six">
         6
       </PadButton>
       <button

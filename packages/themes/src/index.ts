@@ -80,6 +80,11 @@ export const TOKEN_NAMES = [
   'panel-score',
   'panel-brand',
   'panel-extra',
+  'six',
+  'panel-four',
+  'panel-six',
+  'panel-wicket',
+  'panel-row',
 ] as const;
 
 /** Shape and type tokens every theme must define. */
@@ -92,6 +97,7 @@ export const STYLE_TOKEN_NAMES = [
   'button-focus-offset',
   'panel-pad',
   'heading-mark',
+  'panel-stripe',
   'font-sans',
   'font-score',
   'heading-case',
@@ -127,6 +133,13 @@ export const CONTRAST_PAIRS: { text: string; on: string; min: number }[] = [
   { text: 'panel-brand', on: 'panel', min: 4.5 },
   { text: 'panel-score', on: 'panel', min: 3 },
   { text: 'panel-extra', on: 'panel', min: 4.5 },
+  { text: 'six', on: 'surface', min: 4.5 },
+  // Filled balls in the score panel carry the panel's own colour as text.
+  { text: 'panel', on: 'panel-four', min: 4.5 },
+  { text: 'panel', on: 'panel-six', min: 4.5 },
+  { text: 'panel', on: 'panel-wicket', min: 4.5 },
+  { text: 'panel-ink', on: 'panel-row', min: 4.5 },
+  { text: 'panel-muted', on: 'panel-row', min: 4.5 },
 ];
 
 /**
