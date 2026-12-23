@@ -1,12 +1,12 @@
 /**
- * The looks (ADR 0014, ADR 0025). Floodlight is the default until Broadcast has been checked on
- * staging; the others are picked by flag or URL.
+ * The looks (ADR 0014, ADR 0025). Broadcast is the default; the others are picked by flag, the
+ * theme picker or a `?theme=` link.
  */
 export const THEMES = ['broadcast', 'floodlight', 'clubhouse', 'matchday'] as const;
 export type ThemeId = (typeof THEMES)[number];
 export type ColorMode = 'light' | 'dark';
 
-export const DEFAULT_THEME: ThemeId = 'floodlight';
+export const DEFAULT_THEME: ThemeId = 'broadcast';
 /** The light theme the scorer gets in sunlight (dark screens wash out outdoors). */
 export const SUNLIGHT_THEME: ThemeId = 'clubhouse';
 
