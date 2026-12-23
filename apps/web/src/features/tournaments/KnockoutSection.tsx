@@ -12,7 +12,7 @@ import {
   type TournamentDetails,
 } from './api';
 import type { BracketMatch, KnockoutView } from './bracket';
-import { DateGroundForm } from './FixtureCard';
+import { DateGroundForm, FIXTURE_LIST } from './FixtureCard';
 import { UnlockTeams } from './Groups';
 import { whenText } from './labels';
 import { DrawOfLots, drawKey } from './PointsTable';
@@ -77,7 +77,7 @@ export function KnockoutSection({
           nextNumber={nextNumber}
         />
       )}
-      <ul className="flex flex-col gap-2">
+      <ul className={FIXTURE_LIST}>
         {view.matches
           .filter((m) => m.fixture?.status !== 'live' && !(confirming && enters(m)))
           .map((m) =>
@@ -269,7 +269,7 @@ function PlannedCard({
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <li className="border-line rounded-card flex flex-col gap-2 border border-dashed p-4">
+    <li className="flex flex-col gap-1.5 px-4 py-3">
       <span className="text-ink-muted text-sm">{m.label}</span>
       <p className="font-semibold">
         {m.home.text} v {m.away.text}

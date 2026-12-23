@@ -502,3 +502,45 @@ function AddAward({ tournament: t, taken }: { tournament: TournamentDetails; tak
     </form>
   );
 }
+
+/** The top three run scorers, beside the table on a computer. Nothing until runs are scored. */
+export function TopRunScorers({
+  tournament: t,
+  fixtures,
+}: {
+  tournament: TournamentDetails;
+  fixtures: Fixture[];
+}) {
+  const stats = useTournamentStats(t, fixtures);
+  const names = useStatsNames(t, stats.data);
+  const minimums = rateMinimums(t.rules, t.playing_conditions);
+  const rows = leaderboard(stats.data?.players ?? [], 'runs', {
+    minimums,
+    limit: 3,
+    ballsPerOver: t.playing_conditions.ballsPerOver,
+  }).filter((row) => row.value > 0);
+  if (rows.length === 0) return null;
+  return (
+    <section aria-label="Top run scorers" className="flex flex-col gap-3">
+      <h2 className="text-lg font-bold">Top run scorers</h2>
+      <ol className="bg-surface border-line rounded-card divide-line divide-y border">
+        {rows.map((row) => (
+          <li key={row.playerId}>
+            <Link to={`/p/${row.playerId}`} className="flex items-center gap-3 px-4 py-2.5">
+              <span className="font-display text-ink-muted w-5 text-lg font-extrabold">
+                {row.rank}
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-semibold">{names.playerName(row.playerId)}</span>
+                <span className="text-ink-muted text-sm">{names.teamName(row.teamId)}</span>
+              </span>
+              <span className="font-display text-2xl font-extrabold tabular-nums">
+                {boardValue('runs', row.value)}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

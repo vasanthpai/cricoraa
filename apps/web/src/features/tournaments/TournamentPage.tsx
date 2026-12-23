@@ -36,7 +36,7 @@ import { HandOverTournament } from './HandOverTournament';
 import { PointsTables } from './PointsTable';
 import { overview } from './overview';
 import { groupTables } from './table';
-import { StatsTab } from './StatsTab';
+import { StatsTab, TopRunScorers } from './StatsTab';
 import { sameNameElsewhere, squadPlan } from './tournament-form';
 
 type Tab = 'fixtures' | 'table' | 'stats' | 'teams';
@@ -267,6 +267,7 @@ export function TournamentView({
               <aside aria-label="Points table" className="flex flex-col gap-3">
                 <h2 className="text-lg font-bold">{tabs.table}</h2>
                 <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
+                <TopRunScorers tournament={t} fixtures={list} />
               </aside>
             )}
           </div>
