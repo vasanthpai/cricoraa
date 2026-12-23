@@ -25,3 +25,7 @@ Every screen was built for a phone: content is capped at 448px (`max-w-md`) and 
 - Every screen has to be checked at three widths. The Playwright projects keep a phone and a desktop size, so both are tested on every PR.
 - Built in small PRs: the shell and top menu, then the tournament page, then the public pages, then home and the remaining screens.
 - Turning on the theme picker for everyone (`THEME_PICKER`) is a separate decision, for when the desktop layout ships.
+
+## Update, December 2026
+
+With the Broadcast theme ([ADR 0025](0025-broadcast-theme-light-and-dark.md)), signed-in phones and tablets also get a slim top bar with the logo spot and the light/dark switch. The sections stay in the bottom bar, now with an icon above each label. Pages opened from a link (live match, tournament, player) still have no top bar on a phone, so their score band starts at the top of the screen.
