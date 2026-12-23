@@ -71,3 +71,9 @@ export function toLocalInput(iso: string): string {
     date.getHours(),
   )}:${pad(date.getMinutes())}`;
 }
+
+/** "4 min read": about 200 words a minute, never under one. */
+export function readingMinutes(body: string): number {
+  const words = body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}

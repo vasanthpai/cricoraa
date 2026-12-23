@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { bettingWords, draftProblem, postState, slugFor, toLocalInput } from './posts';
+import {
+  bettingWords,
+  draftProblem,
+  postState,
+  readingMinutes,
+  slugFor,
+  toLocalInput,
+} from './posts';
 
 const now = new Date('2026-12-22T10:00:00Z');
 
@@ -44,5 +51,15 @@ describe('blog posts', () => {
   it('show times in the phone’s own clock', () => {
     const local = toLocalInput('2026-12-22T10:05:00Z');
     expect(new Date(local).toISOString()).toBe('2026-12-22T10:05:00.000Z');
+  });
+});
+
+describe('readingMinutes', () => {
+  it('counts about 200 words a minute', () => {
+    expect(readingMinutes('word '.repeat(800))).toBe(4);
+  });
+  it('is never under a minute', () => {
+    expect(readingMinutes('')).toBe(1);
+    expect(readingMinutes('A short note.')).toBe(1);
   });
 });
