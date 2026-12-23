@@ -23,6 +23,7 @@ v0.2 makes Cricoraa good at running a league. The next question is why an organi
 | Item                            | What we do                                                                                                                                                                                                                                                                   | Free or paid |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | Public matches on the home page | Signed-out home page shows "Live now", "Recent results" and "Tournaments". Matches from public tournaments are listed. Quick matches are not listed; a public one can be found by searching a team or player name. Private matches stay private, and hidden pages never show | Free         |
+| New home page (product page)    | The signed-out home page becomes the product page, with the public matches in it. See [Home page](#home-page). Design mockup with 2–3 directions first                                                                                                                       | Free         |
 | Roles written down              | One ADR. Roles are hats one person can wear; see [Roles](#roles)                                                                                                                                                                                                             | —            |
 | Production backups              | Supabase paid plan with daily backups, and one practised restore, before the first real tournament                                                                                                                                                                           | —            |
 | Domain and contact email        | When the domain is bought                                                                                                                                                                                                                                                    | —            |
@@ -63,6 +64,37 @@ Already planned and unchanged: v0.3 Auction, v0.4 registration with UPI, push no
 | Captains confirm the result        | Adds work for captains at the end of every match. Verified stats can come from tournament matches with an assigned scorer instead                                                 |
 | Announcer mode (spoken commentary) | Little value over the written commentary we already have                                                                                                                          |
 | A marathon and running-events app  | A separate product. See [Other products](#other-products)                                                                                                                         |
+
+## Home page
+
+The signed-out home page is where every new visitor lands, so it becomes the product page. Live matches from real games show the app working better than any screenshot.
+
+**Sections:**
+
+1. Top: the line "Other apps score your matches. Cricoraa runs your tournament.", a "Start scoring free" button, and a phone showing the scoring screen.
+2. Live now and recent results, with search ([above](#finish-v02-before-it-goes-public)).
+3. How it works in 3 steps: create a tournament, score ball by ball (even offline), share the live link.
+4. What's different: every local rule, the points table with NRR done right, works without internet, all stats free and no ads on scorecards.
+5. Screenshots of scoring, scorecard, points table, player page and admin tools, on phone and desktop.
+6. A short part each for organizers, players and fans.
+7. Questions: is it free, does it work offline, can I use my local rules.
+8. Latest from the blog, and the footer.
+
+**How:**
+
+- A design mockup with 2–3 directions first, in our theme colours and fonts; the product owner picks.
+- Screenshots taken by Playwright from demo data on every release, so they never show an old screen.
+- The text is in the HTML for search engines, as for the blog; pictures load as the visitor scrolls, so the page stays fast.
+- Other apps are compared by feature, never by name.
+- Best on our own domain, which is bought before v0.2 goes public.
+
+**When:**
+
+| When                        | What                                                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| v0.2, before it goes public | Mockup, then the page: top, live matches and search, how it works, what's different, screenshots, questions  |
+| v0.2.x                      | Sections for the streaming overlay, player cards and the Android app (Play Store button), a short demo video |
+| v1.0                        | A pricing page, when Pro is sold                                                                             |
 
 ## Streaming overlay
 
@@ -195,7 +227,7 @@ The founder has a full-time job. Before Cricoraa takes any money:
 
 ## Order
 
-1. **Finish v0.2 for the public:** public matches on the home page with search, roles ADR, #87 second half, production backups and a practised restore, domain and contact email.
+1. **Finish v0.2 for the public:** the new home page (mockup first) with public matches and search, roles ADR, #87 second half, production backups and a practised restore, domain and contact email.
 2. **v0.2.x Growth:** streaming overlay first, then player cards and badges with player of the match (#69) and charts (#68), ground QR code and big-screen mode, change history, Android app, mobile sign-in (after the domain), Kannada and Hindi (#70), visual polish (mockup first).
 3. **v0.3 Auction.**
 4. **v0.4 Organizer:** registration with UPI, templates and the 2-minute wizard, grounds with maps and time slots, poster templates, player import, push notifications, tournaments near me and looking for a team.

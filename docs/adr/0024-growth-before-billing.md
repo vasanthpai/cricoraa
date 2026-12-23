@@ -15,6 +15,7 @@ With v0.2 nearly done, the product owner reviewed what would make people choose 
 - **Match and tournament templates are made by the admin** and stored in the database (v0.4). This replaces decision 1 of the [admin panel plan](../plans/admin-panel.md#decisions-approved-2026-12-18) once built. Every template is checked by the rules schema and the engine before it is saved, and a tournament keeps its own copy.
 - **v0.4 gains** grounds with a map location, time slots and captain reminders, poster templates, player import, tournaments near me and looking for a team.
 - **Earning:** scoring and everything players see stay free. Organizers pay for time-saving tools and for sponsor space on the overlay, big screen and posters. Until v1.0 it is a free beta, with Pro free for the first organizers. Earning starts at v1.0, after the founder's employment contract is checked and the business is registered.
+- **The signed-out home page becomes the product page** before v0.2 goes public, with live public matches in it; a design mockup comes first.
 - **Quick matches are not listed on the home page**; public ones can be found by search.
 - **An organizer may play in their own tournament.** Every change they make is recorded and visible on the match page.
 - **Parked:** our own LED scoreboard hardware (not planned; looked at again only when organizers ask), captains confirming the result, spoken announcements, and a separate marathon app (until v1.0).
