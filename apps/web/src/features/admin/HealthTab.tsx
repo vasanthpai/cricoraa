@@ -36,7 +36,13 @@ export function HealthTab() {
         {lines.map((line) => (
           <li
             key={line.title}
-            className="bg-surface border-line rounded-card flex flex-col gap-2 border px-4 py-3"
+            className={`bg-surface border-line rounded-card flex flex-col gap-2 border border-l-4 px-4 py-3 ${
+              line.level === 'bad'
+                ? 'border-l-wicket'
+                : line.level === 'watch'
+                  ? 'border-l-extra'
+                  : 'border-l-boundary'
+            }`}
           >
             <div className="flex items-start justify-between gap-3">
               <h2 className="font-semibold">{line.title}</h2>
