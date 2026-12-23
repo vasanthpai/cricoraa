@@ -15,6 +15,8 @@
   --color-ink-muted: var(--cr-ink-muted);
   --color-brand: var(--cr-brand);
   --color-brand-ink: var(--cr-brand-ink);
+  --color-accent: var(--cr-accent);
+  --color-accent-ink: var(--cr-accent-ink);
   --color-score: var(--cr-score);
   --color-boundary: var(--cr-boundary);
   --color-wicket: var(--cr-wicket);

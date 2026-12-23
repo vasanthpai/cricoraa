@@ -1,4 +1,4 @@
-import { DEFAULT_THEME, THEME_INFO } from '@cricoraa/themes';
+import { DEFAULT_THEME, themeMode } from '@cricoraa/themes';
 import { fitText, palette, wrapText } from './summary-card';
 import type { MatchSummary } from './summary';
 
@@ -20,7 +20,7 @@ export function drawPreviewCard(canvas: HTMLCanvasElement, summary: MatchSummary
   if (!ctx) return;
   const themed = document.createElement('div');
   themed.setAttribute('data-theme', DEFAULT_THEME);
-  themed.setAttribute('data-mode', THEME_INFO[DEFAULT_THEME].mode);
+  themed.setAttribute('data-mode', themeMode(DEFAULT_THEME));
   document.body.append(themed);
   const p = palette(themed);
   themed.remove();
