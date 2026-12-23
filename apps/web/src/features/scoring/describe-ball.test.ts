@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseMatchEvent, type BallEvent } from '@cricoraa/schema';
-import { describeBall } from './describe-ball';
+import { ballStyle, describeBall, panelBallStyle } from './describe-ball';
 
 const ball = (input: object) => parseMatchEvent({ type: 'ball', ...input }) as BallEvent;
 
@@ -18,5 +18,24 @@ describe('describeBall', () => {
     [{ wicket: { kind: 'bowled', playerOutId: 'h1' } }, 'W'],
   ])('%j → %s', (input, label) => {
     expect(describeBall(ball(input))).toBe(label);
+  });
+});
+
+describe('ball colours', () => {
+  it('gives fours and sixes their own colours', () => {
+    expect(ballStyle('4')).toContain('text-boundary');
+    expect(ballStyle('6')).toContain('text-six');
+    expect(ballStyle('W')).toContain('text-wicket');
+    expect(ballStyle('wd')).toContain('text-extra');
+    expect(ballStyle('2')).toContain('text-ink');
+  });
+
+  it('fills wickets, fours and sixes on the score panel and outlines extras', () => {
+    expect(panelBallStyle('4')).toContain('bg-panel-four');
+    expect(panelBallStyle('6')).toContain('bg-panel-six');
+    expect(panelBallStyle('1W')).toContain('bg-panel-wicket');
+    expect(panelBallStyle('2nb')).not.toContain('bg-');
+    expect(panelBallStyle('2nb')).toContain('text-panel-extra');
+    expect(panelBallStyle('•')).toContain('text-panel-ink');
   });
 });

@@ -22,6 +22,19 @@ export function describeBall(e: BallEvent): string {
 export function ballStyle(label: string): string {
   if (label.includes('W')) return 'border-wicket text-wicket';
   if (/wd|nb|b|lb/.test(label)) return 'border-extra text-extra';
-  if (label === '4' || label === '6') return 'border-boundary text-boundary';
+  if (label === '4') return 'border-boundary text-boundary';
+  if (label === '6') return 'border-six text-six';
   return 'border-line text-ink';
+}
+
+/**
+ * The same ball on the score panel: wickets, fours and sixes filled, extras outlined, the rest
+ * quiet, all in colours that read on the panel.
+ */
+export function panelBallStyle(label: string): string {
+  if (label.includes('W')) return 'bg-panel-wicket border-panel-wicket text-panel';
+  if (/wd|nb|b|lb/.test(label)) return 'border-panel-extra text-panel-extra';
+  if (label === '4') return 'bg-panel-four border-panel-four text-panel';
+  if (label === '6') return 'bg-panel-six border-panel-six text-panel';
+  return 'border-panel-muted text-panel-ink';
 }

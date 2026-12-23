@@ -36,6 +36,11 @@
   --color-panel-score: var(--cr-panel-score);
   --color-panel-brand: var(--cr-panel-brand);
   --color-panel-extra: var(--cr-panel-extra);
+  --color-six: var(--cr-six);
+  --color-panel-four: var(--cr-panel-four);
+  --color-panel-six: var(--cr-panel-six);
+  --color-panel-wicket: var(--cr-panel-wicket);
+  --color-panel-row: var(--cr-panel-row);
   --radius-card: var(--cr-radius-card);
   --radius-button: var(--cr-radius-button);
   --radius-tab: var(--cr-radius-tab);
