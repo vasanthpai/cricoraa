@@ -20,12 +20,35 @@ function TeamsFor({ ownerId }: { ownerId: string }) {
 
   return (
     <main className={PAGE}>
-      <h1 className="text-2xl font-bold">Teams</h1>
+      <header className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-wrap items-center justify-between gap-4 overflow-hidden">
+        <span
+          aria-hidden="true"
+          className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-56 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+        />
+        <div className="relative flex flex-col gap-1">
+          <h1 className="font-display text-4xl leading-none font-extrabold tracking-wide uppercase">
+            Teams
+          </h1>
+          <p className="text-panel-muted text-sm">
+            Your squads, ready for any match or tournament.
+          </p>
+        </div>
+        <a
+          href="#new-team"
+          className="bg-accent text-accent-ink cut font-display relative px-4 py-2 text-lg font-bold tracking-wide uppercase"
+        >
+          + New team
+        </a>
+      </header>
       <OfflineNotice />
-      <div className={`${COLUMNS} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]`}>
-        <NewTeamForm ownerId={ownerId} />
+      <div className={`${COLUMNS} lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]`}>
+        {/* First on a phone, so a new scorer sees it straight away; beside the list on a computer. */}
+        <div className="lg:order-last">
+          <NewTeamForm ownerId={ownerId} />
+        </div>
         <div className="flex flex-col gap-6">
-          <section aria-label="Your teams" className="flex flex-col gap-2">
+          <section aria-label="Your teams" className="flex flex-col gap-3">
+            <h2 className="text-lg font-bold">Your teams</h2>
             {teams.isPending && <p className="text-ink-muted">Loading teams…</p>}
             {teams.isError && !teams.data && (
               <p role="alert" className="text-wicket">
@@ -41,20 +64,26 @@ function TeamsFor({ ownerId }: { ownerId: string }) {
                   <li key={team.id}>
                     <Link
                       to={`/teams/${team.id}`}
-                      className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4"
+                      className="bg-surface border-line border-l-brand rounded-card flex items-center gap-3 border border-l-4 p-4"
                     >
-                      <span className="flex min-w-0 items-center gap-3 font-semibold">
-                        <TeamBadge team={team} />
-                        <span>
+                      <TeamBadge team={team} />
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="font-display truncate text-xl font-bold uppercase">
                           {team.name}
-                          {team.short_name && (
-                            <span className="text-ink-muted ml-2 text-sm">{team.short_name}</span>
-                          )}
+                        </span>
+                        <span className="text-ink-muted text-sm">
+                          {team.squadSize} {team.squadSize === 1 ? 'player' : 'players'}
+                          {team.short_name && ` · ${team.short_name}`}
                         </span>
                       </span>
-                      <span className="text-ink-muted shrink-0 text-right text-sm">
-                        {team.role === 'captain' && <span className="block">Captain</span>}
-                        {team.squadSize} {team.squadSize === 1 ? 'player' : 'players'}
+                      <span
+                        className={`font-display shrink-0 px-2 py-0.5 text-xs font-bold tracking-wider uppercase ${
+                          team.role === 'captain'
+                            ? 'bg-brand text-brand-ink'
+                            : 'bg-accent text-accent-ink'
+                        }`}
+                      >
+                        {team.role === 'captain' ? 'Captain' : 'Owner'}
                       </span>
                     </Link>
                   </li>
@@ -75,17 +104,22 @@ function PlaysFor({ userId, managed }: { userId: string; managed: Set<string> })
   const shown = teams.data?.filter((team) => !managed.has(team.id)) ?? [];
   if (shown.length === 0) return null;
   return (
-    <section aria-label="Teams you play for" className="flex flex-col gap-2">
-      <h2 className="font-semibold">Teams you play for</h2>
+    <section aria-label="Teams you play for" className="flex flex-col gap-3">
+      <h2 className="text-lg font-bold">Teams you play for</h2>
       <ul className={CARD_GRID}>
         {shown.map((team) => (
           <li key={team.id}>
             <Link
               to={`/teams/${team.id}`}
-              className="bg-surface border-line rounded-card flex items-center gap-3 border p-4 font-semibold"
+              className="bg-surface border-line rounded-card flex items-center gap-3 border p-4"
             >
               <TeamBadge team={team} />
-              {team.name}
+              <span className="font-display flex-1 truncate text-xl font-bold uppercase">
+                {team.name}
+              </span>
+              <span className="text-brand font-display font-bold tracking-wide uppercase">
+                Open
+              </span>
             </Link>
           </li>
         ))}
@@ -117,11 +151,12 @@ function NewTeamForm({ ownerId }: { ownerId: string }) {
   return (
     <form
       onSubmit={submit}
+      id="new-team"
       aria-label="New team"
-      className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4"
+      className="bg-surface border-line rounded-card flex scroll-mt-24 flex-col gap-3 border p-4"
       noValidate
     >
-      <h2 className="font-semibold">New team</h2>
+      <h2 className="text-lg font-bold">New team</h2>
       <TextField
         label="Team name"
         value={name}

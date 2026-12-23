@@ -49,10 +49,11 @@ export function SquadInvite({ teamId, teamName }: { teamId: string; teamName: st
 
   return (
     <section
+      id="invite-players"
       aria-label="Invite players"
-      className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4"
+      className="bg-surface border-line rounded-card flex scroll-mt-24 flex-col gap-3 border p-4"
     >
-      <h2 className="font-semibold">Invite players</h2>
+      <h2 className="text-lg font-bold">Invite players</h2>
       {url ? (
         <>
           <p className="text-sm">

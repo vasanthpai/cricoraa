@@ -59,16 +59,25 @@ export function TeamDetail() {
       <Link to="/teams" className="text-brand text-sm font-semibold">
         ← Teams
       </Link>
-      <TeamHeader team={team.data} canEdit={canEdit} isOwner={isOwner} />
-      {role && <p className="text-ink-muted -mt-3 text-sm">{role}</p>}
+      <TeamHeader team={team.data} canEdit={canEdit} isOwner={isOwner} role={role} />
       {(canEdit || playsHere) && <OfflineNotice />}
       <div className={`${COLUMNS} lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}>
         <section aria-label="Squad" className="flex flex-col gap-3">
-          <h2 className="font-semibold">
-            Squad <span className="text-ink-muted font-normal">({squad.length})</span>
-          </h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-lg font-bold">
+              Squad <span className="text-ink-muted font-normal">({squad.length})</span>
+            </h2>
+            {canEdit && (
+              <a
+                href="#new-player"
+                className="text-brand font-display font-bold tracking-wide uppercase"
+              >
+                + Add player
+              </a>
+            )}
+          </div>
           {squad.length === 0 && <p className="text-ink-muted">No players yet.</p>}
-          <ul className="grid items-start gap-2 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <ul className="bg-surface border-line rounded-card divide-line divide-y border empty:hidden">
             {squad.map((player) => (
               <SquadRow
                 key={player.id}
@@ -96,8 +105,8 @@ function TeamTournaments({ teamId }: { teamId: string }) {
   const tournaments = useTeamTournaments(teamId, true);
   if (!tournaments.data?.length) return null;
   return (
-    <section aria-label="Tournaments" className="flex flex-col gap-2">
-      <h2 className="font-semibold">Tournaments</h2>
+    <section aria-label="Tournaments" className="flex flex-col gap-3">
+      <h2 className="text-lg font-bold">Tournaments</h2>
       <ul className="flex flex-col gap-2">
         {tournaments.data.map((t) => (
           <li key={t.id}>
@@ -106,7 +115,7 @@ function TeamTournaments({ teamId }: { teamId: string }) {
               state={{ tab: 'teams' }}
               className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4"
             >
-              <span className="font-semibold">{t.name}</span>
+              <span className="font-display text-lg font-bold uppercase">{t.name}</span>
               <span className="text-ink-muted shrink-0 text-sm">
                 {t.squads_final_at || t.status === 'completed'
                   ? `Squad final · ${t.squadSize}`
@@ -166,7 +175,7 @@ function SquadRow({
       );
     };
     return (
-      <li className="bg-surface border-line rounded-card border p-4">
+      <li className="p-4">
         <form
           onSubmit={submit}
           aria-label={`Edit ${player.name}`}
@@ -222,12 +231,23 @@ function SquadRow({
   }
 
   return (
-    <li className="bg-surface border-line rounded-card flex items-center justify-between gap-3 border p-4">
+    <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
       <span>
         <Link to={`/p/${player.id}`} className="font-semibold">
           {player.name}
         </Link>
-        {isCaptain && <span className="text-ink-muted"> (c)</span>}
+        {/* Read as "(c)"; seen as a yellow C. */}
+        {isCaptain && (
+          <>
+            <span className="sr-only"> (c)</span>
+            <span
+              aria-hidden="true"
+              className="bg-accent text-accent-ink font-display ml-2 px-1.5 text-xs font-bold"
+            >
+              C
+            </span>
+          </>
+        )}
         {player.nickname && <span className="text-ink-muted ml-2">“{player.nickname}”</span>}
         {access.isMe ? (
           <span className="text-brand ml-2 text-sm font-semibold">You</span>
@@ -350,8 +370,9 @@ function AddPlayerForm({ teamId }: { teamId: string }) {
   return (
     <form
       onSubmit={submit}
+      id="new-player"
       aria-label="Add player"
-      className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4"
+      className="bg-surface border-line rounded-card flex scroll-mt-24 flex-col gap-3 border p-4"
       noValidate
     >
       <TextField
