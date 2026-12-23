@@ -11,7 +11,8 @@
  * mark, no slant), so they look the same.
  */
 
-/* Floodlight: dark, like a night match. The default. */
+/* Floodlight: dark, like a night match. Also the fallback for a page with no theme set yet;
+   index.html sets one before the first paint (ADR 0025). */
 :root,
 [data-theme='floodlight'] {
   color-scheme: dark;

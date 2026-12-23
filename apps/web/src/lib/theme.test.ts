@@ -30,8 +30,8 @@ describe('chooseTheme', () => {
 });
 
 describe('readFlags', () => {
-  it('defaults to Floodlight with the picker off', () => {
-    expect(readFlags({})).toEqual({ defaultTheme: 'floodlight', picker: false });
+  it('defaults to Broadcast with the picker off', () => {
+    expect(readFlags({})).toEqual({ defaultTheme: 'broadcast', picker: false });
   });
 
   it('reads the build variables', () => {
@@ -39,6 +39,6 @@ describe('readFlags', () => {
       defaultTheme: 'clubhouse',
       picker: true,
     });
-    expect(readFlags({ VITE_DEFAULT_THEME: 'nope' }).defaultTheme).toBe('floodlight');
+    expect(readFlags({ VITE_DEFAULT_THEME: 'nope' }).defaultTheme).toBe('broadcast');
   });
 });

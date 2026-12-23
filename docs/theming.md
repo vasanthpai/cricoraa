@@ -1,6 +1,6 @@
 # Themes and design tokens
 
-Cricoraa ships four themes (looks) built on one set of design tokens: **Broadcast** (TV score graphics, light and dark), **Floodlight** (dark), **Clubhouse** (classic scorebook, light) and **Matchday** (bold and bright, light). Every screen uses the tokens, so a theme changes the whole app: colours, fonts, corner shapes, heading case and tab style ([ADR 0014](adr/0014-three-themes-behind-flags.md)). Broadcast is becoming the default and is the only theme with both modes ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md)).
+Cricoraa ships four themes (looks) built on one set of design tokens: **Broadcast** (TV score graphics, light and dark), **Floodlight** (dark), **Clubhouse** (classic scorebook, light) and **Matchday** (bold and bright, light). Every screen uses the tokens, so a theme changes the whole app: colours, fonts, corner shapes, heading case and tab style ([ADR 0014](adr/0014-three-themes-behind-flags.md)). Broadcast is the default and the only theme with both modes ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md)).
 
 ## The rule
 
@@ -35,7 +35,7 @@ Three things give Broadcast its look; the other themes set them so nothing shows
 
 ## Choosing the theme (feature flags)
 
-- `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `floodlight` until Broadcast has been checked on staging, then `broadcast`.
+- `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `broadcast`. Floodlight was the default until v0.2.
 - `VITE_THEME_PICKER=on` (GitHub variable `THEME_PICKER`): shows the Theme picker in Account; the choice is saved on the phone. Off by default.
 - `?theme=clubhouse` on any link previews a theme for that visit, even with the picker off.
 - `?mode=dark` (or `light`) previews a mode for that visit, for a theme that has it.
@@ -68,7 +68,7 @@ Add a `[data-theme='<id>']` block (or one per mode) to `tokens.css` with every t
 | Release | Theme work                                                                        |
 | ------- | --------------------------------------------------------------------------------- |
 | v0.1    | Token system; Floodlight, Clubhouse and Matchday behind flags; Sunlight mode      |
-| v0.2    | Broadcast theme with light and dark, following the phone; becomes the default     |
+| v0.2    | Broadcast theme with light and dark, following the phone; the default             |
 | v0.3    | Organizer branding: logo and colours on tournament pages, scoreboards and posters |
 | v1.0    | Premium themes and scoreboard skins (Pro), managed in a `themes` catalogue table  |
 | Later   | Transparent scoreboard overlay for phone live streams                             |

@@ -108,8 +108,9 @@ export default defineConfig({
         name: 'Cricoraa',
         short_name: 'Cricoraa',
         description: 'Score matches and run cricket tournaments — even offline.',
-        theme_color: '#1f7a4d',
-        background_color: '#f7faf8',
+        // Broadcast (ADR 0025): the navy of its panels and its light page background.
+        theme_color: '#0d1b3e',
+        background_color: '#f4f6fa',
         display: 'standalone',
         start_url: '/',
         icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],

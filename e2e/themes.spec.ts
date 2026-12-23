@@ -26,8 +26,9 @@ async function startInnings(page: Page) {
 }
 
 test('a ?theme= link previews another look', async ({ page }) => {
+  // Broadcast is the default (ADR 0025).
   await page.goto('/');
-  await expectTheme(page, 'floodlight');
+  await expectTheme(page, 'broadcast');
   await page.goto('/?theme=matchday');
   await expectTheme(page, 'matchday');
   await page.goto('/?theme=broadcast&mode=dark');
@@ -68,7 +69,7 @@ test('the sun and moon button switches the mode and remembers it', async ({ page
 
 test('a theme with one mode has no sun and moon button', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/blog');
+  await page.goto('/blog?theme=floodlight');
   await expectTheme(page, 'floodlight');
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('button', { name: /Switch to (dark|light) mode/ })).toHaveCount(0);
@@ -122,6 +123,8 @@ test.describe('with a match', () => {
   }) => {
     await signInWithCode(page, request, uniqueEmail('themes'));
     await setUpMatch(page, { bench: ['Lakshman', 'Tilak'] });
+    // Floodlight has no light mode, so the scorer borrows Clubhouse in sunlight.
+    await page.goto(`${page.url()}?theme=floodlight`);
     await expectTheme(page, 'floodlight');
 
     // Sunlight mode is on by default on the scoring screen, and can be switched off.
