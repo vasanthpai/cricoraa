@@ -31,19 +31,28 @@ export function InProgressMatches() {
 
   if (matches.length === 0) return null;
   return (
-    <section aria-label="In progress on this device" className="flex flex-col gap-2">
-      <h2 className="font-semibold">In progress on this device</h2>
+    <section aria-label="In progress on this device" className="flex flex-col gap-3">
+      <h2 className="text-lg font-bold">Carry on scoring</h2>
       {matches.map((m) => (
         <Link
           key={m.matchId}
           to={`/matches/${m.matchId}/score`}
-          className="bg-surface border-brand rounded-card flex items-center justify-between gap-3 border-2 p-3"
+          className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-col gap-3 overflow-hidden"
         >
-          <span className="flex flex-col">
-            <span className="font-semibold">{m.title}</span>
-            <span className="font-score text-score text-sm">{m.score}</span>
+          <span
+            aria-hidden="true"
+            className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-40 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+          />
+          <span className="relative flex flex-col gap-1">
+            <span className="font-display text-xl font-bold uppercase">{m.title}</span>
+            <span className="font-score text-panel-score text-2xl font-bold">{m.score}</span>
           </span>
-          <span className="text-brand shrink-0 font-semibold">Continue scoring →</span>
+          <span className="relative flex flex-wrap items-center justify-between gap-3">
+            <span className="text-panel-muted text-sm">Saved on this phone</span>
+            <span className="bg-brand text-brand-ink cut font-display px-4 py-2 font-bold tracking-wide uppercase">
+              Continue scoring
+            </span>
+          </span>
         </Link>
       ))}
     </section>
