@@ -16,6 +16,9 @@ import { useAwards, useTournamentStats } from './stats-api';
 import { groupTables } from './table';
 import { tournamentCardPng } from './tournament-card';
 
+const CHIP =
+  'bg-accent text-accent-ink font-display self-start px-2 py-0.5 text-sm font-bold tracking-wider uppercase';
+
 /** After the tournament: champions, awards, final table, top 5 of each board and the records. */
 export function TournamentSummary() {
   const { slug = '' } = useParams();
@@ -71,32 +74,60 @@ function Summary({ tournament: t }: { tournament: TournamentDetails }) {
 
   return (
     <main className={`${PAGE} min-h-dvh`}>
-      <header className="flex flex-col gap-1">
-        <Link to={`/t/${t.slug}`} className="text-brand text-sm font-semibold">
-          ← {t.name}
-        </Link>
-        <h1 className="text-2xl font-bold">{t.name}: summary</h1>
-        {details && <p className="text-ink-muted text-sm">{details}</p>}
-        {t.status !== 'completed' && (
-          <p className="text-ink-muted text-sm">Still being played: this is the story so far.</p>
+      <Link to={`/t/${t.slug}`} className="text-brand self-start text-sm font-semibold">
+        ← {t.name}
+      </Link>
+      <header className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-wrap items-center gap-4 overflow-hidden">
+        <span
+          aria-hidden="true"
+          className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-56 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+        />
+        {winner && (
+          <span className="relative">
+            <TeamBadge team={winner} size="lg" />
+          </span>
         )}
-      </header>
-      {winner && (
-        <div className="bg-surface border-line rounded-card flex items-center justify-center gap-3 border p-4">
-          <TeamBadge team={winner} size="lg" />
-          <p>
-            Champions: <strong className="text-score text-lg">{winner.name}</strong>
+        <div className="relative flex min-w-0 flex-1 flex-col gap-1">
+          {/* The page's heading is always "<name>: summary"; the champions get the big line. */}
+          {winner ? (
+            <>
+              <h1 className={CHIP}>{t.name}: summary</h1>
+              <p className="font-display text-4xl leading-none font-extrabold tracking-wide uppercase lg:text-5xl">
+                <span className="sr-only">Champions: </span>
+                {winner.name}
+              </p>
+            </>
+          ) : (
+            <>
+              <p aria-hidden="true" className={CHIP}>
+                Summary
+              </p>
+              <h1
+                aria-label={`${t.name}: summary`}
+                className="font-display text-4xl leading-none font-extrabold tracking-wide uppercase"
+              >
+                {t.name}
+              </h1>
+            </>
+          )}
+          <p className="text-panel-muted text-sm">
+            {[winner && 'Champions', details].filter(Boolean).join(' · ')}
           </p>
+          {t.status !== 'completed' && (
+            <p className="text-panel-muted text-sm">
+              Still being played: this is the story so far.
+            </p>
+          )}
         </div>
-      )}
-      <button
-        type="button"
-        onClick={() => setSharing(true)}
-        disabled={!stats.data && stats.fetchStatus !== 'idle'}
-        className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold disabled:opacity-60 lg:self-start"
-      >
-        Share summary card
-      </button>
+        <button
+          type="button"
+          onClick={() => setSharing(true)}
+          disabled={!stats.data && stats.fetchStatus !== 'idle'}
+          className="bg-accent text-accent-ink cut font-display relative w-full px-4 py-2 text-lg font-bold tracking-wide uppercase disabled:opacity-60 md:w-auto"
+        >
+          Share summary card
+        </button>
+      </header>
       {sharing && (
         <ImageShareSheet
           title="Tournament summary card"
@@ -108,15 +139,9 @@ function Summary({ tournament: t }: { tournament: TournamentDetails }) {
           onClose={() => setSharing(false)}
         />
       )}
+      <Awards tournament={t} players={players} minimums={minimums} canEdit={false} names={names} />
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
         <div className="flex min-w-0 flex-col gap-6">
-          <Awards
-            tournament={t}
-            players={players}
-            minimums={minimums}
-            canEdit={false}
-            names={names}
-          />
           {tables.length > 0 && (
             <section aria-label="Final table" className="flex flex-col gap-2">
               <h2 className="text-lg font-bold">{tables.length > 1 ? 'Tables' : 'Table'}</h2>
