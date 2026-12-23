@@ -109,7 +109,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [ ] Daily backups of production and one practised restore (before the first real tournament)
 - [x] Blog with match stories and stats articles ([plan](plans/blog.md), #81)
 - [x] Match card image in the live link preview (#62)
-- [ ] Public matches on the home page: live, recent results and tournaments, without signing in
+- [ ] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player
 - [ ] Roles written down in an ADR: one person can wear several hats ([plan](plans/growth-and-earning.md#roles))
 
 ## v0.2.x Growth
@@ -121,5 +121,5 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [ ] Ground QR code poster and big-screen scoreboard
 - [ ] Change history on the match page
 - [ ] Android app on the Play Store (Capacitor)
-- [ ] Sign in with a mobile number: WhatsApp code first, Google and email second (needs the domain)
+- [ ] Sign in with a mobile number: WhatsApp or SMS code, Google and email second (needs the domain)
 - [ ] Visual admin panel and app polish: mockup first

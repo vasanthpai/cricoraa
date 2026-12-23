@@ -20,12 +20,12 @@ v0.2 makes Cricoraa good at running a league. The next question is why an organi
 
 ### Finish v0.2 before it goes public
 
-| Item                            | What we do                                                                                                                                                                                                                            | Free or paid |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| Public matches on the home page | Signed-out home page shows "Live now", "Recent results" and "Tournaments". Matches from public tournaments are listed by themselves; a quick match only if the scorer ticks "Show on the Cricoraa home page". Hidden pages never show | Free         |
-| Roles written down              | One ADR. Roles are hats one person can wear; see [Roles](#roles)                                                                                                                                                                      | —            |
-| Production backups              | Supabase paid plan with daily backups, and one practised restore, before the first real tournament                                                                                                                                    | —            |
-| Domain and contact email        | When the domain is bought                                                                                                                                                                                                             | —            |
+| Item                            | What we do                                                                                                                                                                                                                                                                   | Free or paid |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| Public matches on the home page | Signed-out home page shows "Live now", "Recent results" and "Tournaments". Matches from public tournaments are listed. Quick matches are not listed; a public one can be found by searching a team or player name. Private matches stay private, and hidden pages never show | Free         |
+| Roles written down              | One ADR. Roles are hats one person can wear; see [Roles](#roles)                                                                                                                                                                                                             | —            |
+| Production backups              | Supabase paid plan with daily backups, and one practised restore, before the first real tournament                                                                                                                                                                           | —            |
+| Domain and contact email        | When the domain is bought                                                                                                                                                                                                                                                    | —            |
 
 ### v0.2.x — growth
 
@@ -57,11 +57,12 @@ Already planned and unchanged: v0.3 Auction, v0.4 registration with UPI, push no
 
 ### Parked (not now)
 
-| Idea                               | Why                                                                                                                                           |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Our own LED scoreboard to sell     | A hardware product: manufacturing, stock and repairs. Big-screen mode on a TV covers the need for now. Look again once organizers pay for Pro |
-| Captains confirm the result        | Adds work for captains at the end of every match. Verified stats can come from tournament matches with an assigned scorer instead             |
-| Announcer mode (spoken commentary) | Little value over the written commentary we already have                                                                                      |
+| Idea                               | Why                                                                                                                                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Our own LED scoreboard to sell     | A hardware product: manufacturing, stock and repairs. Big-screen mode on a TV covers the need for now. Worth a pilot later; see [Scoreboard hardware](#scoreboard-hardware-later) |
+| Captains confirm the result        | Adds work for captains at the end of every match. Verified stats can come from tournament matches with an assigned scorer instead                                                 |
+| Announcer mode (spoken commentary) | Little value over the written commentary we already have                                                                                                                          |
+| A marathon and running-events app  | A separate product. See [Other products](#other-products)                                                                                                                         |
 
 ## Streaming overlay
 
@@ -85,7 +86,7 @@ Most people expect to sign in with their mobile number. The plan: **mobile numbe
 | **WhatsApp** | Supabase supports WhatsApp codes through Twilio, or any provider through its "send SMS" hook | about ₹0.12 from Meta, plus the provider's fee | A WhatsApp Business account, a phone number only for it, and Meta business verification for higher limits (needs a website, so the domain) |
 | **SMS**      | Indian providers such as MSG91, through the hook; or Twilio, MessageBird, Vonage             | about ₹0.15–0.25 (Twilio about ₹0.45)          | **DLT registration** with a sender ID and message template, required by law for every SMS in India; takes days and business documents      |
 
-**Recommendation:** WhatsApp codes first (cheaper, no DLT, nearly everyone has WhatsApp), SMS as a fallback later. Sign-ins are rare because sessions last, so 1,000 sign-ins cost roughly ₹150–300.
+**Both stay in the plan; we choose when we build it**, after checking current prices and how long DLT takes. WhatsApp is cheaper and needs no DLT; SMS reaches phones without WhatsApp. Sign-ins are rare because sessions last, so 1,000 sign-ins cost roughly ₹150–300.
 
 **Must have:** a bot check on the sign-in form and limits per number and per device. Without them someone can send thousands of codes at our cost.
 
@@ -110,13 +111,86 @@ The v0.1.x items stay, folded into v0.2.x:
 - **With player cards:** player of the match (#69) and charts (#68), because both are made to be shared.
 - **v0.2.x:** Kannada and Hindi (#70).
 
+## Scoreboard hardware (later)
+
+An outdoor LED scoreboard, readable in daylight, that an organizer buys once and runs on ordinary power. It shows our big-screen page from a small Android stick, so the software is what we already build.
+
+**What one board of about 6 × 3 ft costs to make (rough, from seller listings):**
+
+| Part                                                             | Cost                     |
+| ---------------------------------------------------------------- | ------------------------ |
+| 36 outdoor full-colour P10 modules (320 × 160 mm), ₹350–750 each | ₹13,000–27,000           |
+| Controller card, power supplies, cables                          | ₹8,000–13,000            |
+| Weatherproof frame and stand                                     | ₹10,000–20,000           |
+| Android stick to show the page                                   | ₹3,000                   |
+| Assembly, testing, delivery                                      | ₹6,000–9,000             |
+| **Total**                                                        | **about ₹40,000–70,000** |
+
+**Earning from it:**
+
+| Way             | Price to test               | What we keep                                                                   |
+| --------------- | --------------------------- | ------------------------------------------------------------------------------ |
+| Sell it         | ₹80,000–1,20,000            | About ₹25,000–40,000 a board, before warranty and repairs                      |
+| Rent it         | ₹3,000–5,000 a day          | Pays back after about 15–20 rental days; then profit, minus transport and wear |
+| Bundle with Pro | Board plus Organizer Annual | The board brings the subscription, which earns every year                      |
+
+**Compared with what organizers use now:** a projector washes out in daylight, and a rented LED wall costs roughly ₹50–150 per sq ft per day plus transport. A board they own pays for itself in a season of tournaments.
+
+**Risks:** money tied up in stock, rain and dust damage, repairs in other cities, and theft at grounds. It needs about 0.5–1 kW, so a generator or inverter where there is no power.
+
+**The lean first step:** big-screen mode works with **any** LED panel that takes HDMI. We partner with local LED rental vendors first, who already own panels, and build one or two boards of our own as a pilot when organizers ask for it.
+
 ## Costs and earning
 
-Running costs once public, roughly: Supabase paid plan $25 a month, domain about ₹1,000 a year, Play Store $25 once, Apple $99 a year later, and sign-in codes. About ₹2,500–3,000 a month, so two or three Tournament Pro sales a month cover it.
+### What it costs us to run (rough)
 
-## Questions for the product owner
+| Item                                | Cost                                                  | When                             |
+| ----------------------------------- | ----------------------------------------------------- | -------------------------------- |
+| Supabase paid plan                  | $25 a month (about ₹2,100)                            | Before the first real tournament |
+| Domain                              | about ₹1,000 a year                                   | Before v0.2 goes public          |
+| Cloudflare, GitHub, Sentry, PostHog | ₹0 on free plans                                      | Now                              |
+| Google Play                         | $25 once                                              | v0.2.x                           |
+| Sign-in codes                       | about ₹0.12–0.25 each, so ₹150–300 per 1,000 sign-ins | With mobile sign-in              |
+| Apple developer                     | $99 a year (about ₹700 a month)                       | v1.x                             |
+| Payment gateway                     | about 2% of each sale                                 | v1.0, with billing               |
 
-1. Quick matches on the home page only when the scorer ticks the box? _Recommended: yes._
-2. May the organizer play in their own tournament? _Recommended: yes, with their changes visible._
-3. Sign-in codes by WhatsApp first, SMS later? _Recommended: yes._
-4. The order above: finish v0.2, then v0.2.x growth starting with the streaming overlay? _Recommended: yes._
+**About ₹2,500–3,000 a month at first, about ₹3,500 with the iPhone app.** GST registration becomes required once yearly earnings pass ₹20 lakh.
+
+### What it can earn (guesses to test)
+
+| Stage                | Sales a month                                                                                                | Earning a month |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ | --------------- |
+| First sales (by UPI) | 3 Tournament Pro at ₹1,499                                                                                   | about ₹4,500    |
+| One city             | 10 Tournament Pro, 2 Organizer Annual (₹4,999, spread over the year), 3 auctions at ₹699, 2 venues at ₹1,499 | about ₹20,000   |
+| Several cities       | 40 Tournament Pro, 10 Organizer Annual, 10 auctions, 10 venues, 5 clubs at ₹699                              | about ₹90,000   |
+
+Scoreboard hardware, if piloted, comes on top: one board sold earns about ₹25,000–40,000 once.
+
+The first stage already covers the running costs. The numbers are guesses until real organizers pay; the UPI sales before billing are there to test them.
+
+## Other products
+
+**A marathon and running-events app** was suggested. India has roughly 1,500 timed running events a year, and the running economy is put at about $450 million a year. It could earn well, but:
+
+- It is a different product: registration, bibs, chip timing (RFID hardware at the start and finish), live tracking, results, photos and certificates.
+- Established timing companies and big organizers already serve the large races.
+- One person can't build two products at once without both suffering.
+
+**Decision:** parked until Cricoraa has paying organizers (v1.0). Much of what we build for organizers (registration with UPI, branding, posters, public results pages) could later serve running events too. Before any code, talk to 3–5 race organizers about what they pay for today.
+
+## Answers (2026-12-23)
+
+1. **Quick matches on the home page:** not listed. Public ones can be found by searching a team or player name; private ones stay private.
+2. **The organizer plays in their own tournament:** _recommended yes_, with every change they make visible on the match page. Waiting for the product owner.
+3. **Sign-in codes:** WhatsApp and SMS both stay in the plan; we choose when we build it.
+4. **The order:** below, for the product owner to check.
+
+## Order
+
+1. **Finish v0.2 for the public:** public matches on the home page with search, roles ADR, #87 second half, production backups and a practised restore, domain and contact email.
+2. **v0.2.x Growth:** streaming overlay first, then player cards and badges with player of the match (#69) and charts (#68), ground QR code and big-screen mode, change history, Android app, mobile sign-in (after the domain), Kannada and Hindi (#70), visual polish (mockup first).
+3. **v0.3 Auction.**
+4. **v0.4 Organizer:** registration with UPI, templates and the 2-minute wizard, grounds with maps and time slots, poster templates, player import, push notifications, tournaments near me and looking for a team.
+5. **v0.5 CricketIQ:** qualification simulator, AI reports and commentary.
+6. **v1.0 Pro:** billing, branding, sponsor slots, premium themes. First sales by UPI happen before this, from v0.2.x.
+7. **v1.x:** iPhone app, ClubOS, venue leagues. Scoreboard hardware pilot when organizers ask for it.
