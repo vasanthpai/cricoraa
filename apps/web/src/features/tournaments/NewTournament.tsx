@@ -1,17 +1,18 @@
 import {
   getTournamentRulesPreset,
   TOURNAMENT_RULES_PRESETS,
+  PRESETS,
   type PresetKey,
   type StructurePresetKey,
   type TournamentRulesPresetKey,
 } from '@cricoraa/schema';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { CARD_GRID, FORM_PAGE } from '../../components/page';
+import { CARD_GRID, PAGE } from '../../components/page';
 import { useOnline } from '../../lib/use-online';
 import { useAuth } from '../auth/auth-context';
 import { bowlingPlan, conditionsFrom, describeConditions, rulesFormFor } from '../matches/setup';
-import { Choice, FormatStep } from '../matches/setup-steps';
+import { Choice, FormatStep, SetupBand, SetupButtons, SWITCH } from '../matches/setup-steps';
 import { ownedTeams, saveErrorMessage, useCreateTeam, useMyTeams } from '../teams/api';
 import { FormError, OfflineNotice, PrimaryButton, TextField } from '../teams/fields';
 import { suggestShortName, validateTeam } from '../teams/team-form';
@@ -23,7 +24,7 @@ import {
   useCreateTournament,
 } from './api';
 import { RULES_PRESET_LABEL } from './labels';
-import { formFromPreset, structureFrom } from './structure';
+import { formFromPreset, stageSummary, structureFrom } from './structure';
 import { StructureEditor, StructurePresets } from './StructureEditor';
 import {
   detailsProblems,
@@ -76,6 +77,7 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
   const plan = conditions.ok ? bowlingPlan(conditions.value) : null;
   const playersPerSide = conditions.ok ? conditions.value.playersPerSide : 0;
   const problems = detailsProblems({ ...details, slug });
+  const wide = step === 1 || step === 4;
 
   const stepProblem = (): string | null => {
     switch (step) {
@@ -144,184 +146,224 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
   };
 
   return (
-    <main className={FORM_PAGE}>
-      <header className="flex flex-col gap-1">
-        <p className="text-ink-muted text-sm">
-          New tournament · step {step + 1} of {STEPS.length}
-        </p>
-        <h1 className="text-2xl font-bold">{STEPS[step]}</h1>
-      </header>
+    <main className={PAGE}>
+      <SetupBand flow="New tournament" steps={STEPS} step={step} title={STEPS[step] ?? ''} />
       <OfflineNotice />
 
-      {step === 3 && <TeamsPicker ownerId={ownerId} picked={teamIds} onPicked={setTeamIds} />}
+      {/* Format and structure use the whole width; the others read better at form width. */}
+      <div className={`flex flex-col gap-6 ${wide ? '' : 'w-full lg:max-w-2xl'}`}>
+        {step === 3 && <TeamsPicker ownerId={ownerId} picked={teamIds} onPicked={setTeamIds} />}
 
-      <form onSubmit={next} aria-label={STEPS[step]} className="flex flex-col gap-6" noValidate>
-        {step === 0 && (
-          <div className="flex flex-col gap-4">
-            <TextField
-              label="Tournament name"
-              value={details.name}
-              onChange={(event) => setDetails({ ...details, name: event.target.value })}
-              autoComplete="off"
-            />
-            <div className="flex flex-col gap-1">
+        <form onSubmit={next} aria-label={STEPS[step]} className="flex flex-col gap-6" noValidate>
+          {step === 0 && (
+            <div className="flex flex-col gap-4">
               <TextField
-                label="Link"
-                value={slug}
-                onChange={(event) => {
-                  setSlugEdited(true);
-                  setDetails({ ...details, slug: event.target.value.toLowerCase() });
-                }}
+                label="Tournament name"
+                value={details.name}
+                onChange={(event) => setDetails({ ...details, name: event.target.value })}
                 autoComplete="off"
-                autoCapitalize="off"
-                aria-describedby="slug-help"
               />
-              <p id="slug-help" className="text-ink-muted text-sm">
-                The public page will be at /t/{slug || '…'}
-              </p>
-              {details.name && <FormError message={problems.slug ?? null} />}
-            </div>
-            <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col gap-1">
+                <TextField
+                  label="Link"
+                  value={slug}
+                  onChange={(event) => {
+                    setSlugEdited(true);
+                    setDetails({ ...details, slug: event.target.value.toLowerCase() });
+                  }}
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  aria-describedby="slug-help"
+                />
+                <p id="slug-help" className="text-ink-muted text-sm">
+                  The public page will be at /t/{slug || '…'}
+                </p>
+                {details.name && <FormError message={problems.slug ?? null} />}
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <TextField
+                  label="Starts (optional)"
+                  type="date"
+                  value={details.startsOn}
+                  onChange={(event) => setDetails({ ...details, startsOn: event.target.value })}
+                />
+                <TextField
+                  label="Ends (optional)"
+                  type="date"
+                  value={details.endsOn}
+                  onChange={(event) => setDetails({ ...details, endsOn: event.target.value })}
+                />
+              </div>
               <TextField
-                label="Starts (optional)"
-                type="date"
-                value={details.startsOn}
-                onChange={(event) => setDetails({ ...details, startsOn: event.target.value })}
+                label="Ground (optional)"
+                value={details.ground}
+                onChange={(event) => setDetails({ ...details, ground: event.target.value })}
+                autoComplete="off"
               />
-              <TextField
-                label="Ends (optional)"
-                type="date"
-                value={details.endsOn}
-                onChange={(event) => setDetails({ ...details, endsOn: event.target.value })}
-              />
-            </div>
-            <TextField
-              label="Ground (optional)"
-              value={details.ground}
-              onChange={(event) => setDetails({ ...details, ground: event.target.value })}
-              autoComplete="off"
-            />
-            <fieldset className="grid grid-cols-2 gap-2">
-              <legend className="mb-2 text-sm font-semibold">Who can see it?</legend>
-              <Choice
-                name="visibility"
-                checked={details.visibility === 'public'}
-                onChange={() => setDetails({ ...details, visibility: 'public' })}
-              >
-                Anyone with the link
-              </Choice>
-              <Choice
-                name="visibility"
-                checked={details.visibility === 'private'}
-                onChange={() => setDetails({ ...details, visibility: 'private' })}
-              >
-                Only me
-              </Choice>
-            </fieldset>
-          </div>
-        )}
-
-        {step === 1 && (
-          <FormatStep
-            presetKey={presetKey}
-            rules={rules}
-            errors={conditions.ok ? {} : conditions.errors}
-            summary={conditions.ok ? describeConditions(conditions.value) : null}
-            plan={plan}
-            onPreset={(key) => {
-              setPresetKey(key);
-              setRules(rulesFormFor(key));
-            }}
-            onRules={setRules}
-          />
-        )}
-
-        {step === 2 && (
-          <div className="flex flex-col gap-5">
-            <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 text-sm font-semibold">Points and tie-breakers</legend>
-              {RULES_KEYS.map((key) => (
-                <label
-                  key={key}
-                  className={`rounded-card flex gap-3 border p-3 ${
-                    rulesKey === key ? 'border-brand' : 'border-line'
-                  } bg-surface`}
+              <fieldset className="grid grid-cols-2 gap-2">
+                <legend className="mb-2 text-sm font-semibold">Who can see it?</legend>
+                <Choice
+                  name="visibility"
+                  checked={details.visibility === 'public'}
+                  onChange={() => setDetails({ ...details, visibility: 'public' })}
                 >
-                  <input
-                    type="radio"
-                    name="rules"
-                    checked={rulesKey === key}
-                    onChange={() => setRulesKey(key)}
-                    className="mt-1 size-5"
-                  />
-                  <span className="flex flex-col gap-1">
-                    <span className="font-semibold">{RULES_PRESET_LABEL[key].title}</span>
-                    <span className="text-ink-muted text-sm">{RULES_PRESET_LABEL[key].detail}</span>
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-            <label className="flex items-center gap-3">
-              <input
-                type="checkbox"
-                checked={oneTeamPerPlayer}
-                onChange={(event) => setOneTeamPerPlayer(event.target.checked)}
-                className="size-5"
-              />
-              A player can play for one team only
-            </label>
-          </div>
-        )}
-
-        {step === 4 && (
-          <div className="flex flex-col gap-6">
-            <StructurePresets
-              picked={structureKey}
-              onPick={(key, form) => {
-                setStructureKey(key);
-                setStages(form);
-                setError(null);
-              }}
-            />
-            <StructureEditor
-              form={stages}
-              onChange={(form) => {
-                setStages(form);
-                setError(null);
-              }}
-              // Marked once "Create tournament" was tapped, not while still changing things.
-              problems={error && !structure.ok ? structure.problems : new Map()}
-              teamCount={teamIds.length}
-              defaultPreset={presetKey}
-            />
-          </div>
-        )}
-
-        <FormError message={error} />
-        <div className="flex gap-3">
-          {step > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                setError(null);
-                setStep(step - 1);
-              }}
-              className="border-line rounded-button border px-4 py-3 font-semibold"
-            >
-              Back
-            </button>
+                  Anyone with the link
+                </Choice>
+                <Choice
+                  name="visibility"
+                  checked={details.visibility === 'private'}
+                  onChange={() => setDetails({ ...details, visibility: 'private' })}
+                >
+                  Only me
+                </Choice>
+              </fieldset>
+            </div>
           )}
-          <div className="flex flex-1 flex-col">
-            {step < STEPS.length - 1 ? (
-              <PrimaryButton type="submit">Next</PrimaryButton>
-            ) : (
-              <PrimaryButton type="submit" disabled={!online || saving}>
-                {saving ? 'Creating…' : 'Create tournament'}
-              </PrimaryButton>
-            )}
+
+          {step === 1 && (
+            <FormatStep
+              presetKey={presetKey}
+              rules={rules}
+              errors={conditions.ok ? {} : conditions.errors}
+              summary={conditions.ok ? describeConditions(conditions.value) : null}
+              plan={plan}
+              onPreset={(key) => {
+                setPresetKey(key);
+                setRules(rulesFormFor(key));
+              }}
+              onRules={setRules}
+              titled
+            />
+          )}
+
+          {step === 2 && (
+            <div className="flex flex-col gap-5">
+              <fieldset className="flex flex-col gap-2">
+                <legend className="font-display mb-2 text-lg font-bold uppercase">
+                  Points and tie-breakers
+                </legend>
+                {RULES_KEYS.map((key) => (
+                  <label
+                    key={key}
+                    className={`rounded-card bg-surface flex cursor-pointer gap-3 border-2 p-3 ${
+                      rulesKey === key ? 'border-brand border-l-[6px]' : 'border-line'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="rules"
+                      checked={rulesKey === key}
+                      onChange={() => setRulesKey(key)}
+                      className="mt-1 size-5"
+                    />
+                    <span className="flex flex-col gap-1">
+                      <span className="font-display text-lg font-bold uppercase">
+                        {RULES_PRESET_LABEL[key].title}
+                      </span>
+                      <span className="text-ink-muted text-sm">
+                        {RULES_PRESET_LABEL[key].detail}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+              <label className="bg-surface border-line rounded-card flex cursor-pointer items-center justify-between gap-3 border px-4 py-3 font-semibold">
+                A player can play for one team only
+                <input
+                  type="checkbox"
+                  checked={oneTeamPerPlayer}
+                  onChange={(event) => setOneTeamPerPlayer(event.target.checked)}
+                  className={SWITCH}
+                />
+              </label>
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+              <StructurePresets
+                titled
+                picked={structureKey}
+                onPick={(key, form) => {
+                  setStructureKey(key);
+                  setStages(form);
+                  setError(null);
+                }}
+              />
+              <div className="flex flex-col gap-3">
+                <h2 className="text-lg font-bold">What you’ll get</h2>
+                <section
+                  aria-label="What you’ll get"
+                  className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-col gap-2 overflow-hidden"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-40 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+                  />
+                  <p className="font-display relative text-2xl font-extrabold uppercase">
+                    {details.name.trim() || 'Your tournament'}
+                  </p>
+                  <p className="text-panel-muted relative text-sm">
+                    {teamIds.length} teams · {PRESETS[presetKey].name} ·{' '}
+                    {RULES_PRESET_LABEL[rulesKey].title}
+                  </p>
+                  <ol className="relative flex flex-col gap-1">
+                    {stages.map((stage, index) => (
+                      <li key={stage.key} className="flex flex-wrap items-baseline gap-2 text-sm">
+                        <span
+                          className={`font-display px-2 py-0.5 font-bold tracking-wide uppercase ${
+                            stage.kind === 'knockout'
+                              ? 'bg-accent text-accent-ink'
+                              : 'bg-brand text-brand-ink'
+                          }`}
+                        >
+                          {stage.name || 'Stage'}
+                        </span>
+                        <span className="text-panel-muted">
+                          {stageSummary(stages, index, teamIds.length)}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+                <StructureEditor
+                  form={stages}
+                  onChange={(form) => {
+                    setStages(form);
+                    setError(null);
+                  }}
+                  // Marked once "Create tournament" was tapped, not while still changing things.
+                  problems={error && !structure.ok ? structure.problems : new Map()}
+                  teamCount={teamIds.length}
+                  defaultPreset={presetKey}
+                />
+              </div>
+            </div>
+          )}
+
+          <FormError message={error} />
+          <div className={wide ? 'lg:ml-auto lg:w-1/2 lg:pl-3' : ''}>
+            <SetupButtons
+              onBack={
+                step > 0
+                  ? () => {
+                      setError(null);
+                      setStep(step - 1);
+                    }
+                  : null
+              }
+            >
+              {step < STEPS.length - 1 ? (
+                <PrimaryButton type="submit">Next</PrimaryButton>
+              ) : (
+                <PrimaryButton type="submit" disabled={!online || saving}>
+                  {saving ? 'Creating…' : 'Create tournament'}
+                </PrimaryButton>
+              )}
+            </SetupButtons>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </main>
   );
 }
@@ -371,7 +413,7 @@ function TeamsPicker({
         {ownedTeams(teams.data).map((team) => (
           <label
             key={team.id}
-            className="bg-surface border-line rounded-card flex items-center gap-3 border p-3"
+            className="bg-surface border-line rounded-card has-checked:border-brand flex cursor-pointer items-center gap-3 border-2 p-3 font-semibold has-checked:border-l-[6px]"
           >
             <input
               type="checkbox"
@@ -402,7 +444,7 @@ function TeamsPicker({
         <button
           type="submit"
           disabled={!online || createTeam.isPending}
-          className="text-brand self-start font-semibold disabled:opacity-60"
+          className="text-brand font-display self-start font-bold tracking-wide uppercase disabled:opacity-60"
         >
           + Add team
         </button>

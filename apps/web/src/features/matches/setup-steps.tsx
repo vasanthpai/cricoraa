@@ -20,31 +20,198 @@ export function Choice({
   name,
   checked,
   onChange,
+  hint,
   children,
 }: {
   name: string;
   checked: boolean;
   onChange: () => void;
+  /** A second line, e.g. "8 overs · 8 a side". Read as the radio's description, not its name. */
+  hint?: string;
   children: ReactNode;
 }) {
+  const id = useId();
   return (
     <label
-      className={`rounded-button border px-3 py-3 text-center font-semibold ${
-        checked ? 'border-brand bg-brand text-brand-ink' : 'border-line bg-surface'
-      }`}
+      className={`bg-surface rounded-button has-focus-visible:outline-brand relative flex cursor-pointer flex-col gap-0.5 border-2 px-3 py-3 font-semibold has-focus-visible:outline-2 ${
+        checked ? 'border-brand border-l-[6px]' : 'border-line'
+      } ${hint ? 'text-left' : 'text-center'}`}
     >
-      <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
-      {children}
+      <input
+        type="radio"
+        name={name}
+        checked={checked}
+        onChange={onChange}
+        aria-labelledby={`${id}-name`}
+        aria-describedby={hint ? `${id}-hint` : undefined}
+        className="absolute inset-0 cursor-pointer opacity-0"
+      />
+      <span id={`${id}-name`} className={hint ? 'font-display text-lg font-bold uppercase' : ''}>
+        {children}
+      </span>
+      {hint && (
+        <span id={`${id}-hint`} className="text-ink-muted text-sm font-normal">
+          {hint}
+        </span>
+      )}
     </label>
   );
 }
 
-const NUMBER_FIELDS: { field: RulesField; label: string }[] = [
-  { field: 'oversPerInnings', label: 'Overs per innings' },
-  { field: 'playersPerSide', label: 'Players per side' },
-  { field: 'wideRuns', label: 'Runs for a wide' },
-  { field: 'noBallRuns', label: 'Runs for a no-ball' },
-  { field: 'retireAtRuns', label: 'Batter retires at (empty = never)' },
+/** The band at the top of a setup flow: what it is, the step's name and every step. */
+export function SetupBand({
+  flow,
+  steps,
+  step,
+  title,
+}: {
+  flow: string;
+  steps: readonly string[];
+  step: number;
+  title: string;
+}) {
+  return (
+    <header className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-col gap-3 overflow-hidden">
+      <span
+        aria-hidden="true"
+        className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-56 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+      />
+      <p className="bg-accent text-accent-ink font-display relative self-start px-2 py-0.5 text-sm font-bold tracking-wider uppercase">
+        {flow} · step {step + 1} of {steps.length}
+      </p>
+      <h1 className="font-display relative text-4xl leading-none font-extrabold tracking-wide uppercase">
+        {title}
+      </h1>
+      <ol aria-label="Steps" className="relative flex flex-wrap gap-x-4 gap-y-2">
+        {steps.map((name, index) => (
+          <li
+            key={name}
+            aria-current={index === step ? 'step' : undefined}
+            className="font-display flex items-center gap-2 text-sm font-bold tracking-wide uppercase"
+          >
+            <span
+              aria-hidden="true"
+              className={`flex size-6 items-center justify-center ${
+                index < step
+                  ? 'bg-panel-four text-panel'
+                  : index === step
+                    ? 'bg-brand text-brand-ink'
+                    : 'border-panel-muted text-panel-muted border-2'
+              }`}
+            >
+              {index < step ? '✓' : index + 1}
+            </span>
+            <span className={index === step ? 'sr-only lg:not-sr-only' : 'text-panel-muted'}>
+              {name}
+              {index < step && <span className="sr-only"> (done)</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </header>
+  );
+}
+
+/** Back and Next under a setup step. */
+export function SetupButtons({
+  onBack,
+  children,
+}: {
+  onBack: (() => void) | null;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex gap-3">
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          className="border-line rounded-button font-display border-2 px-5 py-3 text-lg font-bold tracking-wide uppercase"
+        >
+          Back
+        </button>
+      )}
+      <div className="flex flex-1 flex-col">{children}</div>
+    </div>
+  );
+}
+
+/** A tick box drawn as a switch. Still a checkbox, so it reads and works like one. */
+export const SWITCH =
+  'bg-line checked:bg-brand before:bg-surface focus-visible:outline-brand relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full transition-colors before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:transition-transform checked:before:translate-x-5 focus-visible:outline-2 focus-visible:outline-offset-2';
+
+/** A whole number with − and + either side, typed or tapped. */
+function Stepper({
+  label,
+  value,
+  onChange,
+  invalid,
+  min,
+  empty,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  invalid: boolean;
+  min: number;
+  /** Where + starts from when the field is empty and empty means "never". */
+  empty?: number;
+}) {
+  const id = useId();
+  const n = Number(value);
+  const typed = value.trim() !== '' && Number.isInteger(n);
+  const less = () => {
+    if (!typed) return;
+    if (n - 1 >= min) onChange(String(n - 1));
+    else if (empty !== undefined) onChange('');
+  };
+  const more = () => onChange(typed ? String(n + 1) : String(empty ?? min));
+  const button =
+    'text-brand hover:bg-surface-muted flex w-10 items-center justify-center text-xl font-bold disabled:opacity-40';
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <label htmlFor={id} className="font-semibold">
+        {label}
+      </label>
+      <span className="border-line bg-surface-muted flex shrink-0 border">
+        <button
+          type="button"
+          onClick={less}
+          disabled={!typed || (n <= min && empty === undefined)}
+          aria-label="Decrease"
+          aria-controls={id}
+          className={button}
+        >
+          −
+        </button>
+        <input
+          id={id}
+          inputMode="numeric"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          aria-invalid={invalid}
+          className="bg-surface font-score w-14 py-2 text-center text-lg font-bold"
+        />
+        <button
+          type="button"
+          onClick={more}
+          aria-label="Increase"
+          aria-controls={id}
+          className={button}
+        >
+          +
+        </button>
+      </span>
+    </div>
+  );
+}
+
+const NUMBER_FIELDS: { field: RulesField; label: string; min: number; empty?: number }[] = [
+  { field: 'oversPerInnings', label: 'Overs per innings', min: 1 },
+  { field: 'playersPerSide', label: 'Players per side', min: 2 },
+  { field: 'wideRuns', label: 'Runs for a wide', min: 0 },
+  { field: 'noBallRuns', label: 'Runs for a no-ball', min: 0 },
+  { field: 'retireAtRuns', label: 'Batter retires at (empty = never)', min: 1, empty: 25 },
 ];
 const TOGGLE_FIELDS: { field: RulesField; label: string }[] = [
   { field: 'wideRebowled', label: 'Wide is bowled again' },
@@ -61,6 +228,7 @@ export function FormatStep({
   plan,
   onPreset,
   onRules,
+  titled = false,
 }: {
   presetKey: PresetKey;
   rules: RulesForm;
@@ -69,49 +237,65 @@ export function FormatStep({
   plan: ReturnType<typeof bowlingPlan>;
   onPreset: (key: PresetKey) => void;
   onRules: (rules: RulesForm) => void;
+  /** Section titles, when it is a whole step rather than part of a stage. */
+  titled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   // A tournament's structure can show several formats at once.
   const radioName = useId();
   const showRules = open || Object.keys(errors).length > 0;
+  const row = 'flex flex-col gap-1 px-4 py-3';
 
   return (
-    <div className="flex flex-col gap-4">
-      <fieldset className="grid grid-cols-2 gap-2">
-        <legend className="mb-2 text-sm font-semibold">Format</legend>
-        {PRESET_KEYS.map((key) => (
-          <Choice
-            key={key}
-            name={radioName}
-            checked={presetKey === key}
-            onChange={() => onPreset(key)}
-          >
-            {PRESETS[key].name}
-          </Choice>
-        ))}
-      </fieldset>
-      {summary && <p className="text-ink-muted text-sm">{summary}</p>}
-      <button
-        type="button"
-        onClick={() => setOpen(!showRules)}
-        aria-expanded={showRules}
-        className="text-brand self-start font-semibold"
-      >
-        {showRules ? 'Hide rules' : 'Change rules'}
-      </button>
-      {showRules && (
+    // Side by side only where the step itself is wide, not inside a stage card.
+    <div className="@container">
+      <div className="grid gap-6 @3xl:grid-cols-2 @3xl:items-start">
         <div className="flex flex-col gap-3">
-          {NUMBER_FIELDS.map(({ field, label }) => (
-            <div key={field} className="flex flex-col gap-1">
-              <TextField
-                label={label}
-                inputMode="numeric"
-                value={rules[field] as string}
-                onChange={(event) => onRules({ ...rules, [field]: event.target.value })}
-                aria-invalid={Boolean(errors[field])}
-              />
-              <FormError message={errors[field] ?? null} />
-              {field === 'playersPerSide' && (
+          {titled && <h2 className="text-lg font-bold">Pick a format</h2>}
+          <fieldset className="grid grid-cols-2 gap-2">
+            <legend className={titled ? 'sr-only' : 'mb-2 text-sm font-semibold'}>Format</legend>
+            {PRESET_KEYS.map((key) => (
+              <Choice
+                key={key}
+                name={radioName}
+                checked={presetKey === key}
+                onChange={() => onPreset(key)}
+                hint={presetHint(key)}
+              >
+                {PRESETS[key].name}
+              </Choice>
+            ))}
+          </fieldset>
+        </div>
+        <div className="flex flex-col gap-3">
+          {titled && <h2 className="text-lg font-bold">Your local rules</h2>}
+          <div className="bg-surface border-line rounded-card divide-line divide-y border">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+              {summary && <p className="text-ink-muted flex-1 text-sm">{summary}</p>}
+              <button
+                type="button"
+                onClick={() => setOpen(!showRules)}
+                aria-expanded={showRules}
+                className="text-brand font-display font-bold tracking-wide uppercase"
+              >
+                {showRules ? 'Hide rules' : 'Change rules'}
+              </button>
+            </div>
+            {showRules && (
+              <>
+                {NUMBER_FIELDS.map(({ field, label, min, empty }) => (
+                  <div key={field} className={row}>
+                    <Stepper
+                      label={label}
+                      value={rules[field] as string}
+                      onChange={(value) => onRules({ ...rules, [field]: value })}
+                      invalid={Boolean(errors[field])}
+                      min={min}
+                      empty={empty}
+                    />
+                    <FormError message={errors[field] ?? null} />
+                  </div>
+                ))}
                 <BowlingLimit
                   rules={rules}
                   onRules={onRules}
@@ -119,24 +303,35 @@ export function FormatStep({
                   plan={plan}
                   playersPerSide={Number(rules.playersPerSide)}
                 />
-              )}
-            </div>
-          ))}
-          {TOGGLE_FIELDS.map(({ field, label }) => (
-            <label key={field} className="flex items-center gap-3">
-              <input
-                type="checkbox"
-                checked={rules[field] as boolean}
-                onChange={(event) => onRules({ ...rules, [field]: event.target.checked })}
-                className="size-5"
-              />
-              {label}
-            </label>
-          ))}
+                {TOGGLE_FIELDS.map(({ field, label }) => (
+                  <label
+                    key={field}
+                    className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 font-semibold"
+                  >
+                    {label}
+                    <input
+                      type="checkbox"
+                      checked={rules[field] as boolean}
+                      onChange={(event) => onRules({ ...rules, [field]: event.target.checked })}
+                      className={SWITCH}
+                    />
+                  </label>
+                ))}
+              </>
+            )}
+          </div>
+          {titled && <p className="text-ink-muted text-sm">Every ball follows these rules.</p>}
         </div>
-      )}
+      </div>
     </div>
   );
+}
+
+/** "8 overs · 8 a side" under each format's name. */
+function presetHint(key: PresetKey): string {
+  const preset = PRESETS[key];
+  const overs = preset.oversPerInnings === null ? 'Any overs' : `${preset.oversPerInnings} overs`;
+  return `${overs} · ${preset.playersPerSide} a side`;
 }
 
 type AllowanceRow = RulesForm['bowlersAllowedMore'][number];
@@ -169,9 +364,10 @@ function BowlingLimit({
   const small = 'bg-surface border-line rounded-button w-14 border px-2 py-2 text-center';
 
   return (
-    <fieldset className="border-line rounded-card mt-3 flex flex-col gap-3 border p-3">
-      <legend className="px-1 text-sm font-semibold">Bowling limit</legend>
-      <label className="flex items-center gap-3">
+    <fieldset className="flex flex-col gap-3 px-4 py-3">
+      <legend className="sr-only">Bowling limit</legend>
+      <label className="flex cursor-pointer items-center justify-between gap-3 font-semibold">
+        Limit how many overs a bowler can bowl
         <input
           type="checkbox"
           checked={limited}
@@ -182,9 +378,8 @@ function BowlingLimit({
               maxOversPerBowler: rules.maxOversPerBowler.trim() || defaultLimit,
             })
           }
-          className="size-5"
+          className={SWITCH}
         />
-        Limit how many overs a bowler can bowl
       </label>
       {limited && (
         <>
@@ -290,16 +485,17 @@ export function XiPicker({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-ink-muted text-sm" aria-live="polite">
-        {xi.playerIds.length} of {size} picked
+      <p className="font-display text-lg font-bold uppercase" aria-live="polite">
+        <span className="font-score text-brand text-2xl">{xi.playerIds.length}</span> of {size}{' '}
+        picked
       </p>
-      <fieldset className="flex flex-col gap-2">
+      <fieldset className="grid gap-2 sm:grid-cols-2">
         <legend className="sr-only">Players</legend>
         {squad.length === 0 && <p className="text-ink-muted">No players in this squad yet.</p>}
         {squad.map((player) => (
           <label
             key={player.id}
-            className="bg-surface border-line rounded-card flex items-center gap-3 border p-3"
+            className="bg-surface border-line rounded-card has-checked:border-brand flex cursor-pointer items-center gap-3 border-2 p-3 font-semibold has-checked:border-l-[6px]"
           >
             <input
               type="checkbox"
@@ -312,12 +508,12 @@ export function XiPicker({
         ))}
       </fieldset>
       {children}
-      <label className="flex flex-col gap-1 text-sm font-semibold">
+      <label className="text-ink-muted flex flex-col gap-1 text-sm font-bold tracking-wide uppercase">
         Captain
         <select
           value={xi.captainId ?? ''}
           onChange={(event) => onChange({ ...xi, captainId: event.target.value || null })}
-          className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
+          className="bg-surface border-line rounded-button text-ink border-2 px-3 py-3 text-base font-normal tracking-normal normal-case"
         >
           <option value="">Choose the captain</option>
           {picked.map((player) => (
@@ -327,12 +523,12 @@ export function XiPicker({
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-1 text-sm font-semibold">
+      <label className="text-ink-muted flex flex-col gap-1 text-sm font-bold tracking-wide uppercase">
         Keeper
         <select
           value={xi.keeperId ?? ''}
           onChange={(event) => onChange({ ...xi, keeperId: event.target.value || null })}
-          className="bg-surface border-line rounded-button border px-3 py-3 text-base font-normal"
+          className="bg-surface border-line rounded-button text-ink border-2 px-3 py-3 text-base font-normal tracking-normal normal-case"
         >
           <option value="">No keeper</option>
           {picked.map((player) => (
@@ -369,7 +565,7 @@ export function TossStep({
   return (
     <div className="flex flex-col gap-5">
       <fieldset className="grid grid-cols-2 gap-2">
-        <legend className="mb-2 text-sm font-semibold">Who won the toss?</legend>
+        <legend className="font-display mb-2 text-lg font-bold uppercase">Who won the toss?</legend>
         {(['home', 'away'] as const).map((side) => (
           <Choice
             key={side}
@@ -382,7 +578,7 @@ export function TossStep({
         ))}
       </fieldset>
       <fieldset className="grid grid-cols-2 gap-2">
-        <legend className="mb-2 text-sm font-semibold">They chose to</legend>
+        <legend className="font-display mb-2 text-lg font-bold uppercase">They chose to</legend>
         <Choice
           name="toss-choice"
           checked={choice === 'bat'}
@@ -399,13 +595,13 @@ export function TossStep({
         </Choice>
       </fieldset>
       {winner && choice && (
-        <p className="text-score font-semibold">
+        <p className="bg-panel text-panel-ink rounded-card font-display px-4 py-3 text-xl font-bold">
           {names[battingFirst({ winner, choice })]} bat first.
         </p>
       )}
       {visibility && onVisibility && (
         <fieldset className="grid grid-cols-2 gap-2">
-          <legend className="mb-2 text-sm font-semibold">Who can watch?</legend>
+          <legend className="font-display mb-2 text-lg font-bold uppercase">Who can watch?</legend>
           <Choice
             name="visibility"
             checked={visibility === 'public'}
