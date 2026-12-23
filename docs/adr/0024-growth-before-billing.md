@@ -1,6 +1,6 @@
 # 0024. Add a growth release after v0.2 and earn from organizers' sponsors
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-23
 
 ## Context
@@ -16,7 +16,8 @@ With v0.2 nearly done, the product owner reviewed what would make people choose 
 - **v0.4 gains** grounds with a map location, time slots and captain reminders, poster templates, player import, tournaments near me and looking for a team.
 - **Earning:** scoring and everything players see stay free. Organizers pay for time-saving tools and for sponsor space on the overlay, big screen and posters. The first sales are by UPI with Pro unlocked by hand, before billing is built in v1.0.
 - **Quick matches are not listed on the home page**; public ones can be found by search.
-- **Parked:** our own LED scoreboard hardware (a pilot later, partners with LED vendors first), captains confirming the result, spoken announcements, and a separate marathon app (until v1.0).
+- **An organizer may play in their own tournament.** Every change they make is recorded and visible on the match page.
+- **Parked:** our own LED scoreboard hardware (not planned; looked at again only when organizers ask), captains confirming the result, spoken announcements, and a separate marathon app (until v1.0).
 
 ## Consequences
 

@@ -1,6 +1,6 @@
 # Plan: growth and earning after v0.2
 
-- Status: proposed 2026-12-23, waiting for the product owner's approval
+- Status: approved 2026-12-23
 - Date: 2026-12-23
 - Decision record: [ADR 0024](../adr/0024-growth-before-billing.md)
 - Never: betting or real-money fantasy ([product vision](../product-vision.md))
@@ -138,7 +138,7 @@ An outdoor LED scoreboard, readable in daylight, that an organizer buys once and
 
 **Risks:** money tied up in stock, rain and dust damage, repairs in other cities, and theft at grounds. It needs about 0.5–1 kW, so a generator or inverter where there is no power.
 
-**The lean first step:** big-screen mode works with **any** LED panel that takes HDMI. We partner with local LED rental vendors first, who already own panels, and build one or two boards of our own as a pilot when organizers ask for it.
+**The lean first step:** big-screen mode works with **any** LED panel that takes HDMI. We partner with local LED rental vendors first, who already own panels, and build one or two boards of our own as a pilot only when organizers ask for it. Not planned for now.
 
 ## Costs and earning
 
@@ -181,9 +181,9 @@ The first stage already covers the running costs. The numbers are guesses until 
 ## Answers (2026-12-23)
 
 1. **Quick matches on the home page:** not listed. Public ones can be found by searching a team or player name; private ones stay private.
-2. **The organizer plays in their own tournament:** _recommended yes_, with every change they make visible on the match page. Waiting for the product owner.
+2. **The organizer plays in their own tournament:** yes, with every change they make visible on the match page. They can send a neutral scorer a link for their own team's matches.
 3. **Sign-in codes:** WhatsApp and SMS both stay in the plan; we choose when we build it.
-4. **The order:** below, for the product owner to check.
+4. **The order:** below, approved.
 
 ## Order
 
@@ -193,4 +193,5 @@ The first stage already covers the running costs. The numbers are guesses until 
 4. **v0.4 Organizer:** registration with UPI, templates and the 2-minute wizard, grounds with maps and time slots, poster templates, player import, push notifications, tournaments near me and looking for a team.
 5. **v0.5 CricketIQ:** qualification simulator, AI reports and commentary.
 6. **v1.0 Pro:** billing, branding, sponsor slots, premium themes. First sales by UPI happen before this, from v0.2.x.
-7. **v1.x:** iPhone app, ClubOS, venue leagues. Scoreboard hardware pilot when organizers ask for it.
+7. **v1.x** (the releases after 1.0): iPhone app, ClubOS, venue leagues.
+8. **Later, not planned:** scoreboard hardware. A lot of work; looked at again only when organizers ask for it.
