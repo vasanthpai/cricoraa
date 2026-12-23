@@ -14,7 +14,7 @@ v0.2 makes Cricoraa good at running a league. The next question is why an organi
 - **Free:** scoring, and everything players and fans see. The more people share it, the more organizers find us.
 - **Paid:** tools that save the organizer time, or help them earn money.
 - **Sponsors are the main sale.** The organizer sells space for a sponsor's logo on the live stream, the big screen and the posters. With Pro they earn more than the plan costs.
-- **Sell before billing is built.** Once the overlay and sponsor logos exist, offer them to the first organizers for a UPI payment. An admin unlocks Pro by hand. Billing in the app waits for v1.0, when we know people pay.
+- **A free beta until v1.0.** Pro features are free for the first organizers. In return we ask for feedback, permission to mention them and a quote. Earning starts at v1.0, with billing, once the business is registered (see [Before we earn](#before-we-earn-v10)).
 
 ## Every idea and where it goes
 
@@ -86,11 +86,11 @@ Most people expect to sign in with their mobile number. The plan: **mobile numbe
 | **WhatsApp** | Supabase supports WhatsApp codes through Twilio, or any provider through its "send SMS" hook | about ₹0.12 from Meta, plus the provider's fee | A WhatsApp Business account, a phone number only for it, and Meta business verification for higher limits (needs a website, so the domain) |
 | **SMS**      | Indian providers such as MSG91, through the hook; or Twilio, MessageBird, Vonage             | about ₹0.15–0.25 (Twilio about ₹0.45)          | **DLT registration** with a sender ID and message template, required by law for every SMS in India; takes days and business documents      |
 
-**Both stay in the plan; we choose when we build it**, after checking current prices and how long DLT takes. WhatsApp is cheaper and needs no DLT; SMS reaches phones without WhatsApp. Sign-ins are rare because sessions last, so 1,000 sign-ins cost roughly ₹150–300.
+**WhatsApp codes first, in v0.2.x, if they work for a small beta without full Meta business verification** (to be checked before building; unverified accounts have message limits). **SMS waits for v1.0**, because DLT registration needs a registered business. WhatsApp is cheaper and needs no DLT; SMS reaches phones without WhatsApp. Sign-ins are rare because sessions last, so 1,000 sign-ins cost roughly ₹150–300.
 
 **Must have:** a bot check on the sign-in form and limits per number and per device. Without them someone can send thousands of codes at our cost.
 
-**Depends on:** the domain (for Meta business verification), so it comes with the domain purchase.
+**Depends on:** the domain, and for full limits on WhatsApp and for SMS, the registered business at v1.0.
 
 ## Roles
 
@@ -158,15 +158,23 @@ An outdoor LED scoreboard, readable in daylight, that an organizer buys once and
 
 ### What it can earn (guesses to test)
 
-| Stage                | Sales a month                                                                                                | Earning a month |
-| -------------------- | ------------------------------------------------------------------------------------------------------------ | --------------- |
-| First sales (by UPI) | 3 Tournament Pro at ₹1,499                                                                                   | about ₹4,500    |
-| One city             | 10 Tournament Pro, 2 Organizer Annual (₹4,999, spread over the year), 3 auctions at ₹699, 2 venues at ₹1,499 | about ₹20,000   |
-| Several cities       | 40 Tournament Pro, 10 Organizer Annual, 10 auctions, 10 venues, 5 clubs at ₹699                              | about ₹90,000   |
+| Stage              | Sales a month                                                                                                | Earning a month |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ | --------------- |
+| First sales (v1.0) | 3 Tournament Pro at ₹1,499                                                                                   | about ₹4,500    |
+| One city           | 10 Tournament Pro, 2 Organizer Annual (₹4,999, spread over the year), 3 auctions at ₹699, 2 venues at ₹1,499 | about ₹20,000   |
+| Several cities     | 40 Tournament Pro, 10 Organizer Annual, 10 auctions, 10 venues, 5 clubs at ₹699                              | about ₹90,000   |
 
 Scoreboard hardware, if piloted, comes on top: one board sold earns about ₹25,000–40,000 once.
 
-The first stage already covers the running costs. The numbers are guesses until real organizers pay; the UPI sales before billing are there to test them.
+The first stage already covers the running costs. The numbers are guesses until real organizers pay. Until v1.0 the running costs, about ₹2,500 a month, are paid personally.
+
+## Before we earn (v1.0)
+
+The founder has a full-time job. Before Cricoraa takes any money:
+
+- **Check the employment contract** for rules on side work, who owns work made while employed, and conflicts of interest. Ask HR in writing or a lawyer if unclear. Until then, Cricoraa is built on personal time, a personal laptop and personal accounts, and stays free.
+- **Register the business**, most simply as a sole proprietorship: Udyam registration, a current bank account, a payment gateway such as Razorpay, and GST once yearly earnings pass ₹20 lakh. Check the current steps with a chartered accountant.
+- **Then:** SMS sign-in (DLT), full WhatsApp limits (Meta business verification), billing and the first sales.
 
 ## Other products
 
@@ -192,6 +200,6 @@ The first stage already covers the running costs. The numbers are guesses until 
 3. **v0.3 Auction.**
 4. **v0.4 Organizer:** registration with UPI, templates and the 2-minute wizard, grounds with maps and time slots, poster templates, player import, push notifications, tournaments near me and looking for a team.
 5. **v0.5 CricketIQ:** qualification simulator, AI reports and commentary.
-6. **v1.0 Pro:** billing, branding, sponsor slots, premium themes. First sales by UPI happen before this, from v0.2.x.
+6. **v1.0 Pro:** business registered first, then billing, branding, sponsor slots, premium themes, SMS sign-in. The first sales happen here; until then Pro is free for beta organizers.
 7. **v1.x** (the releases after 1.0): iPhone app, ClubOS, venue leagues.
 8. **Later, not planned:** scoreboard hardware. A lot of work; looked at again only when organizers ask for it.

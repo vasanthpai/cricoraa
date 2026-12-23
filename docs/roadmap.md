@@ -121,5 +121,5 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [ ] Ground QR code poster and big-screen scoreboard
 - [ ] Change history on the match page
 - [ ] Android app on the Play Store (Capacitor)
-- [ ] Sign in with a mobile number: WhatsApp or SMS code, Google and email second (needs the domain)
+- [ ] Sign in with a mobile number: WhatsApp code, Google and email second (needs the domain; SMS waits for v1.0)
 - [ ] Visual admin panel and app polish: mockup first
