@@ -28,10 +28,13 @@ export function TeamHeader({
   team,
   canEdit,
   isOwner,
+  role,
 }: {
   team: TeamWithSquad;
   canEdit: boolean;
   isOwner: boolean;
+  /** "You own this team", "You captain this team", or nothing. */
+  role: string | null;
 }) {
   const online = useOnline();
   const contact = useTeamContact(team.id, canEdit);
@@ -50,27 +53,46 @@ export function TeamHeader({
   const { name, phone } = contact.data ?? { name: null, phone: null };
   return (
     <header className="flex flex-col gap-3">
-      <div className="flex items-start gap-4">
-        <TeamBadge team={team} size="lg" />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold">
+      <div className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-wrap items-center gap-4 overflow-hidden">
+        <span
+          aria-hidden="true"
+          className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-56 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+        />
+        <span className="relative">
+          <TeamBadge team={team} size="lg" />
+        </span>
+        <div className="relative flex min-w-0 flex-1 flex-col gap-1">
+          {role && (
+            <p className="bg-accent text-accent-ink font-display self-start px-2 py-0.5 text-xs font-bold tracking-wider uppercase">
+              {role}
+            </p>
+          )}
+          <h1 className="font-display text-4xl leading-none font-extrabold tracking-wide uppercase">
             {team.name}
             {team.short_name && (
-              <span className="text-ink-muted ml-2 text-base">{team.short_name}</span>
+              <span className="text-panel-muted ml-3 text-xl">{team.short_name}</span>
             )}
           </h1>
-          {team.home_ground && <p className="text-ink-muted text-sm">{team.home_ground}</p>}
+          <p className="text-panel-muted text-sm">{teamFacts(team)}</p>
         </div>
         {canEdit && (
-          <button
-            type="button"
-            onClick={() => setEditing(true)}
-            // Opened before the contact arrives, the form would show it as empty.
-            disabled={!online || contact.isPending}
-            className="text-brand shrink-0 font-semibold disabled:opacity-60"
-          >
-            Edit team
-          </button>
+          <div className="relative flex flex-wrap gap-3">
+            <a
+              href="#invite-players"
+              className="bg-accent text-accent-ink cut font-display px-4 py-2 font-bold tracking-wide uppercase"
+            >
+              Invite players
+            </a>
+            <button
+              type="button"
+              onClick={() => setEditing(true)}
+              // Opened before the contact arrives, the form would show it as empty.
+              disabled={!online || contact.isPending}
+              className="border-panel-ink font-display border-2 px-4 py-1.5 font-bold tracking-wide uppercase disabled:opacity-60"
+            >
+              Edit team
+            </button>
+          </div>
         )}
       </div>
       {canEdit && (name || phone) && (
@@ -87,6 +109,19 @@ export function TeamHeader({
       )}
     </header>
   );
+}
+
+/** "12 players · captain Ravi Kumar · Ward 5 ground". */
+function teamFacts(team: TeamWithSquad): string {
+  const size = team.squad.length;
+  const captain = team.squad.find((player) => player.id === team.captainId);
+  return [
+    `${size} ${size === 1 ? 'player' : 'players'}`,
+    captain && `captain ${captain.name}`,
+    team.home_ground,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }
 
 function EditTeam({

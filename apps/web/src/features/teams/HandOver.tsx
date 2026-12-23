@@ -97,7 +97,7 @@ export function HandOverPanel({
       aria-label={`Hand over the ${what}`}
       className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4"
     >
-      <h2 className="font-semibold">Hand over the {what}</h2>
+      <h2 className="text-lg font-bold">Hand over the {what}</h2>
       {children}
       {url ? (
         <>
