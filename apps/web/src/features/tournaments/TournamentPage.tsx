@@ -10,6 +10,7 @@ import { useAuth } from '../auth/auth-context';
 import { ShareLink, tournamentUrl } from '../live/ShareLiveLink';
 import { describeConditions } from '../matches/setup';
 import { ownedTeams, useMyTeams, useTeam } from '../teams/api';
+import { suggestShortName } from '../teams/team-form';
 import { FormError, OfflineNotice } from '../teams/fields';
 import {
   canEditTournamentSquad,
@@ -109,6 +110,7 @@ export function TournamentView({
   const dates = datesText(t.starts_on, t.ends_on);
   const winnerId = champion(t, list, tables);
   const winner = t.teams.find((team) => team.id === winnerId);
+  const liveCount = list.filter((f) => f.status === 'live').length;
   const tabs: Record<Tab, string> = {
     fixtures: 'Fixtures',
     table: tables.length > 1 ? 'Tables' : 'Table',
@@ -123,49 +125,83 @@ export function TournamentView({
   return (
     <>
       {t.hidden_pages && <HiddenNotice page={t.hidden_pages} what="tournament" />}
-      {/* A TV-style header panel in Broadcast; elsewhere the panel is the page. */}
-      <header className="bg-panel text-panel-ink p-panel rounded-card flex flex-col gap-1">
+      {/* A TV-style header band in Broadcast; elsewhere the panel is the page. */}
+      <header className="bg-panel text-panel-ink p-panel rounded-card relative flex flex-col gap-3 overflow-hidden">
+        <span
+          aria-hidden="true"
+          className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-56 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
+        />
         {t.banner_path && (
           <img
             src={imageUrl(t.banner_path)}
             alt=""
-            className="rounded-card mb-2 aspect-3/1 w-full object-cover"
+            className="rounded-card relative aspect-3/1 w-full object-cover"
           />
         )}
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-panel-muted text-sm">{STATUS_LABEL[t.status]}</p>
+        <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-4">
+              {t.logo_path ? (
+                <img
+                  src={imageUrl(t.logo_path)}
+                  alt=""
+                  className="size-16 shrink-0 object-contain lg:size-20"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="bg-accent text-accent-ink cut font-display flex size-16 shrink-0 items-center justify-center text-2xl font-extrabold lg:size-20 lg:text-3xl"
+                >
+                  {suggestShortName(t.name).slice(0, 3)}
+                </span>
+              )}
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <p className="flex flex-wrap items-center gap-3">
+                  <span className="bg-accent text-accent-ink font-display px-2.5 py-0.5 text-sm font-bold tracking-widest uppercase">
+                    {STATUS_LABEL[t.status]}
+                  </span>
+                  {liveCount > 0 && (
+                    <span className="font-display text-panel-wicket flex items-center gap-1.5 text-sm font-bold tracking-widest uppercase">
+                      <span aria-hidden="true" className="bg-panel-wicket size-2 rounded-full" />
+                      {liveCount} live now
+                    </span>
+                  )}
+                </p>
+                <h1 className="font-display text-3xl leading-none font-extrabold tracking-wide uppercase lg:text-5xl">
+                  {t.name}
+                </h1>
+              </div>
+            </div>
+            <div className="flex flex-col gap-1">
+              {t.organizer_name && <p className="text-sm">Organized by {t.organizer_name}</p>}
+              <p className="text-panel-muted text-sm">
+                {[dates, t.ground, describeConditions(t.playing_conditions), ballText(t.ball_type)]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+              <p className="text-panel-muted text-sm">{rulesText(t)}</p>
+              {canEdit && (
+                <div className="flex gap-4 text-sm font-semibold">
+                  <Link to={`/tournaments/${t.id}/details`} className="text-panel-brand">
+                    Edit details
+                  </Link>
+                  <Link to={`/tournaments/${t.id}/structure`} className="text-panel-brand">
+                    Change structure
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
           {t.visibility === 'public' && !t.hidden_pages && (
             <ShareLink
               url={tournamentUrl(t.slug)}
               what="tournamentLink"
               text={`${t.name}: fixtures, live scores and points table`}
               label="Share"
+              className="bg-brand text-brand-ink rounded-button cut font-display self-start px-5 py-2 text-base font-bold tracking-wide uppercase lg:self-center"
             />
           )}
         </div>
-        <div className="flex items-center gap-3">
-          {t.logo_path && (
-            <img src={imageUrl(t.logo_path)} alt="" className="size-14 shrink-0 object-contain" />
-          )}
-          <h1 className="text-2xl font-bold">{t.name}</h1>
-        </div>
-        {t.organizer_name && <p className="text-sm">Organized by {t.organizer_name}</p>}
-        <p className="text-panel-muted text-sm">
-          {[dates, t.ground, describeConditions(t.playing_conditions), ballText(t.ball_type)]
-            .filter(Boolean)
-            .join(' · ')}
-        </p>
-        <p className="text-panel-muted text-sm">{rulesText(t)}</p>
-        {canEdit && (
-          <div className="flex gap-4 text-sm font-semibold">
-            <Link to={`/tournaments/${t.id}/details`} className="text-panel-brand">
-              Edit details
-            </Link>
-            <Link to={`/tournaments/${t.id}/structure`} className="text-panel-brand">
-              Change structure
-            </Link>
-          </div>
-        )}
       </header>
       <Notes heading="Prizes" text={t.prizes} />
       <Notes heading="Rules and notes" text={t.rules_notes} />
@@ -197,8 +233,8 @@ export function TournamentView({
             type="button"
             aria-selected={current === id}
             onClick={() => setTab(id)}
-            className={`flex-1 py-3 font-semibold ${
-              current === id ? 'text-brand border-brand border-b-2' : 'text-ink-muted'
+            className={`font-display flex-1 border-b-[3px] py-3 text-lg font-bold tracking-wide uppercase ${
+              current === id ? 'text-ink border-brand' : 'text-ink-muted border-transparent'
             }`}
           >
             {tabs[id]}
@@ -288,10 +324,14 @@ function OverviewCards({
       {o.live ? (
         <Link
           to={`/m/${o.live.fixtureId}`}
-          className="bg-hero text-hero-ink border-brand rounded-card flex flex-col gap-1 border px-4 py-3"
+          className="bg-panel text-panel-ink border-accent rounded-card flex flex-col gap-1 border-l-4 px-4 py-3"
         >
-          <span className="text-hero-muted text-sm">Live now · {o.live.title}</span>
-          <span className={`${figure} text-hero-score`}>{o.live.score ?? 'Toss done'}</span>
+          <span className="font-display text-panel-wicket text-sm font-bold tracking-widest uppercase">
+            Live now · <span className="text-panel-muted">{o.live.title}</span>
+          </span>
+          <span className="font-display text-2xl font-extrabold tabular-nums">
+            {o.live.score ?? 'Toss done'}
+          </span>
         </Link>
       ) : (
         <div className={card}>
