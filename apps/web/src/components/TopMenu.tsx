@@ -6,9 +6,10 @@ import { ModeSwitch } from './ModeSwitch';
 import { NAV } from './nav';
 
 const BAR = 'bg-surface border-line sticky top-0 z-10 hidden border-b lg:block';
-const ROW = 'mx-auto flex max-w-[85rem] items-center gap-8 px-10 py-3';
+const ROW = 'mx-auto flex min-h-16 max-w-[85rem] items-center gap-8 px-10';
 
-function Logo() {
+/** The logo spot: a placeholder mark until the logo is final. */
+export function Logo() {
   return (
     <Link to="/" className="text-ink flex items-center gap-2.5">
       <span
@@ -39,16 +40,17 @@ export function TopMenu() {
     <header className={BAR}>
       <div className={ROW}>
         <Logo />
-        <nav aria-label="Main" className="flex flex-1 items-center gap-1.5">
+        <nav aria-label="Main" className="flex flex-1 items-center gap-1 self-stretch">
           {sections.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
+              // The current section is underlined, like a broadcast's tabs.
               className={({ isActive }) =>
-                `rounded-tab border-b-2 px-4 py-2 font-semibold ${
+                `flex items-center self-stretch border-b-[3px] px-3 pt-[3px] font-semibold ${
                   isActive
-                    ? 'bg-tab-on text-tab-on-ink border-tab-on-line'
+                    ? 'text-ink border-brand'
                     : 'text-ink-muted hover:text-ink border-transparent'
                 }`
               }
@@ -56,12 +58,12 @@ export function TopMenu() {
               {item.label}
             </NavLink>
           ))}
-          <span className="ml-auto">
+          <span className="ml-auto flex items-center">
             <ModeSwitch />
           </span>
           <Link
             to="/matches/new"
-            className="bg-brand text-brand-ink rounded-button cut px-4 py-2 font-semibold"
+            className="bg-brand text-brand-ink rounded-button cut self-center px-4 py-2 font-semibold"
           >
             + New match
           </Link>
@@ -70,8 +72,8 @@ export function TopMenu() {
             aria-label={account.label}
             title={account.label}
             className={({ isActive }) =>
-              `bg-surface-muted border-line flex size-10 items-center justify-center rounded-full border ${
-                isActive ? 'text-brand border-brand' : 'text-ink'
+              `bg-accent text-accent-ink cut flex size-10 shrink-0 items-center justify-center self-center ${
+                isActive ? 'outline-brand outline-2 outline-offset-2' : ''
               }`
             }
           >
