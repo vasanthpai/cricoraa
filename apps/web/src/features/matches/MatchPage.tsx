@@ -5,6 +5,7 @@ import { HiddenNotice } from '../../components/HiddenNotice';
 import { COLUMNS, PAGE } from '../../components/page';
 import { loadEvents } from '../../lib/outbox';
 import { catchUpWithServer, readServerEvents } from '../../lib/sync-client';
+import { MatchBand } from '../live/MatchBand';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
@@ -52,25 +53,31 @@ export function MatchPage() {
       .data!.match_players.filter((entry) => entry.team_id === team[side].id)
       // No batting order yet (the scorer picks batters as they come in), so sort by name.
       .sort((a, b) => a.players.name.localeCompare(b.players.name));
+  const state = stateOf(conditions, events);
 
   return (
     <main className={PAGE}>
-      <header className="bg-hero text-hero-ink rounded-card flex flex-col gap-1 p-5">
-        <h1 className="text-2xl font-bold">
-          {home.name} v {away.name}
-        </h1>
-        <p className="text-hero-muted text-sm">
-          {conditions.name} · {describeConditions(conditions)}
-          {match.data.ground && ` · ${match.data.ground}`}
-        </p>
-      </header>
+      <MatchBand
+        home={home}
+        away={away}
+        state={state}
+        roster={rosterOf(match.data)}
+        meta={[conditions.name, describeConditions(conditions), match.data.ground]
+          .filter(Boolean)
+          .join(' · ')}
+        back={
+          match.data.tournament_id
+            ? {
+                to: `/tournaments/${match.data.tournament_id}`,
+                label: match.data.tournaments?.name ?? 'Tournament',
+              }
+            : null
+        }
+        live={!!state && state.innings.length > 0 && !state.result}
+        className="rounded-card"
+      />
       {hidden && (
         <HiddenNotice page={hidden} what={match.data.hidden_pages ? 'match' : 'tournament'} />
-      )}
-      {match.data.tournament_id && (
-        <Link to={`/tournaments/${match.data.tournament_id}`} className="text-brand font-semibold">
-          ← {match.data.tournaments?.name ?? 'Tournament'}
-        </Link>
       )}
       <div className={`${COLUMNS} lg:grid-cols-2`}>
         {toss && (
@@ -115,7 +122,7 @@ export function MatchPage() {
       {toss && (mine || asSupport) && (
         <FixMatch
           match={match.data}
-          state={stateOf(conditions, events)}
+          state={state}
           events={events}
           asSupport={asSupport}
           onMoved={refresh}
@@ -125,11 +132,7 @@ export function MatchPage() {
         <section aria-label="Scorecard so far" className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-semibold">Scorecard</h2>
-            <ShareSummary
-              match={match.data}
-              events={events}
-              result={stateOf(conditions, events)?.result ?? null}
-            />
+            <ShareSummary match={match.data} events={events} result={state?.result ?? null} />
           </div>
           <ScorecardView
             cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}

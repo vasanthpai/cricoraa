@@ -43,11 +43,11 @@ test('a viewer without an account follows the live score as balls are scored', a
   // replication; the page's 30-second backup poll covers that, as it would for a dropped
   // connection. Once Realtime is running, each ball arrives well before the poll could.
   await expect(
-    viewer.getByRole('region', { name: 'Score', exact: true }).getByText('Lions 4/0'),
+    viewer.getByRole('region', { name: 'Match score' }).getByText('Lions 4/0'),
   ).toBeVisible({ timeout: 45_000 });
   await page.getByRole('button', { name: '1 run', exact: true }).click();
   await expect(
-    viewer.getByRole('region', { name: 'Score', exact: true }).getByText('Lions 5/0'),
+    viewer.getByRole('region', { name: 'Match score' }).getByText('Lions 5/0'),
   ).toBeVisible({ timeout: 10_000 });
 
   // On a computer the commentary is beside the scorecard; on a phone it has its own tab.

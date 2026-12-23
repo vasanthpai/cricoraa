@@ -348,6 +348,7 @@ export function Header({
   roster,
   log,
   wide = false,
+  showScore = true,
 }: {
   state: MatchState;
   names: Names;
@@ -355,6 +356,8 @@ export function Header({
   log: LoggedBall[];
   /** The live page on a computer: the score on the left, who is in on the right. */
   wide?: boolean;
+  /** The live page shows the score in its band, so the box starts with the run rate. */
+  showScore?: boolean;
 }) {
   const board = scoreboard(state);
   const inn = state.innings.at(-1);
@@ -406,16 +409,18 @@ export function Header({
           className="bg-brand pointer-events-none absolute inset-y-0 -right-16 w-40 -skew-x-[18deg] opacity-(--cr-panel-stripe)"
         />
         <div className="relative flex flex-col gap-1">
-          <div
-            className={`flex items-baseline justify-between ${wide ? 'lg:justify-start lg:gap-5' : ''}`}
-          >
-            <p
-              className={`font-display text-4xl font-bold tabular-nums ${wide ? 'lg:text-panel-score lg:text-6xl' : ''}`}
+          {showScore && (
+            <div
+              className={`flex items-baseline justify-between ${wide ? 'lg:justify-start lg:gap-5' : ''}`}
             >
-              {roster[board.battingSide].name} {board.runs}/{board.wickets}
-            </p>
-            <p className="font-score text-panel-muted text-xl">{board.overs} ov</p>
-          </div>
+              <p
+                className={`font-display text-4xl font-bold tabular-nums ${wide ? 'lg:text-panel-score lg:text-6xl' : ''}`}
+              >
+                {roster[board.battingSide].name} {board.runs}/{board.wickets}
+              </p>
+              <p className="font-score text-panel-muted text-xl">{board.overs} ov</p>
+            </div>
+          )}
           <p className="text-panel-muted text-sm">
             {board.superOver && <strong className="text-panel-ink">Super over · </strong>}
             RR {board.runRate}

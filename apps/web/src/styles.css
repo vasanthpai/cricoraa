@@ -112,7 +112,8 @@ body {
     font-family: var(--cr-font-score);
   }
   /* Broadcast marks section titles with a slanted bar; the other themes show nothing. */
-  h2:not(dialog h2)::before {
+  /* A heading that is a fold-open button keeps its own layout. */
+  h2:not(dialog h2, :has(> button))::before {
     content: '';
     display: var(--cr-heading-mark);
     width: 0.3em;

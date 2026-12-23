@@ -238,6 +238,8 @@
 
 /* Broadcast dark: yellow brand on navy, for evenings and floodlit matches. */
 [data-theme='broadcast'][data-mode='dark'] {
+  /* A yellow stripe turns muddy on navy; keep it faint. */
+  --cr-panel-stripe: 0.07;
   color-scheme: dark;
   --cr-bg: #0a1020;
   --cr-surface: #111a2e;

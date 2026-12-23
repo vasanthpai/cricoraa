@@ -1,20 +1,20 @@
 import type { MatchState } from '@cricoraa/engine';
 import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { PageNotAvailable } from '../../components/PageNotAvailable';
 import { PublicFooter } from '../../components/PublicFooter';
-import { TeamBadge } from '../../components/TeamBadge';
 import { Celebration } from '../commentary/Celebration';
 import { commentary } from '../commentary/commentary';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { Header } from '../scoring/ScoringScreen';
 import { scorecard } from '../scoring/scorecard';
-import { ballLog, resultText, type Roster } from '../scoring/session';
+import { ballLog, type Roster } from '../scoring/session';
 import { rosterOf } from '../scoring/use-scoring';
 import { preview } from './preview';
 import { ShareSummary } from '../summary/ShareSummary';
 import { TournamentChaseNeed } from '../tournaments/WhatTheyNeed';
+import { MatchBand } from './MatchBand';
 import { ShareLiveLink } from './ShareLiveLink';
 import { useLiveMatch } from './use-live-match';
 
@@ -25,11 +25,13 @@ const STALE_MS = 2 * 60_000;
 export function LivePage() {
   const { matchId = '' } = useParams();
   const live = useLiveMatch(matchId);
+  const now = useNow();
 
   if (live.status === 'loading') return <p className="text-ink-muted p-6">Loading the score…</p>;
   if (live.status === 'unavailable') return <PageNotAvailable />;
 
   const { match, events, state, updatedAt } = live;
+  const stale = isStale(updatedAt, now);
   const roster = rosterOf(match);
   const names = Object.fromEntries(
     [...roster.home.players, ...roster.away.players].map((p) => [p.id, p.name]),
@@ -38,36 +40,32 @@ export function LivePage() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8 md:max-w-3xl lg:max-w-[85rem] lg:px-6 lg:pt-6">
-      <header className="bg-hero text-hero-ink lg:rounded-card flex flex-col gap-1 px-4 pt-4 pb-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex shrink-0 gap-1">
-              <TeamBadge team={match.home} />
-              <TeamBadge team={match.away} />
-            </span>
-            <h1 className="text-2xl font-bold">
-              {match.home.name} v {match.away.name}
-            </h1>
-          </div>
+      <MatchBand
+        home={match.home}
+        away={match.away}
+        state={state}
+        roster={roster}
+        meta={[parsePlayingConditions(match.playing_conditions).name, match.ground]
+          .filter(Boolean)
+          .join(' · ')}
+        back={
+          match.tournaments && {
+            to: `/t/${match.tournaments.slug}`,
+            label: match.tournaments.name,
+          }
+        }
+        live={!!state && state.innings.length > 0 && !state.result && !stale}
+        actions={
           <ShareLiveLink
             matchId={match.id}
             text={preview({ home: match.home.name, away: match.away.name, state }).title}
             label="Share"
-            className="bg-hero-ink text-hero rounded-button shrink-0 px-4 py-2 text-sm font-semibold"
+            className="bg-brand text-brand-ink rounded-button cut font-display px-5 py-2 text-base font-bold tracking-wide uppercase"
           />
-        </div>
-        <p className="text-hero-muted text-xs font-semibold tracking-wide uppercase">
-          {parsePlayingConditions(match.playing_conditions).name}
-          {match.ground && ` · ${match.ground}`}
-        </p>
-        {match.tournaments && (
-          <Link to={`/t/${match.tournaments.slug}`} className="text-sm font-semibold underline">
-            {match.tournaments.name}
-          </Link>
-        )}
-      </header>
+        }
+      />
       <Celebration lines={comms} />
-      <Freshness updatedAt={updatedAt} finished={!!state?.result} />
+      {stale && !state?.result && <StaleNote updatedAt={updatedAt!} now={now} />}
       {state ? (
         <>
           <LiveScore state={state} events={events} roster={roster} names={names} />
@@ -111,32 +109,27 @@ function LiveScore({
   names: Record<string, string>;
 }) {
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
-  return (
-    <>
-      {(state.innings.length > 0 || !state.result) && (
-        <Header state={state} names={names} roster={roster} log={log} wide />
-      )}
-      {state.result && (
-        <p className="text-score bg-surface border-line rounded-card mx-4 border p-3 text-center text-lg font-bold">
-          {resultText(state.result, roster)}
-        </p>
-      )}
-    </>
-  );
+  // Once it's over, the band has the result and the scorecard has the rest.
+  if (state.result) return null;
+  return <Header state={state} names={names} roster={roster} log={log} wide showScore={false} />;
 }
 
-/** "Updated 4 min ago" when the scorer's phone hasn't synced for a while. */
-function Freshness({ updatedAt, finished }: { updatedAt: string | null; finished: boolean }) {
+/** Ticks every 30 seconds, so "updated 4 min ago" stays true. */
+function useNow(): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(timer);
   }, []);
-  if (finished) return null;
-  if (!updatedAt) return <p className="text-ink-muted px-4 text-xs">● Live</p>;
-  const age = now - new Date(updatedAt).getTime();
-  if (age < STALE_MS) return <p className="text-boundary px-4 text-xs font-semibold">● Live</p>;
-  const minutes = Math.round(age / 60_000);
+  return now;
+}
+
+const isStale = (updatedAt: string | null, now: number) =>
+  !!updatedAt && now - new Date(updatedAt).getTime() >= STALE_MS;
+
+/** When the scorer's phone hasn't synced for a while. */
+function StaleNote({ updatedAt, now }: { updatedAt: string; now: number }) {
+  const minutes = Math.round((now - new Date(updatedAt).getTime()) / 60_000);
   return (
     <p className="text-extra px-4 text-xs font-semibold">
       Updated {minutes} min ago. The scorer may have no signal; the score catches up when they do.
