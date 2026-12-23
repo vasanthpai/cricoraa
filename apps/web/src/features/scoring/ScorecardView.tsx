@@ -73,7 +73,7 @@ export function ScorecardView({
             role="tab"
             aria-selected={tab === value}
             onClick={() => setTab(value)}
-            className={`rounded-tab min-h-11 flex-1 shrink-0 border-b-[3px] px-3 text-sm whitespace-nowrap font-semibold ${
+            className={`rounded-tab font-display min-h-11 flex-1 shrink-0 border-b-[3px] px-3 text-base font-bold tracking-wide whitespace-nowrap uppercase ${
               tab === value
                 ? 'bg-tab-on text-tab-on-ink border-tab-on-line'
                 : 'text-ink-muted border-transparent'
