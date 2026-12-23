@@ -51,7 +51,7 @@ export function PrimaryButton({ children, ...button }: ComponentProps<'button'>)
   return (
     <button
       {...button}
-      className="bg-brand text-brand-ink rounded-button px-4 py-3 font-semibold disabled:opacity-60"
+      className="bg-brand text-brand-ink rounded-button cut font-display px-4 py-3 text-lg font-bold tracking-wide uppercase disabled:opacity-60"
     >
       {children}
     </button>

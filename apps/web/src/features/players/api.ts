@@ -168,3 +168,22 @@ export function usePlayerPage(playerId: string) {
     },
   });
 }
+
+/** The player record linked to this account, for a "your player profile" link; null if none. */
+export function useMyPlayer(userId: string | null) {
+  return useQuery({
+    queryKey: ['players', 'mine', userId],
+    enabled: userId !== null,
+    queryFn: async () => {
+      const { data, error } = await client()
+        .from('players')
+        .select('id, name')
+        .eq('profile_id', userId!)
+        .order('created_at')
+        .limit(1)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
