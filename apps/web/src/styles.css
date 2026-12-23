@@ -30,6 +30,12 @@
   --color-tab-on: var(--cr-tab-on);
   --color-tab-on-ink: var(--cr-tab-on-ink);
   --color-tab-on-line: var(--cr-tab-on-line);
+  --color-panel: var(--cr-panel);
+  --color-panel-ink: var(--cr-panel-ink);
+  --color-panel-muted: var(--cr-panel-muted);
+  --color-panel-score: var(--cr-panel-score);
+  --color-panel-brand: var(--cr-panel-brand);
+  --color-panel-extra: var(--cr-panel-extra);
   --radius-card: var(--cr-radius-card);
   --radius-button: var(--cr-radius-button);
   --radius-tab: var(--cr-radius-tab);
@@ -70,6 +76,19 @@ body {
   letter-spacing: var(--cr-heading-tracking);
 }
 
+/* A main action's slanted corners (Broadcast); no slant in the other themes. */
+@utility cut {
+  clip-path: var(--cr-button-clip);
+  &:focus-visible {
+    outline-offset: var(--cr-button-focus-offset);
+  }
+}
+
+/* Room inside a score or header panel; none in themes where the panel is the page itself. */
+@utility p-panel {
+  padding: var(--cr-panel-pad);
+}
+
 /* Scores and figures line up: every digit the same width. */
 @utility font-score {
   font-family: var(--cr-font-score);
@@ -86,5 +105,15 @@ body {
   }
   h2 {
     font-family: var(--cr-font-score);
+  }
+  /* Broadcast marks section titles with a slanted bar; the other themes show nothing. */
+  h2:not(dialog h2)::before {
+    content: '';
+    display: var(--cr-heading-mark);
+    width: 0.3em;
+    height: 0.85em;
+    margin-right: 0.45em;
+    background: var(--cr-brand);
+    transform: skewX(-14deg);
   }
 }

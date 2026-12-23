@@ -26,7 +26,7 @@ export function Home() {
       {auth.status === 'signedOut' && (
         <Link
           to="/sign-in"
-          className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+          className="bg-brand text-brand-ink rounded-button cut px-4 py-3 text-center font-semibold"
         >
           Sign in
         </Link>
@@ -51,7 +51,7 @@ function Dashboard({ userId, name }: { userId: string; name: string }) {
           <InProgressMatches />
           <Link
             to="/matches/new"
-            className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+            className="bg-brand text-brand-ink rounded-button cut px-4 py-3 text-center font-semibold"
           >
             New match
           </Link>

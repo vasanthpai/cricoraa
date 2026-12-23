@@ -74,6 +74,12 @@ export const TOKEN_NAMES = [
   'tab-on',
   'tab-on-ink',
   'tab-on-line',
+  'panel',
+  'panel-ink',
+  'panel-muted',
+  'panel-score',
+  'panel-brand',
+  'panel-extra',
 ] as const;
 
 /** Shape and type tokens every theme must define. */
@@ -82,6 +88,10 @@ export const STYLE_TOKEN_NAMES = [
   'radius-button',
   'radius-tab',
   'button-cut',
+  'button-clip',
+  'button-focus-offset',
+  'panel-pad',
+  'heading-mark',
   'font-sans',
   'font-score',
   'heading-case',
@@ -112,6 +122,11 @@ export const CONTRAST_PAIRS: { text: string; on: string; min: number }[] = [
   { text: 'hero-muted', on: 'hero', min: 4.5 },
   { text: 'hero-score', on: 'hero', min: 3 },
   { text: 'tab-on-ink', on: 'tab-on', min: 4.5 },
+  { text: 'panel-ink', on: 'panel', min: 4.5 },
+  { text: 'panel-muted', on: 'panel', min: 4.5 },
+  { text: 'panel-brand', on: 'panel', min: 4.5 },
+  { text: 'panel-score', on: 'panel', min: 3 },
+  { text: 'panel-extra', on: 'panel', min: 4.5 },
 ];
 
 /**

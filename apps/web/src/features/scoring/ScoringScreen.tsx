@@ -394,23 +394,26 @@ export function Header({
         wide ? 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:pb-6' : ''
       }`}
     >
-      <div className="flex flex-col gap-2">
+      {/* The score line sits in a TV-style panel in Broadcast; elsewhere the panel is the page. */}
+      <div className="bg-panel text-panel-ink p-panel rounded-card flex flex-col gap-2">
         <div
           className={`flex items-baseline justify-between ${wide ? 'lg:justify-start lg:gap-5' : ''}`}
         >
-          <p className={`font-score text-4xl font-bold ${wide ? 'lg:text-score lg:text-6xl' : ''}`}>
+          <p
+            className={`font-score text-4xl font-bold ${wide ? 'lg:text-panel-score lg:text-6xl' : ''}`}
+          >
             {roster[board.battingSide].name} {board.runs}/{board.wickets}
           </p>
           <p className="font-score text-xl">{board.overs} ov</p>
         </div>
-        <p className="text-ink-muted text-sm">
-          {board.superOver && <strong className="text-ink">Super over · </strong>}
+        <p className="text-panel-muted text-sm">
+          {board.superOver && <strong className="text-panel-ink">Super over · </strong>}
           RR {board.runRate}
           {state.result && ` · Match over: ${resultText(state.result, roster)}`}
           {board.chase &&
             ` · Need ${board.chase.need}${board.chase.ballsLeft !== null ? ` off ${board.chase.ballsLeft}` : ''} · RRR ${board.chase.requiredRate}`}
           {reduced && !state.result && ` · ${reduced}`}
-          {board.freeHit && <strong className="text-extra"> · FREE HIT</strong>}
+          {board.freeHit && <strong className="text-panel-extra"> · FREE HIT</strong>}
         </p>
       </div>
       <div className="flex flex-col gap-2">
@@ -570,7 +573,7 @@ export function BallPad({
       <button
         type="button"
         onClick={() => setExtra('wicket')}
-        className="bg-wicket text-surface rounded-button min-h-16 text-xl font-bold tracking-wide"
+        className="bg-wicket text-surface rounded-button cut min-h-16 text-xl font-bold tracking-wide"
       >
         WICKET
       </button>

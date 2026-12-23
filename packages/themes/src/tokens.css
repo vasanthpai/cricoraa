@@ -6,7 +6,9 @@
  * text-score, border-line…) and never use raw colour values.
  * Colours are #rrggbb so a test can check their contrast. A new theme = a new block here.
  * A theme with light and dark (Broadcast, ADR 0025) has a block for its shape and type, and one
- * block per mode for its colours.
+ * block per mode for its colours. The panel, heading mark and button slant are Broadcast's TV
+ * look; the other themes set them to what they showed before (panel = page background, no
+ * mark, no slant), so they look the same.
  */
 
 /* Floodlight: dark, like a night match. The default. */
@@ -36,11 +38,21 @@
   --cr-tab-on: #c8f53b;
   --cr-tab-on-ink: #0b1220;
   --cr-tab-on-line: transparent;
+  --cr-panel: #0b1220;
+  --cr-panel-ink: #e9eef6;
+  --cr-panel-muted: #9ba7bd;
+  --cr-panel-score: #c8f53b;
+  --cr-panel-brand: #c8f53b;
+  --cr-panel-extra: #e8c547;
 
   --cr-radius-card: 1rem;
   --cr-radius-button: 0.75rem;
   --cr-radius-tab: 999px;
   --cr-button-cut: 0px;
+  --cr-button-clip: none;
+  --cr-button-focus-offset: 0px;
+  --cr-panel-pad: 0px;
+  --cr-heading-mark: none;
   --cr-font-sans: 'Saira', system-ui, sans-serif;
   --cr-font-score: 'Saira Condensed', 'Saira', system-ui, sans-serif;
   --cr-heading-case: uppercase;
@@ -73,11 +85,21 @@
   --cr-tab-on: transparent;
   --cr-tab-on-ink: #1f5e3b;
   --cr-tab-on-line: #1f5e3b;
+  --cr-panel: #f5efe3;
+  --cr-panel-ink: #1d2a22;
+  --cr-panel-muted: #59625a;
+  --cr-panel-score: #1f5e3b;
+  --cr-panel-brand: #1f5e3b;
+  --cr-panel-extra: #7d5200;
 
   --cr-radius-card: 0.625rem;
   --cr-radius-button: 0.5rem;
   --cr-radius-tab: 0;
   --cr-button-cut: 0px;
+  --cr-button-clip: none;
+  --cr-button-focus-offset: 0px;
+  --cr-panel-pad: 0px;
+  --cr-heading-mark: none;
   --cr-font-sans: 'Public Sans', system-ui, sans-serif;
   --cr-font-score: 'Fraunces', Georgia, serif;
   --cr-heading-case: none;
@@ -110,11 +132,21 @@
   --cr-tab-on: #111318;
   --cr-tab-on-ink: #ffffff;
   --cr-tab-on-line: transparent;
+  --cr-panel: #f3f4f7;
+  --cr-panel-ink: #111318;
+  --cr-panel-muted: #565b66;
+  --cr-panel-score: #111318;
+  --cr-panel-brand: #1f4fe0;
+  --cr-panel-extra: #a54b08;
 
   --cr-radius-card: 1.25rem;
   --cr-radius-button: 0.75rem;
   --cr-radius-tab: 0.75rem;
   --cr-button-cut: 0px;
+  --cr-button-clip: none;
+  --cr-button-focus-offset: 0px;
+  --cr-panel-pad: 0px;
+  --cr-heading-mark: none;
   --cr-font-sans: 'Sora', system-ui, sans-serif;
   --cr-font-score: 'Oswald', 'Sora', system-ui, sans-serif;
   --cr-heading-case: uppercase;
@@ -128,6 +160,16 @@
   --cr-radius-button: 0.125rem;
   --cr-radius-tab: 0;
   --cr-button-cut: 8px;
+  --cr-button-clip: polygon(
+    var(--cr-button-cut) 0,
+    100% 0,
+    calc(100% - var(--cr-button-cut)) 100%,
+    0 100%
+  );
+  /* The slant would cut off a focus ring drawn outside the button, so it is drawn inside. */
+  --cr-button-focus-offset: -4px;
+  --cr-panel-pad: 1rem;
+  --cr-heading-mark: inline-block;
   --cr-font-sans: 'Barlow', system-ui, sans-serif;
   --cr-font-score: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
   --cr-heading-case: uppercase;
@@ -160,6 +202,12 @@
   --cr-tab-on: transparent;
   --cr-tab-on-ink: #0d1b3e;
   --cr-tab-on-line: #1f4fe0;
+  --cr-panel: #0d1b3e;
+  --cr-panel-ink: #ffffff;
+  --cr-panel-muted: #b8c3dc;
+  --cr-panel-score: #ffffff;
+  --cr-panel-brand: #ffd23f;
+  --cr-panel-extra: #fdba74;
 }
 
 /* Broadcast dark: yellow brand on navy, for evenings and floodlit matches. */
@@ -188,4 +236,10 @@
   --cr-tab-on: transparent;
   --cr-tab-on-ink: #e8edf6;
   --cr-tab-on-line: #ffd23f;
+  --cr-panel: #141e36;
+  --cr-panel-ink: #e8edf6;
+  --cr-panel-muted: #a3aec4;
+  --cr-panel-score: #ffffff;
+  --cr-panel-brand: #ffd23f;
+  --cr-panel-extra: #fdba74;
 }

@@ -56,9 +56,9 @@ export function PlayerPage() {
 
   return (
     <main className={`${PAGE} min-h-dvh`}>
-      <header className="flex flex-col gap-1">
+      <header className="bg-panel text-panel-ink p-panel rounded-card flex flex-col gap-1">
         <h1 className="text-2xl font-bold">{player.name}</h1>
-        {player.nickname && <p className="text-ink-muted">“{player.nickname}”</p>}
+        {player.nickname && <p className="text-panel-muted">“{player.nickname}”</p>}
         {details && <p>{details}</p>}
       </header>
 

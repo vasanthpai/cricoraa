@@ -6,7 +6,7 @@ export const liveUrl = (matchId: string) => `${window.location.origin}/m/${match
 /** The public address of a tournament. */
 export const tournamentUrl = (slug: string) => `${window.location.origin}/t/${slug}`;
 
-const BUTTON = 'bg-brand text-brand-ink rounded-button px-4 py-2 text-sm font-semibold';
+const BUTTON = 'bg-brand text-brand-ink rounded-button cut px-4 py-2 text-sm font-semibold';
 
 export function ShareLiveLink({
   matchId,

@@ -123,7 +123,8 @@ export function TournamentView({
   return (
     <>
       {t.hidden_pages && <HiddenNotice page={t.hidden_pages} what="tournament" />}
-      <header className="flex flex-col gap-1">
+      {/* A TV-style header panel in Broadcast; elsewhere the panel is the page. */}
+      <header className="bg-panel text-panel-ink p-panel rounded-card flex flex-col gap-1">
         {t.banner_path && (
           <img
             src={imageUrl(t.banner_path)}
@@ -132,7 +133,7 @@ export function TournamentView({
           />
         )}
         <div className="flex items-center justify-between gap-3">
-          <p className="text-ink-muted text-sm">{STATUS_LABEL[t.status]}</p>
+          <p className="text-panel-muted text-sm">{STATUS_LABEL[t.status]}</p>
           {t.visibility === 'public' && !t.hidden_pages && (
             <ShareLink
               url={tournamentUrl(t.slug)}
@@ -149,18 +150,18 @@ export function TournamentView({
           <h1 className="text-2xl font-bold">{t.name}</h1>
         </div>
         {t.organizer_name && <p className="text-sm">Organized by {t.organizer_name}</p>}
-        <p className="text-ink-muted text-sm">
+        <p className="text-panel-muted text-sm">
           {[dates, t.ground, describeConditions(t.playing_conditions), ballText(t.ball_type)]
             .filter(Boolean)
             .join(' · ')}
         </p>
-        <p className="text-ink-muted text-sm">{rulesText(t)}</p>
+        <p className="text-panel-muted text-sm">{rulesText(t)}</p>
         {canEdit && (
           <div className="flex gap-4 text-sm font-semibold">
-            <Link to={`/tournaments/${t.id}/details`} className="text-brand">
+            <Link to={`/tournaments/${t.id}/details`} className="text-panel-brand">
               Edit details
             </Link>
-            <Link to={`/tournaments/${t.id}/structure`} className="text-brand">
+            <Link to={`/tournaments/${t.id}/structure`} className="text-panel-brand">
               Change structure
             </Link>
           </div>

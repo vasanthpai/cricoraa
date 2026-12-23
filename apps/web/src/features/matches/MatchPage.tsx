@@ -98,14 +98,14 @@ export function MatchPage() {
             // A tournament fixture nobody has started: the XIs and toss come first.
             <Link
               to={`/tournaments/${match.data.tournament_id}/fixtures/${match.data.id}/start`}
-              className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+              className="bg-brand text-brand-ink rounded-button cut px-4 py-3 text-center font-semibold"
             >
               Pick the XIs and toss
             </Link>
           ) : (
             <Link
               to={`/matches/${match.data.id}/score`}
-              className="bg-brand text-brand-ink rounded-button px-4 py-3 text-center font-semibold"
+              className="bg-brand text-brand-ink rounded-button cut px-4 py-3 text-center font-semibold"
             >
               {asSupport ? 'Open scoring to fix it' : scored ? 'Continue scoring' : 'Start scoring'}
             </Link>
