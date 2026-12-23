@@ -107,3 +107,42 @@ export function fieldingFigures(p: PlayerStats): Figure[] | null {
     { label: 'Stumpings', value: String(f.stumpings) },
   ];
 }
+
+/** The six cards at the top of the page, a dash for what the player hasn't done yet. */
+export function headlineFigures(p: PlayerStats): Figure[] {
+  const bat = p.batting;
+  const bowl = p.bowling;
+  const batted = bat.innings > 0;
+  const bowled = bowl.innings > 0;
+  return [
+    { label: 'Matches', value: String(p.matches) },
+    { label: 'Runs', value: batted ? String(bat.runs) : '–' },
+    { label: 'Average', value: batted ? two(battingAverage(bat)) : '–' },
+    { label: 'Strike rate', value: batted ? one(strikeRate(bat)) : '–' },
+    { label: 'Wickets', value: bowled ? String(bowl.wickets) : '–' },
+    { label: 'Best', value: bowl.best ? `${bowl.best.wickets}/${bowl.best.runs}` : '–' },
+  ];
+}
+
+export type FormBar = {
+  matchId: string;
+  /** "38*", "52", or a dash when the player didn't bat. */
+  label: string;
+  /** 0 to 1, against the best score shown. */
+  height: number;
+  opponent: string;
+};
+
+/** Recent form as bars of runs, in the order given (newest first). */
+export function formBars(appearances: readonly Appearance[]): FormBar[] {
+  const best = Math.max(1, ...appearances.map((a) => a.figures.batting.runs));
+  return appearances.map((a) => {
+    const bat = a.figures.batting;
+    return {
+      matchId: a.matchId,
+      label: bat.innings > 0 ? `${bat.runs}${bat.notOuts > 0 ? '*' : ''}` : '–',
+      height: bat.innings > 0 ? bat.runs / best : 0,
+      opponent: a.opponent,
+    };
+  });
+}
