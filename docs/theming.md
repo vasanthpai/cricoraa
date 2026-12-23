@@ -1,6 +1,6 @@
 # Themes and design tokens
 
-Cricoraa ships three themes (looks) built on one set of design tokens: **Floodlight** (dark, the default), **Clubhouse** (classic scorebook, light) and **Matchday** (bold and bright, light). Every screen uses the tokens, so a theme changes the whole app: colours, fonts, corner shapes, heading case and tab style ([ADR 0014](adr/0014-three-themes-behind-flags.md)).
+Cricoraa ships four themes (looks) built on one set of design tokens: **Broadcast** (TV score graphics, light and dark), **Floodlight** (dark), **Clubhouse** (classic scorebook, light) and **Matchday** (bold and bright, light). Every screen uses the tokens, so a theme changes the whole app: colours, fonts, corner shapes, heading case and tab style ([ADR 0014](adr/0014-three-themes-behind-flags.md)). Broadcast is becoming the default and is the only theme with both modes ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md)).
 
 ## The rule
 
@@ -10,43 +10,49 @@ A team's colour is data from the database, not a design choice. It is only shown
 
 ## How it fits together
 
-1. `packages/themes/src/tokens.css` defines the `--cr-*` variables for each theme in a `[data-theme='…']` block. Colours are `#rrggbb`; shape and type tokens are `radius-card`, `radius-button`, `radius-tab`, `font-sans`, `font-score`, `heading-case`, `heading-tracking`.
+1. `packages/themes/src/tokens.css` defines the `--cr-*` variables for each theme in a `[data-theme='…']` block; a theme with two modes has a `[data-theme='…'][data-mode='light']` and a `[data-mode='dark']` block. Colours are `#rrggbb`; shape and type tokens are `radius-card`, `radius-button`, `radius-tab`, `button-cut`, `font-sans`, `font-score`, `heading-case`, `heading-tracking`.
 2. `apps/web/src/styles.css` maps them to Tailwind utilities in `@theme inline`, adds `font-display` (display face and case) and `font-score` (display face with equal-width digits), and gives every `h1` the display face and case and every `h2` the display face.
-3. Components use utilities only: `bg-surface`, `bg-surface-muted`, `text-ink`, `text-ink-muted`, `border-line`, `bg-brand`, `text-brand-ink`, `text-score`, `text-boundary`, `text-wicket`, `text-extra`, `text-fielder`, `text-bowler`, `bg-hero`, `text-hero-ink`, `text-hero-muted`, `text-hero-score`, `bg-tab-on`, `text-tab-on-ink`, `border-tab-on-line`, `rounded-card`, `rounded-button`, `rounded-tab`, `font-display`, `font-score`.
-4. `applyTheme(root, theme)` sets `data-theme` and `data-mode` (each theme is light or dark).
+3. Components use utilities only: `bg-surface`, `bg-surface-muted`, `text-ink`, `text-ink-muted`, `border-line`, `bg-brand`, `text-brand-ink`, `bg-accent`, `text-accent-ink`, `text-score`, `text-boundary`, `text-wicket`, `text-extra`, `text-fielder`, `text-bowler`, `bg-hero`, `text-hero-ink`, `text-hero-muted`, `text-hero-score`, `bg-tab-on`, `text-tab-on-ink`, `border-tab-on-line`, `rounded-card`, `rounded-button`, `rounded-tab`, `font-display`, `font-score`.
+4. `applyTheme(root, theme, mode)` sets `data-theme` and `data-mode`. A one-mode theme always gets its own mode; Broadcast gets the mode the person chose, or the phone's setting.
 5. Fonts are self-hosted from `@fontsource` (latin only, in `src/fonts.css`), so they work offline; a browser downloads only the active theme's files.
 
-| Theme        | Mode  | Display / text fonts    | Feel                                           |
-| ------------ | ----- | ----------------------- | ---------------------------------------------- |
-| `floodlight` | dark  | Saira Condensed / Saira | Night match, lime scores, pill tabs, capitals  |
-| `clubhouse`  | light | Fraunces / Public Sans  | Scorebook paper, cricket green, underline tabs |
-| `matchday`   | light | Oswald / Sora           | Blue header, bold black tabs, capitals         |
+| Theme        | Mode  | Display / text fonts      | Feel                                                                        |
+| ------------ | ----- | ------------------------- | --------------------------------------------------------------------------- |
+| `broadcast`  | both  | Barlow Condensed / Barlow | TV score panels, blue and yellow, slanted buttons, underline tabs, capitals |
+| `floodlight` | dark  | Saira Condensed / Saira   | Night match, lime scores, pill tabs, capitals                               |
+| `clubhouse`  | light | Fraunces / Public Sans    | Scorebook paper, cricket green, underline tabs                              |
+| `matchday`   | light | Oswald / Sora             | Blue header, bold black tabs, capitals                                      |
 
 Themes are the only look setting. The layout is the same for everyone and adapts to the screen: phone, tablet and desktop ([ADR 0020](adr/0020-desktop-layout.md)).
 
 ## Choosing the theme (feature flags)
 
-- `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `floodlight`.
+- `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `floodlight` until Broadcast has been checked on staging, then `broadcast`.
 - `VITE_THEME_PICKER=on` (GitHub variable `THEME_PICKER`): shows the Theme picker in Account; the choice is saved on the phone. Off by default.
 - `?theme=clubhouse` on any link previews a theme for that visit, even with the picker off.
 - After Sentry/PostHog (#23) these can become remote feature flags.
 
-**Sunlight mode:** the scoring screen uses `clubhouse` (light) while Sunlight mode is on, which is the default, because dark screens wash out in bright sun. The sun button in the scorer's top bar switches it off for floodlit evening matches. Leaving the scorer brings back the app's theme.
+## Light and dark
+
+With Broadcast, the app follows the phone's light or dark setting. The sun and moon button in the top bar, and the setting in Account, let a person choose light or dark instead; the choice is saved on the phone. The mode is set before the first paint, so the screen does not flash.
+
+**Sunlight mode:** the scoring screen uses a light look while Sunlight mode is on, which is the default, because dark screens wash out in bright sun: Broadcast light with Broadcast, and `clubhouse` with a theme that has no light mode. The sun button in the scorer's top bar switches it off for floodlit evening matches. Leaving the scorer brings back the app's theme and mode.
 
 ## Rules a test checks
 
 - Every theme defines every colour, shape and type token.
-- Text stays readable: each text-on-background pair in `CONTRAST_PAIRS` meets WCAG AA (4.5:1, or 3:1 for large score text) in every theme.
+- Text stays readable: each text-on-background pair in `CONTRAST_PAIRS` meets WCAG AA (4.5:1, or 3:1 for large score text) in every theme and every mode.
 
 ## Adding a theme
 
-Add a `[data-theme='<id>']` block to `tokens.css` with every token, add the id and its `THEME_INFO` to `packages/themes/src/index.ts`, and run `pnpm test` (it checks completeness and contrast).
+Add a `[data-theme='<id>']` block (or one per mode) to `tokens.css` with every token, add the id and its `THEME_INFO` to `packages/themes/src/index.ts`, and run `pnpm test` (it checks completeness and contrast).
 
 ## Plan
 
 | Release | Theme work                                                                        |
 | ------- | --------------------------------------------------------------------------------- |
 | v0.1    | Token system; Floodlight, Clubhouse and Matchday behind flags; Sunlight mode      |
+| v0.2    | Broadcast theme with light and dark, following the phone; becomes the default     |
 | v0.3    | Organizer branding: logo and colours on tournament pages, scoreboards and posters |
 | v1.0    | Premium themes and scoreboard skins (Pro), managed in a `themes` catalogue table  |
 | Later   | Transparent scoreboard overlay for phone live streams                             |
