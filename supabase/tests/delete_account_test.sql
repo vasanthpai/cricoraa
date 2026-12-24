@@ -242,6 +242,7 @@ select results_eq(
   array['admin_actions.admin_id', 'invites.created_by', 'invites.used_by', 'match_changes.changed_by',
     'match_events.created_by', 'matches.assigned_scorer_id', 'matches.created_by', 'matches.scorer_id',
     'platform_admins.user_id', 'players.owner_id', 'players.profile_id', 'posts.author_id', 'profiles.id',
+    'site_settings.updated_by',
     'support_fixes.admin_id', 'support_requests.asked_by', 'teams.owner_id', 'tournaments.owner_id'],
   'every column that points to an account is known');
 
