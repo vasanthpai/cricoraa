@@ -69,36 +69,33 @@ jobs:
 
       - name: Check the copy has what matters
         run: |
-          # Row counts at copy time, for checking a restore against.
-          psql "$DB_URL" -v ON_ERROR_STOP=1 -qAt -c "
-            select json_build_object(
-              'copiedAt', now(),
-              'accounts', (select count(*) from auth.users),
-              'matches', (select count(*) from public.matches),
-              'balls', (select count(*) from public.match_events),
-              'tournaments', (select count(*) from public.tournaments),
-              'teams', (select count(*) from public.teams),
-              'players', (select count(*) from public.players),
-              'posts', (select count(*) from public.posts),
-              'pictures', (select count(*) from storage.objects where bucket_id = 'images'))
-          " > copy/counts.json
-          cat copy/counts.json
-          # Every table that has rows must be in the copy: a copy without the balls or the
-          # accounts is no copy. Empty tables are left out of it, so they can't be asked for.
-          need() {
-            local count
-            count=$(psql "$DB_URL" -v ON_ERROR_STOP=1 -qAt -c "select count(*) from $1")
-            if [ "$count" -gt 0 ] && ! grep -q "^COPY $2" copy/data.sql; then
-              echo "::error::The copy has no $2, which has $count rows"; exit 1
+          # Production may be a release behind main, so a table may not exist there yet: each is
+          # counted only if it does. Every table with rows must be in the copy: a copy without the
+          # balls or the accounts is no copy. Empty tables are left out of it.
+          sql() { psql "$DB_URL" -v ON_ERROR_STOP=1 -qAt -c "$1"; }
+          counts="\"copiedAt\": \"$(date -u +%FT%TZ)\""
+          for entry in accounts=auth.users matches=public.matches balls=public.match_events \
+                       tournaments=public.tournaments teams=public.teams players=public.players \
+                       posts=public.posts site_settings=public.site_settings; do
+            key=${entry%%=*}
+            table=${entry#*=}
+            if [ "$(sql "select to_regclass('$table') is not null")" != t ]; then
+              echo "$table: not in this database yet"
+              continue
             fi
-          }
-          need auth.users '"auth"."users"'
-          need public.matches '"public"."matches"'
-          need public.match_events '"public"."match_events"'
-          need public.tournaments '"public"."tournaments"'
-          need public.teams '"public"."teams"'
-          need public.players '"public"."players"'
-          need public.site_settings '"public"."site_settings"'
+            count=$(sql "select count(*) from $table")
+            counts="$counts, \"$key\": $count"
+            quoted="\"${table%%.*}\".\"${table#*.}\""
+            if [ "$count" -gt 0 ] && ! grep -q "^COPY $quoted" copy/data.sql; then
+              echo "::error::The copy has no $table, which has $count rows"; exit 1
+            fi
+          done
+          pictures=$(sql "select count(*) from storage.objects where bucket_id = 'images'")
+          echo "{$counts, \"pictures\": $pictures}" > copy/counts.json
+          cat copy/counts.json
+          if [ "$(sql "select count(*) from auth.users")" -eq 0 ]; then
+            echo "::error::Production has no accounts: is BACKUP_DB_URL the right project?"; exit 1
+          fi
 
       - name: Copy the pictures
         run: |
