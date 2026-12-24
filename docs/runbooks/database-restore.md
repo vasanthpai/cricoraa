@@ -13,7 +13,9 @@ Last resort. Prefer a forward-fix migration or rebuilding derived data.
 
 ## Open a nightly copy
 
-You need the private key (`cricoraa-backup-key.txt`, in your password manager) and [age](https://age-encryption.org) (`winget install FiloSottile.age` on Windows). Work in a folder outside the repo, and delete it when done: the opened copy is real people's data.
+You need the private key and [age](https://age-encryption.org) 1.4 or later (`winget install FiloSottile.age` on Windows). The key is post-quantum: its secret line starts `AGE-SECRET-KEY-PQ-1`. The `age1pq1…` line is only the public half, which can lock but not open. Put the key from your password manager in a file for the restore and delete the file straight after. Work in a folder outside the repo, and delete it when done: the opened copy is real people's data.
+
+The artifact downloads with `gh run download <run id> -R vasanthpai/cricoraa -D <folder>`, or from the run's page.
 
 ```bash
 # The artifact downloads as a zip holding one .age file.
@@ -34,16 +36,18 @@ Into a **second, separate local Supabase**, never production and never your ever
    supabase init
    ```
 
-   In `supabase/config.toml` set `project_id = "cricoraa-restore"`, add 100 to every port (`54421`, `54422`, …) and set `major_version = 17` under `[db]`. Then `supabase start`.
+   In `supabase/config.jsonc` (older versions of the tool write `config.toml`) set `"project_id": "cricoraa-restore"`, add 100 to every port (`54421`, `54422`, …, and `8083` → `8183`) and set `"major_version": 17`. Then start only what the restore needs: `supabase start -x studio,imgproxy,vector,logflare,edge-runtime,realtime,inbucket`.
 
-2. Load the copy into it:
+2. Load the copy into it, as `supabase_admin`: `postgres` may not write some storage tables. It's one transaction, so a failure leaves nothing half-loaded. In Git Bash, turn off its path rewriting first:
 
    ```bash
-   psql "postgresql://postgres:postgres@127.0.0.1:54422/postgres" \
+   export MSYS_NO_PATHCONV=1
+   for f in roles schema data; do docker cp $f.sql supabase_db_cricoraa-restore:/tmp/$f.sql; done
+   docker exec supabase_db_cricoraa-restore psql -U supabase_admin -d postgres \
      --single-transaction -v ON_ERROR_STOP=1 \
-     -f roles.sql -f schema.sql \
+     -f /tmp/roles.sql -f /tmp/schema.sql \
      -c 'SET session_replication_role = replica' \
-     -f data.sql
+     -f /tmp/data.sql
    ```
 
 3. Check it against `counts.json`: each number must match.
@@ -59,9 +63,9 @@ Into a **second, separate local Supabase**, never production and never your ever
           (select count(*) from storage.objects where bucket_id = 'images') as pictures;
    ```
 
-   And `find images -type f | wc -l` gives the same number of pictures.
+   Leave out tables that `counts.json` doesn't list: production may be a release behind. And `find images -type f | wc -l` gives the same number of pictures.
 
-4. Check a few matches really came back: pick three finished matches and compare `match_snapshots.state` totals with the production scorecards.
+4. Check a few matches really came back: replay their `match_events` with the engine (`replay(parsePlayingConditions(playing_conditions), events)`) and compare each innings' runs, wickets and legal balls with `match_snapshots.state`.
 5. Stop and delete it: `supabase stop --no-backup`, then delete the `restore-practice` folder and the opened copy.
 6. Write the date and anything that went wrong at the end of this page.
 
@@ -82,4 +86,4 @@ After restoring, for each ID run `select erase_account('<id>', false);` in the S
 
 ## Practised restores
 
-None yet.
+- **2026-12-24**, copy of the same day (production on v0.1): 1 account, 1 match, 12 balls, 2 teams, 22 players, no pictures. Every count matched, and the match's 12 balls replayed with the engine to its saved score. Learned: load as `supabase_admin`; the tool now writes `config.jsonc`; Git Bash rewrites `/tmp` paths; and the first key was nearly lost, because only its public half had been saved. Prove the saved key opens a copy before deleting the key file.
