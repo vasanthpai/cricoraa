@@ -167,6 +167,7 @@ All three are on the [roadmap](../roadmap.md) and should be done before v0.2 is 
 3. **Production backups are manual:** a weekly export by hand, on the free plan.
    - _Recommended:_ move production to Supabase's paid plan, which has daily backups, **before the first real tournament**, and practise one restore. [environments.md](../environments.md) already says to move then. Until then, keep the weekly export.
    - Not recommended: exports made by GitHub Actions. They would put real people's data next to the code.
+   - _Later (2026-12-24):_ a nightly copy by GitHub Actions came first after all, locked with the owner's key so the file next to the code can't be read; the paid plan still comes before the first real tournament ([ADR 0027](../adr/0027-nightly-locked-backups.md)).
 
 ## Decisions (approved 2026-12-18)
 
