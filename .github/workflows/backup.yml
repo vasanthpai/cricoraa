@@ -1,0 +1,104 @@
+name: Backup
+
+# Every night, a copy of production: the database (accounts, roles, tables, every ball) and the
+# pictures in the images bucket, locked with the age key only the owner holds (ADR 0027). Kept
+# as a run artifact for 30 days. The repo is public, so nothing leaves this machine unlocked.
+# A failed night is emailed to whoever last changed the schedule. Restore: docs/runbooks/database-restore.md
+on:
+  schedule:
+    - cron: '0 21 * * *' # 02:30 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+
+jobs:
+  production:
+    name: Copy production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Its own environment, without reviewers: production's asks for an approval every run.
+    environment: backup
+    env:
+      # The session pooler address (IPv4) with the database password, from Supabase → Connect.
+      DB_URL: ${{ secrets.BACKUP_DB_URL }}
+      # The public half of the age key. Public, so a variable; the private half never leaves the owner.
+      AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+      SUPABASE_URL: ${{ vars.BACKUP_SUPABASE_URL }}
+    steps:
+      - name: Settings are there
+        run: |
+          for name in DB_URL AGE_RECIPIENT SUPABASE_URL; do
+            if [ -z "${!name}" ]; then echo "::error::$name is not set (see ADR 0027)"; exit 1; fi
+          done
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+
+      - name: Copy the database
+        run: |
+          mkdir -p copy
+          supabase db dump --db-url "$DB_URL" --role-only -f copy/roles.sql
+          supabase db dump --db-url "$DB_URL" -f copy/schema.sql
+          supabase db dump --db-url "$DB_URL" --data-only --use-copy -f copy/data.sql
+
+      - name: Check the copy has what matters
+        run: |
+          # A copy without the balls or the accounts is no copy: fail loudly rather than keep it.
+          for table in '"auth"."users"' '"public"."match_events"' '"public"."matches"' \
+                       '"public"."tournaments"' '"public"."site_settings"'; do
+            if ! grep -q "^COPY $table" copy/data.sql; then
+              echo "::error::The copy has no $table"; exit 1
+            fi
+          done
+          # Row counts at copy time, for checking a restore against.
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -qAt -c "
+            select json_build_object(
+              'copiedAt', now(),
+              'accounts', (select count(*) from auth.users),
+              'matches', (select count(*) from public.matches),
+              'balls', (select count(*) from public.match_events),
+              'tournaments', (select count(*) from public.tournaments),
+              'teams', (select count(*) from public.teams),
+              'players', (select count(*) from public.players),
+              'posts', (select count(*) from public.posts),
+              'pictures', (select count(*) from storage.objects where bucket_id = 'images'))
+          " > copy/counts.json
+          cat copy/counts.json
+
+      - name: Copy the pictures
+        run: |
+          # The bucket is public, so its files download without a key; the list comes from the database.
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -qAt \
+            -c "select name from storage.objects where bucket_id = 'images' order by name" > names.txt
+          mkdir -p copy/images
+          while IFS= read -r name; do
+            [ -z "$name" ] && continue
+            mkdir -p "copy/images/$(dirname "$name")"
+            curl -fsS --retry 3 -o "copy/images/$name" \
+              "$SUPABASE_URL/storage/v1/object/public/images/$name"
+          done < names.txt
+          echo "$(wc -l < names.txt) pictures"
+
+      - name: Lock it
+        run: |
+          day=$(date -u +%F)
+          echo "DAY=$day" >> "$GITHUB_ENV"
+          tar -czf - -C copy . | age -r "$AGE_RECIPIENT" -o "cricoraa-production-$day.tar.gz.age"
+          # Nothing unlocked stays behind, even on a machine that is thrown away.
+          rm -rf copy names.txt
+          ls -lh "cricoraa-production-$day.tar.gz.age"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cricoraa-production-${{ env.DAY }}
+          path: cricoraa-production-${{ env.DAY }}.tar.gz.age
+          retention-days: 30
+          if-no-files-found: error

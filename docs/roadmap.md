@@ -106,7 +106,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Change the toss or swap a player in the XI after the match is created ([plan](plans/admin-panel.md#gaps-found-while-planning))
 - [x] Hand over a tournament with a link, with its teams if wanted ([ADR 0023](adr/0023-delete-my-account.md))
 - [x] Delete my account ([ADR 0023](adr/0023-delete-my-account.md); before v0.2 goes public)
-- [ ] Daily backups of production and one practised restore (before the first real tournament)
+- [ ] Daily backups of production and one practised restore (before the first real tournament): a nightly locked copy, then the paid plan ([ADR 0027](adr/0027-nightly-locked-backups.md))
 - [x] Blog with match stories and stats articles ([plan](plans/blog.md), #81)
 - [x] Match card image in the live link preview (#62)
 - [ ] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player

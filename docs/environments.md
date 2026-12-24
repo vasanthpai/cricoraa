@@ -60,6 +60,14 @@ It should say one row was inserted. Reload the app: "Admin panel" is on the Acco
 
 When a project moves to a paid Supabase plan, raise `DATABASE_LIMIT_MB` in `apps/web/src/features/admin/health.ts` so the size check stays right.
 
+## Backups
+
+The **Backup** workflow copies production every night ([ADR 0027](adr/0027-nightly-locked-backups.md), [restore runbook](runbooks/database-restore.md)). Its settings live in the GitHub environment `backup`, which has no reviewers:
+
+- Secret `BACKUP_DB_URL`: production's **session pooler** connection string with the database password (Supabase → Connect → Session pooler). The direct address is IPv6, which GitHub's machines can't reach.
+- Variable `BACKUP_AGE_RECIPIENT`: the public half of the age key (`age1…`). The private half stays in the owner's password manager.
+- Variable `BACKUP_SUPABASE_URL`: production's project URL, to download the pictures.
+
 ## Rules
 
 - Never point local development at production.
