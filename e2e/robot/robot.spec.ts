@@ -156,14 +156,17 @@ async function makeTap(page: Page, tap: Tap) {
       }
       return sheet.getByRole('button', { name: /^OUT/ }).click();
     }
+    case 'changeBowler':
+      await page.getByRole('button', { name: 'Change bowler', exact: true }).click();
+      return pickPlayer(page, tap.title, tap.name);
     case 'retire':
-      await openMore(page);
+      if (!tap.offPad) await openMore(page);
       await page.getByRole('button', { name: 'Retire batter' }).click();
       return page
         .getByRole('button', { name: `${tap.name} retired ${tap.how}`, exact: true })
         .click();
     case 'penalty':
-      await openMore(page);
+      if (!tap.offPad) await openMore(page);
       await page.getByRole('button', { name: 'Penalty runs' }).click();
       return page.getByRole('button', { name: new RegExp(`^5 to ${escape(tap.team)}`) }).click();
     case 'revise': {

@@ -74,8 +74,11 @@ export type Tap =
       crossed?: boolean;
       fielder?: string;
     }
-  | { kind: 'retire'; name: string; how: 'hurt' | 'out' }
-  | { kind: 'penalty'; team: string }
+  /** During an over: the "Change bowler" sheet, whose picker title depends on balls bowled. */
+  | { kind: 'changeBowler'; name: string; title: string }
+  /** On the ball pad, or (`offPad`) beside the next bowler or batter picker. */
+  | { kind: 'retire'; name: string; how: 'hurt' | 'out'; offPad: boolean }
+  | { kind: 'penalty'; team: string; offPad: boolean }
   /** Rain: the sheet's two fields. No target before the chase. */
   | { kind: 'revise'; overs: number; target: number | null }
   /** Nobody left to bat but a retired-hurt batter. */
@@ -238,32 +241,48 @@ export function planMatch(golden: GoldenCase): PlanResult {
       tap = { kind: 'batter', name: golden_event.playerId };
       appEvent = golden_event;
     } else if (golden_event.type === 'bowlerChange') {
-      if (step.kind !== 'bowler') {
-        return {
-          ok: false,
-          reason: `${where}: bowler changed mid-over, which the screen can't do`,
+      if (step.kind === 'ball') {
+        const started = (state.innings.at(-1)!.thisOverBowlerIds ?? []).length > 0;
+        tap = {
+          kind: 'changeBowler',
+          name: golden_event.playerId,
+          title: started ? 'Who finishes the over?' : 'Who bowls this over?',
         };
+      } else if (step.kind === 'bowler') {
+        tap = { kind: 'bowler', name: golden_event.playerId };
+      } else {
+        return { ok: false, reason: `${where}: no bowler change possible here` };
       }
-      tap = { kind: 'bowler', name: golden_event.playerId };
       appEvent = bowlerChangeEvent(state, golden_event.playerId);
     } else if (golden_event.type === 'retire') {
-      if (step.kind !== 'ball') return { ok: false, reason: `${where}: retirement off the pad` };
+      if (step.kind !== 'ball' && step.kind !== 'bowler' && step.kind !== 'batter') {
+        return { ok: false, reason: `${where}: retirement off the pad` };
+      }
       if (golden_event.kind !== 'hurt' && golden_event.kind !== 'out') {
         return {
           ok: false,
           reason: `${where}: ${golden_event.kind} retirement isn't on the screen`,
         };
       }
-      tap = { kind: 'retire', name: golden_event.playerId, how: golden_event.kind };
+      tap = {
+        kind: 'retire',
+        name: golden_event.playerId,
+        how: golden_event.kind,
+        offPad: step.kind !== 'ball',
+      };
       appEvent = retireEvent(golden_event.playerId, golden_event.kind);
     } else if (golden_event.type === 'penalty') {
-      if (step.kind !== 'ball' || golden_event.runs !== 5) {
+      if (!['ball', 'bowler', 'batter'].includes(step.kind) || golden_event.runs !== 5) {
         return {
           ok: false,
-          reason: `${where}: only 5 penalty runs, between balls, can be entered`,
+          reason: `${where}: only 5 penalty runs, between balls or overs, can be entered`,
         };
       }
-      tap = { kind: 'penalty', team: teams[golden_event.side].name };
+      tap = {
+        kind: 'penalty',
+        team: teams[golden_event.side].name,
+        offPad: step.kind !== 'ball',
+      };
       appEvent = penaltyEvent(golden_event.side, 5);
     } else if (golden_event.type === 'ball') {
       if (step.kind !== 'ball') return { ok: false, reason: `${where}: no ball expected here` };
