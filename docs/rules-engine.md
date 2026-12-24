@@ -42,7 +42,7 @@ Runs 0–7 off the bat; boundaries; wides with runs; no-balls with bat runs, or 
 
 ## Bowler changes
 
-A `bowlerChange` at the start of an over picks its bowler. One during an over replaces a bowler who is hurt or suspended, and the replacement finishes the over (Law 17.8). Each ball counts for the bowler who bowled it. No bowler may bowl two overs in a row, or parts of them (Law 17.6): everyone who bowled in the last over is barred from the whole of this one (`consecutiveOvers`), and everyone who bowled in this over is barred from the next. A bowler picked and changed before bowling a ball is not barred. The innings keeps both lists (`thisOverBowlerIds`, `previousOverBowlerIds`); a state from before they existed falls back to `previousOverBowlerId`.
+A `bowlerChange` at the start of an over picks its bowler. One during an over replaces a bowler who is hurt or suspended, and the replacement finishes the over (Law 17.8). Each ball counts for the bowler who bowled it. No bowler may bowl two overs in a row, or parts of them (Law 17.6): everyone who bowled in the last over is barred from the whole of this one (`consecutiveOvers`), and everyone who bowled in this over is barred from the next. A bowler picked and changed before bowling a ball is not barred. The over limit applies to a replacement as well: a bowler who has bowled all their overs can't finish someone else's (`bowlerOverLimit`). The innings keeps both lists (`thisOverBowlerIds`, `previousOverBowlerIds`); a state from before they existed falls back to `previousOverBowlerId`.
 
 ## Undo and corrections
 

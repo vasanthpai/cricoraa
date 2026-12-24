@@ -60,3 +60,36 @@ describe('a bowler replaced during an over', () => {
     expect(s.innings[0]!.bowlers.a2!.legalBalls).toBe(1);
   });
 });
+
+describe('bowler limits when a bowler is replaced during an over', () => {
+  const oneEach = conditions('t5', { maxOversPerBowler: 1 });
+
+  it('a bowler who has bowled their overs may not finish someone else’s over', () => {
+    // a1 bowls over 1 (their only over), a2 over 2, a3 starts over 3 and is hurt.
+    const r = run(oneEach, [
+      start(),
+      ...repeat(6, dot),
+      bowler('a2'),
+      ...repeat(6, dot),
+      bowler('a3'),
+      dot(),
+      bowler('a1'),
+    ]);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error.code).toBe('bowlerOverLimit');
+  });
+
+  it('a bowler with overs left may finish it', () => {
+    const s = play(oneEach, [
+      start(),
+      ...repeat(6, dot),
+      bowler('a2'),
+      ...repeat(6, dot),
+      bowler('a3'),
+      dot(),
+      bowler('a4'),
+      ...repeat(5, dot),
+    ]);
+    expect(s.innings[0]!.bowlers.a4!.legalBalls).toBe(5);
+  });
+});

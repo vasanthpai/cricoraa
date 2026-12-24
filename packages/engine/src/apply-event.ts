@@ -395,7 +395,8 @@ function bowlerChange(
   ) {
     return fail('superOverBowler', 'This bowler bowled the previous super over.');
   }
-  const overLimit = atOverStart ? bowlerOverLimitError(c, inn, playerId) : null;
+  // Mid-over too: a bowler who has used up their overs can't finish someone else's.
+  const overLimit = bowlerOverLimitError(c, inn, playerId);
   if (overLimit) return fail('bowlerOverLimit', overLimit);
   ensureBowler(inn, playerId);
   inn.bowlerId = playerId;
