@@ -194,7 +194,7 @@ describe('bowlerChoices', () => {
     expect(choices.map((c) => [c.player.name, c.reason])).toEqual([
       ['Tejas', null],
       ['Tanmay', null],
-      ['Tarun', 'A bowler cannot bowl two overs in a row.'],
+      ['Tarun', 'A bowler cannot bowl two overs in a row, or parts of them.'],
     ]);
     expect(choices.at(-1)!.figures).toBe('1 ov · 0 runs · 0 wkt');
   });

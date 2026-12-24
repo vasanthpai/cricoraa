@@ -139,7 +139,7 @@ Roles are hats, not kinds of people ([ADR 0019](../adr/0019-team-roles-and-playe
 
 The v0.1.x items stay, folded into v0.2.x:
 
-- **Before the first real tournament:** #87 second half (mid-over bowler change, retire and penalty between overs). Scorers will need these in real matches.
+- **Before the first real tournament:** #87 second half (mid-over bowler change, retire and penalty between overs). Scorers will need these in real matches. Done.
 - **With player cards:** player of the match (#69) and charts (#68), because both are made to be shared.
 - **v0.2.x:** Kannada and Hindi (#70).
 

@@ -75,7 +75,7 @@ Tick items as they land (in the same PR). Agents: keep this list current.
 
 These are done in v0.2.x ([plan](plans/growth-and-earning.md#when-v01x-happens)). #87 comes before the first real tournament.
 
-- [ ] Scoring screen gaps found by the robot: mid-over bowler change, retire and penalty between overs (#87, second half; rain and early finishes are done)
+- [x] Scoring screen gaps found by the robot: mid-over bowler change, retire and penalty between overs (#87, second half; rain and early finishes are done)
 - [ ] Charts: worm, Manhattan, partnerships, run rate, phase splits (#68)
 - [ ] Player of the match: impact score suggestion, scorer accepts or picks (#69)
 - [ ] Kannada and Hindi: translation setup and first strings (#70)

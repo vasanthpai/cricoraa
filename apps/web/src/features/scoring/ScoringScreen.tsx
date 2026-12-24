@@ -33,6 +33,7 @@ import {
   type ExtraChoice,
   type LoggedBall,
   type Names,
+  type Roster,
 } from './session';
 import { panelBallStyle } from './describe-ball';
 import { EditBall } from './EditBall';
@@ -96,9 +97,12 @@ function Scorer({ session }: { session: ScoringSession }) {
   );
   const [editing, setEditing] = useState<number | null>(null);
   const [interrupting, setInterrupting] = useState(false);
+  // A sheet away from the pads: a bowler change during the over, or (between overs) a
+  // retirement or penalty runs, which are otherwise on the ball pad (#87).
+  const [aside, setAside] = useState<'changeBowler' | 'retire' | 'penalty' | null>(null);
   const step = nextStep(state, session.battingFirst);
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
-  const interrupted = interrupting && step.kind !== 'finished';
+  const interrupted = (interrupting || aside !== null) && step.kind !== 'finished';
   const undoLabel = lastEventLabel(events, names);
 
   const record = async (event: MatchEvent, message: string | null = null) => {
@@ -231,7 +235,38 @@ function Scorer({ session }: { session: ScoringSession }) {
       )}
 
       <div className="flex flex-1 flex-col justify-end gap-3 p-4">
-        {interrupted && (
+        {aside === 'changeBowler' && step.kind === 'ball' && (
+          <ChangeBowler
+            state={state}
+            roster={roster}
+            names={names}
+            onDone={() => setAside(null)}
+            onPick={(event, message) => void record(event, message)}
+          />
+        )}
+        {aside === 'retire' && (
+          <RetireSheet
+            state={state}
+            names={names}
+            onDone={() => setAside(null)}
+            onRetire={(playerId, kind) =>
+              void record(retireEvent(playerId, kind), `${names[playerId]} retired ${kind}`)
+            }
+          />
+        )}
+        {aside === 'penalty' && (
+          <ExtraSheet
+            kind="penalty"
+            state={state}
+            roster={roster}
+            onDone={() => setAside(null)}
+            onExtra={() => undefined}
+            onPenalty={(side, runs) =>
+              void record(penaltyEvent(side, runs), `${runs} penalty runs to ${roster[side].name}`)
+            }
+          />
+        )}
+        {interrupting && aside === null && step.kind !== 'finished' && (
           <InterruptionSheet
             state={state}
             roster={roster}
@@ -259,11 +294,14 @@ function Scorer({ session }: { session: ScoringSession }) {
           />
         )}
         {!interrupted && step.kind === 'bowler' && (
-          <PlayerPicker
-            title="Who bowls the next over?"
-            choices={bowlerChoices(state, roster[bowlingSide(state)].players)}
-            onPick={(id) => void record(bowlerChangeEvent(state, id), `${names[id]} to bowl`)}
-          />
+          <>
+            <PlayerPicker
+              title="Who bowls the next over?"
+              choices={bowlerChoices(state, roster[bowlingSide(state)].players)}
+              onPick={(id) => void record(bowlerChangeEvent(state, id), `${names[id]} to bowl`)}
+            />
+            <OffPad onAside={setAside} />
+          </>
         )}
         {!interrupted && step.kind === 'batter' && (
           <>
@@ -272,6 +310,7 @@ function Scorer({ session }: { session: ScoringSession }) {
               choices={batterChoices(state, roster[state.innings.at(-1)!.battingSide].players)}
               onPick={(id) => void record({ type: 'batterIn', playerId: id }, `${names[id]} in`)}
             />
+            <OffPad onAside={setAside} />
             {canEndAllOut(state) && (
               <button
                 type="button"
@@ -310,13 +349,24 @@ function Scorer({ session }: { session: ScoringSession }) {
         )}
 
         {!interrupted && step.kind !== 'finished' && (
-          <button
-            type="button"
-            onClick={() => setInterrupting(true)}
-            className="text-ink-muted min-h-11 self-start text-sm font-semibold"
-          >
-            Rain or early finish
-          </button>
+          <div className="flex flex-wrap gap-x-6">
+            {step.kind === 'ball' && (
+              <button
+                type="button"
+                onClick={() => setAside('changeBowler')}
+                className="text-ink-muted min-h-11 text-sm font-semibold"
+              >
+                Change bowler
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setInterrupting(true)}
+              className="text-ink-muted min-h-11 text-sm font-semibold"
+            >
+              Rain or early finish
+            </button>
+          </div>
         )}
         <div className="flex min-h-12 items-center justify-between gap-3">
           <p className="text-ink-muted text-sm" aria-live="polite">
@@ -327,6 +377,7 @@ function Scorer({ session }: { session: ScoringSession }) {
             disabled={!undoLabel}
             onClick={() => {
               setInterrupting(false);
+              setAside(null);
               void record({ type: 'undo' }, `Undone: ${undoLabel}`);
             }}
             className="border-line rounded-button text-ink shrink-0 border px-4 py-3 text-sm font-semibold disabled:opacity-40"
@@ -341,6 +392,75 @@ function Scorer({ session }: { session: ScoringSession }) {
 
 const bowlingSide = (state: MatchState): TeamSide =>
   state.innings.at(-1)!.battingSide === 'home' ? 'away' : 'home';
+
+/**
+ * What can happen while the screen asks for the next bowler or batter: an injury, or the umpire's
+ * penalty. Otherwise both are on the ball pad.
+ */
+function OffPad({ onAside }: { onAside: (sheet: 'retire' | 'penalty') => void }) {
+  const button = 'bg-surface border-line rounded-button min-h-12 border font-semibold';
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <button type="button" onClick={() => onAside('retire')} className={button}>
+        Retire batter
+      </button>
+      <button type="button" onClick={() => onAside('penalty')} className={button}>
+        Penalty runs
+      </button>
+    </div>
+  );
+}
+
+/**
+ * The bowler is hurt or suspended during an over, or the scorer picked the wrong name before the
+ * first ball. Whoever finishes someone else's over can't bowl the next one (Law 17.6).
+ */
+function ChangeBowler({
+  state,
+  roster,
+  names,
+  onDone,
+  onPick,
+}: {
+  state: MatchState;
+  roster: Roster;
+  names: Names;
+  onDone: () => void;
+  onPick: (event: MatchEvent, message: string) => void;
+}) {
+  const inn = state.innings.at(-1)!;
+  const current = inn.bowlerId;
+  const started = (inn.thisOverBowlerIds ?? []).length > 0;
+  const choices = bowlerChoices(state, roster[bowlingSide(state)].players).filter(
+    (choice) => choice.player.id !== current,
+  );
+  return (
+    <section aria-label="Change bowler" className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-bold">Change bowler</h2>
+        <button type="button" onClick={onDone} className="text-brand font-semibold">
+          Cancel
+        </button>
+      </div>
+      <p className="text-ink-muted text-sm">
+        {started
+          ? `${current ? names[current] : 'The bowler'} can’t finish the over. The new bowler bowls the rest of it, then neither can bowl the next over.`
+          : 'Picked the wrong bowler? Choose who is really bowling this over.'}
+      </p>
+      <PlayerPicker
+        title={started ? 'Who finishes the over?' : 'Who bowls this over?'}
+        choices={choices}
+        onPick={(id) => {
+          onPick(
+            bowlerChangeEvent(state, id),
+            started ? `${names[id]} finishes the over` : `${names[id]} to bowl`,
+          );
+          onDone();
+        }}
+      />
+    </section>
+  );
+}
 
 export function Header({
   state,
