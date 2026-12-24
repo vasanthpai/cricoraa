@@ -99,8 +99,18 @@ function SiteForm({ saved, now }: { saved: SiteSettings; now: number }) {
             </Choice>
           ))}
         </div>
+        <a
+          href={`/?home=${homeLayout}`}
+          target="_blank"
+          rel="noreferrer"
+          className="text-brand self-start text-sm font-semibold"
+        >
+          Preview this home page in a new tab
+        </a>
         <p className="text-ink-muted text-sm">
-          The two home pages arrive in the next updates. Until then visitors see today’s home page.
+          The phone tour is still being built: until it’s ready, visitors who get it see the first
+          home page. The preview shows the page for visitors only when you open it signed out, for
+          example in a private window.
         </p>
       </fieldset>
 
