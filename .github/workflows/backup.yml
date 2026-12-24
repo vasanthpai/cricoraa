@@ -34,6 +34,17 @@ jobs:
           for name in DB_URL AGE_RECIPIENT SUPABASE_URL; do
             if [ -z "${!name}" ]; then echo "::error::$name is not set (see ADR 0027)"; exit 1; fi
           done
+          # An @ in the password ends it early: tools then print the rest of it as the host name, in
+          # a public log. Check the shape without ever printing the address.
+          ats=$(printf '%s' "$DB_URL" | tr -cd '@' | wc -c)
+          if [ "$ats" -ne 1 ]; then
+            echo "::error::BACKUP_DB_URL must have exactly one @. If the password has @, # or /, encode them (%40, %23, %2F) or choose a password of letters and numbers."
+            exit 1
+          fi
+          case "$DB_URL" in
+            postgresql://*pooler.supabase.com:5432/postgres) ;;
+            *) echo "::error::BACKUP_DB_URL should be the session pooler address (…pooler.supabase.com:5432/postgres)"; exit 1 ;;
+          esac
 
       - uses: supabase/setup-cli@v1
         with:
