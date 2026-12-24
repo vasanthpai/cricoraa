@@ -111,7 +111,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Match card image in the live link preview (#62)
 - [ ] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player
 - [x] Broadcast theme with light and dark modes, following the phone; the new default ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md))
-- [ ] New home page as the product page: mockup with 2–3 directions first, then how it works, what's different, screenshots, questions ([plan](plans/growth-and-earning.md#home-page)). Two pages, the admin picks one in Site ([ADR 0026](adr/0026-site-settings-by-the-admin.md)): organizer first is done; the phone tour is next
+- [x] New home page as the product page: mockup with 2–3 directions first, then how it works, what's different, screenshots, questions ([plan](plans/growth-and-earning.md#home-page)). Two pages, the admin picks one in Site ([ADR 0026](adr/0026-site-settings-by-the-admin.md)): the phone tour (the default) and organizer first
 - [ ] Roles written down in an ADR: one person can wear several hats ([plan](plans/growth-and-earning.md#roles))
 
 ## v0.2.x Growth

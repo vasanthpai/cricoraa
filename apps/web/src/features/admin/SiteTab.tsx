@@ -108,9 +108,8 @@ function SiteForm({ saved, now }: { saved: SiteSettings; now: number }) {
           Preview this home page in a new tab
         </a>
         <p className="text-ink-muted text-sm">
-          The phone tour is still being built: until it’s ready, visitors who get it see the first
-          home page. The preview shows the page for visitors only when you open it signed out, for
-          example in a private window.
+          Open the preview signed out, for example in a private window: signed in, the home page is
+          your dashboard.
         </p>
       </fieldset>
 
