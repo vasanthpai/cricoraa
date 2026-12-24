@@ -448,6 +448,24 @@ function BowlingLimit({
               {short ? `, but a team has only ${playersPerSide} players.` : '.'}
             </p>
           )}
+          <label className="flex cursor-pointer items-center justify-between gap-3">
+            <span>
+              A part over counts as a whole over
+              <span className="text-ink-muted block text-sm">
+                {rules.partOverCountsAsOver
+                  ? 'A bowler who is replaced mid-over, or finishes one, has used an over.'
+                  : 'Balls count instead: a bowler may bowl only as many balls as their overs allow.'}
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              checked={rules.partOverCountsAsOver}
+              onChange={(event) =>
+                onRules({ ...rules, partOverCountsAsOver: event.target.checked })
+              }
+              className={SWITCH}
+            />
+          </label>
         </>
       )}
     </fieldset>

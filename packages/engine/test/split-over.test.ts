@@ -93,3 +93,94 @@ describe('bowler limits when a bowler is replaced during an over', () => {
     expect(s.innings[0]!.bowlers.a4!.legalBalls).toBe(5);
   });
 });
+
+describe('part overs and the over limit', () => {
+  // a1 bowls 2 balls of over 1 and is hurt; a2 finishes it; a3 bowls over 2.
+  const partOver = [start(), dot(), dot(), bowler('a2'), ...repeat(4, dot), bowler('a3')];
+  const overTwo = repeat(6, dot);
+
+  describe('a part over counts as a full over (the default)', () => {
+    const oneEach = conditions('t5', { maxOversPerBowler: 1 });
+    const twoEach = conditions('t5', { maxOversPerBowler: 2 });
+
+    it('a bowler who bowled part of an over has used their only over', () => {
+      for (const who of ['a1', 'a2']) {
+        const r = run(oneEach, [...partOver, ...overTwo, bowler(who)]);
+        expect(r.ok).toBe(false);
+        if (!r.ok) expect(r.error.code).toBe('bowlerOverLimit');
+      }
+    });
+
+    it('with 2 each, two part overs use up both', () => {
+      // Over 3: a1 bowls 3 balls and is hurt again, a4 finishes it. Over 4: a3. Over 5: a1?
+      const r = run(twoEach, [
+        ...partOver,
+        ...overTwo,
+        bowler('a1'),
+        ...repeat(3, dot),
+        bowler('a4'),
+        ...repeat(3, dot),
+        bowler('a3'),
+        ...repeat(6, dot),
+        bowler('a1'),
+      ]);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.error.code).toBe('bowlerOverLimit');
+    });
+
+    it('a bowler who has bowled in their overs may not finish another', () => {
+      // Over 3: a4 bowls a ball and is hurt; a1 bowled in over 1 and may not finish over 3.
+      const r = run(oneEach, [...partOver, ...overTwo, bowler('a4'), dot(), bowler('a1')]);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.error.code).toBe('bowlerOverLimit');
+    });
+
+    it('the default is on', () => {
+      expect(oneEach.partOverCountsAsOver).toBe(true);
+    });
+  });
+
+  describe('counting balls instead', () => {
+    const oneEach = conditions('t5', { maxOversPerBowler: 1, partOverCountsAsOver: false });
+    const twoEach = conditions('t5', { maxOversPerBowler: 2, partOverCountsAsOver: false });
+
+    it('a bowler with 2 balls bowled cannot start a whole over with 1 over each', () => {
+      const r = run(oneEach, [...partOver, ...overTwo, bowler('a1')]);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.error.code).toBe('bowlerOverLimit');
+    });
+
+    it('two part overs that add up to 1 over leave room for 1 more with 2 each', () => {
+      // a1: 2 balls in over 1, 4 balls in over 3, so 1 over in all; over 5 brings it to 2.
+      const s = play(twoEach, [
+        ...partOver,
+        ...overTwo,
+        bowler('a4'),
+        dot(),
+        dot(),
+        bowler('a1'),
+        ...repeat(4, dot),
+        bowler('a3'),
+        ...repeat(6, dot),
+        bowler('a1'),
+        ...repeat(6, dot),
+      ]);
+      expect(s.innings[0]!.bowlers.a1!.legalBalls).toBe(12);
+    });
+
+    it('a replacement may finish an over only if its balls fit the limit', () => {
+      // a3 has bowled over 2; over 4 has 5 balls left, which would take a3 past 1 over.
+      const r = run(oneEach, [
+        ...partOver,
+        ...overTwo,
+        bowler('a4'),
+        ...repeat(6, dot),
+        bowler('a5'),
+        dot(),
+        bowler('a3'),
+      ]);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.error.code).toBe('bowlerOverLimit');
+    });
+  });
+});

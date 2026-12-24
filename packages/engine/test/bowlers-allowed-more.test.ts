@@ -142,18 +142,19 @@ describe('bowlers allowed more overs', () => {
     expect(error?.message).toBe('The most any bowler may bowl is 2 overs.');
   });
 
-  it('counts only completed overs: a bowler who finished someone else’s over keeps the slot free', () => {
-    const s = play(twoOneOneOne, [
+  it('a part over uses an over: finishing someone else’s and bowling 1 more takes the slot', () => {
+    const r = run(twoOneOneOne, [
       start(),
       ...repeat(3, dot),
       { type: 'bowlerChange', playerId: 'a2', overStart: false }, // a1 hurt mid-over
       ...repeat(3, dot),
       ...dotOver('a3'),
-      ...dotOver('a2'), // a2: 9 balls, one completed over
+      ...dotOver('a2'), // a2 has bowled in 2 overs: the one 2-over slot
       ...dotOver('a4'),
-      ...dotOver('a2'), // a2's second completed over takes the slot
+      ...dotOver('a2'), // a third would make 2.3 overs
     ]);
-    expect(s.innings[0]!.bowlers.a2!.legalBalls).toBe(15);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.error.code).toBe('bowlerOverLimit');
   });
 
   it('undo frees the slot again', () => {

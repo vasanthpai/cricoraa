@@ -28,6 +28,8 @@ export type RulesForm = {
   limitOvers: boolean;
   /** "1 bowler up to 2 overs" rows (local 2+1+1+1 rules). */
   bowlersAllowedMore: { bowlers: string; maxOvers: string }[];
+  /** A bowler who bowls part of an over has used a whole over of their limit. */
+  partOverCountsAsOver: boolean;
 };
 export type RulesField = keyof RulesForm;
 
@@ -66,6 +68,7 @@ export function rulesFormOf(preset: PlayingConditions): RulesForm {
       bowlers: text(row.bowlers),
       maxOvers: text(row.maxOvers),
     })),
+    partOverCountsAsOver: preset.partOverCountsAsOver,
   };
 }
 
@@ -107,6 +110,7 @@ export function conditionsFrom(presetKey: PresetKey, form: RulesForm): Condition
       freeHitOnNoBall: form.freeHitOnNoBall,
     },
     lastManStanding: form.lastManStanding,
+    partOverCountsAsOver: form.partOverCountsAsOver,
     retirement: { ...preset.retirement, retireAtRuns: optionalWhole(form.retireAtRuns) },
     bowlersAllowedMore: (form.limitOvers ? form.bowlersAllowedMore : []).map((row) => ({
       bowlers: whole(row.bowlers),

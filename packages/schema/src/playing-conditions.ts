@@ -23,6 +23,12 @@ export const PlayingConditionsSchema = z
     /** Max overs one bowler may bowl. `null` = no limit. */
     maxOversPerBowler: z.number().int().min(1).nullable(),
     /**
+     * For the over limit, a bowler who bowls part of an over (hurt, or replaced) has used a whole
+     * over, as most playing conditions say. Off: balls count instead, and a bowler may start or
+     * finish an over only if its balls fit the limit.
+     */
+    partOverCountsAsOver: z.boolean().default(true),
+    /**
      * Local rule: a few bowlers may bowl more than `maxOversPerBowler`, first come first served.
      * 5 overs "2+1+1+1" = 1 over each, `[{ bowlers: 1, maxOvers: 2 }]`.
      */

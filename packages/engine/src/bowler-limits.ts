@@ -14,8 +14,32 @@ function scaled(c: PlayingConditions, inn: InningsState, overs: number): number 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /**
- * Why `bowlerId` may not start the next over, or `null`. Only completed overs count, so a bowler
- * who finished someone else's over has not used up an over of their own.
+ * Overs `bowlerId` has used, for the limit. By default a part over counts as a whole one; with
+ * `partOverCountsAsOver` off, balls count, rounded up to overs.
+ */
+function oversUsed(c: PlayingConditions, inn: InningsState, bowlerId: string): number {
+  const balls = inn.bowlers[bowlerId]?.legalBalls ?? 0;
+  if (!c.partOverCountsAsOver) return Math.ceil(balls / c.ballsPerOver);
+  // States saved before `oversBowledIn` existed count whole overs only.
+  return inn.oversBowledIn?.[bowlerId] ?? Math.floor(balls / c.ballsPerOver);
+}
+
+/**
+ * How many overs `bowlerId` will have used once they finish this over (or bowl the next one).
+ */
+function oversAfterThisOne(c: PlayingConditions, inn: InningsState, bowlerId: string): number {
+  const ballsLeft = c.ballsPerOver - (inn.legalBalls % c.ballsPerOver);
+  if (!c.partOverCountsAsOver) {
+    const balls = inn.bowlers[bowlerId]?.legalBalls ?? 0;
+    return Math.ceil((balls + ballsLeft) / c.ballsPerOver);
+  }
+  // Coming back into an over they already bowled in uses no new over.
+  const already = inn.thisOverBowlerIds?.includes(bowlerId) ?? false;
+  return oversUsed(c, inn, bowlerId) + (already ? 0 : 1);
+}
+
+/**
+ * Why `bowlerId` may not bowl the next over, or finish this one, or `null`.
  *
  * With `bowlersAllowedMore`, the bowlers past the normal limit must fit the allowances, first
  * come first served: sort their over counts and the allowance slots from high to low, and each
@@ -27,9 +51,8 @@ export function bowlerOverLimitError(
   bowlerId: string,
 ): string | null {
   if (c.maxOversPerBowler === null) return null;
-  const completed = (id: string) => Math.floor((inn.bowlers[id]?.legalBalls ?? 0) / c.ballsPerOver);
   const base = scaled(c, inn, c.maxOversPerBowler);
-  const next = completed(bowlerId) + 1;
+  const next = oversAfterThisOne(c, inn, bowlerId);
   if (next <= base) return null;
 
   const slots = c.bowlersAllowedMore
@@ -40,7 +63,7 @@ export function bowlerOverLimitError(
 
   const counts = Object.keys(inn.bowlers)
     .filter((id) => id !== bowlerId)
-    .map(completed)
+    .map((id) => oversUsed(c, inn, id))
     .filter((overs) => overs > base)
     .concat(next)
     .sort((a, b) => b - a);

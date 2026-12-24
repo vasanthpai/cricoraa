@@ -26,6 +26,7 @@ describe('rulesFormFor', () => {
       retireAtRuns: '30',
       limitOvers: true,
       bowlersAllowedMore: [],
+      partOverCountsAsOver: true,
     });
   });
 
@@ -170,6 +171,16 @@ describe('describeConditions', () => {
     expect(describeConditions(getPreset('box6'))).toBe(
       '6 overs · 6 a side · up to 1 over per bowler · last man stands · retire at 25',
     );
+  });
+});
+
+describe('part overs and the over limit', () => {
+  it('counts a part over as a whole over unless the organizer turns it off', () => {
+    const result = conditionsFrom('t5', { ...rulesFormFor('t5'), partOverCountsAsOver: false });
+    expect(result.ok && result.value.partOverCountsAsOver).toBe(false);
+    expect(result.ok && result.value.name).toBe('T5 (custom)');
+    const same = conditionsFrom('t5', rulesFormFor('t5'));
+    expect(same.ok && same.value.partOverCountsAsOver).toBe(true);
   });
 });
 

@@ -50,6 +50,8 @@ export interface InningsState {
    */
   thisOverBowlerIds?: string[];
   previousOverBowlerIds?: string[];
+  /** How many overs each bowler has bowled in, part overs included, for the over limit. */
+  oversBowledIn?: Record<string, number>;
   battingOrder: string[];
   batters: Record<string, BatterStats>;
   bowlers: Record<string, BowlerStats>;

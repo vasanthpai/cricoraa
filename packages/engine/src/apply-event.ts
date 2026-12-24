@@ -294,6 +294,7 @@ function startInnings(
     previousOverBowlerId: null,
     thisOverBowlerIds: [],
     previousOverBowlerIds: [],
+    oversBowledIn: {},
     battingOrder: [],
     batters: {},
     bowlers: {},
@@ -518,7 +519,11 @@ function ball(state: MatchState, inn: InningsState, e: BallEvent): EngineResult<
   ensureBowler(inn, bowlerId);
   const bowler = inn.bowlers[bowlerId]!;
   inn.thisOverBowlerIds ??= [];
-  if (!inn.thisOverBowlerIds.includes(bowlerId)) inn.thisOverBowlerIds.push(bowlerId);
+  if (!inn.thisOverBowlerIds.includes(bowlerId)) {
+    inn.thisOverBowlerIds.push(bowlerId);
+    inn.oversBowledIn ??= {};
+    inn.oversBowledIn[bowlerId] = (inn.oversBowledIn[bowlerId] ?? 0) + 1;
+  }
   bowler.runs += e.batRuns + (isWide || isNoBall ? penalty : 0) + (isWide ? e.extraRuns : 0);
   if (legal) bowler.legalBalls += 1;
   if (isWide) bowler.wides += 1;
