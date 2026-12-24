@@ -27,6 +27,7 @@ import { StartFixture } from './features/tournaments/StartFixture';
 import { TournamentPage } from './features/tournaments/TournamentPage';
 import { Tournaments } from './features/tournaments/Tournaments';
 import { Teams } from './features/teams/Teams';
+import { useSiteSettings } from './lib/site-settings';
 import { Home } from './routes/Home';
 
 // Its own download, so scorers never fetch it (also left out of the offline copy, vite.config).
@@ -133,5 +134,7 @@ const router = createBrowserRouter([
 ]);
 
 export function App() {
+  // The admin's theme and home page, for every screen (ADR 0026).
+  useSiteSettings();
   return <RouterProvider router={router} />;
 }

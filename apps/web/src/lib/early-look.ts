@@ -1,21 +1,23 @@
 /**
- * Which theme and mode a page shows (ADR 0014, ADR 0025).
+ * Which theme and mode a page shows (ADR 0014, ADR 0025, ADR 0026).
  *
  * This function is also inlined into index.html (see vite.config.ts) and runs before the first
  * paint, so a light page never flashes dark. It must stay self-contained: no imports, no
  * helpers outside it, and only browser features every supported phone has.
  */
-/** Where the person's choices are saved on the phone. */
-export const THEME_KEY = 'cricoraa:theme';
+/** Where the person's mode is saved on the phone. */
 export const MODE_KEY = 'cricoraa:mode';
+/** The theme the admin chose for everyone (site settings), as this phone last heard it. */
+export const SITE_THEME_KEY = 'cricoraa:site-theme';
 
 export type LookInput = {
   search: string;
-  savedTheme: string | null;
+  /** The admin's theme from the site settings, if this phone has heard it yet. */
+  siteTheme: string | null;
   savedMode: string | null;
   prefersDark: boolean;
+  /** The build's default, until the site settings arrive. */
   defaultTheme: string;
-  picker: boolean;
   /** Each theme's modes; the first is its own. */
   modes: Record<string, readonly string[]>;
 };
@@ -27,10 +29,11 @@ export function chooseLook(input: LookInput): { theme: string; mode: string } {
   const params = new URLSearchParams(input.search);
 
   const fromLink = params.get('theme');
+  // A link previews any theme; otherwise everyone gets the admin's choice.
   const theme = has(fromLink)
     ? fromLink
-    : input.picker && has(input.savedTheme)
-      ? input.savedTheme
+    : has(input.siteTheme)
+      ? input.siteTheme
       : input.defaultTheme;
 
   // A link can preview a mode; then the person's own choice; then the phone's setting.

@@ -3,11 +3,10 @@ import { chooseLook, type LookInput } from './early-look';
 
 const base: LookInput = {
   search: '',
-  savedTheme: null,
+  siteTheme: null,
   savedMode: null,
   prefersDark: false,
   defaultTheme: 'broadcast',
-  picker: false,
   modes: { broadcast: ['light', 'dark'], floodlight: ['dark'], clubhouse: ['light'] },
 };
 
@@ -42,17 +41,25 @@ describe('chooseLook', () => {
     });
   });
 
-  it('chooses the theme from a link, then the picker, then the default', () => {
-    expect(chooseLook({ ...base, search: '?theme=floodlight' }).theme).toBe('floodlight');
-    expect(chooseLook({ ...base, savedTheme: 'clubhouse' }).theme).toBe('broadcast');
-    expect(chooseLook({ ...base, savedTheme: 'clubhouse', picker: true }).theme).toBe('clubhouse');
+  it("chooses the theme from a link, then the admin's choice, then the build's default", () => {
+    expect(chooseLook({ ...base, search: '?theme=floodlight', siteTheme: 'clubhouse' }).theme).toBe(
+      'floodlight',
+    );
+    expect(chooseLook({ ...base, siteTheme: 'clubhouse' }).theme).toBe('clubhouse');
+    expect(chooseLook(base).theme).toBe('broadcast');
+  });
+
+  it("gives the admin's theme its own modes", () => {
+    expect(chooseLook({ ...base, siteTheme: 'floodlight', savedMode: 'light' })).toEqual({
+      theme: 'floodlight',
+      mode: 'dark',
+    });
   });
 
   it('ignores names that are not themes, even ones every object has', () => {
-    expect(chooseLook({ ...base, search: '?theme=toString', picker: true }).theme).toBe(
-      'broadcast',
-    );
-    expect(chooseLook({ ...base, savedTheme: 'neon', picker: true }).theme).toBe('broadcast');
+    expect(chooseLook({ ...base, search: '?theme=toString' }).theme).toBe('broadcast');
+    // A theme the admin chose that this version of the app no longer has.
+    expect(chooseLook({ ...base, siteTheme: 'neon' }).theme).toBe('broadcast');
   });
 
   it('runs on its own, as the script in index.html does', () => {

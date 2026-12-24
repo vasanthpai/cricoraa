@@ -4,13 +4,12 @@ import { COLUMNS, PAGE } from '../../components/page';
 import { countUnsynced } from '../../lib/outbox';
 import { queryClient } from '../../lib/query-client';
 import { supabase } from '../../lib/supabase';
-import { hasBothModes, themeFlags, useAppTheme } from '../../lib/theme';
+import { hasBothModes, useAppTheme } from '../../lib/theme';
 import { useIsAdmin } from '../admin/api';
 import { useMyPlayer } from '../players/api';
 import { useAuth } from '../auth/auth-context';
 import { displayName } from '../auth/stored-session';
 import { ModePicker } from './ModePicker';
-import { ThemePicker } from './ThemePicker';
 
 export function Account() {
   const auth = useAuth();
@@ -98,11 +97,10 @@ export function Account() {
           </section>
         </div>
         <div className="flex flex-col gap-6">
-          {/* Nothing to choose with a one-mode theme and the picker off. */}
-          {(themeFlags.picker || hasBothModes(theme)) && (
+          {/* The admin picks the theme for everyone (ADR 0026); people pick light or dark. */}
+          {hasBothModes(theme) && (
             <section aria-label="Look" className="flex flex-col gap-3">
               <h2 className="text-lg font-bold">Look</h2>
-              <ThemePicker />
               <ModePicker />
             </section>
           )}

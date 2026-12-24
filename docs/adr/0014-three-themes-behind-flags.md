@@ -1,6 +1,6 @@
 # 0014. Ship three themes behind flags, Floodlight by default
 
-- Status: accepted
+- Status: accepted; the theme picker and the choice of theme by build flag are replaced by the admin's site settings ([ADR 0026](0026-site-settings-by-the-admin.md))
 - Date: 2026-12-09
 
 ## Context

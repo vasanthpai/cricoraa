@@ -418,3 +418,34 @@ test('an admin copies a post about public matches, with names only on purpose', 
     'Sentry isn’t connected here',
   );
 });
+
+test('an admin chooses the home page for everyone in Site', async ({ page, request }, testInfo) => {
+  // The setting is shared by every test: change it from one project only, and put it back.
+  test.skip(testInfo.project.name !== 'desktop-chrome', 'changes a setting shared by every test');
+  const email = uniqueEmail('site');
+  await signInWithCode(page, request, email);
+  makeAdmin(email);
+  await page.goto('/admin/site');
+
+  const organizer = page.getByRole('radio', { name: 'Run the whole tournament' });
+  const tour = page.getByRole('radio', { name: 'Score it. Share it. Settle it.' });
+  const save = page.getByRole('button', { name: 'Save for everyone' });
+  await expect(page.getByRole('radio', { name: 'Broadcast' })).toBeChecked();
+  await expect(tour).toBeChecked();
+  // Nothing to save until something changes.
+  await expect(save).toBeDisabled();
+
+  await organizer.check();
+  await save.click();
+  await expect(page.getByRole('status')).toContainText('Saved');
+  try {
+    // Saved for everyone (who may read it: supabase/tests/site_settings_test.sql).
+    expect(psql('select home_layout from public.site_settings')).toBe('organizer');
+    await page.reload();
+    await expect(organizer).toBeChecked();
+  } finally {
+    await tour.check();
+    await save.click();
+    await expect(page.getByRole('status')).toContainText('Saved');
+  }
+});

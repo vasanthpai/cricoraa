@@ -11,6 +11,7 @@ import { MatchesTab } from './MatchesTab';
 import { OverviewTab } from './OverviewTab';
 import { PagesTab } from './PagesTab';
 import { PromotionTab } from './PromotionTab';
+import { SiteTab } from './SiteTab';
 
 const TABS = [
   { to: '/admin', label: 'Overview' },
@@ -19,6 +20,7 @@ const TABS = [
   { to: '/admin/pages', label: 'Pages' },
   { to: '/admin/promotion', label: 'Promotion' },
   { to: '/admin/blog', label: 'Blog' },
+  { to: '/admin/site', label: 'Site' },
 ];
 
 /** The admin panel (#75). Loaded only when opened; the database checks who is asking. */
@@ -53,7 +55,7 @@ export default function AdminPage() {
             Admin
           </h1>
           <p className="text-panel-muted text-sm">
-            How Cricoraa is doing, and the tools to fix a match or hide a page.
+            How Cricoraa is doing, the tools to fix a match or hide a page, and the site’s look.
           </p>
         </div>
         {access.data && <HealthSummary />}
@@ -96,6 +98,8 @@ export default function AdminPage() {
               <PagesTab />
             ) : tab === 'promotion' ? (
               <PromotionTab />
+            ) : tab === 'site' ? (
+              <SiteTab />
             ) : tab === 'blog' ? (
               postId ? (
                 <PostEditor id={postId === 'new' ? null : postId} />

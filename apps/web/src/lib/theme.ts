@@ -7,37 +7,16 @@ import {
   type ThemeId,
 } from '@cricoraa/themes';
 import { useEffect, useSyncExternalStore } from 'react';
-import { chooseLook, MODE_KEY, THEME_KEY } from './early-look';
+import { chooseLook, MODE_KEY, SITE_THEME_KEY } from './early-look';
 import { readFlags, THEME_MODES, type ThemeFlags } from './theme-flags';
 
 /**
- * Which look the app uses (ADR 0014, ADR 0025). Build flags (theme-flags.ts) pick the default
- * theme and whether people may choose one; a `?theme=` link previews any theme and `?mode=` a
- * mode. A theme with light and dark follows the phone unless the person picks one. After
- * Sentry/PostHog (#23) the flags can become remote feature flags.
+ * Which look the app uses (ADR 0014, ADR 0025, ADR 0026). The admin picks the theme for
+ * everyone in the site settings; until this phone has heard it, the build flag's default is
+ * used. A `?theme=` link previews any theme and `?mode=` a mode. A theme with light and dark
+ * follows the phone unless the person picks one: the mode is the only choice people make.
  */
 export { readFlags, THEME_MODES, type ThemeFlags };
-
-export function chooseTheme({
-  search,
-  saved,
-  flags,
-}: {
-  search: string;
-  saved: string | null;
-  flags: ThemeFlags;
-}): ThemeId {
-  const { theme } = chooseLook({
-    search,
-    savedTheme: saved,
-    savedMode: null,
-    prefersDark: false,
-    defaultTheme: flags.defaultTheme,
-    picker: flags.picker,
-    modes: THEME_MODES,
-  });
-  return isThemeId(theme) ? theme : flags.defaultTheme;
-}
 
 export const themeFlags = readFlags(import.meta.env);
 
@@ -84,11 +63,10 @@ export function rememberLinkTheme(search: string) {
 function appLook(): { theme: ThemeId; mode: ColorMode } {
   const look = chooseLook({
     search: linkSearch,
-    savedTheme: storage.get(THEME_KEY),
+    siteTheme: storage.get(SITE_THEME_KEY),
     savedMode: storage.get(MODE_KEY),
     prefersDark: prefersDark(),
     defaultTheme: themeFlags.defaultTheme,
-    picker: themeFlags.picker,
     modes: THEME_MODES,
   });
   const theme = isThemeId(look.theme) ? look.theme : themeFlags.defaultTheme;
@@ -105,8 +83,13 @@ export function applyAppLook(root: HTMLElement = document.documentElement) {
   applyTheme(root, appTheme(), appMode());
 }
 
-export function setAppTheme(theme: ThemeId) {
-  storage.set(THEME_KEY, theme);
+/**
+ * Keep the admin's theme from the site settings, for this visit and the next first paint. Only
+ * redraws when it changed, so checking the settings again costs nothing.
+ */
+export function rememberSiteTheme(theme: string) {
+  if (storage.get(SITE_THEME_KEY) === theme) return;
+  storage.set(SITE_THEME_KEY, theme);
   applyAppLook();
   notify();
 }

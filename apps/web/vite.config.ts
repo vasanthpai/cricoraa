@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { readFileSync } from 'node:fs';
-import { chooseLook, MODE_KEY, THEME_KEY } from './src/lib/early-look.ts';
+import { chooseLook, MODE_KEY, SITE_THEME_KEY } from './src/lib/early-look.ts';
 import { readFlags, THEME_MODES } from './src/lib/theme-flags.ts';
 
 /**
@@ -52,7 +52,8 @@ function liveConfig(): Plugin {
 /**
  * Sets the theme and mode before the first paint (ADR 0025), so a light page never flashes
  * dark while the app loads. The script is the app's own chooseLook, inlined with the build's
- * theme flags; the app runs the same function again once it starts.
+ * default theme; it reads the admin's theme as this phone last heard it (ADR 0026). The app runs
+ * the same function again once it starts.
  */
 function earlyLook(): Plugin {
   let env: Record<string, string> = {};
@@ -60,7 +61,7 @@ function earlyLook(): Plugin {
     name: 'cricoraa-early-look',
     configResolved(config) {
       env = { ...loadEnv(config.mode, config.envDir || process.cwd(), 'VITE_') };
-      for (const key of ['VITE_DEFAULT_THEME', 'VITE_THEME_PICKER']) {
+      for (const key of ['VITE_DEFAULT_THEME']) {
         if (process.env[key]) env[key] = process.env[key]!;
       }
     },
@@ -68,7 +69,6 @@ function earlyLook(): Plugin {
       const flags = readFlags(env);
       const settings = JSON.stringify({
         defaultTheme: flags.defaultTheme,
-        picker: flags.picker,
         modes: THEME_MODES,
       });
       const script = `(function () {
@@ -77,11 +77,10 @@ function earlyLook(): Plugin {
     var saved = function (key) { try { return localStorage.getItem(key); } catch (e) { return null; } };
     var look = (${chooseLook.toString()})({
       search: location.search,
-      savedTheme: saved(${JSON.stringify(THEME_KEY)}),
+      siteTheme: saved(${JSON.stringify(SITE_THEME_KEY)}),
       savedMode: saved(${JSON.stringify(MODE_KEY)}),
       prefersDark: window.matchMedia('(prefers-color-scheme: dark)').matches,
       defaultTheme: settings.defaultTheme,
-      picker: settings.picker,
       modes: settings.modes,
     });
     document.documentElement.setAttribute('data-theme', look.theme);

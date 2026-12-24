@@ -8,16 +8,16 @@ import {
 } from '@cricoraa/themes';
 
 /**
- * The build flags for the look (ADR 0014): the default theme and whether people may choose one.
- * Kept apart from theme.ts so vite.config.ts can read them too, for the early-look script.
+ * The build flag for the look (ADR 0014): the theme used until the admin's choice in the site
+ * settings reaches the phone (ADR 0026). Kept apart from theme.ts so vite.config.ts can read it
+ * too, for the early-look script.
  */
-export type ThemeFlags = { defaultTheme: ThemeId; picker: boolean };
+export type ThemeFlags = { defaultTheme: ThemeId };
 
 export function readFlags(env: Record<string, string | boolean | undefined>): ThemeFlags {
   const wanted = env.VITE_DEFAULT_THEME;
   return {
     defaultTheme: isThemeId(wanted) ? wanted : DEFAULT_THEME,
-    picker: env.VITE_THEME_PICKER === 'on',
   };
 }
 

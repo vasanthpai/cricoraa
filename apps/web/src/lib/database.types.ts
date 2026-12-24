@@ -399,6 +399,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"site_settings": {
+                  Row: {
+                    "home_layout": string,"id": boolean,"theme": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "home_layout"?: string,"id"?: boolean,"theme"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "home_layout"?: string,"id"?: boolean,"theme"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"stage_entrants": {
                   Row: {
                     "entrant": number,"stage_id": string,"team_id": string,"tournament_id": string
@@ -737,6 +751,9 @@ isOneToOne: false
                            },
 "admin_rebuild_score":
 { Args: { "p_admin_id": string,"p_last_seq": number,"p_match_id": string,"p_result"?: Json,"p_state": Json }; Returns: undefined
+                           },
+"admin_set_site_settings":
+{ Args: { "p_home_layout": string,"p_theme": string }; Returns: undefined
                            },
 "admin_show_page":
 { Args: { "p_id": string,"p_kind": string }; Returns: undefined
