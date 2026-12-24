@@ -124,7 +124,7 @@ export function ExampleScore() {
         <span className={`${ball} border-panel-muted border-2`}>•</span>
         <span className="text-panel-brand flex-1 text-right">NEED 18 OFF 9</span>
       </div>
-      <figcaption className="bg-surface text-ink border-line border-x border-b px-4 py-3 font-sans text-base">
+      <figcaption className="bg-surface text-ink border-line border-x border-b px-4 py-3 font-sans text-base normal-case">
         Tejas to Ravi, <strong>FOUR!</strong> Driven hard through the covers.
       </figcaption>
     </figure>

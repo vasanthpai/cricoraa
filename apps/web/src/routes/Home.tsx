@@ -8,6 +8,7 @@ import { MatchesToScore, RecentMatches } from '../features/matches/RecentMatches
 import { useMyTournaments } from '../features/tournaments/api';
 import { TournamentCard } from '../features/tournaments/TournamentCard';
 import { OrganizerHome } from '../features/home/OrganizerHome';
+import { TourHome } from '../features/home/TourHome';
 import { isHomeLayout, useHomeLayout } from '../lib/site-settings';
 import { DESKTOP, useMediaQuery } from '../lib/use-media-query';
 
@@ -20,41 +21,13 @@ export function Home() {
   return <VisitorHome />;
 }
 
-/**
- * The home page the admin chose in Site (ADR 0026); `?home=` previews another one. The phone
- * tour (`tour`) is still being built, so it shows the first home page meanwhile.
- */
+/** The home page the admin chose in Site (ADR 0026); `?home=` previews another one. */
 function VisitorHome() {
   const [params] = useSearchParams();
   const chosen = useHomeLayout();
   const preview = params.get('home');
   const layout = isHomeLayout(preview) ? preview : chosen;
-  if (layout === 'organizer') return <OrganizerHome />;
-  return <FirstHome />;
-}
-
-function FirstHome() {
-  const auth = useAuth();
-  return (
-    <main className="mx-auto flex max-w-md flex-col gap-6 p-6 lg:min-h-dvh lg:justify-center">
-      <div>
-        <h1 className="text-brand text-3xl font-bold">Cricoraa</h1>
-        <p className="text-ink-muted mt-1">
-          Score matches and run cricket tournaments — even offline.
-        </p>
-      </div>
-      {auth.status === 'signedOut' && (
-        <Link
-          to="/sign-in"
-          className="bg-brand text-brand-ink rounded-button cut px-4 py-3 text-center font-semibold"
-        >
-          Sign in
-        </Link>
-      )}
-      <DemoLink />
-      <Environment />
-    </main>
-  );
+  return layout === 'organizer' ? <OrganizerHome /> : <TourHome />;
 }
 
 /** What to do now on the left, the user's matches and tournaments on the right. */
