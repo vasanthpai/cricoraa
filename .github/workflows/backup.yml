@@ -39,8 +39,15 @@ jobs:
         with:
           version: 3.5.0
 
-      - name: Install age
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+      # The owner's key is post-quantum (age1pq1…), the default since age 1.4; Ubuntu's age is
+      # older. Pinned to the release file's fingerprint.
+      - name: Install age 1.4.0
+        run: |
+          curl -fsSL -o age.tgz \
+            https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  age.tgz" | sha256sum -c -
+          tar -xzf age.tgz && rm age.tgz
+          echo "$PWD/age" >> "$GITHUB_PATH"
 
       - name: Copy the database
         run: |
@@ -51,13 +58,6 @@ jobs:
 
       - name: Check the copy has what matters
         run: |
-          # A copy without the balls or the accounts is no copy: fail loudly rather than keep it.
-          for table in '"auth"."users"' '"public"."match_events"' '"public"."matches"' \
-                       '"public"."tournaments"' '"public"."site_settings"'; do
-            if ! grep -q "^COPY $table" copy/data.sql; then
-              echo "::error::The copy has no $table"; exit 1
-            fi
-          done
           # Row counts at copy time, for checking a restore against.
           psql "$DB_URL" -v ON_ERROR_STOP=1 -qAt -c "
             select json_build_object(
@@ -72,6 +72,22 @@ jobs:
               'pictures', (select count(*) from storage.objects where bucket_id = 'images'))
           " > copy/counts.json
           cat copy/counts.json
+          # Every table that has rows must be in the copy: a copy without the balls or the
+          # accounts is no copy. Empty tables are left out of it, so they can't be asked for.
+          need() {
+            local count
+            count=$(psql "$DB_URL" -v ON_ERROR_STOP=1 -qAt -c "select count(*) from $1")
+            if [ "$count" -gt 0 ] && ! grep -q "^COPY $2" copy/data.sql; then
+              echo "::error::The copy has no $2, which has $count rows"; exit 1
+            fi
+          }
+          need auth.users '"auth"."users"'
+          need public.matches '"public"."matches"'
+          need public.match_events '"public"."match_events"'
+          need public.tournaments '"public"."tournaments"'
+          need public.teams '"public"."teams"'
+          need public.players '"public"."players"'
+          need public.site_settings '"public"."site_settings"'
 
       - name: Copy the pictures
         run: |
