@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { CARD_GRID, COLUMNS, PAGE } from '../components/page';
 import { env } from '../lib/env';
 import { useAuth } from '../features/auth/auth-context';
@@ -7,6 +7,8 @@ import { InProgressMatches } from '../features/matches/InProgressMatches';
 import { MatchesToScore, RecentMatches } from '../features/matches/RecentMatches';
 import { useMyTournaments } from '../features/tournaments/api';
 import { TournamentCard } from '../features/tournaments/TournamentCard';
+import { OrganizerHome } from '../features/home/OrganizerHome';
+import { isHomeLayout, useHomeLayout } from '../lib/site-settings';
 import { DESKTOP, useMediaQuery } from '../lib/use-media-query';
 
 /** Signed out: what Cricoraa is and the way in. Signed in: a dashboard (ADR 0020). */
@@ -15,6 +17,24 @@ export function Home() {
   if (auth.status === 'signedIn') {
     return <Dashboard userId={auth.user.id} name={displayName(auth.user)} />;
   }
+  return <VisitorHome />;
+}
+
+/**
+ * The home page the admin chose in Site (ADR 0026); `?home=` previews another one. The phone
+ * tour (`tour`) is still being built, so it shows the first home page meanwhile.
+ */
+function VisitorHome() {
+  const [params] = useSearchParams();
+  const chosen = useHomeLayout();
+  const preview = params.get('home');
+  const layout = isHomeLayout(preview) ? preview : chosen;
+  if (layout === 'organizer') return <OrganizerHome />;
+  return <FirstHome />;
+}
+
+function FirstHome() {
+  const auth = useAuth();
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 p-6 lg:min-h-dvh lg:justify-center">
       <div>
