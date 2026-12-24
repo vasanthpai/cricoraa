@@ -1,6 +1,8 @@
 import type { AdminRequest, AdminResponse, ErrorsRequest, ErrorsResponse } from '@cricoraa/sync';
+import type { ThemeId } from '@cricoraa/themes';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { forgetMatch } from '../../lib/outbox';
+import { siteSettingsKey, type HomeLayout } from '../../lib/site-settings';
 import { env } from '../../lib/env';
 import { supabase } from '../../lib/supabase';
 import { sync } from '../../lib/sync-client';
@@ -241,3 +243,18 @@ export function useFreeLock(matchId: string) {
 /** The database said no: not an admin. */
 export const isRefused = (error: unknown) =>
   typeof error === 'object' && error !== null && (error as { code?: string }).code === '42501';
+
+/** The admin's theme and home page for everyone (ADR 0026). */
+export function useSaveSiteSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ theme, homeLayout }: { theme: ThemeId; homeLayout: HomeLayout }) => {
+      const { error } = await client().rpc('admin_set_site_settings', {
+        p_theme: theme,
+        p_home_layout: homeLayout,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: siteSettingsKey }),
+  });
+}

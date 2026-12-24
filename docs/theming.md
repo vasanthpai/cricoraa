@@ -34,13 +34,13 @@ Three things give Broadcast its look; the other themes set them so nothing shows
 - **Setup controls:** choices are cards with a thick brand edge when picked (the radio covers the card, so a tap anywhere picks it); numbers have − and + either side of the field; on/off rules are checkboxes drawn as switches (`SWITCH`), still read as checkboxes.
 - **Heading mark:** a slanted brand-coloured bar before section titles; not before a card title inside a link (blog cards), in a dialog, or on a fold button.
 
-## Choosing the theme (feature flags)
+## Choosing the theme
 
-- `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme everyone gets. Unset: `broadcast`. Floodlight was the default until v0.2.
-- `VITE_THEME_PICKER=on` (GitHub variable `THEME_PICKER`): shows the Theme picker in Account; the choice is saved on the phone. Off by default.
-- `?theme=clubhouse` on any link previews a theme for that visit, even with the picker off.
+- **Admin → Site** ([ADR 0026](adr/0026-site-settings-by-the-admin.md)): the theme everyone gets, saved in `site_settings`. The phone keeps the last theme it heard, so the next visit paints in it straight away.
+- `VITE_DEFAULT_THEME` (GitHub variable `DEFAULT_THEME`): the theme used until the phone has heard the admin's choice, on a first visit. Unset: `broadcast`. Floodlight was the default until v0.2.
+- `?theme=clubhouse` on any link previews a theme for that visit.
 - `?mode=dark` (or `light`) previews a mode for that visit, for a theme that has it.
-- After Sentry/PostHog (#23) these can become remote feature flags.
+- People don't choose the theme; the theme picker and `VITE_THEME_PICKER` were removed in ADR 0026.
 
 ## Light and dark
 

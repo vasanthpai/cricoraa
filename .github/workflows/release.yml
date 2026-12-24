@@ -76,7 +76,6 @@ jobs:
           SENTRY_ORG: ${{ vars.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
           VITE_DEFAULT_THEME: ${{ vars.DEFAULT_THEME }}
-          VITE_THEME_PICKER: ${{ vars.THEME_PICKER }}
 
       # Run from apps/web so wrangler also deploys the Pages Functions in apps/web/functions.
       - name: Deploy to Cloudflare Pages (production branch)
