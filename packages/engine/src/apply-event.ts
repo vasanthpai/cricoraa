@@ -292,6 +292,8 @@ function startInnings(
     nonStrikerId: e.nonStrikerId,
     bowlerId: e.bowlerId,
     previousOverBowlerId: null,
+    thisOverBowlerIds: [],
+    previousOverBowlerIds: [],
     battingOrder: [],
     batters: {},
     bowlers: {},
@@ -375,8 +377,17 @@ function bowlerChange(
         : 'This bowler change was recorded mid-over, but a new over is starting.',
     );
   }
-  if (atOverStart && playerId === inn.previousOverBowlerId) {
-    return fail('consecutiveOvers', 'A bowler cannot bowl two overs in a row.');
+  // Law 17.6: not two overs in a row, nor parts of them. Mid-over, the replacement can't be
+  // the last over's bowler either.
+  const lastOver =
+    inn.previousOverBowlerIds ?? (inn.previousOverBowlerId ? [inn.previousOverBowlerId] : []);
+  if (lastOver.includes(playerId)) {
+    return fail(
+      'consecutiveOvers',
+      atOverStart
+        ? 'A bowler cannot bowl two overs in a row, or parts of them.'
+        : 'This bowler bowled the last over, so cannot bowl any of this one.',
+    );
   }
   if (
     inn.superOver !== null &&
@@ -505,6 +516,8 @@ function ball(state: MatchState, inn: InningsState, e: BallEvent): EngineResult<
   // Bowler: byes and leg byes are not charged; wides and no-ball penalties are.
   ensureBowler(inn, bowlerId);
   const bowler = inn.bowlers[bowlerId]!;
+  inn.thisOverBowlerIds ??= [];
+  if (!inn.thisOverBowlerIds.includes(bowlerId)) inn.thisOverBowlerIds.push(bowlerId);
   bowler.runs += e.batRuns + (isWide || isNoBall ? penalty : 0) + (isWide ? e.extraRuns : 0);
   if (legal) bowler.legalBalls += 1;
   if (isWide) bowler.wides += 1;
@@ -551,6 +564,8 @@ function ball(state: MatchState, inn: InningsState, e: BallEvent): EngineResult<
   if (legal && inn.legalBalls % c.ballsPerOver === 0) {
     swapStrike(inn);
     inn.previousOverBowlerId = bowlerId;
+    inn.previousOverBowlerIds = inn.thisOverBowlerIds ?? [bowlerId];
+    inn.thisOverBowlerIds = [];
     inn.bowlerId = null;
   }
 

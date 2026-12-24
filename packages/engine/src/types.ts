@@ -43,6 +43,13 @@ export interface InningsState {
   /** `null` between overs: a `bowlerChange` event must come before the next ball. */
   bowlerId: string | null;
   previousOverBowlerId: string | null;
+  /**
+   * Who bowled a delivery in this over and in the last finished one: more than one when a bowler
+   * was replaced during the over. None of the last over's may bowl the next (Law 17.6).
+   * Optional: snapshots saved before this field replay without it.
+   */
+  thisOverBowlerIds?: string[];
+  previousOverBowlerIds?: string[];
   battingOrder: string[];
   batters: Record<string, BatterStats>;
   bowlers: Record<string, BowlerStats>;
