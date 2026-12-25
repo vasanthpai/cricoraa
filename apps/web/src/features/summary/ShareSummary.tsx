@@ -5,7 +5,7 @@ import { ImageShareSheet } from '../../components/ImageShareSheet';
 import type { MatchDetails } from '../matches/api';
 import { scorecard } from '../scoring/scorecard';
 import { useAuth } from '../auth/auth-context';
-import { rosterOf } from '../scoring/use-scoring';
+import { rosterOf } from '../scoring/roster';
 import { useMatchCardUpload } from './match-card';
 import { matchSummary, type MatchSummary } from './summary';
 import { summaryCardPng } from './summary-card';

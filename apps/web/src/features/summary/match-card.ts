@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { IMAGE_BUCKET } from '../../lib/image-url';
-import { db } from '../../lib/outbox';
 import { supabase } from '../../lib/supabase';
 import { reportError } from '../../lib/telemetry';
 import type { MatchSummary } from './summary';
 import { matchCardPath, matchCardUrl } from './match-card-url';
 import { previewCardJpeg } from './preview-card';
+
+// Loaded when an action needs it, so pages that only read (the live page) skip the outbox.
+const outbox = () => import('../../lib/outbox');
 
 export { matchCardPath, matchCardUrl };
 
@@ -48,7 +50,11 @@ export function useMatchCardUpload(
     const client = supabase;
     let cancelled = false;
     void (async () => {
-      if ((await db.settings.get(settingKey(match.id)))?.value === key || cancelled) return;
+      if (
+        (await (await outbox()).db.settings.get(settingKey(match.id)))?.value === key ||
+        cancelled
+      )
+        return;
       const blob = await previewCardJpeg(summary);
       if (cancelled) return;
       const { error } = await client.storage
@@ -60,7 +66,7 @@ export function useMatchCardUpload(
           cacheControl: '300',
         });
       if (error) throw error;
-      await db.settings.put({ key: settingKey(match.id), value: key });
+      await (await outbox()).db.settings.put({ key: settingKey(match.id), value: key });
     })().catch((error: unknown) => reportError(error, { where: 'matchCard', matchId: match.id }));
     return () => {
       cancelled = true;
