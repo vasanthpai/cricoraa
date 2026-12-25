@@ -14,6 +14,7 @@ test('a viewer without an account follows the live score as balls are scored', a
   await signInWithCode(page, request, uniqueEmail('live'));
   await setUpMatch(page);
   await page.getByRole('link', { name: 'Start scoring' }).click();
+  await page.waitForURL(/\/matches\/([^/]+)\/score/);
   const matchId = /\/matches\/([^/]+)\/score/.exec(page.url())![1]!;
 
   // Someone the scorer sent the link to: a fresh browser, not signed in.

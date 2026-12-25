@@ -46,6 +46,7 @@ test('an admin finds a stuck match, rebuilds its score and frees the scoring pho
   const email = uniqueEmail('support');
   await signInWithCode(page, request, email);
   await setUpMatch(page);
+  await page.waitForURL(/[0-9a-f-]{36}/);
   const matchId = /[0-9a-f-]{36}/.exec(page.url())![0];
   await page.getByRole('link', { name: 'Start scoring' }).click();
   const pick = (group: string, name: string) =>
@@ -384,6 +385,7 @@ test('an admin copies a post about public matches, with names only on purpose', 
   const email = uniqueEmail('promoter');
   await signInWithCode(page, request, email);
   await setUpMatch(page);
+  await page.waitForURL(/[0-9a-f-]{36}/);
   const matchId = /[0-9a-f-]{36}/.exec(page.url())![0];
   // A finished match, as the server stores it.
   psql(
