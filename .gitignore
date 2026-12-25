@@ -32,3 +32,6 @@ supabase/functions/_shared/engine.js
 
 # Local Cloudflare Pages runs (wrangler pages dev)
 .wrangler/
+
+# Lighthouse CI reports
+.lighthouseci/

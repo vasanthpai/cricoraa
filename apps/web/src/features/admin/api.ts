@@ -17,28 +17,7 @@ function client() {
   return supabase;
 }
 
-/** Whether this account is an admin, as the database sees it. */
-export function useAdminAccess(userId: string | null, enabled = true) {
-  return useQuery({
-    queryKey: ['admin', 'is', userId],
-    enabled: enabled && userId !== null,
-    staleTime: Infinity,
-    retry: false,
-    queryFn: async () => {
-      const { data, error } = await client().rpc('is_platform_admin');
-      if (error) throw error;
-      return data;
-    },
-  });
-}
-
-/**
- * Whether to show the way into the admin panel. Only tidiness: the database checks every admin
- * function itself (ADR 0021).
- */
-export function useIsAdmin(userId: string | null, enabled = true): boolean {
-  return useAdminAccess(userId, enabled).data === true;
-}
+export { useAdminAccess, useIsAdmin } from './access';
 
 export function useAdminOverview(days: number) {
   return useQuery({

@@ -29,6 +29,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      # Fails when the first page or the offline copy grows past its budget.
+      - run: pnpm size
       - run: pnpm build:functions
 
   database:
@@ -109,6 +111,16 @@ jobs:
       - run: pnpm test:robot
         env:
           ROBOT_MATCHES: '2'
+      # Speed, accessibility and good practice on a throttled phone (lighthouserc.cjs).
+      - name: Lighthouse
+        run: pnpm dlx @lhci/cli@0.18.0 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          retention-days: 7
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
