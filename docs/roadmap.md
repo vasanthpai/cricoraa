@@ -109,7 +109,13 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Daily backups of production and one practised restore (before the first real tournament): a nightly locked copy, restore practised on 2026-12-24; the paid plan follows before the first real tournament ([ADR 0027](adr/0027-nightly-locked-backups.md))
 - [x] Blog with match stories and stats articles ([plan](plans/blog.md), #81)
 - [x] Match card image in the live link preview (#62)
-- [ ] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player
+- [ ] Faster first load: each page's code loads when opened; a size budget and Lighthouse CI on every PR ([plan](plans/lists-squads-and-speed.md))
+- [ ] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player. A Matches page in the menu with filters, sort and "Load more" ([plan](plans/lists-squads-and-speed.md))
+- [ ] Tournaments list: filters, sort and "Load more"
+- [ ] Admin: a list of every match with filters and search, and a Tournaments tab
+- [ ] Past players in a team squad, bring them back; start a tournament squad from the last one
+- [ ] Picking the XI: same XI as last match, select all, clear
+- [ ] Health checks: real-phone speed, accessibility (axe), memory in the nightly robot, database advisors; a load test before the first big tournament
 - [x] Broadcast theme with light and dark modes, following the phone; the new default ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md))
 - [x] New home page as the product page: mockup with 2–3 directions first, then how it works, what's different, screenshots, questions ([plan](plans/growth-and-earning.md#home-page)). Two pages, the admin picks one in Site ([ADR 0026](adr/0026-site-settings-by-the-admin.md)): the phone tour (the default) and organizer first
 - [ ] Roles written down in an ADR: one person can wear several hats ([plan](plans/growth-and-earning.md#roles))
