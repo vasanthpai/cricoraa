@@ -61,6 +61,8 @@ select lives_ok($$ select public.admin_hide_page('match', '30000000-0000-0000-00
 
 -- ─── Visitors ────────────────────────────────────────────────────────────────
 set local role anon;
+-- A visitor has no account: no claims left over from the admin above.
+select set_config('request.jwt.claims', '', true);
 select is(pg_temp.ids(), '6,2,1', 'a visitor sees public matches, newest first: not private, hidden or unset ones');
 select is(pg_temp.ids(p_oldest => true), '1,2,6', 'or oldest first');
 select is(pg_temp.ids(p_status => 'live'), '1', 'live only');

@@ -100,7 +100,10 @@ test('an admin finds a stuck match, rebuilds its score and frees the scoring pho
   ]);
   await expect(checks).toContainText('Another phone is the scoring phone');
 
-  await page.getByRole('link', { name: 'Matches', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Admin' })
+    .getByRole('link', { name: 'Matches', exact: true })
+    .click();
   await page.getByLabel('Match link or ID').fill('Lions v Tigers');
   await page.getByRole('button', { name: 'Find' }).click();
   await expect(page.getByText('There’s no match ID in that.')).toBeVisible();
