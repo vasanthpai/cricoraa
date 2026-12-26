@@ -123,6 +123,9 @@ export function useMatchList(filters: MatchListFilters, limit = PAGE_SIZE) {
     queryKey: [...matchListKeys.list(filters), limit],
     initialPageParam: null as { at: string; id: string } | null,
     queryFn: ({ pageParam }) => fetchMatchList(filters, pageParam, limit),
+    // Fetched again each time the list opens (the app's default waits 30 s), so what the user
+    // just made is there when they come back; the rows already loaded show meanwhile.
+    staleTime: 0,
     // A short page is the last one.
     getNextPageParam: (page) => {
       const last = page.at(-1);

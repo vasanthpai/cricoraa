@@ -55,6 +55,9 @@ export function useTournamentList(filters: TournamentListFilters) {
     queryKey: ['tournamentList', filters],
     initialPageParam: null as { at: string; id: string } | null,
     queryFn: ({ pageParam }) => fetchTournamentList(filters, pageParam),
+    // Fetched again each time the list opens (the app's default waits 30 s), so what the user
+    // just made is there when they come back; the rows already loaded show meanwhile.
+    staleTime: 0,
     // A short page is the last one.
     getNextPageParam: (page) => {
       const last = page.at(-1);
