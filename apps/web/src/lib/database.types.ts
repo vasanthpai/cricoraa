@@ -929,11 +929,11 @@ isOneToOne: false
 "save_structure":
 { Args: { "p_stages": Json,"p_tournament_id": string }; Returns: undefined
                            },
-"set_past_player":
-{ Args: { "p_past": boolean,"p_player_id": string,"p_team_id": string }; Returns: undefined
-                           },
 "set_captain":
 { Args: { "p_player_id"?: string,"p_team_id": string }; Returns: undefined
+                           },
+"set_past_player":
+{ Args: { "p_past": boolean,"p_player_id": string,"p_team_id": string }; Returns: undefined
                            },
 "stage_conditions":
 { Args: { "p_stage_id": string }; Returns: Json
