@@ -12,11 +12,13 @@ import { OverviewTab } from './OverviewTab';
 import { PagesTab } from './PagesTab';
 import { PromotionTab } from './PromotionTab';
 import { SiteTab } from './SiteTab';
+import { TournamentsTab } from './TournamentsTab';
 
 const TABS = [
   { to: '/admin', label: 'Overview' },
   { to: '/admin/health', label: 'System health' },
   { to: '/admin/matches', label: 'Matches' },
+  { to: '/admin/tournaments', label: 'Tournaments' },
   { to: '/admin/pages', label: 'Pages' },
   { to: '/admin/promotion', label: 'Promotion' },
   { to: '/admin/blog', label: 'Blog' },
@@ -94,6 +96,8 @@ export default function AdminPage() {
               <HealthTab />
             ) : tab === 'matches' ? (
               <MatchesTab />
+            ) : tab === 'tournaments' ? (
+              <TournamentsTab />
             ) : tab === 'pages' ? (
               <PagesTab />
             ) : tab === 'promotion' ? (

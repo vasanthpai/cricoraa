@@ -10,6 +10,13 @@ import { matchKeys } from '../matches/api';
 import type { AdminHealth, AdminMatch } from './health';
 import type { AdminOverview } from './overview';
 import type { AdminHighlights } from './promotion';
+import type {
+  AdminList,
+  AdminMatchRow,
+  AdminTournamentRow,
+  MatchListFilters,
+  TournamentListFilters,
+} from './lists';
 import type { AdminPageInfo, HiddenPageRow, PageKey } from './pages';
 
 function client() {
@@ -137,6 +144,44 @@ export function useAdminMatch(matchId: string) {
       const { data, error } = await client().rpc('admin_match', { p_match_id: matchId });
       if (error) throw error;
       return data as unknown as AdminMatch | null;
+    },
+  });
+}
+
+/** One page of every match, for the Matches tab. */
+export function useAdminMatchList(filters: MatchListFilters) {
+  return useQuery({
+    queryKey: ['admin', 'matchList', filters],
+    // The old page stays on screen while the next one loads.
+    placeholderData: (previous: AdminList<AdminMatchRow> | undefined) => previous,
+    retry: (count, error) => !isRefused(error) && count < 2,
+    queryFn: async () => {
+      const { data, error } = await client().rpc('admin_list_matches', {
+        p_status: filters.status ?? undefined,
+        p_problem: filters.problem ?? undefined,
+        p_search: filters.search || undefined,
+        p_page: filters.page,
+      });
+      if (error) throw error;
+      return data as unknown as AdminList<AdminMatchRow>;
+    },
+  });
+}
+
+/** One page of every tournament, for the Tournaments tab. */
+export function useAdminTournamentList(filters: TournamentListFilters) {
+  return useQuery({
+    queryKey: ['admin', 'tournamentList', filters],
+    placeholderData: (previous: AdminList<AdminTournamentRow> | undefined) => previous,
+    retry: (count, error) => !isRefused(error) && count < 2,
+    queryFn: async () => {
+      const { data, error } = await client().rpc('admin_list_tournaments', {
+        p_status: filters.status ?? undefined,
+        p_search: filters.search || undefined,
+        p_page: filters.page,
+      });
+      if (error) throw error;
+      return data as unknown as AdminList<AdminTournamentRow>;
     },
   });
 }

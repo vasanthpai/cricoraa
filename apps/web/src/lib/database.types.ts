@@ -737,6 +737,12 @@ isOneToOne: false
 "admin_highlights":
 { Args: { "p_this_month": boolean }; Returns: Json
                            },
+"admin_list_matches":
+{ Args: { "p_page"?: number,"p_problem"?: string,"p_search"?: string,"p_status"?: string }; Returns: Json
+                           },
+"admin_list_tournaments":
+{ Args: { "p_page"?: number,"p_search"?: string,"p_status"?: string }; Returns: Json
+                           },
 "admin_match":
 { Args: { "p_match_id": string }; Returns: Json
                            },

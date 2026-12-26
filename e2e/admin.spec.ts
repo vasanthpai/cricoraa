@@ -104,12 +104,21 @@ test('an admin finds a stuck match, rebuilds its score and frees the scoring pho
     .getByRole('navigation', { name: 'Admin' })
     .getByRole('link', { name: 'Matches', exact: true })
     .click();
-  await page.getByLabel('Match link or ID').fill('Lions v Tigers');
+  // Every match is listed; the start of its ID finds this one.
+  const search = page.getByLabel('Team, tournament, or match link or ID');
+  await search.fill(matchId.slice(0, 13));
   await page.getByRole('button', { name: 'Find' }).click();
-  await expect(page.getByText('There’s no match ID in that.')).toBeVisible();
-  await page.getByLabel('Match link or ID').fill(`https://cricoraa.example/m/${matchId}`);
-  await page.getByRole('button', { name: 'Find' }).click();
+  const list = page.getByRole('region', { name: 'Every match' });
+  await expect(list.getByRole('row')).toHaveCount(2);
+  await expect(list.getByRole('row').nth(1)).toContainText('Live');
+  await list.getByRole('link', { name: 'Lions v Tigers' }).click();
   const match = page.getByRole('region', { name: 'Match' });
+  await expect(match.getByRole('heading', { name: 'Lions v Tigers' })).toBeVisible();
+  // Back to the list, and a pasted link opens its match straight away.
+  await page.getByRole('link', { name: '← All matches' }).click();
+  await expect(list.getByRole('row')).toHaveCount(2);
+  await search.fill(`https://cricoraa.example/m/${matchId}`);
+  await page.getByRole('button', { name: 'Find' }).click();
   await expect(match.getByRole('heading', { name: 'Lions v Tigers' })).toBeVisible();
   await expect(match).toContainText('Another phone is the scoring phone (entry 3, once)');
 
@@ -379,6 +388,29 @@ test('an admin hides a public match and a tournament, and shows them again', asy
   await page.goto(`/t/${slug}`);
   await expect(notice).toContainText('Its matches are hidden too');
   await expect(page.getByRole('button', { name: 'Share' })).toHaveCount(0);
+
+  // The Tournaments tab lists it as hidden, and leads back to showing it.
+  await admin
+    .getByRole('navigation', { name: 'Admin' })
+    .getByRole('link', { name: 'Tournaments' })
+    .click();
+  await admin.getByLabel('Name, link, ground, organizer or ID').fill(slug);
+  await admin.getByRole('button', { name: 'Find' }).click();
+  const tournaments = admin.getByRole('region', { name: 'Every tournament' });
+  await expect(tournaments.getByRole('row')).toHaveCount(2);
+  await expect(tournaments.getByRole('row').nth(1)).toContainText('Hidden');
+  await expect(tournaments.getByRole('link', { name: 'Hide Me Cup' })).toHaveAttribute(
+    'href',
+    `/t/${slug}`,
+  );
+  await tournaments.getByRole('link', { name: 'Show it again' }).click();
+  await expect(found.getByRole('button', { name: 'Show it again' })).toBeVisible();
+
+  // A private tournament is found by its ID only, and shows no name.
+  psql(`update public.tournaments set visibility = 'private' where slug = '${slug}'`);
+  await admin.goto(`/admin/tournaments?q=${slug}`);
+  await expect(tournaments).toHaveCount(0);
+  await expect(admin.getByText('No tournaments fit these filters.')).toBeVisible();
 });
 
 test('an admin copies a post about public matches, with names only on purpose', async ({
