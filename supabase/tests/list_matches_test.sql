@@ -22,17 +22,17 @@ insert into public.players (id, name, owner_id, profile_id) values
 insert into public.matches (id, home_team_id, away_team_id, playing_conditions, created_by, status, visibility, toss, created_at)
 values
   ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002',
-   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'live', 'public', '{}', '2026-12-20 10:00+00'),
+   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'live', 'public', '{}', '2099-12-20 10:00+00'),
   ('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002',
-   '{"oversPerInnings": 10, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'completed', 'public', '{}', '2026-12-21 10:00+00'),
+   '{"oversPerInnings": 10, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'completed', 'public', '{}', '2099-12-21 10:00+00'),
   ('30000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002',
-   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'live', 'private', '{}', '2026-12-22 10:00+00'),
+   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'live', 'private', '{}', '2099-12-22 10:00+00'),
   ('30000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002',
-   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'live', 'public', '{}', '2026-12-23 10:00+00'),
+   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'live', 'public', '{}', '2099-12-23 10:00+00'),
   ('30000000-0000-0000-0000-000000000005', '10000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002',
-   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'scheduled', 'public', null, '2026-12-24 10:00+00'),
+   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000b2', 'scheduled', 'public', null, '2099-12-24 10:00+00'),
   ('30000000-0000-0000-0000-000000000006', '10000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000002',
-   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000d4', 'completed', 'public', '{}', '2026-12-25 10:00+00');
+   '{"oversPerInnings": 5, "ballsPerOver": 6}', '00000000-0000-0000-0000-0000000000d4', 'completed', 'public', '{}', '2099-12-25 10:00+00');
 insert into public.match_players (match_id, team_id, player_id) values
   ('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001');
 insert into public.match_snapshots (match_id, state, last_seq) values
@@ -44,6 +44,7 @@ create function pg_temp.be(who text) returns void language sql as $$
   select set_config('request.jwt.claims',
     json_build_object('sub', '00000000-0000-0000-0000-0000000000' || who, 'role', 'authenticated')::text, true);
 $$;
+-- Test rows are dated 2099 so they sort first among any rows already there.
 -- The last digit of each listed match, in order: '6,2,1'.
 create function pg_temp.ids(p_scope text default 'public', p_status text default null,
   p_overs int default null, p_search text default null, p_oldest boolean default false,
@@ -53,7 +54,9 @@ returns text language sql as $$
   from (
     select id, row_number() over () n
     from public.list_matches(p_scope, p_status, p_overs, p_search, p_oldest, p_after_at, p_after_id, p_limit)
-  ) l;
+  ) l
+  -- Only this test's rows: a local database may hold others.
+  where id::text like '30000000-%';
 $$;
 
 select pg_temp.be('a1');
@@ -64,7 +67,9 @@ set local role anon;
 -- A visitor has no account: no claims left over from the admin above.
 select set_config('request.jwt.claims', '', true);
 select is(pg_temp.ids(), '6,2,1', 'a visitor sees public matches, newest first: not private, hidden or unset ones');
-select is(pg_temp.ids(p_oldest => true), '1,2,6', 'or oldest first');
+-- Oldest first starts from 2099, after any older rows a local database holds.
+select is(pg_temp.ids(p_oldest => true, p_after_at => '2099-01-01', p_after_id => '00000000-0000-0000-0000-000000000000'),
+  '1,2,6', 'or oldest first');
 select is(pg_temp.ids(p_status => 'live'), '1', 'live only');
 select is(pg_temp.ids(p_status => 'finished'), '6,2', 'finished only');
 select is(pg_temp.ids(p_overs => 10), '2', 'by overs');
@@ -77,7 +82,7 @@ select throws_ok($$ select pg_temp.ids(p_status => 'over') $$, '22023', null, 'a
 
 -- ─── Load more ───────────────────────────────────────────────────────────────
 select is(pg_temp.ids(p_limit => 2), '6,2', 'a page of two');
-select is(pg_temp.ids(p_after_at => '2026-12-21 10:00+00', p_after_id => '30000000-0000-0000-0000-000000000002'),
+select is(pg_temp.ids(p_after_at => '2099-12-21 10:00+00', p_after_id => '30000000-0000-0000-0000-000000000002'),
   '1', 'then the rest after the last row shown');
 select throws_ok($$ select pg_temp.ids(p_after_at => now()) $$, '22023', null, 'the last row needs its time and id');
 

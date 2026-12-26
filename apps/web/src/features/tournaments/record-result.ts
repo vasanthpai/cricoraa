@@ -1,7 +1,5 @@
 import { replay } from '@cricoraa/engine';
 import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
-import { appendEvent, loadEvents } from '../../lib/outbox';
-import { restoreFromServer, sync } from '../../lib/sync-client';
 import { fetchMatch } from '../matches/api';
 
 export type RecordOutcome =
@@ -23,6 +21,12 @@ export async function recordMatchEvent(
   takeOver = false,
 ): Promise<RecordOutcome> {
   const failed = (message: string): RecordOutcome => ({ kind: 'failed', message });
+  // Loaded here, when a result is recorded: visitors to the public tournament page, which
+  // shares this code, never download the outbox and sync.
+  const [{ appendEvent, loadEvents }, { restoreFromServer, sync }] = await Promise.all([
+    import('../../lib/outbox'),
+    import('../../lib/sync-client'),
+  ]);
   const claim = await sync.claim(matchId, takeOver);
   if (claim.kind === 'held') return { kind: 'held' };
   if (claim.kind === 'notAllowed') return failed('Only the organizer can record this result.');
