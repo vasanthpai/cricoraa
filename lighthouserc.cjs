@@ -17,6 +17,8 @@ module.exports = {
       settings: { onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'] },
     },
     assert: {
+      // Speed scores jump on shared CI machines (one run of three can drop 25 points), so the
+      // median of the three runs is checked, not the run Lighthouse calls typical.
       assertMatrix: [
         {
           matchingUrlPattern: '.*',
@@ -34,7 +36,7 @@ module.exports = {
         {
           matchingUrlPattern: '^(?!.*/t/).*$',
           assertions: {
-            'categories:performance': ['error', { minScore: 0.8, aggregationMethod: 'median-run' }],
+            'categories:performance': ['error', { minScore: 0.8, aggregationMethod: 'median' }],
           },
         },
         {
@@ -42,7 +44,7 @@ module.exports = {
           // today. Back to 0.8 once PR 3 of plans/lists-squads-and-speed.md splits them out.
           matchingUrlPattern: '.*/t/.*',
           assertions: {
-            'categories:performance': ['error', { minScore: 0.7, aggregationMethod: 'median-run' }],
+            'categories:performance': ['error', { minScore: 0.7, aggregationMethod: 'median' }],
           },
         },
       ],
