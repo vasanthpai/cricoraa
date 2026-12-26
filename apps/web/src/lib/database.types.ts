@@ -843,6 +843,11 @@ isOneToOne: false
 "is_team_manager":
 { Args: { "p_team_id": string }; Returns: boolean
                            },
+"list_matches":
+{ Args: { "p_after_at"?: string,"p_after_id"?: string,"p_limit"?: number,"p_oldest_first"?: boolean,"p_overs"?: number,"p_scope"?: string,"p_search"?: string,"p_status"?: string }; Returns: {
+              "away": Json,"balls_per_over": number,"home": Json,"id": string,"innings": Json,"overs": number,"played_at": string,"result": Json,"status": string,"tournament_id": string,"tournament_name": string,"tournament_slug": string
+            }[]
+                           },
 "manages_player":
 { Args: { "p_player_id": string }; Returns: boolean
                            },

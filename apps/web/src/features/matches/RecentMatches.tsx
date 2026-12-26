@@ -58,7 +58,12 @@ export function RecentMatches({ userId }: { userId: string }) {
 
   return (
     <section aria-label="Your matches" className="flex flex-col gap-3">
-      <h2 className="text-lg font-bold">Your matches</h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-bold">Your matches</h2>
+        <Link to="/matches" className="text-brand font-display font-bold tracking-wide uppercase">
+          See all
+        </Link>
+      </div>
       <ul className={LIST}>
         {matches.data.map((match) => (
           <li key={match.id}>
