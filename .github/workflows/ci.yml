@@ -45,6 +45,9 @@ jobs:
         run: supabase db start
       - name: Lint database (RLS, functions)
         run: supabase db lint --level warning
+      # Supabase's security and performance checks; accepted ones are listed in the script.
+      - name: Database advisors
+        run: scripts/db-advisors.sh
       - name: Row Level Security tests (pgTAP)
         run: supabase test db
       - name: Database types match the migrations
@@ -108,6 +111,8 @@ jobs:
       - run: pnpm test:e2e
       # The two shortest matches (a hand-written one and a real one) tapped in by the robot scorer;
       # the nightly Robot scorer workflow runs them all.
+      # Each match adds a memory line under this heading (e2e/support/memory.ts).
+      - run: echo "### Robot scorer memory" >> "$GITHUB_STEP_SUMMARY"
       - run: pnpm test:robot
         env:
           ROBOT_MATCHES: '2'
