@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { getPreset, type PlayingConditions } from '@cricoraa/schema';
 import {
+  NO_XI,
+  sameXi,
+  selectAll,
+  xiFromLast,
   battingFirst,
   bowlingPlan,
   conditionsFrom,
@@ -295,5 +299,40 @@ describe('togglePlayer', () => {
       captainId: null,
       keeperId: null,
     });
+  });
+});
+
+describe('XI shortcuts', () => {
+  const last = { playerIds: ['a', 'b', 'c'], captainId: 'a', keeperId: 'c' };
+
+  it('takes the last XI from who can play now, dropping captaincy and keeping with them', () => {
+    expect(xiFromLast(last, ['a', 'b', 'c', 'd'], 3)).toEqual(last);
+    expect(xiFromLast(last, ['b', 'c', 'd'], 3)).toEqual({
+      playerIds: ['b', 'c'],
+      captainId: null,
+      keeperId: 'c',
+    });
+    expect(xiFromLast(last, ['d'], 3)).toBeNull();
+    // A bigger XI than this format takes is no shortcut.
+    expect(xiFromLast(last, ['a', 'b', 'c'], 2)).toBeNull();
+  });
+
+  it('selects all only when the squad has exactly enough players', () => {
+    expect(selectAll(NO_XI, ['a', 'b'], 3, null)).toBeNull();
+    expect(selectAll(NO_XI, ['a', 'b', 'c', 'd'], 3, null)).toBeNull();
+    expect(selectAll(NO_XI, ['a', 'b', 'c'], 3, 'b')).toEqual({
+      playerIds: ['a', 'b', 'c'],
+      captainId: 'b',
+      keeperId: null,
+    });
+    // A captain and keeper already chosen stay.
+    expect(
+      selectAll({ playerIds: ['c'], captainId: 'c', keeperId: 'c' }, ['a', 'b', 'c'], 3, 'b'),
+    ).toEqual({ playerIds: ['a', 'b', 'c'], captainId: 'c', keeperId: 'c' });
+  });
+
+  it('compares XIs in any order', () => {
+    expect(sameXi(last, { ...last, playerIds: ['c', 'a', 'b'] })).toBe(true);
+    expect(sameXi(last, { ...last, keeperId: null })).toBe(false);
   });
 });

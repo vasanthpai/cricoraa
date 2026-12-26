@@ -4,7 +4,11 @@ import { FormError, TextField } from '../teams/fields';
 import type { bowlingPlan } from './setup';
 import {
   battingFirst,
+  NO_XI,
+  sameXi,
+  selectAll,
   togglePlayer,
+  xiFromLast,
   type RulesField,
   type RulesForm,
   type Side,
@@ -484,6 +488,7 @@ export function XiPicker({
   onChange,
   size,
   unavailable = [],
+  lastXi = null,
   children,
 }: {
   players: { id: string; name: string }[];
@@ -494,10 +499,20 @@ export function XiPicker({
   onChange: (xi: XiSelection) => void;
   size: number;
   unavailable?: string[];
+  /** The XI of the team's last match, for "Same XI as last match". */
+  lastXi?: XiSelection | null;
   children?: ReactNode;
 }) {
   const squad = players.filter((player) => !unavailable.includes(player.id));
   const picked = squad.filter((player) => xi.playerIds.includes(player.id));
+  const available = squad.map((player) => player.id);
+  const fromLast = lastXi ? xiFromLast(lastXi, available, size) : null;
+  const all = selectAll(xi, available, size, captainId);
+  const shortcuts = [
+    fromLast && !sameXi(fromLast, xi) && { label: 'Same XI as last match', xi: fromLast },
+    all && xi.playerIds.length < size && { label: 'Select all', xi: all },
+    xi.playerIds.length > 0 && { label: 'Clear', xi: NO_XI },
+  ].filter((shortcut): shortcut is { label: string; xi: XiSelection } => !!shortcut);
 
   if (loading) return <p className="text-ink-muted">Loading squad…</p>;
 
@@ -507,6 +522,20 @@ export function XiPicker({
         <span className="font-score text-brand text-2xl">{xi.playerIds.length}</span> of {size}{' '}
         picked
       </p>
+      {shortcuts.length > 0 && (
+        <div role="group" aria-label="Quick picks" className="flex flex-wrap gap-2">
+          {shortcuts.map((shortcut) => (
+            <button
+              key={shortcut.label}
+              type="button"
+              onClick={() => onChange(shortcut.xi)}
+              className="border-line bg-surface rounded-button border-2 px-3 py-2 font-semibold"
+            >
+              {shortcut.label}
+            </button>
+          ))}
+        </div>
+      )}
       <fieldset className="grid gap-2 sm:grid-cols-2">
         <legend className="sr-only">Players</legend>
         {squad.length === 0 && <p className="text-ink-muted">No players in this squad yet.</p>}
