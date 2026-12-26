@@ -379,7 +379,9 @@ function Squads({ match }: { match: MatchDetails }) {
     const inXi = new Set(xi.map((entry) => entry.players.id));
     // Older saved copies of a match have no squad: the bench is then simply not shown.
     const squad = 'team_players' in team ? (team.team_players ?? []) : [];
+    // Past players aren't on the bench. Older saved copies have no `left_at`: all are current.
     const bench = squad
+      .filter((entry) => !('left_at' in entry && entry.left_at))
       .map((entry) => entry.players)
       .filter((player): player is { id: string; name: string } => !!player && !inXi.has(player.id))
       .sort((a, b) => a.name.localeCompare(b.name));

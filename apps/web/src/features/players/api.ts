@@ -72,7 +72,8 @@ export function usePlayerPage(playerId: string) {
         client()
           .from('team_players')
           .select('is_captain, teams(id, name, short_name, logo_path, colour)')
-          .in('player_id', ids),
+          .in('player_id', ids)
+          .is('left_at', null),
         allPages((from, to) =>
           client()
             .from('match_players')

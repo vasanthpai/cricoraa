@@ -38,6 +38,7 @@ import { overview } from './overview';
 import { groupTables } from './table';
 import { StatsTab, TopRunScorers } from './StatsTab';
 import { sameNameElsewhere, squadPlan } from './tournament-form';
+import { LastSquadChoice } from './LastSquadChoice';
 
 type Tab = 'fixtures' | 'table' | 'stats' | 'teams';
 
@@ -641,15 +642,20 @@ function SquadEditor({ tournament: t, teamId }: { tournament: TournamentDetails;
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-1 text-sm font-semibold">Plays in this tournament</legend>
-      {(team.data?.squad ?? []).map((player) => {
+      {[
+        ...(team.data?.squad ?? []),
+        // Past players stay listed while they are in this squad, so they can be taken out.
+        ...(team.data?.pastPlayers ?? []).filter((player) => saved.has(player.id)),
+      ].map((player) => {
+        const past = 'leftAt' in player;
         const elsewhere = otherTeam(player);
-        const twins = elsewhere ? [] : sameName(player);
+        const twins = elsewhere || past ? [] : sameName(player);
         return (
           <label key={player.id} className="flex items-center gap-3">
             <input
               type="checkbox"
               checked={inSquad(player.id)}
-              disabled={!online || elsewhere !== undefined}
+              disabled={!online || elsewhere !== undefined || (past && !inSquad(player.id))}
               onChange={(event) => {
                 const checked = event.target.checked;
                 setError(null);
@@ -669,6 +675,7 @@ function SquadEditor({ tournament: t, teamId }: { tournament: TournamentDetails;
               {elsewhere && (
                 <span className="text-ink-muted text-sm"> · plays for {elsewhere.name}</span>
               )}
+              {past && <span className="text-ink-muted text-sm"> · past player</span>}
               {twins.length > 0 && (
                 <span className="text-ink-muted block text-sm">
                   Same name in the {twins.join(' and ')} {twins.length === 1 ? 'squad' : 'squads'}.
@@ -704,6 +711,7 @@ function AddTeam({
   const addTeams = useAddTeams();
   const online = useOnline();
   const [teamId, setTeamId] = useState('');
+  const [fromLastSquad, setFromLastSquad] = useState(true);
   const [groupId, setGroupId] = useState('');
   const [stage] = t.stages;
   const grouped = stage !== undefined && stage.groups.length > 1;
@@ -719,7 +727,7 @@ function AddTeam({
     if (!intoGroup && hasMatches) return setError('Choose a group.');
     setError(null);
     try {
-      const { squads, accounts } = await fetchTeamSquads([teamId]);
+      const { squads, accounts } = await fetchTeamSquads([teamId], fromLastSquad, t.id);
       const existing = t.teams.flatMap((team) =>
         team.squad.map((p) => ({ teamId: team.id, playerId: p.id })),
       );
@@ -785,6 +793,7 @@ function AddTeam({
           </select>
         </label>
       )}
+      <LastSquadChoice checked={fromLastSquad} onChange={setFromLastSquad} />
       <FormError message={error} />
       <button
         type="submit"

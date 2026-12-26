@@ -13,7 +13,7 @@ import { supabase } from '../../lib/supabase';
 import type { Toss, XiSelection } from '../matches/setup';
 import type { PlannedDate } from './bracket';
 import type { Placement, SavedStage, StageToSave } from './structure';
-import type { FixtureRow } from './tournament-form';
+import { lastTournamentSquads, startingSquad, type FixtureRow } from './tournament-form';
 
 function client() {
   if (!supabase) throw new Error('Supabase is not configured');
@@ -449,23 +449,56 @@ export function useAddTeams() {
   });
 }
 
-/** Squads of several teams at once (the teams' own squads, to register from). */
-/** The teams' squads, and which of their players have accounts (for one team per player). */
-export async function fetchTeamSquads(teamIds: string[]) {
+/**
+ * The teams' current squads to register from, and which of their players have accounts (for one
+ * team per player). With `fromLastTournament`, each team that played an earlier tournament starts
+ * from that squad (see `startingSquad`).
+ */
+export async function fetchTeamSquads(
+  teamIds: string[],
+  fromLastTournament = false,
+  thisTournamentId: string | null = null,
+) {
   if (teamIds.length === 0) return { squads: [], accounts: new Map<string, string>() };
-  const { data, error } = await client()
-    .from('team_players')
-    .select('team_id, player_id, added_at, players(profile_id)')
-    .in('team_id', teamIds)
-    .order('added_at', { ascending: true });
-  if (error) throw error;
+  const db = client();
+  const [current, earlier] = await Promise.all([
+    db
+      .from('team_players')
+      .select('team_id, player_id, added_at, players(profile_id)')
+      .in('team_id', teamIds)
+      .is('left_at', null)
+      .order('added_at', { ascending: true }),
+    fromLastTournament
+      ? db
+          .from('tournament_players')
+          .select('team_id, player_id, tournament_id, tournament_teams(tournaments(created_at))')
+          .in('team_id', teamIds)
+      : null,
+  ]);
+  if (current.error) throw current.error;
+  if (earlier?.error) throw earlier.error;
+  const last = lastTournamentSquads(
+    (earlier?.data ?? [])
+      .filter((row) => row.tournament_id !== thisTournamentId)
+      .map((row) => ({
+        teamId: row.team_id,
+        playerId: row.player_id,
+        tournamentId: row.tournament_id,
+        createdAt: row.tournament_teams.tournaments.created_at,
+      })),
+  );
   return {
     squads: teamIds.map((teamId) => ({
       teamId,
-      playerIds: data.filter((row) => row.team_id === teamId).map((row) => row.player_id),
+      playerIds: startingSquad(
+        current.data
+          .filter((row) => row.team_id === teamId)
+          .map((row) => ({ playerId: row.player_id, addedAt: row.added_at })),
+        last.get(teamId) ?? null,
+      ),
     })),
     accounts: new Map(
-      data.flatMap((row) =>
+      current.data.flatMap((row) =>
         row.players.profile_id ? [[row.player_id, row.players.profile_id] as const] : [],
       ),
     ),

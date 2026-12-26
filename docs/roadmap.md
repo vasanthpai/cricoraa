@@ -113,7 +113,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player. A Matches page in the menu with filters, sort and "Load more" ([plan](plans/lists-squads-and-speed.md))
 - [x] Tournaments list: filters, sort and "Load more"
 - [x] Admin: a list of every match with filters and search, and a Tournaments tab
-- [ ] Past players in a team squad, bring them back; start a tournament squad from the last one
+- [x] Past players in a team squad, bring them back; start a tournament squad from the last one
 - [ ] Picking the XI: same XI as last match, select all, clear
 - [ ] Health checks: real-phone speed, accessibility (axe), memory in the nightly robot, database advisors; a load test before the first big tournament
 - [x] Broadcast theme with light and dark modes, following the phone; the new default ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md))

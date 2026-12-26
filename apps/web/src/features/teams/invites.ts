@@ -418,7 +418,8 @@ export function useTeamsIPlayFor(userId: string) {
       const { data, error } = await client()
         .from('team_players')
         .select('teams(id, name, short_name, logo_path, colour), players!inner(profile_id)')
-        .eq('players.profile_id', userId);
+        .eq('players.profile_id', userId)
+        .is('left_at', null);
       if (error) throw error;
       return data.map((row) => row.teams);
     },

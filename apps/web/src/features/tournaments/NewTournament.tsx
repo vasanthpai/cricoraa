@@ -26,6 +26,7 @@ import {
 import { RULES_PRESET_LABEL } from './labels';
 import { formFromPreset, stageSummary, structureFrom } from './structure';
 import { StructureEditor, StructurePresets } from './StructureEditor';
+import { LastSquadChoice } from './LastSquadChoice';
 import {
   detailsProblems,
   randomSuffix,
@@ -67,6 +68,7 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
   const [rulesKey, setRulesKey] = useState<TournamentRulesPresetKey>('standard');
   const [oneTeamPerPlayer, setOneTeamPerPlayer] = useState(true);
   const [teamIds, setTeamIds] = useState<string[]>([]);
+  const [fromLastSquad, setFromLastSquad] = useState(true);
   const [structureKey, setStructureKey] = useState<StructurePresetKey>('league');
   const [stages, setStages] = useState(() => formFromPreset('league'));
   const structure = structureFrom(stages);
@@ -112,10 +114,11 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
         endsOn: details.endsOn,
         ground: details.ground.trim(),
       });
-      // Teams join with their whole squads; the organizer trims them on the tournament page.
+      // Teams join with their whole squads, or their last tournament's; the organizer trims
+      // them on the tournament page.
       const [tournament, { squads, accounts }] = await Promise.all([
         fetchTournament('id', tournamentId),
-        fetchTeamSquads(teamIds),
+        fetchTeamSquads(teamIds, fromLastSquad, tournamentId),
       ]);
       const squad = squadPlan(squads, oneTeamPerPlayer, [], accounts);
       // One group takes everyone; with more, the organizer places or draws the teams next.
@@ -152,7 +155,15 @@ function NewTournamentFor({ ownerId }: { ownerId: string }) {
 
       {/* Format and structure use the whole width; the others read better at form width. */}
       <div className={`flex flex-col gap-6 ${wide ? '' : 'w-full lg:max-w-2xl'}`}>
-        {step === 3 && <TeamsPicker ownerId={ownerId} picked={teamIds} onPicked={setTeamIds} />}
+        {step === 3 && (
+          <TeamsPicker
+            ownerId={ownerId}
+            picked={teamIds}
+            onPicked={setTeamIds}
+            fromLastSquad={fromLastSquad}
+            onFromLastSquad={setFromLastSquad}
+          />
+        )}
 
         <form onSubmit={next} aria-label={STEPS[step]} className="flex flex-col gap-6" noValidate>
           {step === 0 && (
@@ -373,10 +384,14 @@ function TeamsPicker({
   ownerId,
   picked,
   onPicked,
+  fromLastSquad,
+  onFromLastSquad,
 }: {
   ownerId: string;
   picked: string[];
   onPicked: (ids: string[]) => void;
+  fromLastSquad: boolean;
+  onFromLastSquad: (checked: boolean) => void;
 }) {
   const teams = useMyTeams(ownerId);
   const createTeam = useCreateTeam(ownerId);
@@ -404,9 +419,10 @@ function TeamsPicker({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-ink-muted text-sm" aria-live="polite">
-        {picked.length} {picked.length === 1 ? 'team' : 'teams'} picked. Each joins with its whole
-        squad; you can change squads later.
+        {picked.length} {picked.length === 1 ? 'team' : 'teams'} picked. You can change squads
+        later.
       </p>
+      <LastSquadChoice checked={fromLastSquad} onChange={onFromLastSquad} />
       {teams.isPending && <p className="text-ink-muted">Loading teams…</p>}
       <fieldset className={CARD_GRID}>
         <legend className="sr-only">Your teams</legend>

@@ -541,14 +541,14 @@ isOneToOne: true
                   ]
                 },"team_players": {
                   Row: {
-                    "added_at": string,"is_captain": boolean,"player_id": string,"team_id": string
+                    "added_at": string,"is_captain": boolean,"left_at": string | null,"player_id": string,"team_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "added_at"?: string,"is_captain"?: boolean,"player_id": string,"team_id": string
+                    "added_at"?: string,"is_captain"?: boolean,"left_at"?: string | null,"player_id": string,"team_id": string
                   }
                   Update: {
-                    "added_at"?: string,"is_captain"?: boolean,"player_id"?: string,"team_id"?: string
+                    "added_at"?: string,"is_captain"?: boolean,"left_at"?: string | null,"player_id"?: string,"team_id"?: string
                   }
                   Relationships: [
                     {
@@ -928,6 +928,9 @@ isOneToOne: false
                            },
 "save_structure":
 { Args: { "p_stages": Json,"p_tournament_id": string }; Returns: undefined
+                           },
+"set_past_player":
+{ Args: { "p_past": boolean,"p_player_id": string,"p_team_id": string }; Returns: undefined
                            },
 "set_captain":
 { Args: { "p_player_id"?: string,"p_team_id": string }; Returns: undefined
