@@ -243,6 +243,12 @@ function NrrFigures({
  */
 export const drawKey = (teams: readonly string[]) => [...teams].sort().join();
 
+/**
+ * Places picked but not saved yet, by tournament and draw. While results refresh, the table can
+ * drop a draw for a moment and show it again; kept here, the places picked survive that.
+ */
+const pickedDraws = new Map<string, string[]>();
+
 /** Teams nothing separates: the organizer draws lots on the ground and records the order. */
 export function DrawOfLots({
   tournament: t,
@@ -255,7 +261,16 @@ export function DrawOfLots({
 }) {
   const online = useOnline();
   const update = useUpdateTournament(t.id);
-  const [order, setOrder] = useState<string[]>(() => teams.map(() => ''));
+  const picked = `${t.id}:${drawKey(teams.map((team) => team.id))}`;
+  const [order, setOrderState] = useState<string[]>(
+    () => pickedDraws.get(picked) ?? teams.map(() => ''),
+  );
+  const setOrder = (change: (now: string[]) => string[]) =>
+    setOrderState((now) => {
+      const next = change(now);
+      pickedDraws.set(picked, next);
+      return next;
+    });
   const [error, setError] = useState<string | null>(null);
   const list = teams
     .map((team) => team.name)
@@ -269,7 +284,10 @@ export function DrawOfLots({
     setError(null);
     update.mutate(
       { draws: recordDraw(t.draws, order) },
-      { onError: (cause) => setError(tournamentErrorMessage(cause)) },
+      {
+        onSuccess: () => pickedDraws.delete(picked),
+        onError: (cause) => setError(tournamentErrorMessage(cause)),
+      },
     );
   };
 
