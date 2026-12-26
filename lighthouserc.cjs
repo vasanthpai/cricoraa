@@ -23,6 +23,7 @@ module.exports = {
         {
           matchingUrlPattern: '.*',
           assertions: {
+            'categories:performance': ['error', { minScore: 0.8, aggregationMethod: 'median' }],
             'categories:accessibility': ['error', { minScore: 0.9 }],
             'categories:best-practices': ['error', { minScore: 0.9 }],
             'categories:seo': ['warn', { minScore: 0.9 }],
@@ -31,20 +32,6 @@ module.exports = {
             'is-on-https': 'off',
             'redirects-http': 'off',
             'robots-txt': 'off',
-          },
-        },
-        {
-          matchingUrlPattern: '^(?!.*/t/).*$',
-          assertions: {
-            'categories:performance': ['error', { minScore: 0.8, aggregationMethod: 'median' }],
-          },
-        },
-        {
-          // The public tournament page still downloads the organizer's screens (127 KB): 74–84
-          // today. Back to 0.8 once PR 3 of plans/lists-squads-and-speed.md splits them out.
-          matchingUrlPattern: '.*/t/.*',
-          assertions: {
-            'categories:performance': ['error', { minScore: 0.7, aggregationMethod: 'median' }],
           },
         },
       ],

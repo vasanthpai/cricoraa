@@ -111,7 +111,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Match card image in the live link preview (#62)
 - [x] Faster first load: each page's code loads when opened; a size budget and Lighthouse CI on every PR ([plan](plans/lists-squads-and-speed.md))
 - [x] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player. A Matches page in the menu with filters, sort and "Load more" ([plan](plans/lists-squads-and-speed.md))
-- [ ] Tournaments list: filters, sort and "Load more"
+- [x] Tournaments list: filters, sort and "Load more"
 - [ ] Admin: a list of every match with filters and search, and a Tournaments tab
 - [ ] Past players in a team squad, bring them back; start a tournament squad from the last one
 - [ ] Picking the XI: same XI as last match, select all, clear

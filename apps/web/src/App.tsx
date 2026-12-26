@@ -48,13 +48,18 @@ const router = createBrowserRouter([
         element: <HomeLayout />,
         children: [{ path: '/', element: <Home /> }],
       },
-      // Anyone's list of public matches; signed in, also their own, inside the app's menu.
+      // Anyone's lists of public matches and tournaments; signed in, also their own, inside the
+      // app's menu.
       {
         element: <ShellOrPublic />,
         children: [
           {
             path: '/matches',
             lazy: page(() => import('./features/matches/MatchesPage'), 'MatchesPage'),
+          },
+          {
+            path: '/tournaments',
+            lazy: page(() => import('./features/tournaments/Tournaments'), 'Tournaments'),
           },
         ],
       },
@@ -132,10 +137,6 @@ const router = createBrowserRouter([
               {
                 path: '/teams/:teamId',
                 lazy: page(() => import('./features/teams/TeamDetail'), 'TeamDetail'),
-              },
-              {
-                path: '/tournaments',
-                lazy: page(() => import('./features/tournaments/Tournaments'), 'Tournaments'),
               },
               {
                 path: '/tournaments/new',

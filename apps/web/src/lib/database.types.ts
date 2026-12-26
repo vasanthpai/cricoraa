@@ -848,6 +848,11 @@ isOneToOne: false
               "away": Json,"balls_per_over": number,"home": Json,"id": string,"innings": Json,"overs": number,"played_at": string,"result": Json,"status": string,"tournament_id": string,"tournament_name": string,"tournament_slug": string
             }[]
                            },
+"list_tournaments":
+{ Args: { "p_after_at"?: string,"p_after_id"?: string,"p_by_start"?: boolean,"p_limit"?: number,"p_scope"?: string,"p_search"?: string,"p_status"?: string }; Returns: {
+              "ends_on": string,"ground": string,"id": string,"logo_path": string,"name": string,"organizer_name": string,"slug": string,"sort_at": string,"starts_on": string,"status": string,"team_count": number
+            }[]
+                           },
 "manages_player":
 { Args: { "p_player_id": string }; Returns: boolean
                            },
