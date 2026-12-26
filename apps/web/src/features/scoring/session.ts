@@ -17,6 +17,9 @@ import {
   type TeamSide,
 } from '@cricoraa/schema';
 import { describeBall } from './describe-ball';
+import { resultText } from './result-text';
+
+export { resultText };
 
 /**
  * What the scoring screen shows and asks for, worked out from the replayed match state. The
@@ -36,8 +39,6 @@ export type Step =
   | { kind: 'ball' }
   /** `result` is null only if no innings can start and the engine has no result. */
   | { kind: 'finished'; result: MatchResult | null };
-
-const other = (side: TeamSide): TeamSide => (side === 'home' ? 'away' : 'home');
 
 function tryEvent(state: MatchState, event: ScoringEvent) {
   return applyEvent(state, event);
@@ -405,36 +406,6 @@ export function ballFeedback(event: BallEvent, names: Names): string {
   const batter = (event.strikerId && names[event.strikerId]) || 'the batter';
   if (event.batRuns === 0) return 'Dot ball';
   return `+${event.batRuns} to ${batter}`;
-}
-
-export function resultText(result: MatchResult | null, roster: Roster): string {
-  if (!result) return 'Match over';
-  if (result.kind === 'tie') return 'Match tied';
-  if (result.kind === 'noResult') return 'No result';
-  const winner = roster[result.winner].name;
-  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-  const m = result.margin;
-  switch (m.type) {
-    case 'runs':
-      return `${winner} won by ${plural(m.runs, 'run')}`;
-    case 'wickets':
-      return (
-        `${winner} won by ${plural(m.wickets, 'wicket')}` +
-        (m.ballsRemaining ? ` with ${plural(m.ballsRemaining, 'ball')} left` : '')
-      );
-    case 'conceded':
-      return `${winner} won: ${roster[other(result.winner)].name} conceded`;
-    case 'superOver':
-      return `${winner} won the super over`;
-    case 'boundaryCount':
-      return `${winner} won on boundary count`;
-    case 'awarded': {
-      const loser = roster[other(result.winner)].name;
-      if (m.reason === 'walkover') return `${winner} won: walkover (${loser} did not play)`;
-      if (m.reason === 'forfeit') return `${winner} won: ${loser} forfeited`;
-      return `${winner} were awarded the match`;
-    }
-  }
 }
 
 /** Ways out the scorer can pick. Timed out needs its own event (planned for v0.2). */

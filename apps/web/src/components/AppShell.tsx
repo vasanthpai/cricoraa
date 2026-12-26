@@ -59,6 +59,7 @@ export function AppShell() {
 /** Line icons for the bottom bar, drawn in the text colour. */
 const ICONS: Record<string, string[]> = {
   '/': ['M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'],
+  '/matches': ['M4 6h10M4 12h10M4 18h10', 'M17 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0'],
   '/tournaments': [
     'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v2a3 3 0 0 0 4 3M16 6h4v2a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6v4H9z',
   ],

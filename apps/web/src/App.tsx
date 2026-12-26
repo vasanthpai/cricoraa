@@ -33,12 +33,31 @@ function HomeLayout() {
   return auth.status === 'signedIn' ? <AppShell /> : <Outlet />;
 }
 
+/** Signed in: the app with its menu. Signed out: the public pages' bar. */
+function ShellOrPublic() {
+  const auth = useAuth();
+  return auth.status === 'signedIn' ? <AppShell /> : <PublicLayout />;
+}
+
 const router = createBrowserRouter([
   {
     // A crash on any screen shows a way back instead of a blank page, and is reported.
     errorElement: <ErrorScreen />,
     children: [
-      { element: <HomeLayout />, children: [{ path: '/', element: <Home /> }] },
+      {
+        element: <HomeLayout />,
+        children: [{ path: '/', element: <Home /> }],
+      },
+      // Anyone's list of public matches; signed in, also their own, inside the app's menu.
+      {
+        element: <ShellOrPublic />,
+        children: [
+          {
+            path: '/matches',
+            lazy: page(() => import('./features/matches/MatchesPage'), 'MatchesPage'),
+          },
+        ],
+      },
       { path: '/sign-in', lazy: page(() => import('./features/auth/SignIn'), 'SignIn') },
       {
         path: '/auth/callback',

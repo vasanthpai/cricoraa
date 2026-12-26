@@ -30,12 +30,12 @@ export function TopMenu() {
   const desktop = useMediaQuery(DESKTOP);
   const isAdmin = useIsAdmin(auth.status === 'signedIn' ? auth.user.id : null, desktop);
   const sections = [
-    ...NAV.slice(0, 3),
+    ...NAV.filter((item) => item.to !== '/account'),
     // On a computer only: the phone's bottom bar keeps to the scorer's sections.
     { to: '/blog', label: 'Blog', end: false },
     ...(isAdmin ? [{ to: '/admin', label: 'Admin', end: false }] : []),
   ];
-  const account = NAV[3]!;
+  const account = NAV.find((item) => item.to === '/account')!;
   return (
     <header className={BAR}>
       <div className={ROW}>

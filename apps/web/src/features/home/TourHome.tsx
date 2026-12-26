@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { LiveAndRecent } from './LiveAndRecent';
 import {
   CHIP,
   FromTheBlog,
@@ -31,6 +32,7 @@ export function TourHome() {
       />
       <main>
         <Hero />
+        <LiveAndRecent />
         <div className={WRAP}>
           <Stop
             id="score"

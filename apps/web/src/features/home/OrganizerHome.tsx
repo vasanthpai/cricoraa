@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { LiveAndRecent } from './LiveAndRecent';
 import {
   CHIP,
   Checks,
@@ -32,6 +33,7 @@ export function OrganizerHome() {
       />
       <main>
         <Hero />
+        <LiveAndRecent />
         <WholeJob />
         <Season />
         <WhatEveryoneSees />
