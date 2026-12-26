@@ -70,6 +70,42 @@ export function leagueFixtures(
 }
 
 export type SquadEntry = { teamId: string; playerIds: readonly string[] };
+
+/** A team's squad in its latest earlier tournament, and when that tournament was made. */
+export type LastSquad = { since: string; playerIds: ReadonlySet<string> };
+
+/** Each team's latest earlier tournament squad, from all its tournament squad rows. */
+export function lastTournamentSquads(
+  rows: readonly { teamId: string; playerId: string; tournamentId: string; createdAt: string }[],
+): Map<string, LastSquad> {
+  const latest = new Map<string, { tournamentId: string; createdAt: string }>();
+  for (const row of rows) {
+    const seen = latest.get(row.teamId);
+    if (!seen || row.createdAt > seen.createdAt) latest.set(row.teamId, row);
+  }
+  const squads = new Map<string, LastSquad>();
+  for (const [teamId, { tournamentId, createdAt }] of latest) {
+    const playerIds = rows
+      .filter((row) => row.teamId === teamId && row.tournamentId === tournamentId)
+      .map((row) => row.playerId);
+    squads.set(teamId, { since: createdAt, playerIds: new Set(playerIds) });
+  }
+  return squads;
+}
+
+/**
+ * Who a team starts a tournament with: its current squad, or with `last`, the players of its
+ * last tournament plus everyone who joined the team after it was made, so a new player is never
+ * left out. Past players are never in `current`, so they never come back this way.
+ */
+export function startingSquad(
+  current: readonly { playerId: string; addedAt: string }[],
+  last: LastSquad | null,
+): string[] {
+  return current
+    .filter((p) => !last || last.playerIds.has(p.playerId) || p.addedAt > last.since)
+    .map((p) => p.playerId);
+}
 export type SquadPlan = {
   rows: { team_id: string; player_id: string }[];
   /** Players left out because they are already in another team's squad. */

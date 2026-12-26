@@ -32,7 +32,7 @@ test('create teams, fill a squad, rename, and it is all still there after a relo
     await expect(addPlayer.getByLabel('Player name')).toBeFocused();
   }
 
-  // Edit a player, then remove one (with a confirm step).
+  // Edit a player, then move one to past players (with a confirm step) and back.
   await page.getByRole('button', { name: 'Edit Imran Shaikh' }).click();
   await page
     .getByRole('form', { name: 'Edit Imran Shaikh' })
@@ -40,9 +40,23 @@ test('create teams, fill a squad, rename, and it is all still there after a relo
     .fill('Imran S');
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('Imran S', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Remove Suresh Nair' }).click();
-  await page.getByRole('button', { name: 'Remove Suresh Nair?' }).click();
-  await expect(page.getByText('Suresh Nair', { exact: true })).toBeHidden();
+  const squad = page.getByRole('region', { name: 'Squad' });
+  const moveSuresh = async () => {
+    await page
+      .getByRole('button', { name: 'Move Suresh Nair to past players', exact: true })
+      .click();
+    await page.getByRole('button', { name: 'Move Suresh Nair to past players?' }).click();
+    await expect(squad.getByRole('heading', { name: 'Squad (2)' })).toBeVisible();
+  };
+  await moveSuresh();
+  // Remembered, folded away under the squad.
+  await page.getByText('Past players (1)').click();
+  const past = page.getByRole('list', { name: 'Past players' });
+  await expect(past).toContainText('Suresh Nair');
+  await past.getByRole('button', { name: 'Bring Suresh Nair back' }).click();
+  await expect(squad.getByRole('heading', { name: 'Squad (3)' })).toBeVisible();
+  await expect(page.getByText(/Past players/)).toHaveCount(0);
+  await moveSuresh();
 
   // Rename the team.
   await page.getByRole('button', { name: 'Edit team' }).click();

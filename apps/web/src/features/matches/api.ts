@@ -23,7 +23,7 @@ const TEAMS =
 
 /** The teams with their whole squads, so a match can show who is on the bench. */
 const TEAMS_WITH_SQUADS =
-  'home:teams!matches_home_team_id_fkey(id, name, short_name, logo_path, colour, team_players(players(id, name))), away:teams!matches_away_team_id_fkey(id, name, short_name, logo_path, colour, team_players(players(id, name)))';
+  'home:teams!matches_home_team_id_fkey(id, name, short_name, logo_path, colour, team_players(left_at, players(id, name))), away:teams!matches_away_team_id_fkey(id, name, short_name, logo_path, colour, team_players(left_at, players(id, name)))';
 
 /** Fixtures an organizer sent this user a scorer link for, still to finish, soonest first. */
 export function useMatchesToScore(userId: string) {
@@ -209,7 +209,8 @@ export function useSwapChoices(match: MatchDetails) {
         : await client()
             .from('team_players')
             .select('team_id, players(id, name)')
-            .in('team_id', teamIds);
+            .in('team_id', teamIds)
+            .is('left_at', null);
       if (error) throw error;
       return data
         .map((row) => ({ teamId: row.team_id, id: row.players.id, name: row.players.name }))

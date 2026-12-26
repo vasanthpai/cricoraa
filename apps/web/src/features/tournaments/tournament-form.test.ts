@@ -9,7 +9,9 @@ import {
   randomSuffix,
   sameNameElsewhere,
   slugFor,
+  lastTournamentSquads,
   squadPlan,
+  startingSquad,
   SLUG_PATTERN,
 } from './tournament-form';
 
@@ -193,5 +195,32 @@ describe('fixture times', () => {
     expect(localFromIso(iso)).toBe('2027-01-03T09:30');
     expect(isoFromLocal('')).toBeNull();
     expect(localFromIso(null)).toBe('');
+  });
+});
+
+describe('starting from the last tournament squad', () => {
+  const rows = [
+    { teamId: 'T', playerId: 'a', tournamentId: 'old', createdAt: '2026-01-01T00:00:00Z' },
+    { teamId: 'T', playerId: 'b', tournamentId: 'old', createdAt: '2026-01-01T00:00:00Z' },
+    { teamId: 'T', playerId: 'a', tournamentId: 'last', createdAt: '2026-06-01T00:00:00Z' },
+    { teamId: 'U', playerId: 'z', tournamentId: 'last', createdAt: '2026-06-01T00:00:00Z' },
+  ];
+
+  it('takes each team’s latest earlier tournament', () => {
+    const last = lastTournamentSquads(rows);
+    expect(last.get('T')).toEqual({ since: '2026-06-01T00:00:00Z', playerIds: new Set(['a']) });
+    expect(last.get('U')?.playerIds).toEqual(new Set(['z']));
+    expect(last.has('V')).toBe(false);
+  });
+
+  it('keeps the last squad and everyone who joined since, but not who sat it out', () => {
+    const current = [
+      { playerId: 'a', addedAt: '2025-12-01T00:00:00Z' },
+      { playerId: 'b', addedAt: '2025-12-01T00:00:00Z' },
+      { playerId: 'new', addedAt: '2026-07-01T00:00:00Z' },
+    ];
+    const last = lastTournamentSquads(rows).get('T')!;
+    expect(startingSquad(current, last)).toEqual(['a', 'new']);
+    expect(startingSquad(current, null)).toEqual(['a', 'b', 'new']);
   });
 });

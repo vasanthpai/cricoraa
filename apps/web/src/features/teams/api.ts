@@ -6,7 +6,12 @@ import type { Contact, PlayerDetails } from './team-form';
 
 export type Team = Tables<'teams'>;
 export type Player = Tables<'players'>;
-export type TeamWithSquad = Team & { squad: Player[]; captainId: string | null };
+/** `squad` is the current players, the only ones picked; past players can be brought back. */
+export type TeamWithSquad = Team & {
+  squad: Player[];
+  pastPlayers: (Player & { leftAt: string })[];
+  captainId: string | null;
+};
 
 function client() {
   if (!supabase) throw new Error('Supabase is not configured');
@@ -35,12 +40,14 @@ export function useMyTeams(userId: string) {
           .from('teams')
           .select('*, team_players(count)')
           .eq('owner_id', userId)
+          .is('team_players.left_at', null)
           .order('created_at', { ascending: false }),
         db
           .from('team_players')
           .select('teams(*, team_players(count)), players!inner(profile_id)')
           .eq('is_captain', true)
-          .eq('players.profile_id', userId),
+          .eq('players.profile_id', userId)
+          .is('teams.team_players.left_at', null),
       ]);
       if (owned.error) throw owned.error;
       if (captained.error) throw captained.error;
@@ -90,14 +97,14 @@ export function useTeamTournaments(teamId: string, enabled: boolean) {
   });
 }
 
-/** One team and its squad in the order players were added. */
+/** One team: its squad in the order players were added, and past players, latest to leave first. */
 export function useTeam(teamId: string) {
   return useQuery({
     queryKey: teamKeys.detail(teamId),
     queryFn: async (): Promise<TeamWithSquad | null> => {
       const { data, error } = await client()
         .from('teams')
-        .select('*, team_players(added_at, is_captain, players(*))')
+        .select('*, team_players(added_at, left_at, is_captain, players(*))')
         .eq('id', teamId)
         .order('added_at', { referencedTable: 'team_players', ascending: true })
         .maybeSingle();
@@ -106,7 +113,10 @@ export function useTeam(teamId: string) {
       const { team_players, ...team } = data;
       return {
         ...team,
-        squad: team_players.map((entry) => entry.players),
+        squad: team_players.filter((entry) => !entry.left_at).map((entry) => entry.players),
+        pastPlayers: team_players
+          .flatMap((entry) => (entry.left_at ? [{ ...entry.players, leftAt: entry.left_at }] : []))
+          .sort((a, b) => b.leftAt.localeCompare(a.leftAt)),
         captainId: team_players.find((entry) => entry.is_captain)?.players.id ?? null,
       };
     },
@@ -242,16 +252,19 @@ export function useUpdatePlayer(teamId: string) {
   });
 }
 
-/** Takes the player out of this squad; the player stays in past matches. */
-export function useRemoveFromSquad(teamId: string) {
+/**
+ * Moves a player to past players, or brings them back. Nobody is deleted: the team page
+ * remembers them, and their matches never depended on the squad.
+ */
+export function useSetPastPlayer(teamId: string) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (playerId: string) => {
-      const { error } = await client()
-        .from('team_players')
-        .delete()
-        .eq('team_id', teamId)
-        .eq('player_id', playerId);
+    mutationFn: async ({ playerId, past }: { playerId: string; past: boolean }) => {
+      const { error } = await client().rpc('set_past_player', {
+        p_team_id: teamId,
+        p_player_id: playerId,
+        p_past: past,
+      });
       if (error) throw error;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['teams'] }),

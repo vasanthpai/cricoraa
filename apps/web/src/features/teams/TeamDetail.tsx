@@ -7,11 +7,12 @@ import {
   managesTeam,
   saveErrorMessage,
   useAddPlayer,
-  useRemoveFromSquad,
+  useSetPastPlayer,
   useTeam,
   useTeamTournaments,
   useUpdatePlayer,
   type Player,
+  type TeamWithSquad,
 } from './api';
 import { FormError, OfflineNotice, PrimaryButton, SelectField, TextField } from './fields';
 import { squadRowAccess, useUnlinkPlayer } from './invites';
@@ -88,6 +89,9 @@ export function TeamDetail() {
               />
             ))}
           </ul>
+          {team.data.pastPlayers.length > 0 && (
+            <PastPlayers teamId={teamId} players={team.data.pastPlayers} canEdit={canEdit} />
+          )}
         </section>
         <div className="flex flex-col gap-6">
           {canEdit && <AddPlayerForm teamId={teamId} />}
@@ -99,6 +103,70 @@ export function TeamDetail() {
     </main>
   );
 }
+
+/**
+ * Players who left: kept so the team remembers them, never picked for a match or a tournament.
+ * Folded away, so the squad above stays the list that matters.
+ */
+function PastPlayers({
+  teamId,
+  players,
+  canEdit,
+}: {
+  teamId: string;
+  players: TeamWithSquad['pastPlayers'];
+  canEdit: boolean;
+}) {
+  const online = useOnline();
+  const setPast = useSetPastPlayer(teamId);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <details>
+      <summary className="text-ink-muted cursor-pointer font-semibold">
+        Past players ({players.length})
+      </summary>
+      <ul
+        aria-label="Past players"
+        className="bg-surface border-line rounded-card divide-line mt-2 divide-y border"
+      >
+        {players.map((player) => (
+          <li
+            key={player.id}
+            className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+          >
+            <span>
+              <Link to={`/p/${player.id}`} className="font-semibold">
+                {player.name}
+              </Link>
+              <span className="text-ink-muted block text-sm">Left {leftText(player.leftAt)}</span>
+            </span>
+            {canEdit && (
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  setPast.mutate(
+                    { playerId: player.id, past: false },
+                    { onError: () => setError(saveErrorMessage()) },
+                  );
+                }}
+                disabled={!online || setPast.isPending}
+                aria-label={`Bring ${player.name} back`}
+                className="text-brand text-sm font-semibold disabled:opacity-60"
+              >
+                Bring back
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <FormError message={error} />
+    </details>
+  );
+}
+
+const leftText = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** Where the team's managers pick its tournament squads (on each tournament's Teams tab). */
 function TeamTournaments({ teamId }: { teamId: string }) {
@@ -149,7 +217,7 @@ function SquadRow({
 }) {
   const online = useOnline();
   const updatePlayer = useUpdatePlayer(teamId);
-  const removeFromSquad = useRemoveFromSquad(teamId);
+  const setPast = useSetPastPlayer(teamId);
   const unlinkPlayer = useUnlinkPlayer();
   const [editing, setEditing] = useState(false);
   const [confirm, setConfirm] = useState<'remove' | 'leave' | 'unlink' | null>(null);
@@ -269,13 +337,13 @@ function SquadRow({
                   if (confirm === 'unlink') {
                     unlinkPlayer.mutate(player.id, { onSuccess: () => setConfirm(null), onError });
                   } else {
-                    removeFromSquad.mutate(player.id, { onError });
+                    setPast.mutate({ playerId: player.id, past: true }, { onError });
                   }
                 }}
-                disabled={!online || removeFromSquad.isPending || unlinkPlayer.isPending}
+                disabled={!online || setPast.isPending || unlinkPlayer.isPending}
                 className="text-wicket disabled:opacity-60"
               >
-                {confirm === 'remove' && `Remove ${player.name}?`}
+                {confirm === 'remove' && `Move ${player.name} to past players?`}
                 {confirm === 'leave' && 'Leave the team?'}
                 {confirm === 'unlink' && `Unlink ${player.name}’s account?`}
               </button>
@@ -317,10 +385,10 @@ function SquadRow({
                   type="button"
                   onClick={() => setConfirm('remove')}
                   disabled={!online}
-                  aria-label={`Remove ${player.name}`}
+                  aria-label={`Move ${player.name} to past players`}
                   className="text-ink-muted disabled:opacity-60"
                 >
-                  Remove
+                  Move to past
                 </button>
               ) : (
                 access.canLeave && (
