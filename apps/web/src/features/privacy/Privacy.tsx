@@ -95,6 +95,11 @@ export function Privacy() {
           no ads, no cookies and no recordings of your screen.
         </p>
         <p>
+          It also measures how fast pages load and respond on your phone: a few timings, the kind of
+          page (such as “a live match”, never which one) and your browser’s guess of the network
+          (such as “4g”).
+        </p>
+        <p>
           If your browser sends Do Not Track or Global Privacy Control, no usage counts are sent.
         </p>
       </section>
