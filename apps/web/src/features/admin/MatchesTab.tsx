@@ -1,9 +1,26 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
 import { FormError, PrimaryButton, TextAreaField } from '../teams/fields';
-import { useAdminMatch, useFinishFix, useFreeLock, useScoreCheck, useStartFix } from './api';
+import {
+  useAdminMatch,
+  useAdminMatchList,
+  useFinishFix,
+  useFreeLock,
+  useScoreCheck,
+  useStartFix,
+} from './api';
 import { ACTIONS, agoText, checkText, matchIdIn, refusalText, type AdminMatch } from './health';
 import { LevelBadge } from './LevelBadge';
+import { FilterSelect, ListSearch, ListTable, TD, TH, useListParams } from './ListParts';
+import {
+  dateText,
+  label,
+  MATCH_PROBLEMS,
+  MATCH_STATUSES,
+  matchFiltersFrom,
+  matchNotes,
+  type MatchListFilters,
+} from './lists';
 import { count } from './overview';
 
 const BUTTON = 'rounded-button border px-4 py-2 font-semibold disabled:opacity-50';
@@ -11,46 +28,129 @@ const PLAIN = `${BUTTON} bg-surface border-line`;
 const MAIN = `${BUTTON} bg-brand text-brand-ink border-brand`;
 const CARD = 'bg-surface border-line rounded-card flex flex-col items-start gap-3 border px-4 py-3';
 
-/** A scorer called: what is wrong with their match? */
+/**
+ * Every match, newest first, with what needs a look; a row opens the repairs below. A pasted
+ * link or ID opens its match straight away, as before.
+ */
 export function MatchesTab() {
-  const [params, setParams] = useSearchParams();
+  const { params, update } = useListParams();
   const matchId = matchIdIn(params.get('match') ?? '');
-  const [text, setText] = useState(matchId ?? '');
-  const [unclear, setUnclear] = useState(false);
+  if (matchId) {
+    return (
+      <>
+        <Link
+          to={{ search: `?${without(params, 'match')}` }}
+          className="text-brand self-start font-semibold"
+        >
+          ← All matches
+        </Link>
+        <MatchSupport key={matchId} matchId={matchId} />
+      </>
+    );
+  }
+  const filters = matchFiltersFrom(params);
   return (
     <>
-      <form
-        className="flex flex-col gap-2 lg:max-w-2xl"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const id = matchIdIn(text);
-          setUnclear(id === null);
-          if (id) setParams({ match: id });
-        }}
-      >
-        <label htmlFor="admin-match" className="font-semibold">
-          Match link or ID
-        </label>
-        <div className="flex gap-2">
-          <input
-            id="admin-match"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            placeholder="Paste the link the scorer sent"
-            className="bg-surface border-line rounded-button min-w-0 flex-1 border px-3 py-2"
-          />
-          <button type="submit" className={MAIN}>
-            Find
-          </button>
-        </div>
-        {unclear && (
-          <p role="alert" className="text-wicket text-sm">
-            There’s no match ID in that. Paste the whole link of the match page or the live page.
-          </p>
-        )}
-      </form>
-      {matchId && <MatchSupport key={matchId} matchId={matchId} />}
+      <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end">
+        <ListSearch
+          key={filters.search}
+          id="admin-match"
+          label="Team, tournament, or match link or ID"
+          placeholder="Paste the link the scorer sent"
+          initial={filters.search}
+          onFind={(text) => {
+            const id = matchIdIn(text);
+            if (id) update({ match: id, q: null });
+            else update({ q: text });
+          }}
+        />
+        <FilterSelect
+          label="Status"
+          any="Any"
+          choices={MATCH_STATUSES}
+          value={filters.status}
+          onChange={(status) => update({ status })}
+        />
+        <FilterSelect
+          label="Needs a look"
+          any="Anything"
+          choices={MATCH_PROBLEMS}
+          value={filters.problem}
+          onChange={(problem) => update({ problem })}
+        />
+      </div>
+      <MatchList filters={filters} />
     </>
+  );
+}
+
+const without = (params: URLSearchParams, key: string) => {
+  const next = new URLSearchParams(params);
+  next.delete(key);
+  return next;
+};
+
+function MatchList({ filters }: { filters: MatchListFilters }) {
+  const list = useAdminMatchList(filters);
+  const { params } = useListParams();
+  const filtered = filters.status !== null || filters.problem !== null || filters.search !== '';
+  return (
+    <ListTable
+      label="Every match"
+      list={list.data}
+      page={filters.page}
+      words={['match', 'matches']}
+      loading={list.isFetching}
+      failed={list.isError}
+      empty={filtered ? 'No matches fit these filters.' : 'No matches yet.'}
+    >
+      <thead>
+        <tr>
+          <th className={TH}>When</th>
+          <th className={TH}>Match</th>
+          <th className={TH}>Status</th>
+          <th className={`${TH} text-right`}>Entries</th>
+          <th className={TH}>Last entry</th>
+          <th className={TH}>Needs a look</th>
+        </tr>
+      </thead>
+      <tbody>
+        {list.data?.rows.map((row) => {
+          const open = new URLSearchParams(params);
+          open.set('match', row.matchId);
+          return (
+            <tr key={row.matchId}>
+              <td className={`${TD} whitespace-nowrap`}>{dateText(row.playedAt)}</td>
+              <th scope="row" className={`${TD} text-left font-normal`}>
+                <Link to={{ search: `?${open}` }} className="text-brand font-semibold">
+                  {row.teams ? row.teams.join(' v ') : 'Private match'}
+                </Link>
+                <span className="text-ink-muted block text-xs">
+                  {row.tournament ?? (row.teams ? 'Quick match' : row.matchId.slice(0, 8))}
+                </span>
+              </th>
+              <td className={TD}>{label(MATCH_STATUSES, row.status)}</td>
+              <td className={`${TD} text-right tabular-nums`}>{count(row.events)}</td>
+              <td className={`${TD} whitespace-nowrap`}>
+                {row.lastBallAt ? agoText(row.lastBallAt, list.dataUpdatedAt) : '–'}
+              </td>
+              <td className={TD}>
+                <ul className="flex flex-wrap gap-1">
+                  {matchNotes(row).map((note) => (
+                    <li
+                      key={note}
+                      className="border-extra text-extra rounded-button border px-2 py-0.5 text-xs font-semibold whitespace-nowrap"
+                    >
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </ListTable>
   );
 }
 
