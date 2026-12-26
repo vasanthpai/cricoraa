@@ -249,15 +249,16 @@ for (const plan of chosen()) {
     }
     await page.context().setOffline(false);
     await measure(plan.taps.length);
-    const [first, ...rest] = samples;
-    const growth = Math.round((samples.at(-1)!.mb - first!.mb) * 10) / 10;
+    const first = samples[0]!;
+    const last = samples.at(-1)!;
+    const growth = Math.round((last.mb - first.mb) * 10) / 10;
     const peak = Math.max(...samples.map((s) => s.mb));
-    const line = `${plan.source}: ${plan.taps.length} taps, ${first!.mb} MB after ${first!.tap} taps, ${samples.at(-1)!.mb} MB at the end (${growth >= 0 ? '+' : ''}${growth} MB), peak ${peak} MB`;
+    const line = `${plan.source}: ${plan.taps.length} taps, ${first.mb} MB after ${first.tap} taps, ${last.mb} MB at the end (${growth >= 0 ? '+' : ''}${growth} MB), peak ${peak} MB`;
     testInfo.annotations.push({ type: 'memory', description: line });
     summaryLine(`- ${line}`);
     expect(
       growth,
-      `Memory grew by ${growth} MB over the match: ${[first, ...rest].map((s) => `${s!.tap}:${s!.mb}`).join(' ')}`,
+      `Memory grew by ${growth} MB over the match: ${samples.map((s) => `${s.tap}:${s.mb}`).join(' ')}`,
     ).toBeLessThanOrEqual(MEMORY_GROWTH_MB);
 
     // No lost balls: the server has every one, and its score matches the official scorecard.
