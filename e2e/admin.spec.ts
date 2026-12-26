@@ -55,7 +55,7 @@ test('an admin finds a stuck match, rebuilds its score and frees the scoring pho
   await pick('Non-striker', 'Lokesh');
   await pick('Opening bowler', 'Tarun');
   await page.getByRole('button', { name: 'Start innings' }).click();
-  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 
   // Another phone of the same scorer tries to send a ball, and is refused.
@@ -158,7 +158,7 @@ test('support fixes a ball when the organizer asks, and everyone sees it', async
   await pick('Non-striker', 'Lokesh');
   await pick('Opening bowler', 'Tarun');
   await page.getByRole('button', { name: 'Start innings' }).click();
-  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 
   const viewer = await (await browser.newContext()).newPage();
@@ -217,7 +217,7 @@ test('support fixes a ball when the organizer asks, and everyone sees it', async
   // The scorer carries on from the corrected score.
   await page.reload();
   await expect(page.getByText('Lions 6/0')).toBeVisible();
-  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
   await expect(page.getByText('Lions 10/0')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 
@@ -246,8 +246,8 @@ test('support gives a wrong name’s balls to the right player, and the scorer g
   await pick('Non-striker', 'Lokesh');
   await pick('Opening bowler', 'Tarun');
   await page.getByRole('button', { name: 'Start innings' }).click();
-  await page.getByRole('button', { name: 'Four', exact: true }).click();
-  await page.getByRole('button', { name: 'Six', exact: true }).click();
+  await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
+  await page.getByRole('button', { name: 'Six, 6 runs', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
   const viewer = await (await browser.newContext()).newPage();
   await viewer.goto(`/m/${matchId}`);

@@ -65,16 +65,16 @@ test('stats, awards and the tournament summary', async ({ page, request, browser
     await tap(page, 'Start innings');
   };
   await open(first, second);
-  await tap(page, 'Four');
-  await tap(page, 'Four');
+  await tap(page, 'Four, 4 runs');
+  await tap(page, 'Four, 4 runs');
   await tap(page, 'Rain or early finish');
   await region(page, 'Rain or early finish')
     .getByRole('button', { name: /declare/ })
     .click();
   await region(page, 'Rain or early finish').getByRole('button', { name: 'Confirm' }).click();
   await open(second, first);
-  await tap(page, 'Six');
-  await tap(page, 'Four');
+  await tap(page, 'Six, 6 runs');
+  await tap(page, 'Four, 4 runs');
   await expect(page.getByText(`${second} won by 1 wicket`).first()).toBeVisible();
   await expect(page.getByText('✓ Synced')).toBeVisible();
 

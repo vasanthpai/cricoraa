@@ -33,12 +33,12 @@ test('rain: fewer overs, a new target, and a win against it', async ({ page, req
 
   // More rain during the first innings: 1 over, so it ends after the over being bowled.
   await open(page, 'Lalit', 'Lokesh', 'Tarun');
-  await tap(page, 'Six');
+  await tap(page, 'Six, 6 runs');
   await tap(page, 'Rain or early finish');
   await form.getByLabel('Overs per innings').fill('1');
   await expect(form).toContainText('Lions have 5 balls left. Tigers will also get 1 over.');
   await form.getByRole('button', { name: 'Save change' }).click();
-  for (let i = 0; i < 5; i += 1) await tap(page, 'Four');
+  for (let i = 0; i < 5; i += 1) await tap(page, 'Four, 4 runs');
   await expect(page.getByText('Tigers need 27 to win in 1 over.')).toBeVisible();
 
   // The umpires set a lower target.
@@ -55,8 +55,8 @@ test('rain: fewer overs, a new target, and a win against it', async ({ page, req
 
   await open(page, 'Tarun', 'Tejas', 'Lalit');
   await expect(region(page, 'Score')).toContainText('Need 10 off 6');
-  await tap(page, 'Six');
-  await tap(page, 'Four');
+  await tap(page, 'Six, 6 runs');
+  await tap(page, 'Four, 4 runs');
   await expect(page.getByText('Tigers won by 2 wickets with 4 balls left').first()).toBeVisible();
   // The server's replay agrees.
   await expect(page.getByText('✓ Synced')).toBeVisible();
@@ -70,7 +70,7 @@ test('early finishes: all out with a batter hurt, a side that gives up, and no r
   await setUpMatch(page);
   await page.getByRole('link', { name: 'Start scoring' }).click();
   await open(page, 'Lalit', 'Lokesh', 'Tarun');
-  await tap(page, 'Four');
+  await tap(page, 'Four, 4 runs');
 
   // Lokesh is hurt, Liyakat comes in, Lalit is out: only Lokesh could bat, and can't.
   await tap(page, 'More runs');

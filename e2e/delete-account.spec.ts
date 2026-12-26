@@ -139,7 +139,7 @@ test('from the Account page: what goes, what stays, unsent balls first, then goo
   await pick('Non-striker', 'Lokesh');
   await pick('Opening bowler', 'Tarun');
   await page.getByRole('button', { name: 'Start innings', exact: true }).click();
-  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
   await expect(page.getByText('4/0').first()).toBeVisible();
 
   await page.goto('/account');

@@ -105,7 +105,13 @@ Every page loads its own code when it is first opened (`lazy` routes in `App.tsx
 - **Size budget** (`pnpm size`, after `pnpm build`, in the CI checks job): compressed sizes of the first page's scripts (200 KB), its CSS (15 KB) and the whole offline copy (750 KB). Raise a budget only on purpose, in the same PR, and say why.
 - **Lighthouse CI** (`lighthouserc.cjs`, in the e2e job): the home, sign-in, live match and tournament pages, three runs each on a throttled mid-range phone. Speed must score 80+, accessibility and good practice 90+; reports are kept as a CI artifact for 7 days. The live match and tournament links have no data in CI; they still load each page's code.
 
-First measured on 2026-12-25: the first page's scripts went from 351 KB to 176 KB.
+- **Real phones** (`web_vital` in PostHog, staging and production only, not with Do Not Track): the browser's own timings (LCP, INP, CLS, FCP, TTFB) for the page each visit landed on, by route pattern (`/m/:matchId`, never the address) and the network type. Lab scores say what could be slow; these say what people get.
+
+First measured on 2026-12-25: the first page's scripts went from 351 KB to 176 KB. On 2026-12-26 the public tournament page's own code went from 94 KB to 86 KB (stats load when shown).
+
+## Accessibility
+
+`e2e/accessibility.spec.ts` checks the main pages with axe (WCAG 2.1 A and AA) in the light and dark themes, on a phone and a computer: the public pages, a match, the scoring screen, the live page, teams, a new tournament and the tournament pages. Serious and critical problems fail the test, listed with the elements to fix. Use `expectAccessible(page, 'what')` from `e2e/support/axe.ts` in any new test of a new screen. Lighthouse also scores accessibility (90+) on its four pages.
 
 ## Commands
 

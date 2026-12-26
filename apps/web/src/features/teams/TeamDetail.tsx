@@ -151,7 +151,7 @@ function PastPlayers({
                   );
                 }}
                 disabled={!online || setPast.isPending}
-                aria-label={`Bring ${player.name} back`}
+                aria-label={`Bring back ${player.name}`}
                 className="text-brand text-sm font-semibold disabled:opacity-60"
               >
                 Bring back
@@ -385,7 +385,7 @@ function SquadRow({
                   type="button"
                   onClick={() => setConfirm('remove')}
                   disabled={!online}
-                  aria-label={`Move ${player.name} to past players`}
+                  aria-label={`Move to past: ${player.name}`}
                   className="text-ink-muted disabled:opacity-60"
                 >
                   Move to past

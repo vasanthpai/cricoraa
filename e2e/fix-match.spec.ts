@@ -54,7 +54,7 @@ test('a wrong toss and a wrong name in the XI are put right, and viewers see it'
   await region('Non-striker').getByRole('button', { name: 'Lokesh' }).click();
   await region('Opening bowler').getByRole('button', { name: 'Tarun' }).click();
   await page.getByRole('button', { name: 'Start innings' }).click();
-  await page.getByRole('button', { name: 'Four', exact: true }).click();
+  await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
   await expect(page.getByText('Lions 4/0')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 
