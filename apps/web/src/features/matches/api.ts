@@ -194,6 +194,52 @@ export function useStopHelp(matchId: string) {
   });
 }
 
+/**
+ * The XI the team played last, with its captain and keeper; `null` before its first match. Last
+ * is by when it was played: a fixture's date, or when a quick match was made. Only matches past
+ * the toss count, so the one being set up doesn't.
+ */
+export function useLastXi(teamId: string | undefined) {
+  return useQuery({
+    queryKey: ['matches', 'lastXi', teamId],
+    enabled: teamId !== undefined,
+    queryFn: async (): Promise<XiSelection | null> => {
+      const db = client();
+      const started = () =>
+        db
+          .from('matches')
+          .select('id, created_at, scheduled_at')
+          .or(`home_team_id.eq.${teamId},away_team_id.eq.${teamId}`)
+          .not('toss', 'is', null);
+      const [fixture, quick] = await Promise.all([
+        started()
+          .not('scheduled_at', 'is', null)
+          .order('scheduled_at', { ascending: false })
+          .limit(1),
+        started().is('scheduled_at', null).order('created_at', { ascending: false }).limit(1),
+      ]);
+      if (fixture.error) throw fixture.error;
+      if (quick.error) throw quick.error;
+      const when = (m: { created_at: string; scheduled_at: string | null }) =>
+        Date.parse(m.scheduled_at ?? m.created_at);
+      const last = [...fixture.data, ...quick.data].sort((a, b) => when(b) - when(a))[0];
+      if (!last) return null;
+      const { data, error } = await db
+        .from('match_players')
+        .select('player_id, is_captain, is_keeper')
+        .eq('match_id', last.id)
+        .eq('team_id', teamId!);
+      if (error) throw error;
+      if (data.length === 0) return null;
+      return {
+        playerIds: data.map((row) => row.player_id),
+        captainId: data.find((row) => row.is_captain)?.player_id ?? null,
+        keeperId: data.find((row) => row.is_keeper)?.player_id ?? null,
+      };
+    },
+  });
+}
+
 /** Who may come into the XIs: the tournament squads, or the teams' squads in a quick match. */
 export function useSwapChoices(match: MatchDetails) {
   return useQuery({

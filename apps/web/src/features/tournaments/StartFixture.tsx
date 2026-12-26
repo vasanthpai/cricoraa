@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { FORM_PAGE } from '../../components/page';
 import { useOnline } from '../../lib/use-online';
+import { useLastXi } from '../matches/api';
 import { xiProblem, xisClash, type Side, type Toss, type XiSelection } from '../matches/setup';
 import { TossStep, XiPicker } from '../matches/setup-steps';
 import { FormError, OfflineNotice, PrimaryButton } from '../teams/fields';
@@ -26,6 +27,8 @@ export function StartFixture() {
   const [error, setError] = useState<string | null>(null);
 
   const fixture = fixtures.data?.find((f) => f.id === matchId);
+  const homeLast = useLastXi(fixture?.home_team_id);
+  const awayLast = useLastXi(fixture?.away_team_id);
   if (tournament.isPending || fixtures.isPending) {
     return <main className="text-ink-muted mx-auto max-w-md p-6">Loading match…</main>;
   }
@@ -90,6 +93,7 @@ export function StartFixture() {
           <XiPicker
             players={team('home')?.squad ?? []}
             captainId={team('home')?.captainId}
+            lastXi={homeLast.data}
             xi={homeXi}
             onChange={setHomeXi}
             size={size}
@@ -99,6 +103,7 @@ export function StartFixture() {
           <XiPicker
             players={team('away')?.squad ?? []}
             captainId={team('away')?.captainId}
+            lastXi={awayLast.data}
             xi={awayXi}
             onChange={setAwayXi}
             size={size}

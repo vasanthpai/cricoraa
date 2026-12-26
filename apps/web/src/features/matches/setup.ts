@@ -168,6 +168,55 @@ export function togglePlayer(
   };
 }
 
+/**
+ * The XI of the team's last match, from the players who can play now (a past player or one in
+ * the other XI drops out, and so does their captaincy or keeping). `null` when nobody is left,
+ * or when it has more players than this match takes (a different format).
+ */
+export function xiFromLast(
+  last: XiSelection,
+  available: readonly string[],
+  size: number,
+): XiSelection | null {
+  const playerIds = last.playerIds.filter((id) => available.includes(id));
+  if (playerIds.length === 0 || playerIds.length > size) return null;
+  const still = (id: string | null) => (id !== null && playerIds.includes(id) ? id : null);
+  return { playerIds, captainId: still(last.captainId), keeperId: still(last.keeperId) };
+}
+
+/**
+ * Everyone, when the squad has exactly enough players; `null` otherwise, so "Select all" never
+ * picks more than the XI. The captain chosen stays, else the team's usual captain leads.
+ */
+export function selectAll(
+  xi: XiSelection,
+  available: readonly string[],
+  size: number,
+  usualCaptainId: string | null,
+): XiSelection | null {
+  if (available.length !== size) return null;
+  const captainId =
+    xi.captainId && available.includes(xi.captainId)
+      ? xi.captainId
+      : usualCaptainId && available.includes(usualCaptainId)
+        ? usualCaptainId
+        : null;
+  const keeperId = xi.keeperId && available.includes(xi.keeperId) ? xi.keeperId : null;
+  return { playerIds: [...available], captainId, keeperId };
+}
+
+export const NO_XI: XiSelection = { playerIds: [], captainId: null, keeperId: null };
+
+/** The same players, captain and keeper, in any order. */
+export function sameXi(a: XiSelection, b: XiSelection): boolean {
+  return (
+    a.playerIds.length === b.playerIds.length &&
+    a.playerIds.every((id) => b.playerIds.includes(id)) &&
+    a.captainId === b.captainId &&
+    a.keeperId === b.keeperId
+  );
+}
+
 /** Why this playing XI can't be used yet, or `null`. A keeper is optional (box, tennis-ball). */
 export function xiProblem(xi: XiSelection, playersPerSide: number): string | null {
   if (xi.playerIds.length !== playersPerSide) {

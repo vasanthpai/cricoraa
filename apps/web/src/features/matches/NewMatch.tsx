@@ -8,7 +8,7 @@ import { useAuth } from '../auth/auth-context';
 import { saveErrorMessage, useAddPlayer, useCreateTeam, useMyTeams, useTeam } from '../teams/api';
 import { FormError, OfflineNotice, PrimaryButton, TextField } from '../teams/fields';
 import { suggestShortName, validatePlayer, validateTeam } from '../teams/team-form';
-import { createMatchErrorMessage, useCreateMatch } from './api';
+import { createMatchErrorMessage, useCreateMatch, useLastXi } from './api';
 import {
   bowlingPlan,
   conditionsFrom,
@@ -310,6 +310,7 @@ function TeamXiStep({
   unavailable?: string[];
 }) {
   const team = useTeam(teamId);
+  const lastXi = useLastXi(teamId);
   const addPlayer = useAddPlayer(teamId);
   const online = useOnline();
   const [name, setName] = useState('');
@@ -333,6 +334,7 @@ function TeamXiStep({
     <XiPicker
       players={team.data?.squad ?? []}
       captainId={team.data?.captainId}
+      lastXi={lastXi.data}
       loading={team.isPending}
       xi={xi}
       onChange={onChange}
