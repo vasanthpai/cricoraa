@@ -36,7 +36,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await pick('Non-striker', 'Lokesh');
     await pick('Opening bowler', 'Tarun');
     await page.getByRole('button', { name: 'Start innings' }).click();
-    await page.getByRole('button', { name: 'Four', exact: true }).click();
+    await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
     await expectAccessible(page, 'the scoring screen');
 
     await page.goto(`/m/${matchId}`);
