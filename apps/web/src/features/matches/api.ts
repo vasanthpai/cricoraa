@@ -1,9 +1,11 @@
 import type { PlayingConditions } from '@cricoraa/schema';
 import type { MovePlayerRequest, MovePlayerResponse } from '@cricoraa/sync';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { db, deviceId, unsyncedEvents } from '../../lib/outbox';
 import { supabase } from '../../lib/supabase';
 import type { Toss, XiSelection } from './setup';
+
+// Loaded when an action needs it, so pages that only read (the live page) skip the outbox.
+const outbox = () => import('../../lib/outbox');
 
 function client() {
   if (!supabase) throw new Error('Supabase is not configured');
@@ -98,7 +100,7 @@ function useRefreshMatch(matchId: string) {
   return async () => {
     const match = await fetchMatch(matchId);
     if (!match) return;
-    await db.matches.put({ matchId, match, savedAt: Date.now() });
+    await (await outbox()).db.matches.put({ matchId, match, savedAt: Date.now() });
     queryClient.setQueryData(matchKeys.detail(matchId), match);
     queryClient.setQueryData(matchKeys.scoring(matchId), match);
     void queryClient.invalidateQueries({ queryKey: ['tournaments', 'fixtures'] });
@@ -110,7 +112,7 @@ export function useChangeToss(matchId: string) {
     mutationFn: async (toss: Toss) => {
       const { error } = await client().rpc('change_toss', {
         p_match_id: matchId,
-        p_device_id: await deviceId(),
+        p_device_id: await (await outbox()).deviceId(),
         p_toss: toss,
       });
       if (error) throw error;
@@ -124,7 +126,7 @@ export function useSwapPlayer(matchId: string) {
     mutationFn: async ({ outId, inId }: { outId: string; inId: string }) => {
       const { error } = await client().rpc('swap_player', {
         p_match_id: matchId,
-        p_device_id: await deviceId(),
+        p_device_id: await (await outbox()).deviceId(),
         p_out: outId,
         p_in: inId,
       });
@@ -145,13 +147,13 @@ export function useMovePlayer(matchId: string) {
   return useMutation({
     mutationFn: async ({ outId, inId }: { outId: string; inId: string }) => {
       // They would name the wrong player, after the server has moved on.
-      if ((await unsyncedEvents(matchId)).length > 0) {
+      if ((await (await outbox()).unsyncedEvents(matchId)).length > 0) {
         throw new MoveRefused('Your last changes are still being sent. Try again in a moment.');
       }
       const body: MovePlayerRequest = {
         action: 'movePlayer',
         matchId,
-        deviceId: await deviceId(),
+        deviceId: await (await outbox()).deviceId(),
         outId,
         inId,
       };

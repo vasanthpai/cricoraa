@@ -69,6 +69,20 @@ let waiting: (() => void)[] | null = [];
 
 const whenReady = (send: () => void) => (waiting ? waiting.push(send) : send());
 
+/**
+ * Starts telemetry once the page has shown and the phone is idle: the two libraries are bigger
+ * than the app itself, so they mustn't compete with the first page. Calls made before then wait.
+ */
+export function startTelemetryWhenIdle(): void {
+  const start = () => void startTelemetry();
+  const idle = () =>
+    'requestIdleCallback' in window
+      ? window.requestIdleCallback(start, { timeout: 3000 })
+      : setTimeout(start, 1000);
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+}
+
 export async function startTelemetry(): Promise<void> {
   const settings = telemetrySettings({
     appEnv: env.appEnv,

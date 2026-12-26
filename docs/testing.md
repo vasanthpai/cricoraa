@@ -98,6 +98,15 @@ Where it runs: the two shortest matches (one hand-written, one real) in the CI e
 
 The screen can express all 46 golden matches since #87 added a mid-over bowler change, and retiring or penalty runs between overs or while a new batter is picked. A match the screen can't express is skipped with the reason, and the unit test fails on any reason that isn't a known gap. New golden matches are picked up automatically.
 
+## Speed and size
+
+Every page loads its own code when it is first opened (`lazy` routes in `App.tsx`), so a first visit downloads only the home page; the offline copy still stores every page except admin and blog. Sentry and PostHog, bigger than the app itself, start once the page has shown and the phone is idle.
+
+- **Size budget** (`pnpm size`, after `pnpm build`, in the CI checks job): compressed sizes of the first page's scripts (200 KB), its CSS (15 KB) and the whole offline copy (750 KB). Raise a budget only on purpose, in the same PR, and say why.
+- **Lighthouse CI** (`lighthouserc.cjs`, in the e2e job): the home, sign-in, live match and tournament pages, three runs each on a throttled mid-range phone. Speed must score 80+, accessibility and good practice 90+; reports are kept as a CI artifact for 7 days. The live match and tournament links have no data in CI; they still load each page's code.
+
+First measured on 2026-12-25: the first page's scripts went from 351 KB to 176 KB.
+
 ## Commands
 
 ```bash

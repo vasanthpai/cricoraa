@@ -12,6 +12,7 @@ test('a finished public match gets a card for its link preview', async ({ page, 
   await signInWithCode(page, request, uniqueEmail('card'));
   await setUpMatch(page);
   await page.getByRole('link', { name: 'Start scoring' }).click();
+  await page.waitForURL(/\/matches\/([^/]+)\/score/);
   const matchId = /\/matches\/([^/]+)\/score/.exec(page.url())![1]!;
   const card = `${api}/storage/v1/object/public/images/matches/${matchId}.jpg`;
   await region(page, 'Striker').getByRole('button', { name: 'Lalit' }).click();

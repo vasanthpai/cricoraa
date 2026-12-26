@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router';
-import { useIsAdmin } from '../features/admin/api';
+import { useIsAdmin } from '../features/admin/access';
 import { useAuth } from '../features/auth/auth-context';
 import { DESKTOP, useMediaQuery } from '../lib/use-media-query';
 import { ModeSwitch } from './ModeSwitch';

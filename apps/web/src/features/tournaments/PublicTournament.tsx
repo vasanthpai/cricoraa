@@ -13,7 +13,11 @@ export function PublicTournament() {
   const tournament = usePublicTournament(slug);
 
   if (tournament.isPending) {
-    return <p className="text-ink-muted mx-auto max-w-md p-6">Loading tournament…</p>;
+    return (
+      <main className="mx-auto max-w-md p-6">
+        <p className="text-ink-muted">Loading tournament…</p>
+      </main>
+    );
   }
   if (tournament.data === null) return <PageNotAvailable />;
   if (!tournament.data) {

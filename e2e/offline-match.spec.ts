@@ -34,6 +34,7 @@ test('a full T5 match with the network off mid-innings', async ({
   await signInWithCode(page, request, uniqueEmail('offline'));
   await setUpMatch(page);
   await page.getByRole('link', { name: 'Start scoring' }).click();
+  await page.waitForURL(/\/matches\/([^/]+)\/score/);
   const matchId = /\/matches\/([^/]+)\/score/.exec(page.url())![1]!;
   await openers(page, 'Lalit', 'Lokesh', 'Tarun');
 

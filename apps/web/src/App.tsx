@@ -1,34 +1,20 @@
-import { PlayerPage } from './features/players/PlayerPage';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { createBrowserRouter, Outlet, RouterProvider } from 'react-router';
 import { PublicLayout } from './components/PublicLayout';
 import { AppShell } from './components/AppShell';
 import { ErrorScreen } from './components/ErrorScreen';
-import { Account } from './features/account/Account';
-import { AccountDeleted, DeleteAccount } from './features/account/DeleteAccount';
-import { AuthCallback } from './features/auth/AuthCallback';
 import { useAuth } from './features/auth/auth-context';
 import { RequireAuth } from './features/auth/RequireAuth';
-import { SignIn } from './features/auth/SignIn';
-import { LivePage } from './features/live/LivePage';
-import { DemoScorer } from './features/scoring/DemoScorer';
-import { ScoringScreen } from './features/scoring/ScoringScreen';
-import { MatchPage } from './features/matches/MatchPage';
-import { NewMatch } from './features/matches/NewMatch';
-import { Privacy } from './features/privacy/Privacy';
-import { JoinTeam } from './features/teams/JoinTeam';
-import { TeamDetail } from './features/teams/TeamDetail';
-import { PublicTournament } from './features/tournaments/PublicTournament';
-import { TournamentSummary } from './features/tournaments/TournamentSummary';
-import { EditDetails } from './features/tournaments/EditDetails';
-import { EditStructure } from './features/tournaments/EditStructure';
-import { NewTournament } from './features/tournaments/NewTournament';
-import { StartFixture } from './features/tournaments/StartFixture';
-import { TournamentPage } from './features/tournaments/TournamentPage';
-import { Tournaments } from './features/tournaments/Tournaments';
-import { Teams } from './features/teams/Teams';
 import { useSiteSettings } from './lib/site-settings';
 import { Home } from './routes/Home';
+
+/**
+ * Each page is its own download, fetched when it is first opened, so the first visit loads only
+ * the home page. The offline copy still stores every page except admin and blog (vite.config).
+ */
+function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
+  return async () => ({ Component: (await load())[name] });
+}
 
 // Its own download, so scorers never fetch it (also left out of the offline copy, vite.config).
 const AdminPage = lazy(() => import('./features/admin/AdminPage'));
@@ -53,19 +39,37 @@ const router = createBrowserRouter([
     errorElement: <ErrorScreen />,
     children: [
       { element: <HomeLayout />, children: [{ path: '/', element: <Home /> }] },
-      { path: '/sign-in', element: <SignIn /> },
-      { path: '/auth/callback', element: <AuthCallback /> },
-      { path: '/demo', element: <DemoScorer /> },
-      { path: '/privacy', element: <Privacy /> },
-      { path: '/account-deleted', element: <AccountDeleted /> },
+      { path: '/sign-in', lazy: page(() => import('./features/auth/SignIn'), 'SignIn') },
+      {
+        path: '/auth/callback',
+        lazy: page(() => import('./features/auth/AuthCallback'), 'AuthCallback'),
+      },
+      { path: '/demo', lazy: page(() => import('./features/scoring/DemoScorer'), 'DemoScorer') },
+      { path: '/privacy', lazy: page(() => import('./features/privacy/Privacy'), 'Privacy') },
+      {
+        path: '/account-deleted',
+        lazy: page(() => import('./features/account/DeleteAccount'), 'AccountDeleted'),
+      },
       // Public: anyone with the link follows the score, signed in or not.
       {
         element: <PublicLayout />,
         children: [
-          { path: '/m/:matchId', element: <LivePage /> },
-          { path: '/t/:slug', element: <PublicTournament /> },
-          { path: '/t/:slug/summary', element: <TournamentSummary /> },
-          { path: '/p/:playerId', element: <PlayerPage /> },
+          { path: '/m/:matchId', lazy: page(() => import('./features/live/LivePage'), 'LivePage') },
+          {
+            path: '/t/:slug',
+            lazy: page(() => import('./features/tournaments/PublicTournament'), 'PublicTournament'),
+          },
+          {
+            path: '/t/:slug/summary',
+            lazy: page(
+              () => import('./features/tournaments/TournamentSummary'),
+              'TournamentSummary',
+            ),
+          },
+          {
+            path: '/p/:playerId',
+            lazy: page(() => import('./features/players/PlayerPage'), 'PlayerPage'),
+          },
           {
             path: '/blog',
             element: (
@@ -85,30 +89,63 @@ const router = createBrowserRouter([
         ],
       },
       // Public, so the team's name shows before signing in; joining needs an account.
-      { path: '/join/:token', element: <JoinTeam /> },
+      { path: '/join/:token', lazy: page(() => import('./features/teams/JoinTeam'), 'JoinTeam') },
       {
         element: <RequireAuth />,
         children: [
           // Full screen: the bottom navigation would sit where the scorer's thumb taps.
-          { path: '/matches/:matchId/score', element: <ScoringScreen /> },
+          {
+            path: '/matches/:matchId/score',
+            lazy: page(() => import('./features/scoring/ScoringScreen'), 'ScoringScreen'),
+          },
           {
             element: <AppShell />,
             children: [
-              { path: '/matches/new', element: <NewMatch /> },
-              { path: '/matches/:matchId', element: <MatchPage /> },
-              { path: '/teams', element: <Teams /> },
-              { path: '/teams/:teamId', element: <TeamDetail /> },
-              { path: '/tournaments', element: <Tournaments /> },
-              { path: '/tournaments/new', element: <NewTournament /> },
-              { path: '/tournaments/:tournamentId', element: <TournamentPage /> },
-              { path: '/tournaments/:tournamentId/details', element: <EditDetails /> },
-              { path: '/tournaments/:tournamentId/structure', element: <EditStructure /> },
+              {
+                path: '/matches/new',
+                lazy: page(() => import('./features/matches/NewMatch'), 'NewMatch'),
+              },
+              {
+                path: '/matches/:matchId',
+                lazy: page(() => import('./features/matches/MatchPage'), 'MatchPage'),
+              },
+              { path: '/teams', lazy: page(() => import('./features/teams/Teams'), 'Teams') },
+              {
+                path: '/teams/:teamId',
+                lazy: page(() => import('./features/teams/TeamDetail'), 'TeamDetail'),
+              },
+              {
+                path: '/tournaments',
+                lazy: page(() => import('./features/tournaments/Tournaments'), 'Tournaments'),
+              },
+              {
+                path: '/tournaments/new',
+                lazy: page(() => import('./features/tournaments/NewTournament'), 'NewTournament'),
+              },
+              {
+                path: '/tournaments/:tournamentId',
+                lazy: page(() => import('./features/tournaments/TournamentPage'), 'TournamentPage'),
+              },
+              {
+                path: '/tournaments/:tournamentId/details',
+                lazy: page(() => import('./features/tournaments/EditDetails'), 'EditDetails'),
+              },
+              {
+                path: '/tournaments/:tournamentId/structure',
+                lazy: page(() => import('./features/tournaments/EditStructure'), 'EditStructure'),
+              },
               {
                 path: '/tournaments/:tournamentId/fixtures/:matchId/start',
-                element: <StartFixture />,
+                lazy: page(() => import('./features/tournaments/StartFixture'), 'StartFixture'),
               },
-              { path: '/account', element: <Account /> },
-              { path: '/account/delete', element: <DeleteAccount /> },
+              {
+                path: '/account',
+                lazy: page(() => import('./features/account/Account'), 'Account'),
+              },
+              {
+                path: '/account/delete',
+                lazy: page(() => import('./features/account/DeleteAccount'), 'DeleteAccount'),
+              },
               {
                 path: '/admin/:tab?',
                 element: (

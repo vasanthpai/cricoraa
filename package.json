@@ -21,6 +21,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:robot": "playwright test -c playwright.robot.config.ts",
+    "size": "node scripts/size-budget.mjs",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "db:start": "supabase start",
     "db:stop": "supabase stop",

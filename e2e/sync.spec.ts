@@ -16,6 +16,7 @@ test('scored balls reach the server, and its live score matches the screen', asy
   await signInWithCode(page, request, email);
   await setUpMatch(page);
   await page.getByRole('link', { name: 'Start scoring' }).click();
+  await page.waitForURL(/\/matches\/([^/]+)\/score/);
   const matchId = /\/matches\/([^/]+)\/score/.exec(page.url())![1]!;
 
   await page

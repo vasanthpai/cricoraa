@@ -109,7 +109,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Daily backups of production and one practised restore (before the first real tournament): a nightly locked copy, restore practised on 2026-12-24; the paid plan follows before the first real tournament ([ADR 0027](adr/0027-nightly-locked-backups.md))
 - [x] Blog with match stories and stats articles ([plan](plans/blog.md), #81)
 - [x] Match card image in the live link preview (#62)
-- [ ] Faster first load: each page's code loads when opened; a size budget and Lighthouse CI on every PR ([plan](plans/lists-squads-and-speed.md))
+- [x] Faster first load: each page's code loads when opened; a size budget and Lighthouse CI on every PR ([plan](plans/lists-squads-and-speed.md))
 - [ ] Public matches on the home page: live, recent results and tournaments, without signing in; search for public quick matches by team or player. A Matches page in the menu with filters, sort and "Load more" ([plan](plans/lists-squads-and-speed.md))
 - [ ] Tournaments list: filters, sort and "Load more"
 - [ ] Admin: a list of every match with filters and search, and a Tournaments tab
