@@ -8,6 +8,7 @@ import {
 } from '../../apps/web/src/test-support/robot-plan';
 import { diffGolden } from '../../packages/engine/test/golden/cricsheet';
 import { localSupabase, signInWithCode, uniqueEmail } from '../support/local-auth';
+import { memoryMeter, summaryLine } from '../support/memory';
 
 /**
  * The robot scorer: real matches (golden cases from Cricsheet) tapped ball by ball into the real
@@ -199,11 +200,19 @@ function sortKeys<T>(value: T): T {
   return value;
 }
 
+/**
+ * How much the scoring screen's memory may grow from the first over to the last ball. A first,
+ * generous limit (2026-12-26): tighten it once the nightly numbers show what is normal.
+ */
+const MEMORY_GROWTH_MB = 50;
+/** Taps before the first measure, once the app has loaded everything it keeps. */
+const WARM_UP_TAPS = 30;
+
 /** Offline for a stretch of taps now and then, as at a ground with patchy signal. */
 const offlineAt = (index: number) => index % 150 >= 100 && index % 150 < 130;
 
 for (const plan of chosen()) {
-  test(`robot scores ${plan.description} (${plan.source})`, async ({ page, request }) => {
+  test(`robot scores ${plan.description} (${plan.source})`, async ({ page, request }, testInfo) => {
     test.setTimeout(60 * 60_000);
     await signInWithCode(page, request, uniqueEmail('robot'));
     const rest = await api(page, request);
@@ -214,7 +223,18 @@ for (const plan of chosen()) {
     const screen = page.locator('main[data-event-count]');
     await expect(screen).toHaveAttribute('data-event-count', '0');
 
+    // Memory through the match: a scorer keeps one screen open for hours on a cheap phone.
+    const memory = await memoryMeter(page);
+    const samples: { tap: number; mb: number }[] = [];
+    const measure = async (tap: number) => samples.push({ tap, mb: await memory() });
+
     for (const [index, tap] of plan.taps.entries()) {
+      if (
+        index === Math.min(WARM_UP_TAPS, plan.taps.length - 1) ||
+        (index > 0 && index % 100 === 0)
+      ) {
+        await measure(index);
+      }
       await page.context().setOffline(offlineAt(index));
       try {
         await makeTap(page, tap);
@@ -228,6 +248,18 @@ for (const plan of chosen()) {
       }
     }
     await page.context().setOffline(false);
+    await measure(plan.taps.length);
+    const first = samples[0]!;
+    const last = samples.at(-1)!;
+    const growth = Math.round((last.mb - first.mb) * 10) / 10;
+    const peak = Math.max(...samples.map((s) => s.mb));
+    const line = `${plan.source}: ${plan.taps.length} taps, ${first.mb} MB after ${first.tap} taps, ${last.mb} MB at the end (${growth >= 0 ? '+' : ''}${growth} MB), peak ${peak} MB`;
+    testInfo.annotations.push({ type: 'memory', description: line });
+    summaryLine(`- ${line}`);
+    expect(
+      growth,
+      `Memory grew by ${growth} MB over the match: ${samples.map((s) => `${s.tap}:${s.mb}`).join(' ')}`,
+    ).toBeLessThanOrEqual(MEMORY_GROWTH_MB);
 
     // No lost balls: the server has every one, and its score matches the official scorecard.
     // The status line can still say "Synced" for a moment before the last ball is sent, so ask
