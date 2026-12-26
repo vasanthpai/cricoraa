@@ -19,6 +19,7 @@ test('the next match starts from the same XI, or everyone, or nobody', async ({
   await page.getByRole('radio', { name: 'T5', exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Change rules' }).click();
   await page.getByLabel('Players per side').fill('4');
+  await page.getByRole('checkbox', { name: 'Limit how many overs a bowler can bowl' }).uncheck();
   await page.getByRole('button', { name: 'Next' }).click();
 
   const quick = page.getByRole('group', { name: 'Quick picks' });
