@@ -666,6 +666,7 @@ function WicketSheet({
   const [playerOutId, setPlayerOutId] = useState<string>(inn.strikerId!);
   const [fielderId, setFielderId] = useState<string | null>(null);
   const [runs, setRuns] = useState(0);
+  const [runsFrom, setRunsFrom] = useState<'bat' | 'bye' | 'legBye'>('bat');
   const [crossed, setCrossed] = useState(false);
   const options = dismissalOptions(state, delivery);
 
@@ -673,6 +674,7 @@ function WicketSheet({
     setKind(next);
     setPlayerOutId(inn.strikerId!);
     setRuns(0);
+    setRunsFrom('bat');
     setCrossed(false);
     setFielderId(next === 'stumped' ? (roster[fielding].keeperId ?? null) : null);
   };
@@ -684,6 +686,7 @@ function WicketSheet({
         playerOutId,
         fielderId: fielderId ?? undefined,
         runs: EITHER_BATTER.has(kind) ? runs : 0,
+        runsFrom: delivery === 'wide' ? undefined : runsFrom,
         crossed: EITHER_BATTER.has(kind) ? crossed : undefined,
       }
     : null;
@@ -756,6 +759,18 @@ function WicketSheet({
             onChange={setRuns}
             options={[0, 1, 2, 3].map((value) => ({ value, label: String(value) }))}
           />
+          {runs > 0 && delivery !== 'wide' && (
+            <Segmented
+              label="Runs from"
+              value={runsFrom}
+              onChange={setRunsFrom}
+              options={[
+                { value: 'bat', label: 'Bat' },
+                { value: 'bye', label: 'Byes' },
+                { value: 'legBye', label: 'Leg byes' },
+              ]}
+            />
+          )}
           <Segmented
             label="Had they crossed?"
             value={crossed ? 'yes' : 'no'}
@@ -913,8 +928,9 @@ function ExtraSheet({
         runs === 0 ? 'No-ball only' : runs === 4 || runs === 6 ? `+${runs} (boundary)` : `+${runs}`,
     }));
   } else if (kind === 'bye' || kind === 'legBye') {
-    note = 'Runs the batters ran without hitting the ball. Four is a boundary.';
-    options = [1, 2, 3, 4].map((runs) => ({
+    note =
+      'Runs the batters ran without hitting the ball. Four is a boundary; five is an overthrow.';
+    options = [1, 2, 3, 4, 5].map((runs) => ({
       runs,
       label: runs === 4 ? '4 (boundary)' : String(runs),
     }));

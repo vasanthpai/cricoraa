@@ -396,6 +396,17 @@ describe('extras', () => {
     expect(extraFeedback(event, conditions, names)).toBe('Wide · 3 runs');
   });
 
+  it('five leg byes, from an overthrow, are not a boundary', () => {
+    // Found by a real match (Cricsheet 1335793).
+    const { events, event } = after(opened(), (s) =>
+      extraBallEvent(s, { kind: 'legBye', runs: 5 }),
+    );
+    expect(event).toMatchObject({ extraRuns: 5, boundary: false });
+    const inn = score(events).innings[0]!;
+    expect(inn).toMatchObject({ runs: 5, legalBalls: 1, strikerId: 'h2' });
+    expect(inn.extras.legByes).toBe(5);
+  });
+
   it('a wide that runs to the boundary counts four extras', () => {
     const { events } = after(opened(), (s) => extraBallEvent(s, { kind: 'wide', runs: 4 }));
     expect(score(events).innings[0]!.runs).toBe(5);
@@ -534,6 +545,38 @@ describe('wickets', () => {
     expect(inn.batters.h1!.runs).toBe(1);
     expect(inn.bowlers.a1!.wickets).toBe(0);
     expect(wicketFeedback(event, names)).toBe('OUT! Lokesh run out (Tanmay)');
+  });
+
+  it('a run out going for a leg bye: the runs are leg byes, not the batter’s', () => {
+    // Found by a real match (Cricsheet 1380586).
+    const event = wicketEvent(stateOf([open]), {
+      kind: 'runOut',
+      delivery: 'legal',
+      playerOutId: 'h1',
+      runs: 1,
+      runsFrom: 'legBye',
+      crossed: true,
+    });
+    expect(event).toMatchObject({ extra: 'legBye', extraRuns: 1, batRuns: 0 });
+    const inn = score([...opened(), event]).innings[0]!;
+    expect(inn).toMatchObject({ runs: 1, wickets: 1, legalBalls: 1 });
+    expect(inn.extras.legByes).toBe(1);
+    expect(inn.batters.h1!.runs).toBe(0);
+  });
+
+  it('a run out going for a bye off a no-ball', () => {
+    const event = wicketEvent(stateOf([open]), {
+      kind: 'runOut',
+      delivery: 'noBall',
+      playerOutId: 'h2',
+      runs: 2,
+      runsFrom: 'bye',
+      crossed: false,
+    });
+    expect(event).toMatchObject({ extra: 'noBall', extraRuns: 2, noBallRunsKind: 'bye' });
+    const inn = score([...opened(), event]).innings[0]!;
+    expect(inn).toMatchObject({ runs: 3, wickets: 1, legalBalls: 0 });
+    expect(inn.batters.h1!.runs).toBe(0);
   });
 
   it('a stumping off a wide', () => {

@@ -433,6 +433,8 @@ export type WicketChoice = {
   fielderId?: string;
   /** Runs completed before a run out (off the bat, or as wides off a wide). */
   runs: number;
+  /** Where those runs came from when the ball wasn't hit: byes or leg byes. Off the bat if unset. */
+  runsFrom?: 'bat' | 'bye' | 'legBye';
   /** Run out or obstructing: the batters had crossed on the unfinished run. */
   crossed?: boolean;
 };
@@ -444,12 +446,17 @@ export function wicketEvent(state: MatchState, choice: WicketChoice): BallEvent 
   if (EITHER_BATTER.has(choice.kind) && choice.crossed !== undefined) {
     wicket.crossed = choice.crossed;
   }
+  const from = choice.runs > 0 ? (choice.runsFrom ?? 'bat') : 'bat';
   const runs =
     choice.delivery === 'wide'
       ? { extra: 'wide', extraRuns: choice.runs }
       : choice.delivery === 'noBall'
-        ? { extra: 'noBall', batRuns: choice.runs }
-        : { batRuns: choice.runs };
+        ? from === 'bat'
+          ? { extra: 'noBall', batRuns: choice.runs }
+          : { extra: 'noBall', extraRuns: choice.runs, noBallRunsKind: from }
+        : from === 'bat'
+          ? { batRuns: choice.runs }
+          : { extra: from, extraRuns: choice.runs };
   return parseScoringEvent({
     type: 'ball',
     ...runs,

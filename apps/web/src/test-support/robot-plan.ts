@@ -71,6 +71,8 @@ export type Tap =
       /** Only when it isn't the striker (run out of the non-striker). */
       out?: string;
       runs?: number;
+      /** "Byes" or "Leg byes" when a run out came while running them. */
+      runsFrom?: string;
       crossed?: boolean;
       fielder?: string;
     }
@@ -355,12 +357,19 @@ function ballTap(
 ): { ok: true; tap: Tap; event: BallEvent } | { ok: false; reason: string } {
   const inn = state.innings.at(-1)!;
   if (e.wicket) {
-    if (e.extra === 'bye' || e.extra === 'legBye' || (e.extra === 'noBall' && e.extraRuns > 0)) {
+    const byes =
+      e.extra === 'bye' || e.extra === 'legBye' || (e.extra === 'noBall' && e.extraRuns > 0);
+    const runsFrom: 'bat' | 'bye' | 'legBye' = !byes
+      ? 'bat'
+      : e.extra === 'noBall'
+        ? (e.noBallRunsKind ?? 'bye')
+        : (e.extra as 'bye' | 'legBye');
+    if (byes && (!EITHER_BATTER.has(e.wicket.kind) || e.batRuns > 0)) {
       return { ok: false, reason: 'a wicket with byes can’t be entered' };
     }
     const delivery: Delivery =
       e.extra === 'wide' ? 'wide' : e.extra === 'noBall' ? 'noBall' : 'legal';
-    const runs = delivery === 'wide' ? e.extraRuns : e.batRuns;
+    const runs = delivery === 'wide' || byes ? e.extraRuns : e.batRuns;
     if (runs > 3) return { ok: false, reason: 'more than 3 runs before a run out' };
     const fielding: TeamSide = inn.battingSide === 'home' ? 'away' : 'home';
     // A fielder who isn't in the XI (a substitute) can't be picked; the totals don't change.
@@ -374,6 +383,7 @@ function ballTap(
       playerOutId: e.wicket.playerOutId,
       fielderId,
       runs: EITHER_BATTER.has(e.wicket.kind) ? runs : 0,
+      runsFrom: delivery === 'wide' ? undefined : runsFrom,
       crossed: EITHER_BATTER.has(e.wicket.kind) ? (e.wicket.crossed ?? false) : undefined,
     };
     const how = DISMISSALS.find((d) => d.kind === e.wicket!.kind)?.label;
@@ -392,6 +402,7 @@ function ballTap(
       how,
       out: either && e.wicket.playerOutId !== inn.strikerId ? e.wicket.playerOutId : undefined,
       runs: either ? runs : undefined,
+      runsFrom: runsFrom === 'bat' ? undefined : runsFrom === 'bye' ? 'Byes' : 'Leg byes',
       crossed: either ? (e.wicket.crossed ?? false) : undefined,
       fielder: NEEDS_FIELDER.has(e.wicket.kind) ? fielderId : undefined,
     };
@@ -409,7 +420,7 @@ function ballTap(
       if (!allowed.includes(choice.runs)) return { ok: false, reason: 'no-ball runs off the pad' };
     } else {
       choice = { kind: e.extra, runs: e.extraRuns };
-      const allowed = e.extra === 'wide' ? [0, 1, 2, 3, 4] : [1, 2, 3, 4];
+      const allowed = e.extra === 'wide' ? [0, 1, 2, 3, 4] : [1, 2, 3, 4, 5];
       if (!allowed.includes(choice.runs))
         return { ok: false, reason: `${e.extra} runs off the pad` };
     }
