@@ -120,7 +120,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [ ] A load test of many matches scored at once against staging (k6), before the first big tournament
 - [x] Broadcast theme with light and dark modes, following the phone; the new default ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md))
 - [x] New home page as the product page: mockup with 2–3 directions first, then how it works, what's different, screenshots, questions ([plan](plans/growth-and-earning.md#home-page)). Two pages, the admin picks one in Site ([ADR 0026](adr/0026-site-settings-by-the-admin.md)): the phone tour (the default) and organizer first
-- [ ] Roles written down in an ADR: one person can wear several hats ([plan](plans/growth-and-earning.md#roles))
+- [x] Roles written down in an ADR: one person can wear several hats ([ADR 0028](adr/0028-roles-are-hats.md))
 
 ## v0.2.x Growth
 
