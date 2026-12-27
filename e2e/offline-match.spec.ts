@@ -19,8 +19,8 @@ test('a full T5 match with the network off mid-innings', async ({
   const tap = (name: string) => page.getByRole('button', { name, exact: true }).click();
   const runs = async (...balls: number[]) => {
     for (const r of balls) {
-      if (r === 4) await tap('Four');
-      else if (r === 6) await tap('Six');
+      if (r === 4) await tap('Four, 4 runs');
+      else if (r === 6) await tap('Six, 6 runs');
       else await tap(`${r} run${r === 1 ? '' : 's'}`);
     }
   };

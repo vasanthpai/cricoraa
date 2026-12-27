@@ -1021,10 +1021,10 @@ function RunPad({
           {runs === 0 ? '•' : runs}
         </PadButton>
       ))}
-      <PadButton onClick={() => onRuns(4, true)} label="Four" tone="four">
+      <PadButton onClick={() => onRuns(4, true)} label="Four, 4 runs" tone="four">
         4
       </PadButton>
-      <PadButton onClick={() => onRuns(6, true)} label="Six" tone="six">
+      <PadButton onClick={() => onRuns(6, true)} label="Six, 6 runs" tone="six">
         6
       </PadButton>
       <button

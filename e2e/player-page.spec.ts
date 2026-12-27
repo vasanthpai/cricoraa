@@ -18,8 +18,8 @@ test('a player page: details, team, career figures and recent form, for anyone',
   await region('Non-striker').getByRole('button', { name: 'Lokesh' }).click();
   await region('Opening bowler').getByRole('button', { name: 'Tarun' }).click();
   await page.getByRole('button', { name: 'Start innings' }).click();
-  await page.getByRole('button', { name: 'Four', exact: true }).click();
-  await page.getByRole('button', { name: 'Six', exact: true }).click();
+  await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
+  await page.getByRole('button', { name: 'Six, 6 runs', exact: true }).click();
   await expect(page.getByText('10/0').first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sync: ✓ Synced' })).toBeVisible();
 

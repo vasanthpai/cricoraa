@@ -72,7 +72,7 @@ test('the organizer sends a scorer link; the scorer starts the match and scores 
   await region(scorer, 'Non-striker').getByRole('button', { name: squads[first]![1] }).click();
   await region(scorer, 'Opening bowler').getByRole('button', { name: squads[second]![0] }).click();
   await scorer.getByRole('button', { name: 'Start innings', exact: true }).click();
-  await scorer.getByRole('button', { name: 'Four', exact: true }).click();
+  await scorer.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
   await expect(scorer.getByText('✓ Synced')).toBeVisible();
 
   // The match is on the scorer's home page, and the organizer sees that a scorer is set.

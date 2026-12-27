@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { HiddenNotice } from '../../components/HiddenNotice';
 import { PAGE } from '../../components/page';
@@ -36,9 +36,13 @@ import { HandOverTournament } from './HandOverTournament';
 import { PointsTables } from './PointsTable';
 import { overview } from './overview';
 import { groupTables } from './table';
-import { StatsTab, TopRunScorers } from './StatsTab';
 import { sameNameElsewhere, squadPlan } from './tournament-form';
 import { LastSquadChoice } from './LastSquadChoice';
+
+// The stats engine and leaderboards load when they are first shown: the public page opens
+// faster on a phone without them (plans/lists-squads-and-speed.md, PR 7).
+const StatsTab = lazy(() => import('./StatsTab').then((m) => ({ default: m.StatsTab })));
+const TopRunScorers = lazy(() => import('./StatsTab').then((m) => ({ default: m.TopRunScorers })));
 
 type Tab = 'fixtures' | 'table' | 'stats' | 'teams';
 
@@ -268,14 +272,18 @@ export function TournamentView({
               <aside aria-label="Points table" className="flex flex-col gap-3">
                 <h2 className="text-lg font-bold">{tabs.table}</h2>
                 <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
-                <TopRunScorers tournament={t} fixtures={list} />
+                <Suspense fallback={null}>
+                  <TopRunScorers tournament={t} fixtures={list} />
+                </Suspense>
               </aside>
             )}
           </div>
         ) : current === 'table' ? (
           <PointsTables tournament={t} tables={tables} canEdit={canEdit} />
         ) : current === 'stats' ? (
-          <StatsTab tournament={t} fixtures={list} canEdit={canEdit} />
+          <Suspense fallback={<p className="text-ink-muted">Loading stats…</p>}>
+            <StatsTab tournament={t} fixtures={list} canEdit={canEdit} />
+          </Suspense>
         ) : (
           <TeamsTab tournament={t} isOwner={canEdit} userId={userId} />
         )}

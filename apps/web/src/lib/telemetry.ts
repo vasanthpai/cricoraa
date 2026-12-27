@@ -2,6 +2,8 @@ import type { MatchResult } from '@cricoraa/engine';
 import type { PlayingConditions } from '@cricoraa/schema';
 import type { PostHog } from 'posthog-js';
 import type * as SentryModule from '@sentry/react';
+import { matchPath } from 'react-router';
+import type { Metric } from 'web-vitals';
 import { env, type AppEnv } from './env';
 
 /**
@@ -19,6 +21,18 @@ export type TelemetryEvents = {
   ball_scored: { format: string; over: number };
   match_completed: { format: string; result: string };
   sync_failed: { reason: string };
+  /**
+   * How fast the page was on a real phone (Core Web Vitals), once per measure and page load.
+   * `page` is the route pattern, never the address: no ids, slugs or invite tokens.
+   */
+  web_vital: {
+    metric: Metric['name'];
+    value: number;
+    rating: Metric['rating'];
+    page: string;
+    /** The browser's guess of the network: 'slow-2g', '2g', '3g' or '4g'. */
+    network: string | null;
+  };
   share_clicked: {
     what:
       'liveLink' | 'summaryCard' | 'tournamentLink' | 'tournamentCard' | 'inviteLink' | 'blogPost';
@@ -55,6 +69,55 @@ export function formatOf(c: Pick<PlayingConditions, 'oversPerInnings' | 'players
 export function resultOf(result: MatchResult): string {
   if (result.kind === 'win') return `win by ${result.margin.type}`;
   return result.kind === 'tie' ? 'tie' : 'no result';
+}
+
+/** The app's pages, as in App.tsx; a test keeps the two in step. */
+export const PAGES = [
+  '/',
+  '/matches',
+  '/matches/new',
+  '/matches/:matchId',
+  '/matches/:matchId/score',
+  '/tournaments',
+  '/tournaments/new',
+  '/tournaments/:tournamentId',
+  '/tournaments/:tournamentId/details',
+  '/tournaments/:tournamentId/structure',
+  '/tournaments/:tournamentId/fixtures/:matchId/start',
+  '/sign-in',
+  '/auth/callback',
+  '/demo',
+  '/privacy',
+  '/account',
+  '/account/delete',
+  '/account-deleted',
+  '/m/:matchId',
+  '/t/:slug',
+  '/t/:slug/summary',
+  '/p/:playerId',
+  '/blog',
+  '/blog/:slug',
+  '/join/:token',
+  '/teams',
+  '/teams/:teamId',
+  '/admin/:tab?',
+  '/admin/:tab/:postId',
+] as const;
+
+/** Which page an address is, as its route pattern: "/m/abc" → "/m/:matchId". */
+export function pageOf(pathname: string): string {
+  return PAGES.find((pattern) => matchPath(pattern, pathname)) ?? 'other';
+}
+
+/** A measure as sent: milliseconds as whole numbers, layout shift to three places. */
+export function vitalOf(
+  metric: Pick<Metric, 'name' | 'value' | 'rating'>,
+  page: string,
+  network: string | null,
+): TelemetryEvents['web_vital'] {
+  const value =
+    metric.name === 'CLS' ? Math.round(metric.value * 1000) / 1000 : Math.round(metric.value);
+  return { metric: metric.name, value, rating: metric.rating, page, network };
 }
 
 /** A link without its query and fragment. */
@@ -97,6 +160,25 @@ export async function startTelemetry(): Promise<void> {
     waiting = null;
     queued.forEach((send) => send());
   }
+  if (settings.analytics) void measureSpeed();
+}
+
+/**
+ * Real-phone speed: the page the person landed on, measured by the browser. Loaded late is fine,
+ * the browser keeps the timings; the slower measures arrive when the page is hidden.
+ */
+async function measureSpeed() {
+  const vitals = await import('web-vitals');
+  const page = pageOf(window.location.pathname);
+  const connection = (navigator as Navigator & { connection?: { effectiveType?: string } })
+    .connection;
+  const send = (metric: Metric) =>
+    track('web_vital', vitalOf(metric, page, connection?.effectiveType ?? null));
+  vitals.onLCP(send);
+  vitals.onINP(send);
+  vitals.onCLS(send);
+  vitals.onFCP(send);
+  vitals.onTTFB(send);
 }
 
 async function startSentry() {

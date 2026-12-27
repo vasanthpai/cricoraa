@@ -19,7 +19,7 @@ test('a finished public match gets a card for its link preview', async ({ page, 
   await region(page, 'Non-striker').getByRole('button', { name: 'Lokesh' }).click();
   await region(page, 'Opening bowler').getByRole('button', { name: 'Tarun' }).click();
   await tap(page, 'Start innings');
-  await tap(page, 'Four');
+  await tap(page, 'Four, 4 runs');
   await expect(page.getByText('✓ Synced')).toBeVisible();
   expect((await request.head(card)).status()).not.toBe(200);
 

@@ -42,9 +42,7 @@ test('create teams, fill a squad, rename, and it is all still there after a relo
   await expect(page.getByText('Imran S', { exact: true })).toBeVisible();
   const squad = page.getByRole('region', { name: 'Squad' });
   const moveSuresh = async () => {
-    await page
-      .getByRole('button', { name: 'Move Suresh Nair to past players', exact: true })
-      .click();
+    await page.getByRole('button', { name: 'Move to past: Suresh Nair', exact: true }).click();
     await page.getByRole('button', { name: 'Move Suresh Nair to past players?' }).click();
     await expect(squad.getByRole('heading', { name: 'Squad (2)' })).toBeVisible();
   };
@@ -53,7 +51,7 @@ test('create teams, fill a squad, rename, and it is all still there after a relo
   await page.getByText('Past players (1)').click();
   const past = page.getByRole('list', { name: 'Past players' });
   await expect(past).toContainText('Suresh Nair');
-  await past.getByRole('button', { name: 'Bring Suresh Nair back' }).click();
+  await past.getByRole('button', { name: 'Bring back Suresh Nair' }).click();
   await expect(squad.getByRole('heading', { name: 'Squad (3)' })).toBeVisible();
   await expect(page.getByText(/Past players/)).toHaveCount(0);
   await moveSuresh();
