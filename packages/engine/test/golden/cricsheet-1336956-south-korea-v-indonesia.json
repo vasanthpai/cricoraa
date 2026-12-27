@@ -1,0 +1,471 @@
+{
+  "source": "cricsheet:1336956",
+  "description": "South Korea v Indonesia, ICC Men's T20 World Cup East Asia-Pacific Region Qualifier B, 2022-10-18 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Kim Daeyeon",
+      "nonStrikerId": "Jun Hyunwoo",
+      "bowlerId": "RM Koda"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PR Surve" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RM Koda" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "GA Priandana" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RM Koda" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "GA Priandana" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IKEG Artawan" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Jun Hyunwoo", "fielderId": "PR Surve" }
+    },
+    { "type": "batterIn", "playerId": "Alam Nakash" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Kim Daeyeon", "fielderId": "IKEG Artawan" }
+    },
+    { "type": "batterIn", "playerId": "Aamir Lal" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Aamir Lal", "fielderId": "KC Ramamoorthy" }
+    },
+    { "type": "batterIn", "playerId": "Asif Iqbal" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IKEG Artawan" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IKEG Artawan" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "DJ Hawoe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IK Gamantika" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Alam Nakash", "fielderId": "F Banunaek" }
+    },
+    { "type": "batterIn", "playerId": "Mudassir Iqbal" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DJ Hawoe" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Mudassir Iqbal", "fielderId": "IK Gamantika" }
+    },
+    { "type": "batterIn", "playerId": "AN Hyobeom" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IK Gamantika" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DJ Hawoe" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AN Hyobeom", "fielderId": "IK Gamantika" }
+    },
+    { "type": "bowlerChange", "playerId": "IK Gamantika" },
+    { "type": "batterIn", "playerId": "Raja Shoaib" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DJ Hawoe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "GA Priandana",
+      "nonStrikerId": "KC Ramamoorthy",
+      "bowlerId": "Sana Ullah"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AN Hyobeom" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Aamir Lal" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Kim Daeyeon" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Aamir Lal" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KC Ramamoorthy", "fielderId": "Soochan Park" }
+    },
+    { "type": "batterIn", "playerId": "DJ Hawoe" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "DJ Hawoe", "fielderId": "Sana Ullah" }
+    },
+    { "type": "batterIn", "playerId": "PR Surve" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "GA Priandana", "fielderId": "Raja Shoaib" }
+    },
+    { "type": "bowlerChange", "playerId": "Kim Daeyeon" },
+    { "type": "batterIn", "playerId": "IK Gamantika" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Aamir Lal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Alam Nakash" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "IK Gamantika", "fielderId": "Alam Nakash" }
+    },
+    { "type": "batterIn", "playerId": "IKEG Artawan" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "IKEG Artawan", "fielderId": "Raja Shoaib" }
+    },
+    { "type": "batterIn", "playerId": "Anjar Tadarus" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Aamir Lal" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "Anjar Tadarus", "fielderId": "Raja Shoaib" }
+    },
+    { "type": "batterIn", "playerId": "Ahmad Ramdoni" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Alam Nakash" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "PR Surve", "fielderId": "AN Hyobeom" }
+    },
+    { "type": "batterIn", "playerId": "IW Budiarta" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sana Ullah" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 98,
+        "wickets": 6,
+        "legalBalls": 120,
+        "batters": {
+          "Kim Daeyeon": {
+            "runs": 24,
+            "balls": 25
+          },
+          "Jun Hyunwoo": {
+            "runs": 19,
+            "balls": 21
+          },
+          "Alam Nakash": {
+            "runs": 24,
+            "balls": 21
+          },
+          "Aamir Lal": {
+            "runs": 0,
+            "balls": 2
+          },
+          "Asif Iqbal": {
+            "runs": 21,
+            "balls": 31
+          },
+          "Mudassir Iqbal": {
+            "runs": 1,
+            "balls": 6
+          },
+          "AN Hyobeom": {
+            "runs": 4,
+            "balls": 10
+          },
+          "Raja Shoaib": {
+            "runs": 3,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "RM Koda": {
+            "legalBalls": 18,
+            "runs": 7,
+            "wickets": 0
+          },
+          "PR Surve": {
+            "legalBalls": 6,
+            "runs": 8,
+            "wickets": 0
+          },
+          "GA Priandana": {
+            "legalBalls": 12,
+            "runs": 22,
+            "wickets": 0
+          },
+          "F Banunaek": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 2
+          },
+          "IKEG Artawan": {
+            "legalBalls": 18,
+            "runs": 21,
+            "wickets": 0
+          },
+          "DJ Hawoe": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 2
+          },
+          "IK Gamantika": {
+            "legalBalls": 18,
+            "runs": 7,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 99,
+        "wickets": 7,
+        "legalBalls": 64,
+        "batters": {
+          "GA Priandana": {
+            "runs": 32,
+            "balls": 20
+          },
+          "KC Ramamoorthy": {
+            "runs": 13,
+            "balls": 7
+          },
+          "DJ Hawoe": {
+            "runs": 0,
+            "balls": 1
+          },
+          "PR Surve": {
+            "runs": 16,
+            "balls": 13
+          },
+          "IK Gamantika": {
+            "runs": 10,
+            "balls": 7
+          },
+          "IKEG Artawan": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Anjar Tadarus": {
+            "runs": 6,
+            "balls": 5
+          },
+          "Ahmad Ramdoni": {
+            "runs": 9,
+            "balls": 7
+          },
+          "IW Budiarta": {
+            "runs": 4,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "Sana Ullah": {
+            "legalBalls": 10,
+            "runs": 15,
+            "wickets": 0
+          },
+          "AN Hyobeom": {
+            "legalBalls": 6,
+            "runs": 21,
+            "wickets": 0
+          },
+          "Aamir Lal": {
+            "legalBalls": 24,
+            "runs": 35,
+            "wickets": 4
+          },
+          "Kim Daeyeon": {
+            "legalBalls": 12,
+            "runs": 20,
+            "wickets": 0
+          },
+          "Alam Nakash": {
+            "legalBalls": 12,
+            "runs": 8,
+            "wickets": 3
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 3,
+        "ballsRemaining": 56
+      }
+    }
+  }
+}

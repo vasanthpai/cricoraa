@@ -1,0 +1,622 @@
+{
+  "source": "cricsheet:1380586",
+  "description": "Czech Republic v Hungary, Hungary tour of Czech Republic, 2023-06-11 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": true
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "S Davizi",
+      "nonStrikerId": "Divyendra Singh",
+      "bowlerId": "SA Mohandas"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Prashar" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SA Mohandas" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Prashar" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "SA Mohandas" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Divyendra Singh",
+        "fielderId": "Abhishek Ahuja"
+      }
+    },
+    { "type": "bowlerChange", "playerId": "A Prashar" },
+    { "type": "batterIn", "playerId": "A Ashokan" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Zeeshan Kukikhel" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Kheterpal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "BP Adapaka" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Kheterpal" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BP Adapaka" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Zeeshan Kukikhel" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Davizi", "fielderId": "Abhishek Ahuja" }
+    },
+    { "type": "batterIn", "playerId": "P Khari" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "BP Adapaka" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Zeeshan Kukikhel" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "BP Adapaka" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zeeshan Kukikhel" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Ashokan", "fielderId": "Abhishek Ahuja" }
+    },
+    { "type": "batterIn", "playerId": "S Wickramasekara" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SA Mohandas" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Kheterpal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "S Wickramasekara" } },
+    { "type": "batterIn", "playerId": "Sazib Bhuiyan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "A Prashar" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "A Kheterpal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "V Ravindran",
+      "nonStrikerId": "Abhijeet Ahuja",
+      "bowlerId": "Rahat Ali"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Riaz Afridi" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Rahat Ali" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Riaz Afridi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Ashokan" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "V Ravindran", "fielderId": "Ritik Tomar" }
+    },
+    { "type": "batterIn", "playerId": "Zeeshan Kukikhel" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Naveed Ahmed" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Ashokan" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Abhijeet Ahuja", "fielderId": "A Ashokan" }
+    },
+    { "type": "batterIn", "playerId": "Abhishek Ahuja" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Naveed Ahmed" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Zeeshan Kukikhel",
+        "fielderId": "S Wickramasekara"
+      }
+    },
+    { "type": "batterIn", "playerId": "Zahir Mohammed" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "A Ashokan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "V Marghashayam" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Zahir Mohammed" } },
+    { "type": "batterIn", "playerId": "A Kheterpal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Ashokan" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "V Marghashayam" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sazib Bhuiyan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ritik Tomar" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sazib Bhuiyan" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Abhishek Ahuja", "fielderId": "Riaz Afridi" }
+    },
+    { "type": "batterIn", "playerId": "A Prashar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Naveed Ahmed" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Kheterpal", "fielderId": "Naveed Ahmed" }
+    },
+    { "type": "bowlerChange", "playerId": "Sazib Bhuiyan" },
+    { "type": "batterIn", "playerId": "Ali Farasat" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Riaz Afridi" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "extra": "legBye",
+      "extraRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "A Prashar",
+        "fielderId": "Riaz Afridi",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "SA Mohandas" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sazib Bhuiyan" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Ali Farasat", "fielderId": "S Wickramasekara" }
+    },
+    { "type": "batterIn", "playerId": "M Fontaine" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "M Fontaine", "fielderId": "V Marghashayam" }
+    },
+    { "type": "bowlerChange", "playerId": "Riaz Afridi" },
+    { "type": "batterIn", "playerId": "BP Adapaka" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "BP Adapaka", "fielderId": "S Davizi" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Zeeshan Kukikhel",
+      "nonStrikerId": "Abhishek Ahuja",
+      "bowlerId": "Riaz Afridi"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Zeeshan Kukikhel", "fielderId": "Rahat Ali" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "P Khari",
+      "nonStrikerId": "S Davizi",
+      "bowlerId": "A Prashar"
+    },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 169,
+        "wickets": 4,
+        "legalBalls": 120,
+        "batters": {
+          "S Davizi": {
+            "runs": 50,
+            "balls": 36
+          },
+          "Divyendra Singh": {
+            "runs": 24,
+            "balls": 18
+          },
+          "A Ashokan": {
+            "runs": 30,
+            "balls": 29
+          },
+          "P Khari": {
+            "runs": 38,
+            "balls": 22
+          },
+          "S Wickramasekara": {
+            "runs": 8,
+            "balls": 8
+          },
+          "Sazib Bhuiyan": {
+            "runs": 7,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "SA Mohandas": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 1
+          },
+          "A Prashar": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 0
+          },
+          "Zeeshan Kukikhel": {
+            "legalBalls": 24,
+            "runs": 34,
+            "wickets": 2
+          },
+          "A Kheterpal": {
+            "legalBalls": 24,
+            "runs": 43,
+            "wickets": 1
+          },
+          "BP Adapaka": {
+            "legalBalls": 24,
+            "runs": 34,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 169,
+        "wickets": 10,
+        "legalBalls": 117,
+        "batters": {
+          "V Ravindran": {
+            "runs": 25,
+            "balls": 19
+          },
+          "Abhijeet Ahuja": {
+            "runs": 4,
+            "balls": 13
+          },
+          "Zeeshan Kukikhel": {
+            "runs": 2,
+            "balls": 8
+          },
+          "Abhishek Ahuja": {
+            "runs": 48,
+            "balls": 30
+          },
+          "Zahir Mohammed": {
+            "runs": 20,
+            "balls": 6
+          },
+          "A Kheterpal": {
+            "runs": 19,
+            "balls": 16
+          },
+          "A Prashar": {
+            "runs": 20,
+            "balls": 10
+          },
+          "Ali Farasat": {
+            "runs": 7,
+            "balls": 6
+          },
+          "SA Mohandas": {
+            "runs": 9,
+            "balls": 6
+          },
+          "M Fontaine": {
+            "runs": 2,
+            "balls": 2
+          },
+          "BP Adapaka": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Rahat Ali": {
+            "legalBalls": 12,
+            "runs": 22,
+            "wickets": 0
+          },
+          "Riaz Afridi": {
+            "legalBalls": 21,
+            "runs": 20,
+            "wickets": 0
+          },
+          "A Ashokan": {
+            "legalBalls": 24,
+            "runs": 24,
+            "wickets": 2
+          },
+          "Naveed Ahmed": {
+            "legalBalls": 18,
+            "runs": 26,
+            "wickets": 2
+          },
+          "V Marghashayam": {
+            "legalBalls": 12,
+            "runs": 19,
+            "wickets": 1
+          },
+          "Sazib Bhuiyan": {
+            "legalBalls": 24,
+            "runs": 36,
+            "wickets": 3
+          },
+          "Ritik Tomar": {
+            "legalBalls": 6,
+            "runs": 16,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 6,
+        "wickets": 1,
+        "legalBalls": 6,
+        "batters": {
+          "Zeeshan Kukikhel": {
+            "runs": 1,
+            "balls": 2
+          },
+          "Abhishek Ahuja": {
+            "runs": 4,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "Riaz Afridi": {
+            "legalBalls": 6,
+            "runs": 5,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 10,
+        "wickets": 0,
+        "legalBalls": 2,
+        "batters": {
+          "P Khari": {
+            "runs": 10,
+            "balls": 2
+          },
+          "S Davizi": {
+            "runs": 0,
+            "balls": 0
+          }
+        },
+        "bowlers": {
+          "A Prashar": {
+            "legalBalls": 2,
+            "runs": 10,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "superOver",
+        "round": 1
+      }
+    }
+  }
+}

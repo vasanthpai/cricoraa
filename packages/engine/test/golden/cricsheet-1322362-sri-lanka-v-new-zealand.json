@@ -1,0 +1,604 @@
+{
+  "source": "cricsheet:1322362",
+  "description": "Sri Lanka v New Zealand, Sri Lanka tour of New Zealand, 2023-04-02 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": true
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "P Nissanka",
+      "nonStrikerId": "BKG Mendis",
+      "bowlerId": "AF Milne"
+    },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "P Nissanka", "fielderId": "TWM Latham" }
+    },
+    { "type": "batterIn", "playerId": "MDKJ Perera" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "BG Lister" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "AF Milne" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "HB Shipley" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "BKG Mendis", "fielderId": "R Ravindra" }
+    },
+    { "type": "batterIn", "playerId": "DM de Silva" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BG Lister" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JDS Neesham" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "DM de Silva", "fielderId": "IS Sodhi" }
+    },
+    { "type": "batterIn", "playerId": "KIC Asalanka" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IS Sodhi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JDS Neesham" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IS Sodhi" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "HB Shipley" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IS Sodhi" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JDS Neesham" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AF Milne" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BG Lister" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "IS Sodhi" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "HB Shipley" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "BG Lister" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KIC Asalanka", "fielderId": "TL Seifert" }
+    },
+    { "type": "batterIn", "playerId": "MD Shanaka" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "JDS Neesham" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "MD Shanaka", "fielderId": "AF Milne" }
+    },
+    { "type": "batterIn", "playerId": "PWH de Silva" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AF Milne" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "HB Shipley" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 3 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "CJ Bowes",
+      "nonStrikerId": "TL Seifert",
+      "bowlerId": "M Theekshana"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "TL Seifert" } },
+    { "type": "batterIn", "playerId": "TWM Latham" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Madushanka" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "CJ Bowes" } },
+    { "type": "batterIn", "playerId": "DJ Mitchell" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "D Madushanka" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "PM Liyanagamage" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "C Karunaratne" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PM Liyanagamage" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "TWM Latham", "fielderId": "MNK Fernando" }
+    },
+    { "type": "batterIn", "playerId": "MS Chapman" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "C Karunaratne" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Madushanka" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "M Theekshana" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PM Liyanagamage" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "MS Chapman", "fielderId": "DM de Silva" }
+    },
+    { "type": "batterIn", "playerId": "JDS Neesham" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MD Shanaka" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "DJ Mitchell", "fielderId": "DM de Silva" }
+    },
+    { "type": "batterIn", "playerId": "R Ravindra" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "PWH de Silva" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "JDS Neesham", "fielderId": "PM Liyanagamage" }
+    },
+    { "type": "bowlerChange", "playerId": "C Karunaratne" },
+    { "type": "batterIn", "playerId": "AF Milne" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "PM Liyanagamage" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AF Milne", "fielderId": "KIC Asalanka" }
+    },
+    { "type": "bowlerChange", "playerId": "MD Shanaka" },
+    { "type": "batterIn", "playerId": "HB Shipley" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "R Ravindra", "fielderId": "PWH de Silva" }
+    },
+    { "type": "batterIn", "playerId": "IS Sodhi" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "DJ Mitchell",
+      "nonStrikerId": "JDS Neesham",
+      "bowlerId": "M Theekshana"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "JDS Neesham", "fielderId": "M Theekshana" }
+    },
+    { "type": "batterIn", "playerId": "MS Chapman" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "MS Chapman" } },
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "BKG Mendis",
+      "nonStrikerId": "KIC Asalanka",
+      "bowlerId": "AF Milne"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 196,
+        "wickets": 5,
+        "legalBalls": 120,
+        "batters": {
+          "P Nissanka": {
+            "runs": 0,
+            "balls": 1
+          },
+          "BKG Mendis": {
+            "runs": 25,
+            "balls": 9
+          },
+          "MDKJ Perera": {
+            "runs": 53,
+            "balls": 45
+          },
+          "DM de Silva": {
+            "runs": 15,
+            "balls": 10
+          },
+          "KIC Asalanka": {
+            "runs": 67,
+            "balls": 41
+          },
+          "MD Shanaka": {
+            "runs": 1,
+            "balls": 3
+          },
+          "PWH de Silva": {
+            "runs": 21,
+            "balls": 11
+          }
+        },
+        "bowlers": {
+          "AF Milne": {
+            "legalBalls": 24,
+            "runs": 42,
+            "wickets": 1
+          },
+          "BG Lister": {
+            "legalBalls": 24,
+            "runs": 43,
+            "wickets": 1
+          },
+          "HB Shipley": {
+            "legalBalls": 24,
+            "runs": 43,
+            "wickets": 1
+          },
+          "JDS Neesham": {
+            "legalBalls": 24,
+            "runs": 30,
+            "wickets": 2
+          },
+          "IS Sodhi": {
+            "legalBalls": 24,
+            "runs": 33,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 196,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "CJ Bowes": {
+            "runs": 2,
+            "balls": 3
+          },
+          "TL Seifert": {
+            "runs": 0,
+            "balls": 3
+          },
+          "TWM Latham": {
+            "runs": 27,
+            "balls": 16
+          },
+          "DJ Mitchell": {
+            "runs": 66,
+            "balls": 44
+          },
+          "MS Chapman": {
+            "runs": 33,
+            "balls": 23
+          },
+          "JDS Neesham": {
+            "runs": 19,
+            "balls": 10
+          },
+          "R Ravindra": {
+            "runs": 26,
+            "balls": 13
+          },
+          "AF Milne": {
+            "runs": 3,
+            "balls": 4
+          },
+          "HB Shipley": {
+            "runs": 1,
+            "balls": 1
+          },
+          "IS Sodhi": {
+            "runs": 10,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "M Theekshana": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 1
+          },
+          "D Madushanka": {
+            "legalBalls": 18,
+            "runs": 45,
+            "wickets": 1
+          },
+          "PM Liyanagamage": {
+            "legalBalls": 24,
+            "runs": 37,
+            "wickets": 2
+          },
+          "C Karunaratne": {
+            "legalBalls": 18,
+            "runs": 36,
+            "wickets": 0
+          },
+          "PWH de Silva": {
+            "legalBalls": 24,
+            "runs": 30,
+            "wickets": 2
+          },
+          "MD Shanaka": {
+            "legalBalls": 12,
+            "runs": 20,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 8,
+        "wickets": 2,
+        "legalBalls": 6,
+        "batters": {
+          "DJ Mitchell": {
+            "runs": 1,
+            "balls": 1
+          },
+          "JDS Neesham": {
+            "runs": 0,
+            "balls": 1
+          },
+          "MS Chapman": {
+            "runs": 6,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "M Theekshana": {
+            "legalBalls": 6,
+            "runs": 8,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 12,
+        "wickets": 0,
+        "legalBalls": 2,
+        "batters": {
+          "BKG Mendis": {
+            "runs": 1,
+            "balls": 1
+          },
+          "KIC Asalanka": {
+            "runs": 10,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "AF Milne": {
+            "legalBalls": 2,
+            "runs": 12,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "superOver",
+        "round": 1
+      }
+    }
+  }
+}

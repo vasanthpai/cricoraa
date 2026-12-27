@@ -1,0 +1,502 @@
+{
+  "source": "cricsheet:1298169",
+  "description": "India v Bangladesh, ICC Men's T20 World Cup, 2022-11-02 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "KL Rahul",
+      "nonStrikerId": "RG Sharma",
+      "bowlerId": "Taskin Ahmed"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Shoriful Islam" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Taskin Ahmed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Hasan Mahmud" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RG Sharma", "fielderId": "Yasir Ali Chowdhury" }
+    },
+    { "type": "batterIn", "playerId": "V Kohli" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Taskin Ahmed" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Mustafizur Rahman" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Taskin Ahmed" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shakib Al Hasan" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shoriful Islam" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "extra": "noBall", "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shakib Al Hasan" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KL Rahul", "fielderId": "Mustafizur Rahman" }
+    },
+    { "type": "batterIn", "playerId": "SA Yadav" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Mustafizur Rahman" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shakib Al Hasan" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Hasan Mahmud" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Shakib Al Hasan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "SA Yadav" } },
+    { "type": "batterIn", "playerId": "HH Pandya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mustafizur Rahman" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Hasan Mahmud" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "HH Pandya", "fielderId": "Yasir Ali Chowdhury" }
+    },
+    { "type": "batterIn", "playerId": "KD Karthik" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shoriful Islam" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "KD Karthik", "fielderId": "Shakib Al Hasan" }
+    },
+    { "type": "bowlerChange", "playerId": "Mustafizur Rahman" },
+    { "type": "batterIn", "playerId": "AR Patel" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Hasan Mahmud" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AR Patel", "fielderId": "Shakib Al Hasan" }
+    },
+    { "type": "batterIn", "playerId": "R Ashwin" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Shoriful Islam" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "reviseInnings", "overs": 16, "target": 151 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Nazmul Hossain Shanto",
+      "nonStrikerId": "Liton Das",
+      "bowlerId": "B Kumar"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Arshdeep Singh" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "B Kumar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Mohammed Shami" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "B Kumar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mohammed Shami" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AR Patel" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Ashwin" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Liton Das",
+        "fielderId": "KL Rahul",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Shakib Al Hasan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "HH Pandya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mohammed Shami" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Nazmul Hossain Shanto",
+        "fielderId": "SA Yadav"
+      }
+    },
+    { "type": "batterIn", "playerId": "Afif Hossain" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Ashwin" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Arshdeep Singh" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Afif Hossain", "fielderId": "SA Yadav" }
+    },
+    { "type": "batterIn", "playerId": "Yasir Ali Chowdhury" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Shakib Al Hasan", "fielderId": "DJ Hooda" }
+    },
+    { "type": "batterIn", "playerId": "Nurul Hasan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "HH Pandya" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Yasir Ali Chowdhury",
+        "fielderId": "Arshdeep Singh"
+      }
+    },
+    { "type": "batterIn", "playerId": "Mosaddek Hossain" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Mosaddek Hossain" } },
+    { "type": "batterIn", "playerId": "Taskin Ahmed" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Arshdeep Singh" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "HH Pandya" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Arshdeep Singh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 184,
+        "wickets": 6,
+        "legalBalls": 120,
+        "batters": {
+          "KL Rahul": {
+            "runs": 50,
+            "balls": 32
+          },
+          "RG Sharma": {
+            "runs": 2,
+            "balls": 8
+          },
+          "V Kohli": {
+            "runs": 64,
+            "balls": 44
+          },
+          "SA Yadav": {
+            "runs": 30,
+            "balls": 16
+          },
+          "HH Pandya": {
+            "runs": 5,
+            "balls": 6
+          },
+          "KD Karthik": {
+            "runs": 7,
+            "balls": 5
+          },
+          "AR Patel": {
+            "runs": 7,
+            "balls": 6
+          },
+          "R Ashwin": {
+            "runs": 13,
+            "balls": 6
+          }
+        },
+        "bowlers": {
+          "Taskin Ahmed": {
+            "legalBalls": 24,
+            "runs": 15,
+            "wickets": 0
+          },
+          "Shoriful Islam": {
+            "legalBalls": 24,
+            "runs": 57,
+            "wickets": 0
+          },
+          "Hasan Mahmud": {
+            "legalBalls": 24,
+            "runs": 47,
+            "wickets": 3
+          },
+          "Mustafizur Rahman": {
+            "legalBalls": 24,
+            "runs": 31,
+            "wickets": 0
+          },
+          "Shakib Al Hasan": {
+            "legalBalls": 24,
+            "runs": 33,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 145,
+        "wickets": 6,
+        "legalBalls": 96,
+        "batters": {
+          "Nazmul Hossain Shanto": {
+            "runs": 21,
+            "balls": 25
+          },
+          "Liton Das": {
+            "runs": 60,
+            "balls": 27
+          },
+          "Shakib Al Hasan": {
+            "runs": 13,
+            "balls": 12
+          },
+          "Afif Hossain": {
+            "runs": 3,
+            "balls": 5
+          },
+          "Yasir Ali Chowdhury": {
+            "runs": 1,
+            "balls": 3
+          },
+          "Nurul Hasan": {
+            "runs": 25,
+            "balls": 14
+          },
+          "Mosaddek Hossain": {
+            "runs": 6,
+            "balls": 3
+          },
+          "Taskin Ahmed": {
+            "runs": 12,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "B Kumar": {
+            "legalBalls": 18,
+            "runs": 27,
+            "wickets": 0
+          },
+          "Arshdeep Singh": {
+            "legalBalls": 24,
+            "runs": 38,
+            "wickets": 2
+          },
+          "Mohammed Shami": {
+            "legalBalls": 18,
+            "runs": 25,
+            "wickets": 1
+          },
+          "AR Patel": {
+            "legalBalls": 6,
+            "runs": 6,
+            "wickets": 0
+          },
+          "R Ashwin": {
+            "legalBalls": 12,
+            "runs": 19,
+            "wickets": 0
+          },
+          "HH Pandya": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 2
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 5
+      },
+      "revisedTarget": true
+    }
+  }
+}

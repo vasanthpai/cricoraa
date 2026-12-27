@@ -1,0 +1,646 @@
+{
+  "source": "cricsheet:1370791",
+  "description": "Sweden v Finland, Nordic T20 Cup, 2023-05-21 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": true
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Choudry Share Ali",
+      "nonStrikerId": "Imal Zuwak",
+      "bowlerId": "Amjad Sher"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Choudry Share Ali", "fielderId": "Sumit Singh" }
+    },
+    { "type": "batterIn", "playerId": "Abu Zar" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Raaz Mohammad" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Abu Zar" } },
+    { "type": "batterIn", "playerId": "Zaker Taqawi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Amjad Sher" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Raaz Mohammad" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Zaker Taqawi", "fielderId": "Parveen Kumar" }
+    },
+    { "type": "batterIn", "playerId": "W Boshoff" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Amjad Sher" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Imal Zuwak", "fielderId": "PF Gallagher" }
+    },
+    { "type": "batterIn", "playerId": "Shahzeb Choudhry" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Shahzeb Choudhry", "fielderId": "MB Tambe" }
+    },
+    { "type": "bowlerChange", "playerId": "Raaz Mohammad" },
+    { "type": "batterIn", "playerId": "Samiullah Rahmani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Amjad Sher" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MB Tambe" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PF Gallagher" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "MB Tambe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PF Gallagher" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "W Boshoff", "fielderId": "Amjad Sher" }
+    },
+    { "type": "batterIn", "playerId": "Saeed Ahmed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sumit Singh" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PF Gallagher" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Saeed Ahmed", "fielderId": "MB Tambe" }
+    },
+    { "type": "batterIn", "playerId": "Abdul Naser Baluch" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Samiullah Rahmani", "fielderId": "Sumit Singh" }
+    },
+    { "type": "batterIn", "playerId": "Khalid Zahid" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "MB Tambe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PF Gallagher" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Atif Rasheed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sumit Singh" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Abdul Naser Baluch",
+        "fielderId": "Faheem Nellancheri"
+      }
+    },
+    { "type": "batterIn", "playerId": "Prashant Shukla" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Raaz Mohammad" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Khalid Zahid", "fielderId": "Amjad Sher" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "PF Gallagher",
+      "nonStrikerId": "Atif Rasheed",
+      "bowlerId": "Abdul Naser Baluch"
+    },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "PF Gallagher" } },
+    { "type": "batterIn", "playerId": "AK Mohan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Atif Rasheed",
+        "fielderId": "Samiullah Rahmani"
+      }
+    },
+    { "type": "batterIn", "playerId": "NG Collins" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Khalid Zahid" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Abdul Naser Baluch" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Khalid Zahid" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Abdul Naser Baluch" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Khalid Zahid" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zaker Taqawi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "NG Collins", "fielderId": "Abu Zar" }
+    },
+    { "type": "bowlerChange", "playerId": "Shahzeb Choudhry" },
+    { "type": "batterIn", "playerId": "Jordan O'Brien" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Zaker Taqawi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shahzeb Choudhry" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zaker Taqawi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Jordan O'Brien",
+        "fielderId": "Choudry Share Ali"
+      }
+    },
+    { "type": "bowlerChange", "playerId": "Prashant Shukla" },
+    { "type": "batterIn", "playerId": "VS Padhaal" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Samiullah Rahmani" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Prashant Shukla" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "AK Mohan" } },
+    { "type": "batterIn", "playerId": "Faheem Nellancheri" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Shahzeb Choudhry" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Prashant Shukla" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Faheem Nellancheri",
+        "fielderId": "Shahzeb Choudhry"
+      }
+    },
+    { "type": "bowlerChange", "playerId": "Zaker Taqawi" },
+    { "type": "batterIn", "playerId": "Amjad Sher" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Prashant Shukla" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "VS Padhaal", "fielderId": "Samiullah Rahmani" }
+    },
+    { "type": "batterIn", "playerId": "MB Tambe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Amjad Sher" } },
+    { "type": "batterIn", "playerId": "Sumit Singh" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Abdul Naser Baluch" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Khalid Zahid" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Sumit Singh",
+        "fielderId": "W Boshoff",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Raaz Mohammad" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Jordan O'Brien",
+      "nonStrikerId": "Atif Rasheed",
+      "bowlerId": "Abdul Naser Baluch"
+    },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Choudry Share Ali",
+      "nonStrikerId": "Samiullah Rahmani",
+      "bowlerId": "MB Tambe"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Choudry Share Ali" } }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 96,
+        "wickets": 10,
+        "legalBalls": 106,
+        "batters": {
+          "Choudry Share Ali": {
+            "runs": 10,
+            "balls": 5
+          },
+          "Imal Zuwak": {
+            "runs": 1,
+            "balls": 4
+          },
+          "Abu Zar": {
+            "runs": 2,
+            "balls": 3
+          },
+          "Zaker Taqawi": {
+            "runs": 6,
+            "balls": 8
+          },
+          "W Boshoff": {
+            "runs": 11,
+            "balls": 18
+          },
+          "Shahzeb Choudhry": {
+            "runs": 0,
+            "balls": 5
+          },
+          "Samiullah Rahmani": {
+            "runs": 22,
+            "balls": 23
+          },
+          "Saeed Ahmed": {
+            "runs": 18,
+            "balls": 10
+          },
+          "Abdul Naser Baluch": {
+            "runs": 8,
+            "balls": 12
+          },
+          "Khalid Zahid": {
+            "runs": 13,
+            "balls": 14
+          },
+          "Prashant Shukla": {
+            "runs": 3,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "Amjad Sher": {
+            "legalBalls": 24,
+            "runs": 26,
+            "wickets": 3
+          },
+          "Raaz Mohammad": {
+            "legalBalls": 22,
+            "runs": 16,
+            "wickets": 3
+          },
+          "MB Tambe": {
+            "legalBalls": 18,
+            "runs": 13,
+            "wickets": 0
+          },
+          "PF Gallagher": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 3
+          },
+          "Sumit Singh": {
+            "legalBalls": 12,
+            "runs": 18,
+            "wickets": 1
+          },
+          "Atif Rasheed": {
+            "legalBalls": 6,
+            "runs": 6,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 96,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "PF Gallagher": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Atif Rasheed": {
+            "runs": 0,
+            "balls": 2
+          },
+          "AK Mohan": {
+            "runs": 29,
+            "balls": 40
+          },
+          "NG Collins": {
+            "runs": 10,
+            "balls": 22
+          },
+          "Jordan O'Brien": {
+            "runs": 6,
+            "balls": 12
+          },
+          "VS Padhaal": {
+            "runs": 18,
+            "balls": 18
+          },
+          "Faheem Nellancheri": {
+            "runs": 5,
+            "balls": 5
+          },
+          "Amjad Sher": {
+            "runs": 4,
+            "balls": 7
+          },
+          "MB Tambe": {
+            "runs": 8,
+            "balls": 7
+          },
+          "Sumit Singh": {
+            "runs": 2,
+            "balls": 7
+          },
+          "Raaz Mohammad": {
+            "runs": 0,
+            "balls": 0
+          }
+        },
+        "bowlers": {
+          "Abdul Naser Baluch": {
+            "legalBalls": 24,
+            "runs": 14,
+            "wickets": 2
+          },
+          "Khalid Zahid": {
+            "legalBalls": 24,
+            "runs": 20,
+            "wickets": 0
+          },
+          "Zaker Taqawi": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 1
+          },
+          "Shahzeb Choudhry": {
+            "legalBalls": 18,
+            "runs": 20,
+            "wickets": 0
+          },
+          "Prashant Shukla": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 4
+          },
+          "Samiullah Rahmani": {
+            "legalBalls": 6,
+            "runs": 5,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 15,
+        "wickets": 0,
+        "legalBalls": 6,
+        "batters": {
+          "Jordan O'Brien": {
+            "runs": 13,
+            "balls": 5
+          },
+          "Atif Rasheed": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Abdul Naser Baluch": {
+            "legalBalls": 6,
+            "runs": 15,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 13,
+        "wickets": 1,
+        "legalBalls": 6,
+        "batters": {
+          "Choudry Share Ali": {
+            "runs": 9,
+            "balls": 4
+          },
+          "Samiullah Rahmani": {
+            "runs": 3,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "MB Tambe": {
+            "legalBalls": 6,
+            "runs": 13,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "superOver",
+        "round": 1
+      }
+    }
+  }
+}

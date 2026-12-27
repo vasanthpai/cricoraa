@@ -1,0 +1,584 @@
+{
+  "source": "cricsheet:1339555",
+  "description": "Spain v Norway, Women's T20 Pentangular Series (in Spain), 2022-11-13 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "EMC Fowler",
+      "nonStrikerId": "P Chilongia",
+      "bowlerId": "Farial Zia Safdar"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Hina Hussain" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "P Chilongia",
+        "fielderId": "R Immadi",
+        "crossed": true
+      }
+    },
+    { "type": "bowlerChange", "playerId": "Farial Zia Safdar" },
+    { "type": "batterIn", "playerId": "Uswa Syed" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "EMC Fowler", "fielderId": "Mahnoor Akram" }
+    },
+    { "type": "batterIn", "playerId": "NH Berejo" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Hina Hussain" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Ayesha Hasan" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Immadi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Pooja Kumari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Immadi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Pooja Kumari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Immadi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Pooja Kumari" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Mirab Razwan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ayesha Hasan" },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Immadi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2, "extra": "noBall" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Pooja Kumari" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Uswa Syed", "fielderId": "Farial Zia Safdar" }
+    },
+    { "type": "batterIn", "playerId": "Wania Malik" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Wania Malik", "fielderId": "Ayesha Hasan" }
+    },
+    { "type": "batterIn", "playerId": "A Brown-Carrera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Hina Hussain" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "NH Berejo", "fielderId": "Hina Hussain" }
+    },
+    { "type": "batterIn", "playerId": "Muskan Naseeb" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Muskan Naseeb" } },
+    { "type": "bowlerChange", "playerId": "Farial Zia Safdar" },
+    { "type": "batterIn", "playerId": "Rabia Iqbal" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Rabia Iqbal", "fielderId": "Pooja Kumari" }
+    },
+    { "type": "batterIn", "playerId": "Tashiba Mirza" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Hina Hussain" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Lopamudra" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Farial Zia Safdar" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Ayesha Hasan",
+      "nonStrikerId": "Farial Zia Safdar",
+      "bowlerId": "Uswa Syed"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Farial Zia Safdar", "fielderId": "Uswa Syed" }
+    },
+    { "type": "batterIn", "playerId": "Pooja Kumari" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Uswa Syed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Uswa Syed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NH Berejo" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Uswa Syed" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NH Berejo" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Pooja Kumari" } },
+    { "type": "batterIn", "playerId": "R Immadi" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JG Kaur" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JG Kaur" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Wania Malik" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "R Immadi" } },
+    { "type": "batterIn", "playerId": "Bijeyata Kumari" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JG Kaur" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Wania Malik" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Bijeyata Kumari" } },
+    { "type": "batterIn", "playerId": "Mahnoor Akram" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Mahnoor Akram" } },
+    { "type": "batterIn", "playerId": "Hina Hussain" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Hina Hussain",
+        "fielderId": "A Brown-Carrera",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "S Kunaratnam" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Ayesha Hasan", "fielderId": "A Brown-Carrera" }
+    },
+    { "type": "batterIn", "playerId": "Lopamudra" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "NH Berejo" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Lopamudra", "fielderId": "Uswa Syed" }
+    },
+    { "type": "batterIn", "playerId": "A Rautela" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 115,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "EMC Fowler": {
+            "runs": 2,
+            "balls": 8
+          },
+          "P Chilongia": {
+            "runs": 2,
+            "balls": 6
+          },
+          "Uswa Syed": {
+            "runs": 24,
+            "balls": 40
+          },
+          "NH Berejo": {
+            "runs": 43,
+            "balls": 42
+          },
+          "Wania Malik": {
+            "runs": 1,
+            "balls": 1
+          },
+          "A Brown-Carrera": {
+            "runs": 13,
+            "balls": 16
+          },
+          "Muskan Naseeb": {
+            "runs": 0,
+            "balls": 3
+          },
+          "Rabia Iqbal": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Tashiba Mirza": {
+            "runs": 5,
+            "balls": 11
+          }
+        },
+        "bowlers": {
+          "Farial Zia Safdar": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 2
+          },
+          "Hina Hussain": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 2
+          },
+          "Ayesha Hasan": {
+            "legalBalls": 12,
+            "runs": 20,
+            "wickets": 0
+          },
+          "R Immadi": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 0
+          },
+          "Pooja Kumari": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 1
+          },
+          "Mirab Razwan": {
+            "legalBalls": 6,
+            "runs": 10,
+            "wickets": 0
+          },
+          "Lopamudra": {
+            "legalBalls": 6,
+            "runs": 4,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 80,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "Ayesha Hasan": {
+            "runs": 33,
+            "balls": 47
+          },
+          "Farial Zia Safdar": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Pooja Kumari": {
+            "runs": 10,
+            "balls": 33
+          },
+          "R Immadi": {
+            "runs": 6,
+            "balls": 13
+          },
+          "Bijeyata Kumari": {
+            "runs": 2,
+            "balls": 12
+          },
+          "Mahnoor Akram": {
+            "runs": 0,
+            "balls": 2
+          },
+          "Hina Hussain": {
+            "runs": 1,
+            "balls": 1
+          },
+          "S Kunaratnam": {
+            "runs": 1,
+            "balls": 8
+          },
+          "Lopamudra": {
+            "runs": 2,
+            "balls": 6
+          },
+          "A Rautela": {
+            "runs": 0,
+            "balls": 0
+          }
+        },
+        "bowlers": {
+          "Uswa Syed": {
+            "legalBalls": 24,
+            "runs": 11,
+            "wickets": 1
+          },
+          "A Brown-Carrera": {
+            "legalBalls": 24,
+            "runs": 20,
+            "wickets": 1
+          },
+          "NH Berejo": {
+            "legalBalls": 18,
+            "runs": 6,
+            "wickets": 0
+          },
+          "P Chilongia": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 3
+          },
+          "JG Kaur": {
+            "legalBalls": 18,
+            "runs": 17,
+            "wickets": 0
+          },
+          "Wania Malik": {
+            "legalBalls": 12,
+            "runs": 6,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 35
+      }
+    }
+  }
+}

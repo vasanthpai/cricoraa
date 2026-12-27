@@ -1,0 +1,490 @@
+{
+  "source": "cricsheet:1308237",
+  "description": "Ireland v Pakistan, Ireland Women tour of Pakistan, 2022-11-14 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "A Hunter",
+      "nonStrikerId": "GH Lewis",
+      "bowlerId": "Fatima Sana"
+    },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide", "extraRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Aiman Anwer" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Fatima Sana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "GH Lewis", "fielderId": "Bismah Maroof" }
+    },
+    { "type": "batterIn", "playerId": "O Prendergast" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Aiman Anwer" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Fatima Sana" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nida Dar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ghulam Fatima" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "O Prendergast", "fielderId": "Muneeba Ali" }
+    },
+    { "type": "batterIn", "playerId": "L Delany" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ghulam Fatima" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nida Dar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "L Delany" } },
+    { "type": "batterIn", "playerId": "EAJ Richardson" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Umaima Sohail" },
+    {
+      "type": "ball",
+      "extra": "wide",
+      "wicket": { "kind": "stumped", "playerOutId": "A Hunter", "fielderId": "Muneeba Ali" }
+    },
+    { "type": "batterIn", "playerId": "R Stokell" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Aiman Anwer" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Nida Dar" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "EAJ Richardson", "fielderId": "Aliya Riaz" }
+    },
+    { "type": "batterIn", "playerId": "AN Kelly" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AN Kelly", "fielderId": "Umaima Sohail" }
+    },
+    { "type": "batterIn", "playerId": "L Little" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Fatima Sana" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "L Little",
+        "fielderId": "Muneeba Ali",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "MV Waldron" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "reviseInnings", "overs": 17 },
+    { "type": "reviseInnings", "overs": 17, "target": 119 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Javeria Khan",
+      "nonStrikerId": "Muneeba Ali",
+      "bowlerId": "O Prendergast"
+    },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Maguire" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "bowlerChange", "playerId": "O Prendergast" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "AN Kelly" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Muneeba Ali", "fielderId": "J Maguire" }
+    },
+    { "type": "batterIn", "playerId": "Bismah Maroof" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Bismah Maroof", "fielderId": "MV Waldron" }
+    },
+    { "type": "bowlerChange", "playerId": "O Prendergast" },
+    { "type": "batterIn", "playerId": "Nida Dar" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AN Kelly" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "O Prendergast" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "C Murray" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "EAJ Richardson" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "C Murray" },
+    { "type": "ball", "extra": "noBall", "extraRuns": 1, "noBallRunsKind": "legBye" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "EAJ Richardson" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Delany" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Javeria Khan",
+        "fielderId": "R Stokell",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Ayesha Naseem" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "EAJ Richardson" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Delany" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AN Kelly" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Nida Dar", "fielderId": "A Hunter" }
+    },
+    { "type": "batterIn", "playerId": "Aliya Riaz" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Delany" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 118,
+        "wickets": 7,
+        "legalBalls": 102,
+        "batters": {
+          "A Hunter": {
+            "runs": 36,
+            "balls": 39
+          },
+          "GH Lewis": {
+            "runs": 4,
+            "balls": 10
+          },
+          "O Prendergast": {
+            "runs": 20,
+            "balls": 17
+          },
+          "L Delany": {
+            "runs": 6,
+            "balls": 9
+          },
+          "EAJ Richardson": {
+            "runs": 15,
+            "balls": 9
+          },
+          "R Stokell": {
+            "runs": 17,
+            "balls": 12
+          },
+          "AN Kelly": {
+            "runs": 1,
+            "balls": 2
+          },
+          "L Little": {
+            "runs": 3,
+            "balls": 3
+          },
+          "MV Waldron": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Fatima Sana": {
+            "legalBalls": 24,
+            "runs": 26,
+            "wickets": 1
+          },
+          "Aiman Anwer": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 0
+          },
+          "Nida Dar": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 2
+          },
+          "Nashra Sandhu": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 2
+          },
+          "Ghulam Fatima": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 0
+          },
+          "Umaima Sohail": {
+            "legalBalls": 6,
+            "runs": 16,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 121,
+        "wickets": 4,
+        "legalBalls": 96,
+        "batters": {
+          "Javeria Khan": {
+            "runs": 35,
+            "balls": 39
+          },
+          "Muneeba Ali": {
+            "runs": 12,
+            "balls": 10
+          },
+          "Bismah Maroof": {
+            "runs": 2,
+            "balls": 5
+          },
+          "Nida Dar": {
+            "runs": 28,
+            "balls": 25
+          },
+          "Ayesha Naseem": {
+            "runs": 25,
+            "balls": 12
+          },
+          "Aliya Riaz": {
+            "runs": 11,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "O Prendergast": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 0
+          },
+          "J Maguire": {
+            "legalBalls": 6,
+            "runs": 11,
+            "wickets": 0
+          },
+          "AN Kelly": {
+            "legalBalls": 18,
+            "runs": 18,
+            "wickets": 1
+          },
+          "C Murray": {
+            "legalBalls": 12,
+            "runs": 14,
+            "wickets": 0
+          },
+          "EAJ Richardson": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 0
+          },
+          "L Delany": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 6,
+        "ballsRemaining": 6
+      },
+      "revisedTarget": true
+    }
+  }
+}

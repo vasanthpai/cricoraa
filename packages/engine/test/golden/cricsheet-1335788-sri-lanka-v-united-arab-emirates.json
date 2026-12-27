@@ -1,0 +1,494 @@
+{
+  "source": "cricsheet:1335788",
+  "description": "Sri Lanka v United Arab Emirates, Women's Asia Cup, 2022-10-02 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "H Madavi",
+      "nonStrikerId": "AC Jayangani",
+      "bowlerId": "Chaya Mughal"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "ER Oza" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Chaya Mughal" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Gaur" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AC Jayangani", "fielderId": "Theertha Satish" }
+    },
+    { "type": "batterIn", "playerId": "GWHM Perera" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Dharnidharka" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Gaur" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Dharnidharka" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Kotte" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "GWHM Perera", "fielderId": "Theertha Satish" }
+    },
+    { "type": "batterIn", "playerId": "NND de Silva" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Khushi Sharma" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kotte" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Vaishnave Mahesh" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "H Madavi", "fielderId": "Chaya Mughal" }
+    },
+    { "type": "batterIn", "playerId": "WK Dilhari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kotte" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Vaishnave Mahesh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "WK Dilhari", "fielderId": "Chaya Mughal" }
+    },
+    { "type": "batterIn", "playerId": "MAA Sanjeewani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Kotte" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Vaishnave Mahesh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "ER Oza" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Vaishnave Mahesh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "NND de Silva", "fielderId": "KKN Egodage" }
+    },
+    { "type": "bowlerChange", "playerId": "M Gaur" },
+    { "type": "batterIn", "playerId": "M Shehani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Dharnidharka" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "M Shehani" } },
+    { "type": "batterIn", "playerId": "EMKNH Senavirathna" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "EMKNH Senavirathna" } },
+    { "type": "bowlerChange", "playerId": "M Gaur" },
+    { "type": "batterIn", "playerId": "BMSM Kumari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "BMSM Kumari" } },
+    { "type": "batterIn", "playerId": "I Ranaweera" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "I Ranaweera" } },
+    { "type": "batterIn", "playerId": "WGAKK Kulasuriya" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "reviseInnings", "overs": 11, "target": 66 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Theertha Satish",
+      "nonStrikerId": "ER Oza",
+      "bowlerId": "BMSM Kumari"
+    },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "WGAKK Kulasuriya" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "WK Dilhari" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "ER Oza", "fielderId": "EMKNH Senavirathna" }
+    },
+    { "type": "batterIn", "playerId": "KKN Egodage" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Ranaweera" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "WK Dilhari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "KKN Egodage", "fielderId": "AC Jayangani" }
+    },
+    { "type": "batterIn", "playerId": "NM Cherriath" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Ranaweera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AC Jayangani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BMSM Kumari" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Theertha Satish", "fielderId": "BMSM Kumari" }
+    },
+    { "type": "batterIn", "playerId": "Chaya Mughal" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AC Jayangani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Ranaweera" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Chaya Mughal", "fielderId": "I Ranaweera" }
+    },
+    { "type": "batterIn", "playerId": "Khushi Sharma" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "NM Cherriath",
+        "fielderId": "MAA Sanjeewani",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "S Dharnidharka" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Khushi Sharma", "fielderId": "H Madavi" }
+    },
+    { "type": "bowlerChange", "playerId": "M Shehani" },
+    { "type": "batterIn", "playerId": "M Gaur" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "M Gaur", "fielderId": "WK Dilhari" }
+    },
+    { "type": "batterIn", "playerId": "Vaishnave Mahesh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2, "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 109,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "H Madavi": {
+            "runs": 37,
+            "balls": 40
+          },
+          "AC Jayangani": {
+            "runs": 6,
+            "balls": 7
+          },
+          "GWHM Perera": {
+            "runs": 2,
+            "balls": 9
+          },
+          "NND de Silva": {
+            "runs": 19,
+            "balls": 24
+          },
+          "WK Dilhari": {
+            "runs": 4,
+            "balls": 8
+          },
+          "MAA Sanjeewani": {
+            "runs": 17,
+            "balls": 20
+          },
+          "M Shehani": {
+            "runs": 3,
+            "balls": 3
+          },
+          "EMKNH Senavirathna": {
+            "runs": 8,
+            "balls": 4
+          },
+          "BMSM Kumari": {
+            "runs": 0,
+            "balls": 1
+          },
+          "I Ranaweera": {
+            "runs": 6,
+            "balls": 3
+          },
+          "WGAKK Kulasuriya": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Chaya Mughal": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 0
+          },
+          "ER Oza": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 0
+          },
+          "M Gaur": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 3
+          },
+          "S Dharnidharka": {
+            "legalBalls": 18,
+            "runs": 18,
+            "wickets": 2
+          },
+          "S Kotte": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 1
+          },
+          "Khushi Sharma": {
+            "legalBalls": 6,
+            "runs": 9,
+            "wickets": 0
+          },
+          "Vaishnave Mahesh": {
+            "legalBalls": 24,
+            "runs": 15,
+            "wickets": 3
+          }
+        }
+      },
+      {
+        "runs": 54,
+        "wickets": 7,
+        "legalBalls": 66,
+        "batters": {
+          "Theertha Satish": {
+            "runs": 19,
+            "balls": 19
+          },
+          "ER Oza": {
+            "runs": 4,
+            "balls": 8
+          },
+          "KKN Egodage": {
+            "runs": 3,
+            "balls": 8
+          },
+          "NM Cherriath": {
+            "runs": 9,
+            "balls": 15
+          },
+          "Chaya Mughal": {
+            "runs": 7,
+            "balls": 7
+          },
+          "Khushi Sharma": {
+            "runs": 2,
+            "balls": 3
+          },
+          "S Dharnidharka": {
+            "runs": 8,
+            "balls": 5
+          },
+          "M Gaur": {
+            "runs": 0,
+            "balls": 0
+          },
+          "Vaishnave Mahesh": {
+            "runs": 1,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "BMSM Kumari": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 1
+          },
+          "WGAKK Kulasuriya": {
+            "legalBalls": 6,
+            "runs": 5,
+            "wickets": 0
+          },
+          "WK Dilhari": {
+            "legalBalls": 12,
+            "runs": 7,
+            "wickets": 2
+          },
+          "I Ranaweera": {
+            "legalBalls": 18,
+            "runs": 7,
+            "wickets": 2
+          },
+          "AC Jayangani": {
+            "legalBalls": 12,
+            "runs": 10,
+            "wickets": 0
+          },
+          "M Shehani": {
+            "legalBalls": 6,
+            "runs": 10,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 11
+      },
+      "revisedTarget": true
+    }
+  }
+}

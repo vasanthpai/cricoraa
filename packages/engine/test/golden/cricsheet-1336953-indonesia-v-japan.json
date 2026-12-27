@@ -1,0 +1,446 @@
+{
+  "source": "cricsheet:1336953",
+  "description": "Indonesia v Japan, ICC Men's T20 World Cup East Asia-Pacific Region Qualifier B, 2022-10-16 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "GA Priandana",
+      "nonStrikerId": "IK Darmawan",
+      "bowlerId": "I Takahashi"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Takahashi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "K Kubota" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "GA Priandana" } },
+    { "type": "batterIn", "playerId": "IK Gamantika" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "IK Darmawan", "fielderId": "S Ravichandran" }
+    },
+    { "type": "batterIn", "playerId": "PR Surve" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "D Suzuki" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "IK Gamantika", "fielderId": "A Patmore" }
+    },
+    { "type": "bowlerChange", "playerId": "M Taniyama" },
+    { "type": "batterIn", "playerId": "KC Ramamoorthy" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Suzuki" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Suzuki" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "KC Ramamoorthy" } },
+    { "type": "batterIn", "playerId": "Anjar Tadarus" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Kumbhare" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "P Kumbhare" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "Anjar Tadarus",
+        "fielderId": "K Kadowaki-Fleming"
+      }
+    },
+    { "type": "bowlerChange", "playerId": "P Kumbhare" },
+    { "type": "batterIn", "playerId": "Ahmad Ramdoni" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "PR Surve", "fielderId": "A Patmore" }
+    },
+    { "type": "bowlerChange", "playerId": "K Kubota" },
+    { "type": "batterIn", "playerId": "DJ Hawoe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "DJ Hawoe" } },
+    { "type": "bowlerChange", "playerId": "P Kumbhare" },
+    { "type": "batterIn", "playerId": "IKEG Artawan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Ahmad Ramdoni" } },
+    { "type": "batterIn", "playerId": "F Banunaek" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "F Banunaek" } },
+    { "type": "batterIn", "playerId": "RM Koda" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RM Koda", "fielderId": "M Taniyama" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "L Yamamoto-Lake",
+      "nonStrikerId": "S Navaratne",
+      "bowlerId": "RM Koda"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "GA Priandana" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Navaratne", "fielderId": "IKEG Artawan" }
+    },
+    { "type": "batterIn", "playerId": "K Kadowaki-Fleming" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "RM Koda" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "KC Ramamoorthy" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "K Kadowaki-Fleming" } },
+    { "type": "batterIn", "playerId": "S Ravichandran" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "F Banunaek" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "KC Ramamoorthy" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "S Ravichandran" } },
+    { "type": "batterIn", "playerId": "A Patmore" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IKEG Artawan" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "L Yamamoto-Lake" } },
+    { "type": "batterIn", "playerId": "I Takahashi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "I Takahashi" } },
+    { "type": "batterIn", "playerId": "D Suzuki" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "KC Ramamoorthy" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "IKEG Artawan" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "KC Ramamoorthy" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "A Patmore" } },
+    { "type": "batterIn", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 83,
+        "wickets": 10,
+        "legalBalls": 113,
+        "batters": {
+          "GA Priandana": {
+            "runs": 4,
+            "balls": 8
+          },
+          "IK Darmawan": {
+            "runs": 9,
+            "balls": 20
+          },
+          "IK Gamantika": {
+            "runs": 4,
+            "balls": 5
+          },
+          "PR Surve": {
+            "runs": 28,
+            "balls": 31
+          },
+          "KC Ramamoorthy": {
+            "runs": 5,
+            "balls": 15
+          },
+          "Anjar Tadarus": {
+            "runs": 12,
+            "balls": 14
+          },
+          "Ahmad Ramdoni": {
+            "runs": 3,
+            "balls": 6
+          },
+          "DJ Hawoe": {
+            "runs": 10,
+            "balls": 5
+          },
+          "IKEG Artawan": {
+            "runs": 2,
+            "balls": 5
+          },
+          "F Banunaek": {
+            "runs": 0,
+            "balls": 2
+          },
+          "RM Koda": {
+            "runs": 1,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "I Takahashi": {
+            "legalBalls": 12,
+            "runs": 7,
+            "wickets": 0
+          },
+          "R Sakurano-Thomas": {
+            "legalBalls": 17,
+            "runs": 11,
+            "wickets": 3
+          },
+          "K Kubota": {
+            "legalBalls": 12,
+            "runs": 16,
+            "wickets": 2
+          },
+          "D Suzuki": {
+            "legalBalls": 18,
+            "runs": 8,
+            "wickets": 1
+          },
+          "M Taniyama": {
+            "legalBalls": 6,
+            "runs": 12,
+            "wickets": 0
+          },
+          "S Ravichandran": {
+            "legalBalls": 24,
+            "runs": 18,
+            "wickets": 2
+          },
+          "P Kumbhare": {
+            "legalBalls": 24,
+            "runs": 10,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 84,
+        "wickets": 6,
+        "legalBalls": 59,
+        "batters": {
+          "L Yamamoto-Lake": {
+            "runs": 31,
+            "balls": 17
+          },
+          "S Navaratne": {
+            "runs": 1,
+            "balls": 2
+          },
+          "K Kadowaki-Fleming": {
+            "runs": 21,
+            "balls": 8
+          },
+          "S Ravichandran": {
+            "runs": 10,
+            "balls": 8
+          },
+          "A Patmore": {
+            "runs": 7,
+            "balls": 11
+          },
+          "I Takahashi": {
+            "runs": 0,
+            "balls": 3
+          },
+          "D Suzuki": {
+            "runs": 12,
+            "balls": 7
+          },
+          "R Sakurano-Thomas": {
+            "runs": 1,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "RM Koda": {
+            "legalBalls": 12,
+            "runs": 21,
+            "wickets": 0
+          },
+          "GA Priandana": {
+            "legalBalls": 6,
+            "runs": 16,
+            "wickets": 1
+          },
+          "KC Ramamoorthy": {
+            "legalBalls": 23,
+            "runs": 17,
+            "wickets": 3
+          },
+          "F Banunaek": {
+            "legalBalls": 6,
+            "runs": 15,
+            "wickets": 0
+          },
+          "IKEG Artawan": {
+            "legalBalls": 12,
+            "runs": 15,
+            "wickets": 2
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 4,
+        "ballsRemaining": 61
+      }
+    }
+  }
+}

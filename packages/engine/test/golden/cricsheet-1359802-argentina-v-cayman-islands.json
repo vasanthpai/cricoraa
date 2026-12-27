@@ -1,0 +1,542 @@
+{
+  "source": "cricsheet:1359802",
+  "description": "Argentina v Cayman Islands, ICC Men's T20 World Cup Americas Region Qualifier, 2023-03-04 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "P Baron",
+      "nonStrikerId": "T Rossi",
+      "bowlerId": "C Wright"
+    },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Taylor" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "T Rossi" } },
+    { "type": "batterIn", "playerId": "A Ferguson" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "C Wright" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "D Johnson" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Wright" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Johnson" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Wright" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "T Taylor" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "P Baron" } },
+    { "type": "batterIn", "playerId": "A Kirschbaum" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Buchanan" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AF Ifill" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "J Buchanan" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AF Ifill" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Wright" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "A Kirschbaum" } },
+    { "type": "batterIn", "playerId": "LA Musiani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AF Ifill" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Wright" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AF Ifill" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "LA Musiani", "fielderId": "T Taylor" }
+    },
+    { "type": "batterIn", "playerId": "S Rossi" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "S Rossi" } },
+    { "type": "batterIn", "playerId": "R Escobar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "C Wright" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Taylor" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "C Wright" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Ferguson", "fielderId": "AF Ifill" }
+    },
+    { "type": "batterIn", "playerId": "AAP Rivero" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "T Taylor" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "AAP Rivero" } },
+    { "type": "batterIn", "playerId": "H Fennell" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "YSD Seneveratne",
+      "nonStrikerId": "BKB Corbin",
+      "bowlerId": "A Kirschbaum"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "H Fennell" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "T Rossi" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "BKB Corbin" } },
+    { "type": "batterIn", "playerId": "P Manning" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "H Fennell" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Rossi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "S Rossi" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "A Kirschbaum" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Rossi" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Husain" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Kirschbaum" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "H Fennell" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Kirschbaum" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Husain" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "AAP Rivero" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "P Manning",
+        "fielderId": "A Ferguson",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "RA Sealy" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Rossi" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "YSD Seneveratne",
+        "fielderId": "R Escobar",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "AF Ifill" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RA Sealy", "fielderId": "D Mauro" }
+    },
+    { "type": "batterIn", "playerId": "P Chin" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AAP Rivero" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Rossi" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "AF Ifill" } },
+    { "type": "batterIn", "playerId": "D Johnson" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AAP Rivero" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "H Fennell" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "P Chin", "fielderId": "A Kirschbaum" }
+    },
+    { "type": "batterIn", "playerId": "T Taylor" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "D Johnson",
+        "fielderId": "R Escobar",
+        "crossed": true
+      }
+    },
+    { "type": "bowlerChange", "playerId": "AAP Rivero" },
+    { "type": "batterIn", "playerId": "C Wright" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 125,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "P Baron": {
+            "runs": 18,
+            "balls": 16
+          },
+          "T Rossi": {
+            "runs": 1,
+            "balls": 2
+          },
+          "A Ferguson": {
+            "runs": 50,
+            "balls": 56
+          },
+          "A Kirschbaum": {
+            "runs": 22,
+            "balls": 20
+          },
+          "LA Musiani": {
+            "runs": 7,
+            "balls": 8
+          },
+          "S Rossi": {
+            "runs": 0,
+            "balls": 1
+          },
+          "R Escobar": {
+            "runs": 12,
+            "balls": 11
+          },
+          "AAP Rivero": {
+            "runs": 5,
+            "balls": 4
+          },
+          "H Fennell": {
+            "runs": 4,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "C Wright": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 1
+          },
+          "T Taylor": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 3
+          },
+          "D Johnson": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 0
+          },
+          "A Wright": {
+            "legalBalls": 24,
+            "runs": 25,
+            "wickets": 1
+          },
+          "J Buchanan": {
+            "legalBalls": 12,
+            "runs": 13,
+            "wickets": 0
+          },
+          "AF Ifill": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 126,
+        "wickets": 7,
+        "legalBalls": 119,
+        "batters": {
+          "YSD Seneveratne": {
+            "runs": 44,
+            "balls": 41
+          },
+          "BKB Corbin": {
+            "runs": 11,
+            "balls": 7
+          },
+          "P Manning": {
+            "runs": 31,
+            "balls": 37
+          },
+          "RA Sealy": {
+            "runs": 1,
+            "balls": 2
+          },
+          "AF Ifill": {
+            "runs": 8,
+            "balls": 8
+          },
+          "P Chin": {
+            "runs": 6,
+            "balls": 13
+          },
+          "D Johnson": {
+            "runs": 5,
+            "balls": 6
+          },
+          "T Taylor": {
+            "runs": 2,
+            "balls": 3
+          },
+          "C Wright": {
+            "runs": 4,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "A Kirschbaum": {
+            "legalBalls": 24,
+            "runs": 15,
+            "wickets": 0
+          },
+          "H Fennell": {
+            "legalBalls": 24,
+            "runs": 25,
+            "wickets": 1
+          },
+          "T Rossi": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 1
+          },
+          "S Rossi": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 2
+          },
+          "A Husain": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 0
+          },
+          "AAP Rivero": {
+            "legalBalls": 23,
+            "runs": 20,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 3,
+        "ballsRemaining": 1
+      }
+    }
+  }
+}

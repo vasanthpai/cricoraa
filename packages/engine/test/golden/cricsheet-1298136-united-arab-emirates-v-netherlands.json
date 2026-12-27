@@ -1,0 +1,535 @@
+{
+  "source": "cricsheet:1298136",
+  "description": "United Arab Emirates v Netherlands, ICC Men's T20 World Cup, 2022-10-16 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Chirag Suri",
+      "nonStrikerId": "Waseem Muhammad",
+      "bowlerId": "FJ Klaassen"
+    },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "TJG Pringle" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "FJ Klaassen" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "LV van Beek" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "BFW de Leede" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PA van Meekeren" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RE van der Merwe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Chirag Suri", "fielderId": "SA Edwards" }
+    },
+    { "type": "batterIn", "playerId": "Kashif Daud" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "LV van Beek" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "TJG Pringle" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PA van Meekeren" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "TJG Pringle" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Kashif Daud" } },
+    { "type": "batterIn", "playerId": "V Aravind" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RE van der Merwe" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BFW de Leede" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "TJG Pringle" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "PA van Meekeren" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "FJ Klaassen" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Waseem Muhammad", "fielderId": "TJG Pringle" }
+    },
+    { "type": "bowlerChange", "playerId": "RE van der Merwe" },
+    { "type": "batterIn", "playerId": "Zawar Farid" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "PA van Meekeren" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "Zawar Farid", "fielderId": "CN Ackermann" }
+    },
+    { "type": "batterIn", "playerId": "Basil Hameed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "BFW de Leede" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "V Aravind", "fielderId": "FJ Klaassen" }
+    },
+    { "type": "batterIn", "playerId": "CP Rizwan" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Basil Hameed", "fielderId": "RE van der Merwe" }
+    },
+    { "type": "batterIn", "playerId": "Aayan Afzal Khan" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "CP Rizwan" } },
+    { "type": "bowlerChange", "playerId": "FJ Klaassen" },
+    { "type": "batterIn", "playerId": "KP Meiyappan" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Aayan Afzal Khan", "fielderId": "TLW Cooper" }
+    },
+    { "type": "batterIn", "playerId": "Junaid Siddique" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Vikramjit Singh",
+      "nonStrikerId": "MP O'Dowd",
+      "bowlerId": "Junaid Siddique"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Basil Hameed" },
+    { "type": "ball", "extra": "bye", "extraRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Vikramjit Singh" } },
+    { "type": "batterIn", "playerId": "BFW de Leede" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Aayan Afzal Khan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "KP Meiyappan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zahoor Khan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Junaid Siddique" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "MP O'Dowd" } },
+    { "type": "batterIn", "playerId": "CN Ackermann" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Zahoor Khan" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Zawar Farid" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "KP Meiyappan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "BFW de Leede", "fielderId": "CP Rizwan" }
+    },
+    { "type": "batterIn", "playerId": "TLW Cooper" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Aayan Afzal Khan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Kashif Daud" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Aayan Afzal Khan" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "CN Ackermann", "fielderId": "Junaid Siddique" }
+    },
+    { "type": "batterIn", "playerId": "SA Edwards" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "KP Meiyappan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Junaid Siddique" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "TLW Cooper" } },
+    { "type": "batterIn", "playerId": "RE van der Merwe" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "RE van der Merwe" } },
+    { "type": "batterIn", "playerId": "TJG Pringle" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Zahoor Khan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "KP Meiyappan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Zawar Farid" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Junaid Siddique" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "bowlerChange", "playerId": "Zahoor Khan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "TJG Pringle" } },
+    { "type": "batterIn", "playerId": "LV van Beek" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Zawar Farid" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 111,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "Chirag Suri": {
+            "runs": 12,
+            "balls": 20
+          },
+          "Waseem Muhammad": {
+            "runs": 41,
+            "balls": 47
+          },
+          "Kashif Daud": {
+            "runs": 15,
+            "balls": 14
+          },
+          "V Aravind": {
+            "runs": 18,
+            "balls": 21
+          },
+          "Zawar Farid": {
+            "runs": 2,
+            "balls": 4
+          },
+          "Basil Hameed": {
+            "runs": 4,
+            "balls": 4
+          },
+          "CP Rizwan": {
+            "runs": 1,
+            "balls": 2
+          },
+          "Aayan Afzal Khan": {
+            "runs": 5,
+            "balls": 7
+          },
+          "KP Meiyappan": {
+            "runs": 0,
+            "balls": 0
+          },
+          "Junaid Siddique": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "FJ Klaassen": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 2
+          },
+          "TJG Pringle": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 1
+          },
+          "LV van Beek": {
+            "legalBalls": 12,
+            "runs": 19,
+            "wickets": 0
+          },
+          "BFW de Leede": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 3
+          },
+          "PA van Meekeren": {
+            "legalBalls": 24,
+            "runs": 21,
+            "wickets": 0
+          },
+          "RE van der Merwe": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 112,
+        "wickets": 7,
+        "legalBalls": 119,
+        "batters": {
+          "Vikramjit Singh": {
+            "runs": 10,
+            "balls": 7
+          },
+          "MP O'Dowd": {
+            "runs": 23,
+            "balls": 18
+          },
+          "BFW de Leede": {
+            "runs": 14,
+            "balls": 18
+          },
+          "CN Ackermann": {
+            "runs": 17,
+            "balls": 19
+          },
+          "TLW Cooper": {
+            "runs": 8,
+            "balls": 16
+          },
+          "SA Edwards": {
+            "runs": 16,
+            "balls": 19
+          },
+          "RE van der Merwe": {
+            "runs": 0,
+            "balls": 2
+          },
+          "TJG Pringle": {
+            "runs": 15,
+            "balls": 16
+          },
+          "LV van Beek": {
+            "runs": 4,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "Junaid Siddique": {
+            "legalBalls": 24,
+            "runs": 24,
+            "wickets": 3
+          },
+          "Basil Hameed": {
+            "legalBalls": 6,
+            "runs": 7,
+            "wickets": 1
+          },
+          "Aayan Afzal Khan": {
+            "legalBalls": 18,
+            "runs": 15,
+            "wickets": 1
+          },
+          "KP Meiyappan": {
+            "legalBalls": 24,
+            "runs": 22,
+            "wickets": 1
+          },
+          "Zahoor Khan": {
+            "legalBalls": 24,
+            "runs": 11,
+            "wickets": 1
+          },
+          "Zawar Farid": {
+            "legalBalls": 17,
+            "runs": 24,
+            "wickets": 0
+          },
+          "Kashif Daud": {
+            "legalBalls": 6,
+            "runs": 5,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 3,
+        "ballsRemaining": 1
+      }
+    }
+  }
+}

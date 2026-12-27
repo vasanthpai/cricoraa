@@ -1,0 +1,446 @@
+{
+  "source": "cricsheet:1335789",
+  "description": "Bangladesh v Pakistan, Women's Asia Cup, 2022-10-03 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Shamima Sultana",
+      "nonStrikerId": "Fargana Hoque",
+      "bowlerId": "Diana Baig"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Shamima Sultana" } },
+    { "type": "bowlerChange", "playerId": "Sadia Iqbal" },
+    { "type": "batterIn", "playerId": "Nigar Sultana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Fargana Hoque" } },
+    { "type": "bowlerChange", "playerId": "Diana Baig" },
+    { "type": "batterIn", "playerId": "Rumana Ahmed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sadia Iqbal" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Diana Baig" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Rumana Ahmed" } },
+    { "type": "batterIn", "playerId": "Lata Mondal" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Tuba Hassan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Tuba Hassan" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nida Dar" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Lata Mondal" } },
+    { "type": "batterIn", "playerId": "Salma Khatun" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Tuba Hassan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nida Dar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Tuba Hassan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nida Dar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Nigar Sultana" } },
+    { "type": "batterIn", "playerId": "S Mostary" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sadia Iqbal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Umaima Sohail" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Mostary", "fielderId": "Tuba Hassan" }
+    },
+    { "type": "batterIn", "playerId": "Ritu Moni" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Nida Dar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Ritu Moni",
+        "fielderId": "Nida Dar",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Nahida Akter" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Nashra Sandhu" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Nahida Akter",
+        "fielderId": "Bismah Maroof",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Shohely Akhter" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sadia Iqbal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Muneeba Ali",
+      "nonStrikerId": "Sidra Ameen",
+      "bowlerId": "Salma Khatun"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sanjida Akter Meghla" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Nahida Akter" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sanjida Akter Meghla" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ritu Moni" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Salma Khatun" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Rumana Ahmed" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Salma Khatun" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Muneeba Ali", "fielderId": "Shamima Sultana" }
+    },
+    { "type": "batterIn", "playerId": "Bismah Maroof" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Lata Mondal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Salma Khatun" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Lata Mondal" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Nahida Akter" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sanjida Akter Meghla" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 70,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "Shamima Sultana": {
+            "runs": 1,
+            "balls": 5
+          },
+          "Fargana Hoque": {
+            "runs": 1,
+            "balls": 7
+          },
+          "Nigar Sultana": {
+            "runs": 17,
+            "balls": 30
+          },
+          "Rumana Ahmed": {
+            "runs": 1,
+            "balls": 7
+          },
+          "Lata Mondal": {
+            "runs": 12,
+            "balls": 19
+          },
+          "Salma Khatun": {
+            "runs": 24,
+            "balls": 29
+          },
+          "S Mostary": {
+            "runs": 2,
+            "balls": 8
+          },
+          "Ritu Moni": {
+            "runs": 4,
+            "balls": 7
+          },
+          "Nahida Akter": {
+            "runs": 4,
+            "balls": 5
+          },
+          "Shohely Akhter": {
+            "runs": 3,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "Diana Baig": {
+            "legalBalls": 18,
+            "runs": 11,
+            "wickets": 2
+          },
+          "Sadia Iqbal": {
+            "legalBalls": 24,
+            "runs": 10,
+            "wickets": 1
+          },
+          "Nashra Sandhu": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 0
+          },
+          "Tuba Hassan": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 0
+          },
+          "Nida Dar": {
+            "legalBalls": 24,
+            "runs": 19,
+            "wickets": 2
+          },
+          "Umaima Sohail": {
+            "legalBalls": 6,
+            "runs": 4,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 72,
+        "wickets": 1,
+        "legalBalls": 74,
+        "batters": {
+          "Muneeba Ali": {
+            "runs": 14,
+            "balls": 19
+          },
+          "Sidra Ameen": {
+            "runs": 36,
+            "balls": 35
+          },
+          "Bismah Maroof": {
+            "runs": 12,
+            "balls": 20
+          }
+        },
+        "bowlers": {
+          "Salma Khatun": {
+            "legalBalls": 24,
+            "runs": 27,
+            "wickets": 1
+          },
+          "Sanjida Akter Meghla": {
+            "legalBalls": 14,
+            "runs": 12,
+            "wickets": 0
+          },
+          "Nahida Akter": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 0
+          },
+          "Ritu Moni": {
+            "legalBalls": 6,
+            "runs": 6,
+            "wickets": 0
+          },
+          "Rumana Ahmed": {
+            "legalBalls": 6,
+            "runs": 7,
+            "wickets": 0
+          },
+          "Lata Mondal": {
+            "legalBalls": 12,
+            "runs": 7,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 9,
+        "ballsRemaining": 46
+      }
+    }
+  }
+}

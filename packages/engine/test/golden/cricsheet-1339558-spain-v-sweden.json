@@ -1,0 +1,561 @@
+{
+  "source": "cricsheet:1339558",
+  "description": "Spain v Sweden, Women's T20 Pentangular Series (in Spain), 2022-11-14 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "P Chilongia",
+      "nonStrikerId": "EMC Fowler",
+      "bowlerId": "Jayasooriya"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Shukla" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Jayasooriya" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Shukla" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "retire", "playerId": "P Chilongia", "kind": "hurt" },
+    { "type": "batterIn", "playerId": "Uswa Syed" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "EMC Fowler" } },
+    { "type": "batterIn", "playerId": "NH Berejo" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Jayasooriya" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "Uswa Syed", "fielderId": "Kanchan Rana" }
+    },
+    { "type": "batterIn", "playerId": "Wania Malik" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Wania Malik", "fielderId": "Jayasooriya" }
+    },
+    { "type": "batterIn", "playerId": "A Brown-Carrera" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "S Linden" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "N Kayani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "S Linden" },
+    { "type": "ball", "batRuns": 2, "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Elmsjoo" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "A Brown-Carrera" } },
+    { "type": "batterIn", "playerId": "Hifsa Butt" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Vaidya" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Hifsa Butt" } },
+    { "type": "batterIn", "playerId": "Muskan Naseeb" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Muskan Naseeb" } },
+    { "type": "batterIn", "playerId": "P Chilongia" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Elmsjoo" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "A Vaidya" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Elmsjoo" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RG Somashekhar" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Elmsjoo" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RG Somashekhar" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Jayasooriya" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Shukla" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Vaidya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "G Shukla" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Kanchan Rana",
+      "nonStrikerId": "S Lundell",
+      "bowlerId": "Uswa Syed"
+    },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Kanchan Rana" } },
+    { "type": "bowlerChange", "playerId": "Uswa Syed" },
+    { "type": "batterIn", "playerId": "G Shukla" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "G Shukla", "fielderId": "EMC Fowler" }
+    },
+    { "type": "batterIn", "playerId": "RG Somashekhar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "S Lundell" } },
+    { "type": "batterIn", "playerId": "Jayasooriya" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "Jayasooriya",
+        "fielderId": "Uswa Syed",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "M Alugunoolla" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "RG Somashekhar",
+        "fielderId": "Uswa Syed",
+        "crossed": true
+      }
+    },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    { "type": "batterIn", "playerId": "Eman Asim" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Brown-Carrera" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NH Berejo" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "M Alugunoolla" } },
+    { "type": "batterIn", "playerId": "A Vaidya" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Wania Malik" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "NH Berejo" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Wania Malik" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Rabia Iqbal" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "P Chilongia" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Eman Asim", "fielderId": "EMC Fowler" }
+    },
+    { "type": "batterIn", "playerId": "S Linden" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Rabia Iqbal" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "A Vaidya" } },
+    { "type": "batterIn", "playerId": "S Elmsjoo" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Uswa Syed" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Linden", "fielderId": "P Chilongia" }
+    },
+    { "type": "batterIn", "playerId": "N Kayani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "N Kayani", "fielderId": "Muskan Naseeb" }
+    }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 124,
+        "wickets": 6,
+        "legalBalls": 120,
+        "batters": {
+          "P Chilongia": {
+            "runs": 27,
+            "balls": 47
+          },
+          "EMC Fowler": {
+            "runs": 2,
+            "balls": 12
+          },
+          "Uswa Syed": {
+            "runs": 0,
+            "balls": 1
+          },
+          "NH Berejo": {
+            "runs": 47,
+            "balls": 42
+          },
+          "Wania Malik": {
+            "runs": 0,
+            "balls": 1
+          },
+          "A Brown-Carrera": {
+            "runs": 12,
+            "balls": 14
+          },
+          "Hifsa Butt": {
+            "runs": 0,
+            "balls": 6
+          },
+          "Muskan Naseeb": {
+            "runs": 0,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Jayasooriya": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 1
+          },
+          "G Shukla": {
+            "legalBalls": 24,
+            "runs": 23,
+            "wickets": 1
+          },
+          "S Linden": {
+            "legalBalls": 12,
+            "runs": 23,
+            "wickets": 0
+          },
+          "N Kayani": {
+            "legalBalls": 6,
+            "runs": 11,
+            "wickets": 0
+          },
+          "S Elmsjoo": {
+            "legalBalls": 24,
+            "runs": 20,
+            "wickets": 1
+          },
+          "A Vaidya": {
+            "legalBalls": 18,
+            "runs": 17,
+            "wickets": 2
+          },
+          "RG Somashekhar": {
+            "legalBalls": 12,
+            "runs": 10,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 81,
+        "wickets": 10,
+        "legalBalls": 101,
+        "batters": {
+          "Kanchan Rana": {
+            "runs": 7,
+            "balls": 8
+          },
+          "S Lundell": {
+            "runs": 8,
+            "balls": 10
+          },
+          "G Shukla": {
+            "runs": 0,
+            "balls": 1
+          },
+          "RG Somashekhar": {
+            "runs": 2,
+            "balls": 3
+          },
+          "Jayasooriya": {
+            "runs": 0,
+            "balls": 3
+          },
+          "M Alugunoolla": {
+            "runs": 6,
+            "balls": 21
+          },
+          "Eman Asim": {
+            "runs": 15,
+            "balls": 26
+          },
+          "A Vaidya": {
+            "runs": 15,
+            "balls": 19
+          },
+          "S Linden": {
+            "runs": 7,
+            "balls": 11
+          },
+          "S Elmsjoo": {
+            "runs": 0,
+            "balls": 2
+          },
+          "N Kayani": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Uswa Syed": {
+            "legalBalls": 17,
+            "runs": 23,
+            "wickets": 2
+          },
+          "A Brown-Carrera": {
+            "legalBalls": 24,
+            "runs": 9,
+            "wickets": 2
+          },
+          "P Chilongia": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 1
+          },
+          "NH Berejo": {
+            "legalBalls": 12,
+            "runs": 7,
+            "wickets": 1
+          },
+          "Wania Malik": {
+            "legalBalls": 12,
+            "runs": 10,
+            "wickets": 0
+          },
+          "Rabia Iqbal": {
+            "legalBalls": 12,
+            "runs": 16,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 43
+      }
+    }
+  }
+}
