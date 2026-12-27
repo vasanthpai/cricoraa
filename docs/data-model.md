@@ -150,6 +150,7 @@ One public bucket, `images` (PNG, JPEG, WebP, at most 1 MB): `teams/<team id>/<r
 - UUID primary keys; `created_at timestamptz default now()`.
 - jsonb for rule documents validated by Zod at the edges.
 - Every migration enables RLS and adds policies for tables it creates.
+- In policies write `(select auth.uid())`, not `auth.uid()`: it is then worked out once per query, not once per row. CI's database advisors fail otherwise.
 - Generate TypeScript types after migrations: `pnpm db:types` (needs Docker). CI regenerates them and fails if `database.types.ts` is stale; the job uploads the fresh file as the `database-types` artifact.
 - RLS tests live in `supabase/tests/*.sql` (pgTAP) and run with `supabase test db` in CI.
 - Teams and players are not deleted in v0.1: matches point to them. Since v0.2 the app no longer deletes squad rows either: a player who leaves becomes a past player (`left_at`). The delete policies stay for older apps.

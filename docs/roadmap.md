@@ -115,7 +115,8 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [x] Admin: a list of every match with filters and search, and a Tournaments tab
 - [x] Past players in a team squad, bring them back; start a tournament squad from the last one
 - [x] Picking the XI: same XI as last match, select all, clear
-- [ ] Health checks: real-phone speed, accessibility (axe), memory in the nightly robot, database advisors; a load test before the first big tournament
+- [x] Health checks: real-phone speed, accessibility (axe), memory in the nightly robot, database advisors
+- [ ] A load test of many matches scored at once against staging (k6), before the first big tournament
 - [x] Broadcast theme with light and dark modes, following the phone; the new default ([ADR 0025](adr/0025-broadcast-theme-light-and-dark.md))
 - [x] New home page as the product page: mockup with 2–3 directions first, then how it works, what's different, screenshots, questions ([plan](plans/growth-and-earning.md#home-page)). Two pages, the admin picks one in Site ([ADR 0026](adr/0026-site-settings-by-the-admin.md)): the phone tour (the default) and organizer first
 - [ ] Roles written down in an ADR: one person can wear several hats ([plan](plans/growth-and-earning.md#roles))

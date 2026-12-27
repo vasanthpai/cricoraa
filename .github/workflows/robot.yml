@@ -64,6 +64,8 @@ jobs:
           echo "Auth never used the custom email template"
           exit 1
       - run: pnpm build
+      # Each match adds a memory line under this heading (e2e/support/memory.ts).
+      - run: echo "### Robot scorer memory" >> "$GITHUB_STEP_SUMMARY"
       - run: pnpm test:robot
         env:
           ROBOT_MATCHES: ${{ inputs.matches || 'all' }}

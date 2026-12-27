@@ -93,10 +93,15 @@ The golden matches check the engine. The robot scorer checks the **app** with th
 1. `apps/web/src/test-support/robot-plan.ts` turns a golden case into the taps a scorer makes (openers, runs pad, extras sheets, wicket sheet, new batter, next bowler, retire, penalty, rain revision, all out early). Each tap is checked with the app's own event builders to give exactly the real delivery. Its unit test runs on every PR and fails if a match is skipped for a reason that isn't a known gap.
 2. `e2e/robot/robot.spec.ts` signs in, creates the teams and match through the API, then makes every tap on a phone-sized browser, waiting for each ball to be saved. The network goes off for 30 taps in every 150.
 3. At the end it checks that the server has every event (no lost balls), that the server's snapshot matches the official scorecard (every innings total, batter and bowler figure, and the result, with the golden test's `diffGolden`), and that the screen shows the right totals.
+4. **Memory:** after the first 30 taps, every 100 taps and at the end it measures the memory the page still holds after a garbage collection (`e2e/support/memory.ts`, Chromium). It fails if that grows by more than 50 MB over the match, and writes each match's numbers to the job summary. The limit is a first, generous one (2026-12-26): tighten `MEMORY_GROWTH_MB` once the nightly numbers show what is normal.
 
 Where it runs: the two shortest matches (one hand-written, one real) in the CI e2e job on every PR, and all of them nightly in the **Robot scorer** workflow (also runnable by hand from the Actions tab). Locally, with `pnpm db:start` and a build: `pnpm test:robot`, choosing matches with `ROBOT_MATCHES` (`all`, a number for the shortest N, or sources such as `cricsheet:1514528`).
 
 The screen can express all 46 golden matches since #87 added a mid-over bowler change, and retiring or penalty runs between overs or while a new batter is picked. A match the screen can't express is skipped with the reason, and the unit test fails on any reason that isn't a known gap. New golden matches are picked up automatically.
+
+## Database checks
+
+The migrations job applies every migration to a fresh database, then runs `supabase db lint` (functions), `scripts/db-advisors.sh` (Supabase's security and performance checks, `supabase issues`) and the pgTAP tests. The advisors step fails on any warning not accepted in the script, where each accepted one has its reason; today only `multiple_permissive_policies`. This checks the schema the migrations make, so a change made by hand in a hosted project wouldn't show; nothing should be made by hand.
 
 ## Speed and size
 
