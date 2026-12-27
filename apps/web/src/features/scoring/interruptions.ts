@@ -61,7 +61,11 @@ export function revision(state: MatchState, form: RevisionForm, roster: Roster):
   if (before !== null && (target === null || target < 1)) {
     return { ok: false, error: 'Target: a whole number, 1 or more.' };
   }
-  if (overs === currentOvers(state) && target === before) {
+  const unchanged = overs === currentOvers(state) && target === before;
+  // The same number can still be a rain target (a match cut before it began, then set by DLS at
+  // the break): saving it once marks the target as revised, which the result and net run rate use.
+  const rainTarget = state.pendingTarget !== null || openInnings(state)?.targetRevised === true;
+  if (unchanged && (target === null || rainTarget)) {
     return { ok: false, error: 'Change the overs or the target first.' };
   }
   const event: ScoringEvent = {
@@ -73,7 +77,10 @@ export function revision(state: MatchState, form: RevisionForm, roster: Roster):
   };
   const r = applyEvent(state, event);
   if (!r.ok) return { ok: false, error: r.error.message };
-  return { ok: true, event, effect: revisionEffect(state, r.value, roster) };
+  const effect = unchanged
+    ? `Keeps ${target} in ${count(overs, 'over')} as the rain target.`
+    : revisionEffect(state, r.value, roster);
+  return { ok: true, event, effect };
 }
 
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;

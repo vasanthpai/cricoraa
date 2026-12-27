@@ -1,0 +1,490 @@
+{
+  "source": "cricsheet:1459718",
+  "description": "Costa Rica v Mexico, Costa Rica Women tour of Mexico, 2024-11-16 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "DG Perez",
+      "nonStrikerId": "A Cespedes",
+      "bowlerId": "T Salcedo"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Ortiz" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Salcedo" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "A Cespedes",
+        "fielderId": "DL Mejia",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "SB Martinez" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Ortiz" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "DG Perez" } },
+    { "type": "batterIn", "playerId": "EFB Estrada" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "G Morales" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "EFB Estrada",
+        "fielderId": "T Salcedo",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "WM Delgado" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "JF Jimenez" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Salcedo" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "SB Martinez" } },
+    { "type": "batterIn", "playerId": "AB Martinez" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Ortiz" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "WM Delgado", "fielderId": "AC Septien" }
+    },
+    { "type": "batterIn", "playerId": "YT Lewis" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AC Septien" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Morales" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AC Septien" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "YT Lewis", "fielderId": "JF Jimenez" }
+    },
+    { "type": "batterIn", "playerId": "AS Alvarez" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Morales" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "AB Martinez" } },
+    { "type": "batterIn", "playerId": "IL Parks" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "I Rodriguez" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "JF Jimenez" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Salcedo" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "AS Alvarez" } },
+    { "type": "batterIn", "playerId": "OF Rios" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "OF Rios", "fielderId": "JF Jimenez" }
+    },
+    { "type": "batterIn", "playerId": "YP Molina" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "YP Molina" } },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "DL Mejia",
+      "nonStrikerId": "AC Septien",
+      "bowlerId": "YP Molina"
+    },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "DL Mejia" } },
+    { "type": "batterIn", "playerId": "M Ortiz" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "M Ortiz" } },
+    { "type": "batterIn", "playerId": "T Salcedo" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "EFB Estrada" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "YP Molina" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "T Salcedo" } },
+    { "type": "batterIn", "playerId": "MCR Mohedano" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "EFB Estrada" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SB Martinez" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AB Martinez" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SB Martinez" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "AB Martinez" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "YP Molina" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "EFB Estrada" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "MCR Mohedano" } },
+    { "type": "batterIn", "playerId": "DP Hernandez" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "YP Molina" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "WM Delgado" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "SB Martinez" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 54,
+        "wickets": 10,
+        "legalBalls": 89,
+        "batters": {
+          "DG Perez": {
+            "runs": 2,
+            "balls": 11
+          },
+          "A Cespedes": {
+            "runs": 1,
+            "balls": 7
+          },
+          "SB Martinez": {
+            "runs": 3,
+            "balls": 17
+          },
+          "EFB Estrada": {
+            "runs": 2,
+            "balls": 6
+          },
+          "WM Delgado": {
+            "runs": 4,
+            "balls": 5
+          },
+          "AB Martinez": {
+            "runs": 0,
+            "balls": 15
+          },
+          "YT Lewis": {
+            "runs": 0,
+            "balls": 13
+          },
+          "AS Alvarez": {
+            "runs": 1,
+            "balls": 15
+          },
+          "IL Parks": {
+            "runs": 0,
+            "balls": 2
+          },
+          "OF Rios": {
+            "runs": 0,
+            "balls": 1
+          },
+          "YP Molina": {
+            "runs": 0,
+            "balls": 3
+          }
+        },
+        "bowlers": {
+          "T Salcedo": {
+            "legalBalls": 23,
+            "runs": 15,
+            "wickets": 4
+          },
+          "M Ortiz": {
+            "legalBalls": 18,
+            "runs": 7,
+            "wickets": 2
+          },
+          "G Morales": {
+            "legalBalls": 18,
+            "runs": 9,
+            "wickets": 1
+          },
+          "JF Jimenez": {
+            "legalBalls": 12,
+            "runs": 9,
+            "wickets": 0
+          },
+          "AC Septien": {
+            "legalBalls": 12,
+            "runs": 5,
+            "wickets": 1
+          },
+          "I Rodriguez": {
+            "legalBalls": 6,
+            "runs": 2,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 55,
+        "wickets": 4,
+        "legalBalls": 77,
+        "batters": {
+          "DL Mejia": {
+            "runs": 2,
+            "balls": 2
+          },
+          "AC Septien": {
+            "runs": 9,
+            "balls": 33
+          },
+          "M Ortiz": {
+            "runs": 0,
+            "balls": 3
+          },
+          "T Salcedo": {
+            "runs": 3,
+            "balls": 7
+          },
+          "MCR Mohedano": {
+            "runs": 5,
+            "balls": 25
+          },
+          "DP Hernandez": {
+            "runs": 2,
+            "balls": 11
+          }
+        },
+        "bowlers": {
+          "YP Molina": {
+            "legalBalls": 24,
+            "runs": 10,
+            "wickets": 3
+          },
+          "EFB Estrada": {
+            "legalBalls": 18,
+            "runs": 11,
+            "wickets": 1
+          },
+          "SB Martinez": {
+            "legalBalls": 17,
+            "runs": 11,
+            "wickets": 0
+          },
+          "AB Martinez": {
+            "legalBalls": 12,
+            "runs": 9,
+            "wickets": 0
+          },
+          "WM Delgado": {
+            "legalBalls": 6,
+            "runs": 14,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 6,
+        "ballsRemaining": 43
+      }
+    }
+  }
+}

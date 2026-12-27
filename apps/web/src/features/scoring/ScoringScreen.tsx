@@ -31,6 +31,7 @@ import {
   type ExtraChoice,
   type Names,
   type Roster,
+  extraOptions,
 } from './session';
 import { EditBall } from './EditBall';
 import { HOLDER } from './sync-status';
@@ -666,6 +667,7 @@ function WicketSheet({
   const [playerOutId, setPlayerOutId] = useState<string>(inn.strikerId!);
   const [fielderId, setFielderId] = useState<string | null>(null);
   const [runs, setRuns] = useState(0);
+  const [runsFrom, setRunsFrom] = useState<'bat' | 'bye' | 'legBye'>('bat');
   const [crossed, setCrossed] = useState(false);
   const options = dismissalOptions(state, delivery);
 
@@ -673,6 +675,7 @@ function WicketSheet({
     setKind(next);
     setPlayerOutId(inn.strikerId!);
     setRuns(0);
+    setRunsFrom('bat');
     setCrossed(false);
     setFielderId(next === 'stumped' ? (roster[fielding].keeperId ?? null) : null);
   };
@@ -684,6 +687,7 @@ function WicketSheet({
         playerOutId,
         fielderId: fielderId ?? undefined,
         runs: EITHER_BATTER.has(kind) ? runs : 0,
+        runsFrom: delivery === 'wide' ? undefined : runsFrom,
         crossed: EITHER_BATTER.has(kind) ? crossed : undefined,
       }
     : null;
@@ -756,6 +760,18 @@ function WicketSheet({
             onChange={setRuns}
             options={[0, 1, 2, 3].map((value) => ({ value, label: String(value) }))}
           />
+          {runs > 0 && delivery !== 'wide' && (
+            <Segmented
+              label="Runs from"
+              value={runsFrom}
+              onChange={setRunsFrom}
+              options={[
+                { value: 'bat', label: 'Bat' },
+                { value: 'bye', label: 'Byes' },
+                { value: 'legBye', label: 'Leg byes' },
+              ]}
+            />
+          )}
           <Segmented
             label="Had they crossed?"
             value={crossed ? 'yes' : 'no'}
@@ -898,27 +914,14 @@ function ExtraSheet({
   };
 
   let note = '';
-  let options: { runs: number; label: string }[] = [];
   if (kind === 'wide') {
     note = `A wide is worth ${c.wideRuns}${c.wideRebowled ? ' and is bowled again' : ''}. Add any runs the batters ran.`;
-    options = [0, 1, 2, 3, 4].map((runs) => ({
-      runs,
-      label: runs === 0 ? 'Wide only' : runs === 4 ? '+4 (boundary)' : `+${runs} run`,
-    }));
   } else if (kind === 'noBall') {
     note = `A no-ball is worth ${c.noBallRuns}${c.freeHitOnNoBall ? '; the next ball is a free hit' : ''}. Add the runs and where they came from.`;
-    options = (from === 'bat' ? [0, 1, 2, 3, 4, 6] : [1, 2, 3, 4]).map((runs) => ({
-      runs,
-      label:
-        runs === 0 ? 'No-ball only' : runs === 4 || runs === 6 ? `+${runs} (boundary)` : `+${runs}`,
-    }));
   } else if (kind === 'bye' || kind === 'legBye') {
     note = 'Runs the batters ran without hitting the ball. Four is a boundary.';
-    options = [1, 2, 3, 4].map((runs) => ({
-      runs,
-      label: runs === 4 ? '4 (boundary)' : String(runs),
-    }));
   }
+  const options = kind === 'penalty' ? [] : extraOptions(kind, from);
 
   return (
     <section aria-label={EXTRA_TITLES[kind]} className="flex flex-col gap-3">
@@ -974,17 +977,11 @@ function ExtraSheet({
             </div>
           )}
           <div className="grid grid-cols-3 gap-2">
-            {options.map(({ runs, label }) => (
+            {options.map(({ label, choice }) => (
               <button
-                key={runs}
+                key={label}
                 type="button"
-                onClick={() =>
-                  pick(
-                    kind === 'noBall'
-                      ? { kind, runs, from: runs === 0 ? 'bat' : from }
-                      : { kind: kind as 'wide' | 'bye' | 'legBye', runs },
-                  )
-                }
+                onClick={() => pick(choice)}
                 className="bg-surface border-line rounded-button min-h-16 border font-semibold"
               >
                 {label}
@@ -1043,12 +1040,23 @@ function RunPad({
           <PadButton onClick={() => onRuns(7, false)} label="7 runs">
             7
           </PadButton>
+          {/* Runs run plus four overthrows: not a boundary, so they aren't a four or a six. */}
+          <button
+            type="button"
+            onClick={() => onRuns(6, false)}
+            className="bg-surface border-line rounded-button min-h-16 border font-semibold"
+          >
+            6 (not a six)
+          </button>
+          <PadButton onClick={() => onRuns(8, false)} label="8 runs">
+            8
+          </PadButton>
           <button
             type="button"
             onClick={() => onRuns(4, false)}
             className="bg-surface border-line rounded-button col-span-2 min-h-16 border font-semibold"
           >
-            4 run (not a boundary)
+            4 runs (not a four)
           </button>
           {onPenalty && (
             <button

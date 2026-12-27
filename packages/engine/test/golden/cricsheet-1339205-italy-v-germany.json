@@ -1,0 +1,468 @@
+{
+  "source": "cricsheet:1339205",
+  "description": "Italy v Germany, Spain Triangular T20I Series, 2022-11-04 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "G Stewart",
+      "nonStrikerId": "D Samarawickrama",
+      "bowlerId": "D Klein"
+    },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ghulam Ahmadi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "D Samarawickrama", "fielderId": "W Behr" }
+    },
+    { "type": "batterIn", "playerId": "M Campopiano" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Klein" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "bowlerChange", "playerId": "Ghulam Ahmadi" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DA Blignaut" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "J Broad" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Broad" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "W Behr" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "M Campopiano", "fielderId": "D Klein" }
+    },
+    { "type": "batterIn", "playerId": "Anik Ahmed" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Anik Ahmed" } },
+    { "type": "batterIn", "playerId": "CJPF Kalugamage" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "W Behr" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ghulam Ahmadi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "CJPF Kalugamage", "fielderId": "J van Heerden" }
+    },
+    { "type": "batterIn", "playerId": "GP Meade" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Broad" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "GP Meade" } },
+    { "type": "batterIn", "playerId": "Gurpreet Singh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Muslim Yar" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "G Stewart" } },
+    { "type": "batterIn", "playerId": "P Sadev" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ghulam Ahmadi" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "P Sadev",
+        "fielderId": "Ghulam Ahmadi",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "DKD Warnakulasuriya" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Klein" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "W Behr" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "DKD Warnakulasuriya", "fielderId": "D Klein" }
+    },
+    { "type": "batterIn", "playerId": "Ali Hasan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "Gurpreet Singh", "fielderId": "J Broad" }
+    },
+    { "type": "bowlerChange", "playerId": "D Klein" },
+    { "type": "batterIn", "playerId": "Anmoldeep Singh" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "W Behr" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Anmoldeep Singh", "fielderId": "W Behr" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "J Broad",
+      "nonStrikerId": "Talha Khan",
+      "bowlerId": "Ali Hasan"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "CJPF Kalugamage" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ali Hasan" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Anik Ahmed" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Gurpreet Singh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Anik Ahmed" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DKD Warnakulasuriya" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Anmoldeep Singh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 5 },
+    { "type": "bowlerChange", "playerId": "DKD Warnakulasuriya" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "GP Meade" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Anmoldeep Singh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "CJPF Kalugamage" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Gurpreet Singh" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "CJPF Kalugamage" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 107,
+        "wickets": 10,
+        "legalBalls": 120,
+        "batters": {
+          "G Stewart": {
+            "runs": 54,
+            "balls": 40
+          },
+          "D Samarawickrama": {
+            "runs": 1,
+            "balls": 7
+          },
+          "M Campopiano": {
+            "runs": 18,
+            "balls": 25
+          },
+          "Anik Ahmed": {
+            "runs": 0,
+            "balls": 2
+          },
+          "CJPF Kalugamage": {
+            "runs": 2,
+            "balls": 6
+          },
+          "GP Meade": {
+            "runs": 0,
+            "balls": 3
+          },
+          "Gurpreet Singh": {
+            "runs": 15,
+            "balls": 12
+          },
+          "P Sadev": {
+            "runs": 1,
+            "balls": 4
+          },
+          "DKD Warnakulasuriya": {
+            "runs": 0,
+            "balls": 7
+          },
+          "Ali Hasan": {
+            "runs": 10,
+            "balls": 7
+          },
+          "Anmoldeep Singh": {
+            "runs": 2,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "D Klein": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 0
+          },
+          "Ghulam Ahmadi": {
+            "legalBalls": 24,
+            "runs": 23,
+            "wickets": 2
+          },
+          "DA Blignaut": {
+            "legalBalls": 6,
+            "runs": 16,
+            "wickets": 0
+          },
+          "J Broad": {
+            "legalBalls": 18,
+            "runs": 9,
+            "wickets": 1
+          },
+          "Muslim Yar": {
+            "legalBalls": 24,
+            "runs": 9,
+            "wickets": 3
+          },
+          "W Behr": {
+            "legalBalls": 24,
+            "runs": 31,
+            "wickets": 2
+          }
+        }
+      },
+      {
+        "runs": 109,
+        "wickets": 0,
+        "legalBalls": 83,
+        "batters": {
+          "J Broad": {
+            "runs": 27,
+            "balls": 27
+          },
+          "Talha Khan": {
+            "runs": 69,
+            "balls": 59
+          }
+        },
+        "bowlers": {
+          "Ali Hasan": {
+            "legalBalls": 12,
+            "runs": 17,
+            "wickets": 0
+          },
+          "CJPF Kalugamage": {
+            "legalBalls": 17,
+            "runs": 19,
+            "wickets": 0
+          },
+          "Anik Ahmed": {
+            "legalBalls": 12,
+            "runs": 11,
+            "wickets": 0
+          },
+          "Gurpreet Singh": {
+            "legalBalls": 12,
+            "runs": 10,
+            "wickets": 0
+          },
+          "DKD Warnakulasuriya": {
+            "legalBalls": 12,
+            "runs": 9,
+            "wickets": 0
+          },
+          "Anmoldeep Singh": {
+            "legalBalls": 12,
+            "runs": 28,
+            "wickets": 0
+          },
+          "GP Meade": {
+            "legalBalls": 6,
+            "runs": 11,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "away",
+      "margin": {
+        "type": "wickets",
+        "wickets": 10,
+        "ballsRemaining": 37
+      }
+    }
+  }
+}

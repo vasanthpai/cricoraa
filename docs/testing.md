@@ -45,6 +45,8 @@ Golden case format (`packages/engine/test/golden/<source>-<name>.json`):
 
 Use the `golden-test` skill to add one.
 
+There are 108 golden matches (December 2026), 107 of them from Cricsheet: a mix of men's and women's T20Is and ODIs, associate nations, super overs, ties, rain revisions (including DLS targets), heavy extras and last-over chases. A survey of every Cricsheet T20I and ODI (`pnpm golden:import survey <dir>`) replays 3,073 T20Is and 710 ODIs to the published totals and result. Four T20Is (1491604, 1495657, 1506668, 1536405) differ only in the margin, and there Cricsheet's own ball data agrees with the engine: the result line is wrong. Three have a bowler over the limit because the chase was cut partway through, which Cricsheet records only as the final overs; those are left out.
+
 The web app's scorecard (`apps/web/src/features/scoring/scorecard.test.ts`) is also checked against every golden match: each batter's and bowler's figures equal the engine's, batters' runs plus extras equal the total, the fall of wickets counts every wicket, and the over-by-over runs add up to the total.
 
 ### Importing Cricsheet matches
@@ -97,7 +99,7 @@ The golden matches check the engine. The robot scorer checks the **app** with th
 
 Where it runs: the two shortest matches (one hand-written, one real) in the CI e2e job on every PR, and all of them nightly in the **Robot scorer** workflow (also runnable by hand from the Actions tab). Locally, with `pnpm db:start` and a build: `pnpm test:robot`, choosing matches with `ROBOT_MATCHES` (`all`, a number for the shortest N, or sources such as `cricsheet:1514528`).
 
-The screen can express all 46 golden matches since #87 added a mid-over bowler change, and retiring or penalty runs between overs or while a new batter is picked. A match the screen can't express is skipped with the reason, and the unit test fails on any reason that isn't a known gap. New golden matches are picked up automatically.
+The screen can express all 108 golden matches. #87 added a mid-over bowler change, and retiring or penalty runs between overs or while a new batter is picked; the 100-match set added overthrows on every kind of ball (up to 8 runs), a run out while running byes or leg byes, and a rain target that is the same number as the plain one. A match the screen can't express is skipped with the reason, and the unit test fails on any reason that isn't a known gap. New golden matches are picked up automatically.
 
 ## Database checks
 

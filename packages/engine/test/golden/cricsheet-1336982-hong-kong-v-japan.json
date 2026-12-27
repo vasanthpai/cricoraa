@@ -1,0 +1,621 @@
+{
+  "source": "cricsheet:1336982",
+  "description": "Hong Kong v Japan, Women's East Asia Cup, 2022-10-30 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": true
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "NT Miles",
+      "nonStrikerId": "M Hill",
+      "bowlerId": "A Chandel"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Kato" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Chandel" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kato" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "M Hill" } },
+    { "type": "batterIn", "playerId": "Shanzeen Shahzad" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "A Fujikawa" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "NT Miles", "fielderId": "M Yanagida" }
+    },
+    { "type": "bowlerChange", "playerId": "S Miyaji" },
+    { "type": "batterIn", "playerId": "Y Daswani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Kiyo Fujikawa" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Miyaji" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Kiyo Fujikawa" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Miyaji" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Kiyo Fujikawa" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Miyaji" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Shanzeen Shahzad", "fielderId": "Erika Oda" }
+    },
+    { "type": "batterIn", "playerId": "Ruchitha Venkatesh" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Kiyo Fujikawa" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Yanagida" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Ogawa" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Yanagida" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Y Daswani", "fielderId": "Erika Oda" }
+    },
+    { "type": "batterIn", "playerId": "M Bibi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Ogawa" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "M Bibi" } },
+    { "type": "bowlerChange", "playerId": "M Yanagida" },
+    { "type": "batterIn", "playerId": "WK Lai" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Chandel" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "WK Lai",
+        "fielderId": "A Chandel",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Hiu Ying Cheung" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Hiu Ying Cheung", "fielderId": "S Miyaji" }
+    },
+    { "type": "batterIn", "playerId": "Chan Ka Man" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Kato" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "A Kano",
+      "nonStrikerId": "Erika Oda",
+      "bowlerId": "Iqra Sahar"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Chan Ka Man" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Bibi" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Chan Ka Man" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Bibi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Kano", "fielderId": "Shanzeen Shahzad" }
+    },
+    { "type": "batterIn", "playerId": "A Chandel" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Iqra Sahar" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "M Hill" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Erika Oda" } },
+    { "type": "bowlerChange", "playerId": "Iqra Sahar" },
+    { "type": "batterIn", "playerId": "S Miyaji" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Hill" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ruchitha Venkatesh" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Bibi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ruchitha Venkatesh" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "M Bibi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "S Miyaji" } },
+    { "type": "batterIn", "playerId": "S Kato" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "TOW Chu" },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "A Chandel" } },
+    { "type": "batterIn", "playerId": "M Yanagida" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Ruchitha Venkatesh" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Kato", "fielderId": "Iqra Sahar" }
+    },
+    { "type": "batterIn", "playerId": "H Goto" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "H Goto", "fielderId": "Y Daswani" }
+    },
+    { "type": "batterIn", "playerId": "M Yoshioka" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Iqra Sahar" },
+    { "type": "ball", "batRuns": 4, "extra": "noBall", "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "bye", "extraRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Hill" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Chan Ka Man" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "M Yoshioka", "fielderId": "Hiu Ying Cheung" }
+    },
+    { "type": "batterIn", "playerId": "A Fujikawa" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Hill" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Chan Ka Man" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Erika Oda",
+      "nonStrikerId": "A Chandel",
+      "bowlerId": "M Hill"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Chandel", "fielderId": "M Hill" }
+    },
+    { "type": "batterIn", "playerId": "A Kano" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": { "kind": "runOut", "playerOutId": "Erika Oda", "fielderId": "Y Daswani" }
+    },
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "NT Miles",
+      "nonStrikerId": "M Hill",
+      "bowlerId": "A Chandel"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 101,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "NT Miles": {
+            "runs": 23,
+            "balls": 17
+          },
+          "M Hill": {
+            "runs": 7,
+            "balls": 9
+          },
+          "Shanzeen Shahzad": {
+            "runs": 14,
+            "balls": 26
+          },
+          "Y Daswani": {
+            "runs": 20,
+            "balls": 28
+          },
+          "Ruchitha Venkatesh": {
+            "runs": 23,
+            "balls": 26
+          },
+          "M Bibi": {
+            "runs": 5,
+            "balls": 5
+          },
+          "WK Lai": {
+            "runs": 1,
+            "balls": 5
+          },
+          "Hiu Ying Cheung": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Chan Ka Man": {
+            "runs": 2,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "A Chandel": {
+            "legalBalls": 18,
+            "runs": 10,
+            "wickets": 1
+          },
+          "S Kato": {
+            "legalBalls": 18,
+            "runs": 20,
+            "wickets": 1
+          },
+          "A Fujikawa": {
+            "legalBalls": 6,
+            "runs": 14,
+            "wickets": 1
+          },
+          "S Miyaji": {
+            "legalBalls": 24,
+            "runs": 12,
+            "wickets": 1
+          },
+          "Kiyo Fujikawa": {
+            "legalBalls": 24,
+            "runs": 20,
+            "wickets": 0
+          },
+          "M Yanagida": {
+            "legalBalls": 18,
+            "runs": 11,
+            "wickets": 1
+          },
+          "M Ogawa": {
+            "legalBalls": 12,
+            "runs": 13,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 101,
+        "wickets": 7,
+        "legalBalls": 120,
+        "batters": {
+          "A Kano": {
+            "runs": 7,
+            "balls": 11
+          },
+          "Erika Oda": {
+            "runs": 12,
+            "balls": 22
+          },
+          "A Chandel": {
+            "runs": 26,
+            "balls": 28
+          },
+          "S Miyaji": {
+            "runs": 8,
+            "balls": 18
+          },
+          "S Kato": {
+            "runs": 5,
+            "balls": 6
+          },
+          "M Yanagida": {
+            "runs": 18,
+            "balls": 16
+          },
+          "H Goto": {
+            "runs": 1,
+            "balls": 3
+          },
+          "M Yoshioka": {
+            "runs": 8,
+            "balls": 10
+          },
+          "A Fujikawa": {
+            "runs": 4,
+            "balls": 8
+          }
+        },
+        "bowlers": {
+          "Iqra Sahar": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 0
+          },
+          "Chan Ka Man": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 1
+          },
+          "M Bibi": {
+            "legalBalls": 24,
+            "runs": 13,
+            "wickets": 2
+          },
+          "M Hill": {
+            "legalBalls": 24,
+            "runs": 11,
+            "wickets": 1
+          },
+          "Ruchitha Venkatesh": {
+            "legalBalls": 18,
+            "runs": 16,
+            "wickets": 1
+          },
+          "TOW Chu": {
+            "legalBalls": 6,
+            "runs": 13,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 4,
+        "wickets": 2,
+        "legalBalls": 6,
+        "batters": {
+          "Erika Oda": {
+            "runs": 2,
+            "balls": 2
+          },
+          "A Chandel": {
+            "runs": 0,
+            "balls": 2
+          },
+          "A Kano": {
+            "runs": 2,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "M Hill": {
+            "legalBalls": 6,
+            "runs": 4,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 5,
+        "wickets": 0,
+        "legalBalls": 3,
+        "batters": {
+          "NT Miles": {
+            "runs": 1,
+            "balls": 2
+          },
+          "M Hill": {
+            "runs": 4,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "A Chandel": {
+            "legalBalls": 3,
+            "runs": 5,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "superOver",
+        "round": 1
+      }
+    }
+  }
+}

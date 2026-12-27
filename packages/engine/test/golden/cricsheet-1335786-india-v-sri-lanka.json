@@ -1,0 +1,550 @@
+{
+  "source": "cricsheet:1335786",
+  "description": "India v Sri Lanka, Women's Asia Cup, 2022-10-01 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Shafali Verma",
+      "nonStrikerId": "S Mandhana",
+      "bowlerId": "BMSM Kumari"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "OU Ranasinghe" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "BMSM Kumari" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Mandhana", "fielderId": "NND de Silva" }
+    },
+    { "type": "batterIn", "playerId": "JI Rodrigues" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "OU Ranasinghe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Shafali Verma", "fielderId": "M Shehani" }
+    },
+    { "type": "bowlerChange", "playerId": "WGAKK Kulasuriya" },
+    { "type": "batterIn", "playerId": "H Kaur" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BMSM Kumari" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "WGAKK Kulasuriya" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Shehani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "I Ranaweera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "WK Dilhari" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Ranaweera" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "WK Dilhari" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Ranaweera" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "M Shehani" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "BMSM Kumari" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "OU Ranasinghe" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "H Kaur", "fielderId": "MAA Sanjeewani" }
+    },
+    { "type": "batterIn", "playerId": "D Hemalatha" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Ranaweera" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "AC Jayangani" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "JI Rodrigues" } },
+    { "type": "batterIn", "playerId": "RM Ghosh" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "OU Ranasinghe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "RM Ghosh" } },
+    { "type": "bowlerChange", "playerId": "WGAKK Kulasuriya" },
+    { "type": "batterIn", "playerId": "P Vastrakar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "P Vastrakar",
+        "fielderId": "WK Dilhari",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "DB Sharma" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "H Madavi",
+      "nonStrikerId": "AC Jayangani",
+      "bowlerId": "Renuka Singh"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "DB Sharma" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "S Rana" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "DB Sharma" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "AC Jayangani", "fielderId": "Renuka Singh" }
+    },
+    { "type": "batterIn", "playerId": "M Shehani" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "S Rana" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RP Yadav" },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "M Shehani",
+        "fielderId": "DB Sharma",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "GWHM Perera" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DB Sharma" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "RP Yadav" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "H Madavi",
+        "fielderId": "S Mandhana",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "NND de Silva" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide", "extraRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Vastrakar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "NND de Silva" } },
+    { "type": "batterIn", "playerId": "WK Dilhari" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Rana" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Vastrakar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "WK Dilhari", "fielderId": "Renuka Singh" }
+    },
+    { "type": "batterIn", "playerId": "MAA Sanjeewani" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Rana" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "P Vastrakar" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "RP Yadav" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "MAA Sanjeewani" } },
+    { "type": "batterIn", "playerId": "OU Ranasinghe" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Hemalatha" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Renuka Singh" },
+    { "type": "ball", "extra": "bye", "extraRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Hemalatha" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "OU Ranasinghe", "fielderId": "S Rana" }
+    },
+    { "type": "batterIn", "playerId": "BMSM Kumari" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "BMSM Kumari", "fielderId": "S Mandhana" }
+    },
+    { "type": "batterIn", "playerId": "I Ranaweera" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "DB Sharma" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "GWHM Perera", "fielderId": "RP Yadav" }
+    },
+    { "type": "batterIn", "playerId": "WGAKK Kulasuriya" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Hemalatha" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "stumped", "playerOutId": "WGAKK Kulasuriya", "fielderId": "RM Ghosh" }
+    }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 150,
+        "wickets": 6,
+        "legalBalls": 120,
+        "batters": {
+          "Shafali Verma": {
+            "runs": 10,
+            "balls": 11
+          },
+          "S Mandhana": {
+            "runs": 6,
+            "balls": 7
+          },
+          "JI Rodrigues": {
+            "runs": 76,
+            "balls": 53
+          },
+          "H Kaur": {
+            "runs": 33,
+            "balls": 30
+          },
+          "D Hemalatha": {
+            "runs": 13,
+            "balls": 10
+          },
+          "RM Ghosh": {
+            "runs": 9,
+            "balls": 6
+          },
+          "P Vastrakar": {
+            "runs": 1,
+            "balls": 2
+          },
+          "DB Sharma": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "BMSM Kumari": {
+            "legalBalls": 24,
+            "runs": 26,
+            "wickets": 1
+          },
+          "OU Ranasinghe": {
+            "legalBalls": 24,
+            "runs": 32,
+            "wickets": 3
+          },
+          "WGAKK Kulasuriya": {
+            "legalBalls": 18,
+            "runs": 17,
+            "wickets": 0
+          },
+          "M Shehani": {
+            "legalBalls": 12,
+            "runs": 18,
+            "wickets": 0
+          },
+          "I Ranaweera": {
+            "legalBalls": 24,
+            "runs": 34,
+            "wickets": 0
+          },
+          "WK Dilhari": {
+            "legalBalls": 12,
+            "runs": 14,
+            "wickets": 0
+          },
+          "AC Jayangani": {
+            "legalBalls": 6,
+            "runs": 8,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 109,
+        "wickets": 10,
+        "legalBalls": 110,
+        "batters": {
+          "H Madavi": {
+            "runs": 26,
+            "balls": 20
+          },
+          "AC Jayangani": {
+            "runs": 5,
+            "balls": 11
+          },
+          "M Shehani": {
+            "runs": 9,
+            "balls": 6
+          },
+          "GWHM Perera": {
+            "runs": 30,
+            "balls": 32
+          },
+          "NND de Silva": {
+            "runs": 3,
+            "balls": 5
+          },
+          "WK Dilhari": {
+            "runs": 1,
+            "balls": 8
+          },
+          "MAA Sanjeewani": {
+            "runs": 5,
+            "balls": 9
+          },
+          "OU Ranasinghe": {
+            "runs": 11,
+            "balls": 10
+          },
+          "BMSM Kumari": {
+            "runs": 4,
+            "balls": 3
+          },
+          "I Ranaweera": {
+            "runs": 1,
+            "balls": 3
+          },
+          "WGAKK Kulasuriya": {
+            "runs": 1,
+            "balls": 4
+          }
+        },
+        "bowlers": {
+          "Renuka Singh": {
+            "legalBalls": 12,
+            "runs": 20,
+            "wickets": 0
+          },
+          "DB Sharma": {
+            "legalBalls": 24,
+            "runs": 15,
+            "wickets": 2
+          },
+          "S Rana": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 0
+          },
+          "RP Yadav": {
+            "legalBalls": 18,
+            "runs": 15,
+            "wickets": 1
+          },
+          "P Vastrakar": {
+            "legalBalls": 18,
+            "runs": 12,
+            "wickets": 2
+          },
+          "D Hemalatha": {
+            "legalBalls": 14,
+            "runs": 15,
+            "wickets": 3
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 41
+      }
+    }
+  }
+}

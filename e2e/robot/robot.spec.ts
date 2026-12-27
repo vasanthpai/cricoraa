@@ -147,6 +147,9 @@ async function makeTap(page: Page, tap: Tap) {
           .getByRole('radio', { name: String(tap.runs), exact: true })
           .click();
       }
+      if (tap.runsFrom) {
+        await group('Runs from').getByRole('radio', { name: tap.runsFrom, exact: true }).click();
+      }
       if (tap.crossed) await group('Had they crossed?').getByRole('radio', { name: 'Yes' }).click();
       if (tap.fielder) {
         const fielder = group('Fielder').getByRole('radio', {

@@ -113,6 +113,20 @@ describe('revision', () => {
     expect(nrrOf(done, 'home')?.batting).toMatchObject({ runs: 24, quotaBalls: 12 });
   });
 
+  it('records a rain target that is the same as the plain one, once', () => {
+    // A match cut before it started gets its rain (DLS) target at the break, and it can be the
+    // first total plus one: the result is still decided by the rain rule (found by a real match,
+    // Cricsheet 1308237).
+    const state = stateOf(atTheBreak);
+    const r = revise(state, '5', '25');
+    expect(r).toMatchObject({ ok: true, event: { type: 'reviseInnings', overs: 5, target: 25 } });
+    expect(effect(r)).toMatch(/as the rain target/);
+    if (!r.ok) throw new Error(r.error);
+    expect(effect(revise(stateOf([...atTheBreak, r.event]), '5', '25'))).toMatch(
+      /Change the overs/,
+    );
+  });
+
   it('explains what can’t be saved', () => {
     const state = stateOf([open('home'), ...dots(6)]);
     expect(effect(revise(state, '5'))).toMatch(/Change the overs/);

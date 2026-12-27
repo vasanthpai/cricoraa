@@ -1,0 +1,516 @@
+{
+  "source": "cricsheet:1298170",
+  "description": "Pakistan v South Africa, ICC Men's T20 World Cup, 2022-11-03 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "Mohammad Rizwan",
+      "nonStrikerId": "Babar Azam",
+      "bowlerId": "WD Parnell"
+    },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "Mohammad Rizwan" } },
+    { "type": "batterIn", "playerId": "Mohammad Haris" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "K Rabada" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "WD Parnell" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Ngidi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Mohammad Haris" } },
+    { "type": "batterIn", "playerId": "Shan Masood" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "L Ngidi" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Babar Azam", "fielderId": "K Rabada" }
+    },
+    { "type": "batterIn", "playerId": "Iftikhar Ahmed" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Shan Masood", "fielderId": "T Bavuma" }
+    },
+    { "type": "batterIn", "playerId": "Mohammad Nawaz" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "K Rabada" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Rabada" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "L Ngidi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "Mohammad Nawaz" } },
+    { "type": "bowlerChange", "playerId": "WD Parnell" },
+    { "type": "batterIn", "playerId": "Shadab Khan" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Shamsi" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "L Ngidi" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "WD Parnell" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Nortje" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "extra": "noBall", "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Shadab Khan", "fielderId": "T Stubbs" }
+    },
+    { "type": "batterIn", "playerId": "Mohammad Wasim" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Mohammad Wasim", "fielderId": "T Bavuma" }
+    },
+    { "type": "bowlerChange", "playerId": "K Rabada" },
+    { "type": "batterIn", "playerId": "Naseem Shah" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Iftikhar Ahmed", "fielderId": "RR Rossouw" }
+    },
+    { "type": "batterIn", "playerId": "Haris Rauf" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 3 },
+    {
+      "type": "ball",
+      "batRuns": 2,
+      "wicket": { "kind": "runOut", "playerOutId": "Haris Rauf", "fielderId": "T Bavuma" }
+    },
+    { "type": "reviseInnings", "overs": 14, "target": 142 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "T Bavuma",
+      "nonStrikerId": "Q de Kock",
+      "bowlerId": "Shaheen Shah Afridi"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Q de Kock", "fielderId": "Mohammad Haris" }
+    },
+    { "type": "bowlerChange", "playerId": "Naseem Shah" },
+    { "type": "batterIn", "playerId": "RR Rossouw" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Shaheen Shah Afridi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "RR Rossouw", "fielderId": "Naseem Shah" }
+    },
+    { "type": "batterIn", "playerId": "AK Markram" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Haris Rauf" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Naseem Shah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Mohammad Wasim" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Haris Rauf" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Shadab Khan" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "T Bavuma", "fielderId": "Mohammad Rizwan" }
+    },
+    { "type": "batterIn", "playerId": "H Klaasen" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "AK Markram" } },
+    { "type": "batterIn", "playerId": "T Stubbs" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Mohammad Nawaz" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Shadab Khan" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Shaheen Shah Afridi" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "H Klaasen", "fielderId": "Mohammad Wasim" }
+    },
+    { "type": "batterIn", "playerId": "WD Parnell" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Mohammad Wasim" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "WD Parnell" } },
+    { "type": "batterIn", "playerId": "K Rabada" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Naseem Shah" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "T Stubbs", "fielderId": "Mohammad Nawaz" }
+    },
+    { "type": "batterIn", "playerId": "A Nortje" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Haris Rauf" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "K Rabada",
+        "fielderId": "Mohammad Nawaz",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "L Ngidi" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Nortje", "fielderId": "Mohammad Haris" }
+    },
+    { "type": "batterIn", "playerId": "T Shamsi" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 185,
+        "wickets": 9,
+        "legalBalls": 120,
+        "batters": {
+          "Mohammad Rizwan": {
+            "runs": 4,
+            "balls": 4
+          },
+          "Babar Azam": {
+            "runs": 6,
+            "balls": 15
+          },
+          "Mohammad Haris": {
+            "runs": 28,
+            "balls": 11
+          },
+          "Shan Masood": {
+            "runs": 2,
+            "balls": 6
+          },
+          "Iftikhar Ahmed": {
+            "runs": 51,
+            "balls": 35
+          },
+          "Mohammad Nawaz": {
+            "runs": 28,
+            "balls": 22
+          },
+          "Shadab Khan": {
+            "runs": 52,
+            "balls": 22
+          },
+          "Mohammad Wasim": {
+            "runs": 0,
+            "balls": 1
+          },
+          "Naseem Shah": {
+            "runs": 5,
+            "balls": 3
+          },
+          "Haris Rauf": {
+            "runs": 3,
+            "balls": 2
+          }
+        },
+        "bowlers": {
+          "WD Parnell": {
+            "legalBalls": 24,
+            "runs": 31,
+            "wickets": 1
+          },
+          "K Rabada": {
+            "legalBalls": 24,
+            "runs": 44,
+            "wickets": 1
+          },
+          "L Ngidi": {
+            "legalBalls": 24,
+            "runs": 32,
+            "wickets": 1
+          },
+          "A Nortje": {
+            "legalBalls": 24,
+            "runs": 41,
+            "wickets": 4
+          },
+          "T Shamsi": {
+            "legalBalls": 24,
+            "runs": 36,
+            "wickets": 1
+          }
+        }
+      },
+      {
+        "runs": 108,
+        "wickets": 9,
+        "legalBalls": 84,
+        "batters": {
+          "T Bavuma": {
+            "runs": 36,
+            "balls": 19
+          },
+          "Q de Kock": {
+            "runs": 0,
+            "balls": 5
+          },
+          "RR Rossouw": {
+            "runs": 7,
+            "balls": 6
+          },
+          "AK Markram": {
+            "runs": 20,
+            "balls": 14
+          },
+          "H Klaasen": {
+            "runs": 15,
+            "balls": 9
+          },
+          "T Stubbs": {
+            "runs": 18,
+            "balls": 18
+          },
+          "WD Parnell": {
+            "runs": 3,
+            "balls": 4
+          },
+          "K Rabada": {
+            "runs": 1,
+            "balls": 2
+          },
+          "A Nortje": {
+            "runs": 1,
+            "balls": 5
+          },
+          "L Ngidi": {
+            "runs": 4,
+            "balls": 1
+          },
+          "T Shamsi": {
+            "runs": 1,
+            "balls": 1
+          }
+        },
+        "bowlers": {
+          "Shaheen Shah Afridi": {
+            "legalBalls": 18,
+            "runs": 14,
+            "wickets": 3
+          },
+          "Naseem Shah": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 1
+          },
+          "Haris Rauf": {
+            "legalBalls": 18,
+            "runs": 44,
+            "wickets": 1
+          },
+          "Mohammad Wasim": {
+            "legalBalls": 12,
+            "runs": 13,
+            "wickets": 1
+          },
+          "Shadab Khan": {
+            "legalBalls": 12,
+            "runs": 16,
+            "wickets": 2
+          },
+          "Mohammad Nawaz": {
+            "legalBalls": 6,
+            "runs": 2,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 33
+      },
+      "revisedTarget": true
+    }
+  }
+}

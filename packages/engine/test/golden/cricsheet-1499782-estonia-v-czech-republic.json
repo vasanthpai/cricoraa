@@ -1,0 +1,563 @@
+{
+  "source": "cricsheet:1499782",
+  "description": "Estonia v Czech Republic, Czech Republic Women tour of Estonia, 2025-09-06 (female T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "G Madanayake",
+      "nonStrikerId": "A Vessik",
+      "bowlerId": "E Kuncova"
+    },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kolcunova" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall", "extraRuns": 1, "noBallRunsKind": "bye" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Kuncova" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Vessik", "fielderId": "K Tesarikova" }
+    },
+    { "type": "batterIn", "playerId": "Ragne Hallik" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Kolcunova" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 3 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "T Kolcunova" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "E Konasova" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Kominkova" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "J Souckova" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall", "extraRuns": 1, "noBallRunsKind": "bye" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "noBall", "extraRuns": 1, "noBallRunsKind": "bye" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Kolcunova" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Kisova" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1, "extra": "noBall" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "T Kolcunova" },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "lbw", "playerOutId": "G Madanayake" } },
+    { "type": "batterIn", "playerId": "C Lokuge" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Konasova" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Kominkova" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "E Kuncova" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "batRuns": 1,
+      "wicket": {
+        "kind": "runOut",
+        "playerOutId": "C Lokuge",
+        "fielderId": "J Souckova",
+        "crossed": true
+      }
+    },
+    { "type": "batterIn", "playerId": "Viktoria Frey" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "T Kolcunova" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Kolcunova" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Ragne Hallik", "fielderId": "T Kolcunova" }
+    },
+    { "type": "bowlerChange", "playerId": "J Kominkova" },
+    { "type": "batterIn", "playerId": "E Ellermaa" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Kolcunova" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "J Kominkova" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Viktoria Frey", "fielderId": "K Tesarikova" }
+    },
+    { "type": "batterIn", "playerId": "Asma Shifa" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "E Kuncova" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "K Tesarikova",
+      "nonStrikerId": "J Souckova",
+      "bowlerId": "M Valner"
+    },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "K Tesarikova", "fielderId": "S Pattenden" }
+    },
+    { "type": "batterIn", "playerId": "T Kolcunova" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "J Souckova" } },
+    { "type": "bowlerChange", "playerId": "A Vessik" },
+    { "type": "batterIn", "playerId": "E Kuncova" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Valner" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "A Vessik" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "M Valner" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "T Kolcunova" } },
+    { "type": "batterIn", "playerId": "J Kominkova" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "A Vessik" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "C Lokuge" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "E Kuncova" } },
+    { "type": "batterIn", "playerId": "K Kisova" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ragne Hallik" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "C Lokuge" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "J Kominkova", "fielderId": "M Valner" }
+    },
+    { "type": "batterIn", "playerId": "E Konasova" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "E Konasova", "fielderId": "C Lokuge" }
+    },
+    { "type": "batterIn", "playerId": "O Hamrikova" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "K Kisova", "fielderId": "C Lokuge" }
+    },
+    { "type": "bowlerChange", "playerId": "Ragne Hallik" },
+    { "type": "batterIn", "playerId": "M Trejbalova" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "O Hamrikova", "fielderId": "C Lokuge" }
+    },
+    { "type": "batterIn", "playerId": "K Hruskova" },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "K Hruskova" } },
+    { "type": "batterIn", "playerId": "S Kolcunova" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "C Lokuge" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "extra": "noBall" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Ragne Hallik" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "G Madanayake" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "runOut", "playerOutId": "M Trejbalova", "fielderId": "E Ellermaa" }
+    }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 153,
+        "wickets": 5,
+        "legalBalls": 120,
+        "batters": {
+          "G Madanayake": {
+            "runs": 21,
+            "balls": 43
+          },
+          "A Vessik": {
+            "runs": 4,
+            "balls": 6
+          },
+          "Ragne Hallik": {
+            "runs": 32,
+            "balls": 50
+          },
+          "C Lokuge": {
+            "runs": 8,
+            "balls": 8
+          },
+          "Viktoria Frey": {
+            "runs": 11,
+            "balls": 20
+          },
+          "E Ellermaa": {
+            "runs": 3,
+            "balls": 9
+          },
+          "Asma Shifa": {
+            "runs": 1,
+            "balls": 5
+          }
+        },
+        "bowlers": {
+          "E Kuncova": {
+            "legalBalls": 24,
+            "runs": 16,
+            "wickets": 1
+          },
+          "S Kolcunova": {
+            "legalBalls": 24,
+            "runs": 35,
+            "wickets": 1
+          },
+          "T Kolcunova": {
+            "legalBalls": 24,
+            "runs": 17,
+            "wickets": 1
+          },
+          "E Konasova": {
+            "legalBalls": 12,
+            "runs": 25,
+            "wickets": 0
+          },
+          "J Kominkova": {
+            "legalBalls": 24,
+            "runs": 25,
+            "wickets": 1
+          },
+          "J Souckova": {
+            "legalBalls": 6,
+            "runs": 17,
+            "wickets": 0
+          },
+          "K Kisova": {
+            "legalBalls": 6,
+            "runs": 15,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 38,
+        "wickets": 10,
+        "legalBalls": 73,
+        "batters": {
+          "K Tesarikova": {
+            "runs": 0,
+            "balls": 1
+          },
+          "J Souckova": {
+            "runs": 0,
+            "balls": 2
+          },
+          "T Kolcunova": {
+            "runs": 10,
+            "balls": 19
+          },
+          "E Kuncova": {
+            "runs": 6,
+            "balls": 10
+          },
+          "J Kominkova": {
+            "runs": 1,
+            "balls": 9
+          },
+          "K Kisova": {
+            "runs": 0,
+            "balls": 10
+          },
+          "E Konasova": {
+            "runs": 0,
+            "balls": 2
+          },
+          "O Hamrikova": {
+            "runs": 1,
+            "balls": 4
+          },
+          "M Trejbalova": {
+            "runs": 1,
+            "balls": 9
+          },
+          "K Hruskova": {
+            "runs": 0,
+            "balls": 1
+          },
+          "S Kolcunova": {
+            "runs": 0,
+            "balls": 7
+          }
+        },
+        "bowlers": {
+          "M Valner": {
+            "legalBalls": 18,
+            "runs": 14,
+            "wickets": 3
+          },
+          "A Vessik": {
+            "legalBalls": 18,
+            "runs": 11,
+            "wickets": 0
+          },
+          "C Lokuge": {
+            "legalBalls": 18,
+            "runs": 10,
+            "wickets": 4
+          },
+          "Ragne Hallik": {
+            "legalBalls": 18,
+            "runs": 3,
+            "wickets": 2
+          },
+          "G Madanayake": {
+            "legalBalls": 1,
+            "runs": 0,
+            "wickets": 0
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 115
+      }
+    }
+  }
+}

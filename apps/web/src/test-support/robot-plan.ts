@@ -30,8 +30,8 @@ import {
   replayStart,
   retireEvent,
   wicketEvent,
+  extraOptions,
   type Delivery,
-  type ExtraChoice,
   type Roster,
   type WicketChoice,
 } from '../features/scoring/session';
@@ -71,6 +71,8 @@ export type Tap =
       /** Only when it isn't the striker (run out of the non-striker). */
       out?: string;
       runs?: number;
+      /** "Byes" or "Leg byes" when a run out came while running them. */
+      runsFrom?: string;
       crossed?: boolean;
       fielder?: string;
     }
@@ -105,9 +107,11 @@ const RUN_BUTTONS: Record<string, { button: string; more: boolean }> = {
   '3': { button: '3 runs', more: false },
   '4b': { button: 'Four, 4 runs', more: false },
   '6b': { button: 'Six, 6 runs', more: false },
-  '4': { button: '4 run (not a boundary)', more: true },
+  '4': { button: '4 runs (not a four)', more: true },
   '5': { button: '5 runs', more: true },
+  '6': { button: '6 (not a six)', more: true },
   '7': { button: '7 runs', more: true },
+  '8': { button: '8 runs', more: true },
 };
 
 const EXTRA_SCREEN = {
@@ -118,18 +122,6 @@ const EXTRA_SCREEN = {
 } as const;
 
 /** The option label in the extras sheet, exactly as ExtraSheet writes it. */
-function extraOption(choice: ExtraChoice): string {
-  const { runs } = choice;
-  if (choice.kind === 'wide') {
-    return runs === 0 ? 'Wide only' : runs === 4 ? '+4 (boundary)' : `+${runs} run`;
-  }
-  if (choice.kind === 'noBall') {
-    if (runs === 0) return 'No-ball only';
-    return runs === 4 || runs === 6 ? `+${runs} (boundary)` : `+${runs}`;
-  }
-  return runs === 4 ? '4 (boundary)' : String(runs);
-}
-
 const sameState = (a: MatchState, b: MatchState) => JSON.stringify(a) === JSON.stringify(b);
 
 /** The batting order and attack each side needs, in order of appearance. */
@@ -355,12 +347,19 @@ function ballTap(
 ): { ok: true; tap: Tap; event: BallEvent } | { ok: false; reason: string } {
   const inn = state.innings.at(-1)!;
   if (e.wicket) {
-    if (e.extra === 'bye' || e.extra === 'legBye' || (e.extra === 'noBall' && e.extraRuns > 0)) {
+    const byes =
+      e.extra === 'bye' || e.extra === 'legBye' || (e.extra === 'noBall' && e.extraRuns > 0);
+    const runsFrom: 'bat' | 'bye' | 'legBye' = !byes
+      ? 'bat'
+      : e.extra === 'noBall'
+        ? (e.noBallRunsKind ?? 'bye')
+        : (e.extra as 'bye' | 'legBye');
+    if (byes && (!EITHER_BATTER.has(e.wicket.kind) || e.batRuns > 0)) {
       return { ok: false, reason: 'a wicket with byes can’t be entered' };
     }
     const delivery: Delivery =
       e.extra === 'wide' ? 'wide' : e.extra === 'noBall' ? 'noBall' : 'legal';
-    const runs = delivery === 'wide' ? e.extraRuns : e.batRuns;
+    const runs = delivery === 'wide' || byes ? e.extraRuns : e.batRuns;
     if (runs > 3) return { ok: false, reason: 'more than 3 runs before a run out' };
     const fielding: TeamSide = inn.battingSide === 'home' ? 'away' : 'home';
     // A fielder who isn't in the XI (a substitute) can't be picked; the totals don't change.
@@ -374,6 +373,7 @@ function ballTap(
       playerOutId: e.wicket.playerOutId,
       fielderId,
       runs: EITHER_BATTER.has(e.wicket.kind) ? runs : 0,
+      runsFrom: delivery === 'wide' ? undefined : runsFrom,
       crossed: EITHER_BATTER.has(e.wicket.kind) ? (e.wicket.crossed ?? false) : undefined,
     };
     const how = DISMISSALS.find((d) => d.kind === e.wicket!.kind)?.label;
@@ -392,6 +392,7 @@ function ballTap(
       how,
       out: either && e.wicket.playerOutId !== inn.strikerId ? e.wicket.playerOutId : undefined,
       runs: either ? runs : undefined,
+      runsFrom: runsFrom === 'bat' ? undefined : runsFrom === 'bye' ? 'Byes' : 'Leg byes',
       crossed: either ? (e.wicket.crossed ?? false) : undefined,
       fielder: NEEDS_FIELDER.has(e.wicket.kind) ? fielderId : undefined,
     };
@@ -399,31 +400,21 @@ function ballTap(
   }
 
   if (e.extra) {
-    let choice: ExtraChoice;
-    if (e.extra === 'noBall') {
-      choice =
-        e.extraRuns > 0
-          ? { kind: 'noBall', runs: e.extraRuns, from: e.noBallRunsKind ?? 'bye' }
-          : { kind: 'noBall', runs: e.batRuns, from: 'bat' };
-      const allowed = choice.from === 'bat' ? [0, 1, 2, 3, 4, 6] : [1, 2, 3, 4];
-      if (!allowed.includes(choice.runs)) return { ok: false, reason: 'no-ball runs off the pad' };
-    } else {
-      choice = { kind: e.extra, runs: e.extraRuns };
-      const allowed = e.extra === 'wide' ? [0, 1, 2, 3, 4] : [1, 2, 3, 4];
-      if (!allowed.includes(choice.runs))
-        return { ok: false, reason: `${e.extra} runs off the pad` };
-    }
-    const screen = EXTRA_SCREEN[e.extra];
-    const from =
-      choice.kind === 'noBall' && choice.from !== 'bat'
-        ? choice.from === 'bye'
-          ? 'Byes'
-          : 'Leg byes'
-        : undefined;
+    const source = e.extra === 'noBall' && e.extraRuns > 0 ? (e.noBallRunsKind ?? 'bye') : 'bat';
+    // The button whose ball is this one: same runs, same kind of runs, same boundary.
+    const same = (b: BallEvent) =>
+      b.extra === e.extra &&
+      b.batRuns === e.batRuns &&
+      b.extraRuns === e.extraRuns &&
+      b.boundary === e.boundary &&
+      (b.noBallRunsKind ?? null) === (e.extra === 'noBall' && e.extraRuns > 0 ? source : null);
+    const option = extraOptions(e.extra, source).find((o) => same(extraBallEvent(state, o.choice)));
+    if (!option) return { ok: false, reason: `${e.extra} runs off the pad` };
+    const from = source === 'bat' ? undefined : source === 'bye' ? 'Byes' : 'Leg byes';
     return {
       ok: true,
-      tap: { kind: 'extra', ...screen, from, option: extraOption(choice) },
-      event: extraBallEvent(state, choice),
+      tap: { kind: 'extra', ...EXTRA_SCREEN[e.extra], from, option: option.label },
+      event: extraBallEvent(state, option.choice),
     };
   }
 

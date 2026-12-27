@@ -1,0 +1,546 @@
+{
+  "source": "cricsheet:1336952",
+  "description": "Japan v South Korea, ICC Men's T20 World Cup East Asia-Pacific Region Qualifier B, 2022-10-15 (male T20)",
+  "conditions": {
+    "schemaVersion": 1,
+    "name": "20-over international (Cricsheet)",
+    "oversPerInnings": 20,
+    "playersPerSide": 11,
+    "maxOversPerBowler": 4,
+    "extras": {
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowled": true,
+      "noBallRebowled": true,
+      "freeHitOnNoBall": true
+    },
+    "retirement": {
+      "retireAtRuns": null,
+      "retiredHurtCanReturn": true
+    },
+    "superOverOnTie": false
+  },
+  "events": [
+    {
+      "type": "inningsStart",
+      "battingSide": "home",
+      "strikerId": "L Yamamoto-Lake",
+      "nonStrikerId": "S Navaratne",
+      "bowlerId": "Aamir Lal"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "L Yamamoto-Lake", "fielderId": "Sana Ullah" }
+    },
+    { "type": "batterIn", "playerId": "K Kadowaki-Fleming" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Mudassir Iqbal" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Aamir Lal" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Sana Ullah" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Alam Nakash" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Sana Ullah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Kim Daeyeon" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Navaratne", "fielderId": "Sana Ullah" }
+    },
+    { "type": "batterIn", "playerId": "S Ravichandran" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Asif Iqbal" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Aamir Lal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Kuldeep Gurjar" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Alam Nakash" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "bye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "Mudassir Iqbal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Sana Ullah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Asif Iqbal" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": {
+        "kind": "caught",
+        "playerOutId": "K Kadowaki-Fleming",
+        "fielderId": "Alam Nakash"
+      }
+    },
+    { "type": "batterIn", "playerId": "S Kimura" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "Kim Daeyeon" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Sana Ullah" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Kimura", "fielderId": "Kim Daeyeon" }
+    },
+    { "type": "batterIn", "playerId": "A Patmore" },
+    { "type": "ball", "extra": "legBye", "extraRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Alam Nakash" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "S Ravichandran", "fielderId": "Lee Kangmin" }
+    },
+    { "type": "bowlerChange", "playerId": "Aamir Lal" },
+    { "type": "batterIn", "playerId": "I Takahashi" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "A Patmore", "fielderId": "Kim Daeyeon" }
+    },
+    { "type": "batterIn", "playerId": "D Suzuki" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "Kim Daeyeon" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "wicket": { "kind": "bowled", "playerOutId": "D Suzuki" } },
+    { "type": "batterIn", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "Asif Iqbal" },
+    {
+      "type": "ball",
+      "batRuns": 2,
+      "wicket": { "kind": "runOut", "playerOutId": "I Takahashi", "fielderId": "Asif Iqbal" }
+    },
+    { "type": "batterIn", "playerId": "P Kumbhare" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "inningsStart",
+      "battingSide": "away",
+      "strikerId": "Jun Hyunwoo",
+      "nonStrikerId": "Aamir Lal",
+      "bowlerId": "I Takahashi"
+    },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "I Takahashi" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 2 },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Aamir Lal", "fielderId": "K Kubota" }
+    },
+    { "type": "batterIn", "playerId": "Asif Iqbal" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Kumbhare" },
+    { "type": "ball" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Asif Iqbal", "fielderId": "S Ravichandran" }
+    },
+    { "type": "batterIn", "playerId": "Alam Nakash" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Kubota" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Alam Nakash", "fielderId": "S Kimura" }
+    },
+    { "type": "batterIn", "playerId": "Mudassir Iqbal" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "P Kumbhare" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "bowlerChange", "playerId": "K Kubota" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "D Suzuki" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Jun Hyunwoo", "fielderId": "S Navaratne" }
+    },
+    { "type": "batterIn", "playerId": "Raja Shoaib" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "D Suzuki" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "extra": "wide" },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Mudassir Iqbal", "fielderId": "S Navaratne" }
+    },
+    { "type": "bowlerChange", "playerId": "R Sakurano-Thomas" },
+    { "type": "batterIn", "playerId": "Kim Daeyeon" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "S Ravichandran" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "bowlerChange", "playerId": "K Kubota" },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 6, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "bowlerChange", "playerId": "P Kumbhare" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "K Kubota" },
+    { "type": "ball" },
+    {
+      "type": "ball",
+      "wicket": { "kind": "caught", "playerOutId": "Kim Daeyeon", "fielderId": "S Ravichandran" }
+    },
+    { "type": "batterIn", "playerId": "Lee Kangmin" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball" },
+    { "type": "ball" },
+    { "type": "bowlerChange", "playerId": "D Suzuki" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 4, "boundary": true },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 2 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "bowlerChange", "playerId": "R Sakurano-Thomas" },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 },
+    { "type": "ball", "batRuns": 1 }
+  ],
+  "expected": {
+    "innings": [
+      {
+        "runs": 218,
+        "wickets": 8,
+        "legalBalls": 120,
+        "batters": {
+          "L Yamamoto-Lake": {
+            "runs": 1,
+            "balls": 2
+          },
+          "S Navaratne": {
+            "runs": 21,
+            "balls": 18
+          },
+          "K Kadowaki-Fleming": {
+            "runs": 114,
+            "balls": 46
+          },
+          "S Ravichandran": {
+            "runs": 24,
+            "balls": 21
+          },
+          "S Kimura": {
+            "runs": 14,
+            "balls": 10
+          },
+          "A Patmore": {
+            "runs": 9,
+            "balls": 6
+          },
+          "I Takahashi": {
+            "runs": 11,
+            "balls": 3
+          },
+          "D Suzuki": {
+            "runs": 2,
+            "balls": 7
+          },
+          "R Sakurano-Thomas": {
+            "runs": 17,
+            "balls": 7
+          },
+          "P Kumbhare": {
+            "runs": 0,
+            "balls": 0
+          }
+        },
+        "bowlers": {
+          "Aamir Lal": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 2
+          },
+          "Mudassir Iqbal": {
+            "legalBalls": 12,
+            "runs": 32,
+            "wickets": 0
+          },
+          "Sana Ullah": {
+            "legalBalls": 24,
+            "runs": 35,
+            "wickets": 1
+          },
+          "Alam Nakash": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 1
+          },
+          "Kim Daeyeon": {
+            "legalBalls": 18,
+            "runs": 33,
+            "wickets": 2
+          },
+          "Asif Iqbal": {
+            "legalBalls": 18,
+            "runs": 28,
+            "wickets": 1
+          },
+          "Kuldeep Gurjar": {
+            "legalBalls": 6,
+            "runs": 30,
+            "wickets": 0
+          }
+        }
+      },
+      {
+        "runs": 170,
+        "wickets": 6,
+        "legalBalls": 120,
+        "batters": {
+          "Jun Hyunwoo": {
+            "runs": 26,
+            "balls": 21
+          },
+          "Aamir Lal": {
+            "runs": 34,
+            "balls": 12
+          },
+          "Asif Iqbal": {
+            "runs": 2,
+            "balls": 7
+          },
+          "Alam Nakash": {
+            "runs": 1,
+            "balls": 4
+          },
+          "Mudassir Iqbal": {
+            "runs": 46,
+            "balls": 26
+          },
+          "Raja Shoaib": {
+            "runs": 40,
+            "balls": 30
+          },
+          "Kim Daeyeon": {
+            "runs": 9,
+            "balls": 12
+          },
+          "Lee Kangmin": {
+            "runs": 9,
+            "balls": 8
+          }
+        },
+        "bowlers": {
+          "I Takahashi": {
+            "legalBalls": 12,
+            "runs": 23,
+            "wickets": 1
+          },
+          "R Sakurano-Thomas": {
+            "legalBalls": 24,
+            "runs": 31,
+            "wickets": 0
+          },
+          "P Kumbhare": {
+            "legalBalls": 18,
+            "runs": 19,
+            "wickets": 1
+          },
+          "K Kubota": {
+            "legalBalls": 24,
+            "runs": 28,
+            "wickets": 2
+          },
+          "S Ravichandran": {
+            "legalBalls": 24,
+            "runs": 40,
+            "wickets": 1
+          },
+          "D Suzuki": {
+            "legalBalls": 18,
+            "runs": 29,
+            "wickets": 1
+          }
+        }
+      }
+    ],
+    "result": {
+      "kind": "win",
+      "winner": "home",
+      "margin": {
+        "type": "runs",
+        "runs": 48
+      }
+    }
+  }
+}
