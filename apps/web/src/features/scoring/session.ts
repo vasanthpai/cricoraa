@@ -189,8 +189,65 @@ export function ballEvent(state: MatchState, batRuns: number, boundary: boolean)
 /** An extra as the scorer picks it: the kind, the runs, and for a no-ball where they came from. */
 export type ExtraChoice =
   | { kind: 'wide'; runs: number }
-  | { kind: 'noBall'; runs: number; from: 'bat' | 'bye' | 'legBye' }
+  | {
+      kind: 'noBall';
+      runs: number;
+      from: 'bat' | 'bye' | 'legBye';
+      /** Six off the bat that came from overthrows, so it isn't a six. */
+      overthrows?: boolean;
+    }
   | { kind: 'bye' | 'legBye'; runs: number };
+
+export type ExtraOption = { label: string; choice: ExtraChoice };
+
+/** Runs the batters ran (up to 4) plus four overthrows. Never a boundary. */
+const OVERTHROWS = [5, 6, 7, 8];
+
+/** The buttons on an extras sheet, in order: the usual runs, then runs with overthrows. */
+export function extraOptions(
+  kind: 'wide' | 'noBall' | 'bye' | 'legBye',
+  from: 'bat' | 'bye' | 'legBye' = 'bat',
+): ExtraOption[] {
+  if (kind === 'wide') {
+    return [
+      ...[0, 1, 2, 3, 4].map((runs) => ({
+        label: runs === 0 ? 'Wide only' : runs === 4 ? '+4 (boundary)' : `+${runs} run`,
+        choice: { kind, runs },
+      })),
+      ...OVERTHROWS.map((runs) => ({ label: `+${runs} (overthrows)`, choice: { kind, runs } })),
+    ];
+  }
+  if (kind === 'noBall') {
+    const usual = from === 'bat' ? [0, 1, 2, 3, 4, 6] : [1, 2, 3, 4];
+    return [
+      ...usual.map((runs) => ({
+        label:
+          runs === 0
+            ? 'No-ball only'
+            : runs === 4 || runs === 6
+              ? `+${runs} (boundary)`
+              : `+${runs}`,
+        choice: { kind, runs, from: runs === 0 ? 'bat' : from } as ExtraChoice,
+      })),
+      ...OVERTHROWS.map((runs) => ({
+        label: `+${runs} (overthrows)`,
+        choice: {
+          kind,
+          runs,
+          from,
+          ...(from === 'bat' && runs === 6 && { overthrows: true }),
+        } as ExtraChoice,
+      })),
+    ];
+  }
+  return [
+    ...[1, 2, 3, 4].map((runs) => ({
+      label: runs === 4 ? '4 (boundary)' : String(runs),
+      choice: { kind, runs },
+    })),
+    ...OVERTHROWS.map((runs) => ({ label: `${runs} (overthrows)`, choice: { kind, runs } })),
+  ];
+}
 
 /**
  * A delivery with an extra. Four runs off byes, leg byes or a wide count as a boundary (the
@@ -201,7 +258,11 @@ export function extraBallEvent(state: MatchState, choice: ExtraChoice): BallEven
   const { runs } = choice;
   const fields =
     choice.kind === 'noBall' && choice.from === 'bat'
-      ? { extra: 'noBall', batRuns: runs, boundary: runs === 4 || runs === 6 }
+      ? {
+          extra: 'noBall',
+          batRuns: runs,
+          boundary: (runs === 4 || runs === 6) && !choice.overthrows,
+        }
       : choice.kind === 'noBall'
         ? { extra: 'noBall', extraRuns: runs, noBallRunsKind: choice.from, boundary: runs === 4 }
         : { extra: choice.kind, extraRuns: runs, boundary: runs === 4 };

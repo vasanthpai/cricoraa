@@ -37,7 +37,8 @@ export type Wicket = z.infer<typeof WicketSchema>;
 /**
  * One delivery.
  *
- * - `batRuns`: runs credited to the batter (must be 0 for byes, leg byes and wides).
+ * - `batRuns`: runs credited to the batter (must be 0 for byes, leg byes and wides). Up to 8 here
+ *   and in `extraRuns`: four run plus four overthrows (Law 19.8).
  * - `extra` + `extraRuns`: byes / leg byes run, or runs run/boundary off a wide.
  *   Penalty runs for wides and no-balls come from Playing Conditions, not from here.
  * - `boundary`: the runs were a boundary (no strike change from those runs).
@@ -47,9 +48,9 @@ export type Wicket = z.infer<typeof WicketSchema>;
  */
 export const BallEventSchema = z.object({
   type: z.literal('ball'),
-  batRuns: z.number().int().min(0).max(7).default(0),
+  batRuns: z.number().int().min(0).max(8).default(0),
   extra: ExtraKindSchema.optional(),
-  extraRuns: z.number().int().min(0).max(7).default(0),
+  extraRuns: z.number().int().min(0).max(8).default(0),
   noBallRunsKind: z.enum(['bye', 'legBye']).optional(),
   boundary: z.boolean().default(false),
   wicket: WicketSchema.optional(),

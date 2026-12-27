@@ -99,7 +99,7 @@ The golden matches check the engine. The robot scorer checks the **app** with th
 
 Where it runs: the two shortest matches (one hand-written, one real) in the CI e2e job on every PR, and all of them nightly in the **Robot scorer** workflow (also runnable by hand from the Actions tab). Locally, with `pnpm db:start` and a build: `pnpm test:robot`, choosing matches with `ROBOT_MATCHES` (`all`, a number for the shortest N, or sources such as `cricsheet:1514528`).
 
-The screen can express all 108 golden matches. #87 added a mid-over bowler change, and retiring or penalty runs between overs or while a new batter is picked; the 100-match set added five byes or leg byes (an overthrow), a run out while running byes or leg byes, and a rain target that is the same number as the plain one. A match the screen can't express is skipped with the reason, and the unit test fails on any reason that isn't a known gap. New golden matches are picked up automatically.
+The screen can express all 108 golden matches. #87 added a mid-over bowler change, and retiring or penalty runs between overs or while a new batter is picked; the 100-match set added overthrows on every kind of ball (up to 8 runs), a run out while running byes or leg byes, and a rain target that is the same number as the plain one. A match the screen can't express is skipped with the reason, and the unit test fails on any reason that isn't a known gap. New golden matches are picked up automatically.
 
 ## Database checks
 

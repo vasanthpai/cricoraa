@@ -30,8 +30,8 @@ import {
   replayStart,
   retireEvent,
   wicketEvent,
+  extraOptions,
   type Delivery,
-  type ExtraChoice,
   type Roster,
   type WicketChoice,
 } from '../features/scoring/session';
@@ -107,9 +107,11 @@ const RUN_BUTTONS: Record<string, { button: string; more: boolean }> = {
   '3': { button: '3 runs', more: false },
   '4b': { button: 'Four, 4 runs', more: false },
   '6b': { button: 'Six, 6 runs', more: false },
-  '4': { button: '4 run (not a boundary)', more: true },
+  '4': { button: '4 runs (not a four)', more: true },
   '5': { button: '5 runs', more: true },
+  '6': { button: '6 (not a six)', more: true },
   '7': { button: '7 runs', more: true },
+  '8': { button: '8 runs', more: true },
 };
 
 const EXTRA_SCREEN = {
@@ -120,18 +122,6 @@ const EXTRA_SCREEN = {
 } as const;
 
 /** The option label in the extras sheet, exactly as ExtraSheet writes it. */
-function extraOption(choice: ExtraChoice): string {
-  const { runs } = choice;
-  if (choice.kind === 'wide') {
-    return runs === 0 ? 'Wide only' : runs === 4 ? '+4 (boundary)' : `+${runs} run`;
-  }
-  if (choice.kind === 'noBall') {
-    if (runs === 0) return 'No-ball only';
-    return runs === 4 || runs === 6 ? `+${runs} (boundary)` : `+${runs}`;
-  }
-  return runs === 4 ? '4 (boundary)' : String(runs);
-}
-
 const sameState = (a: MatchState, b: MatchState) => JSON.stringify(a) === JSON.stringify(b);
 
 /** The batting order and attack each side needs, in order of appearance. */
@@ -410,31 +400,21 @@ function ballTap(
   }
 
   if (e.extra) {
-    let choice: ExtraChoice;
-    if (e.extra === 'noBall') {
-      choice =
-        e.extraRuns > 0
-          ? { kind: 'noBall', runs: e.extraRuns, from: e.noBallRunsKind ?? 'bye' }
-          : { kind: 'noBall', runs: e.batRuns, from: 'bat' };
-      const allowed = choice.from === 'bat' ? [0, 1, 2, 3, 4, 6] : [1, 2, 3, 4];
-      if (!allowed.includes(choice.runs)) return { ok: false, reason: 'no-ball runs off the pad' };
-    } else {
-      choice = { kind: e.extra, runs: e.extraRuns };
-      const allowed = e.extra === 'wide' ? [0, 1, 2, 3, 4] : [1, 2, 3, 4, 5];
-      if (!allowed.includes(choice.runs))
-        return { ok: false, reason: `${e.extra} runs off the pad` };
-    }
-    const screen = EXTRA_SCREEN[e.extra];
-    const from =
-      choice.kind === 'noBall' && choice.from !== 'bat'
-        ? choice.from === 'bye'
-          ? 'Byes'
-          : 'Leg byes'
-        : undefined;
+    const source = e.extra === 'noBall' && e.extraRuns > 0 ? (e.noBallRunsKind ?? 'bye') : 'bat';
+    // The button whose ball is this one: same runs, same kind of runs, same boundary.
+    const same = (b: BallEvent) =>
+      b.extra === e.extra &&
+      b.batRuns === e.batRuns &&
+      b.extraRuns === e.extraRuns &&
+      b.boundary === e.boundary &&
+      (b.noBallRunsKind ?? null) === (e.extra === 'noBall' && e.extraRuns > 0 ? source : null);
+    const option = extraOptions(e.extra, source).find((o) => same(extraBallEvent(state, o.choice)));
+    if (!option) return { ok: false, reason: `${e.extra} runs off the pad` };
+    const from = source === 'bat' ? undefined : source === 'bye' ? 'Byes' : 'Leg byes';
     return {
       ok: true,
-      tap: { kind: 'extra', ...screen, from, option: extraOption(choice) },
-      event: extraBallEvent(state, choice),
+      tap: { kind: 'extra', ...EXTRA_SCREEN[e.extra], from, option: option.label },
+      event: extraBallEvent(state, option.choice),
     };
   }
 
