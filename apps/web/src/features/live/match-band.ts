@@ -59,3 +59,25 @@ export function statusLine(state: BandState | null, roster: Roster): string | nu
   const balls = inn.ballsLimit - inn.legalBalls;
   return `${prefix}${name} need ${need} from ${balls} ${balls === 1 ? 'ball' : 'balls'}`;
 }
+
+/** The tag above the teams: the tournament (a link where the viewer can open it), or a quick match. */
+export type MatchContext = { label: string; to: string | null };
+
+export function matchContext({
+  tournamentId,
+  tournament,
+  userId,
+}: {
+  tournamentId: string | null;
+  /** Null when there is none, or the viewer can't read it (a private tournament). */
+  tournament: { name: string; slug: string; owner_id?: string | null } | null;
+  userId: string | null;
+}): MatchContext {
+  if (!tournamentId) return { label: 'Quick match', to: null };
+  if (!tournament) return { label: 'Tournament match', to: null };
+  const mine = !!userId && tournament.owner_id === userId;
+  return {
+    label: tournament.name,
+    to: mine ? `/tournaments/${tournamentId}` : `/t/${tournament.slug}`,
+  };
+}

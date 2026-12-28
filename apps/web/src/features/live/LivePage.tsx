@@ -15,6 +15,7 @@ import { preview } from './preview';
 import { ShareSummary } from '../summary/ShareSummary';
 import { TournamentChaseNeed } from '../tournaments/WhatTheyNeed';
 import { MatchBand } from './MatchBand';
+import { matchContext } from './match-band';
 import { ShareLiveLink } from './ShareLiveLink';
 import { useLiveMatch } from './use-live-match';
 
@@ -48,12 +49,11 @@ export function LivePage() {
         meta={[parsePlayingConditions(match.playing_conditions).name, match.ground]
           .filter(Boolean)
           .join(' · ')}
-        back={
-          match.tournaments && {
-            to: `/t/${match.tournaments.slug}`,
-            label: match.tournaments.name,
-          }
-        }
+        context={matchContext({
+          tournamentId: match.tournament_id,
+          tournament: match.tournaments,
+          userId: null,
+        })}
         live={!!state && state.innings.length > 0 && !state.result && !stale}
         actions={
           <ShareLiveLink

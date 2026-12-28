@@ -93,4 +93,7 @@ test('what a team needs: before the match and at the innings break', async ({ pa
   const matchId = new URL(page.url()).pathname.split('/')[2]!;
   await page.goto(`/m/${matchId}`);
   await expect(page.getByRole('status').filter({ hasText: chaseLine })).toBeVisible();
+  // The tag above the teams opens the public tournament page.
+  await page.getByRole('link', { name: 'Calculator Cup ›' }).click();
+  await expect(page).toHaveURL(/\/t\//);
 });

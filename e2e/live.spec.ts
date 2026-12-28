@@ -22,6 +22,7 @@ test('a viewer without an account follows the live score as balls are scored', a
   const viewer = await viewerContext.newPage();
   await viewer.goto(`/m/${matchId}`);
   await expect(viewer.getByRole('heading', { name: 'Lions v Tigers' })).toBeVisible();
+  await expect(viewer.getByRole('region', { name: 'Match score' })).toContainText('Quick match');
   await expect(viewer.getByRole('button', { name: 'Share' })).toBeVisible();
 
   await page
