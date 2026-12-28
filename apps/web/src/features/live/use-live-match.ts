@@ -18,6 +18,8 @@ export type LiveMatch =
       state: MatchState | null;
       /** When the server last received balls; null before the first ball. */
       updatedAt: string | null;
+      /** The balls there on opening have arrived: anything after them is news (the overlay). */
+      loaded: boolean;
     };
 
 /**
@@ -29,6 +31,7 @@ export function useLiveMatch(matchId: string): LiveMatch {
   const [match, setMatch] = useState<MatchDetails | null | undefined>(undefined);
   const [events, setEvents] = useState<MatchEvent[]>([]);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const held = useRef<MatchDetails | null>(null);
   const lastSeq = useRef(-1);
   const fetching = useRef(false);
@@ -78,6 +81,7 @@ export function useLiveMatch(matchId: string): LiveMatch {
           lastSeq.current = data.at(-1)!.seq;
           setEvents((shown) => [...shown, ...fresh]);
         }
+        setLoaded(true);
         if (snapshot) setUpdatedAt(snapshot.updated_at);
         else if (lastSeq.current >= 0) {
           // There was a score and now there isn't: the match was made private or taken down.
@@ -138,5 +142,5 @@ export function useLiveMatch(matchId: string): LiveMatch {
 
   if (match === undefined) return { status: 'loading' };
   if (match === null) return { status: 'unavailable' };
-  return { status: 'ready', match, events, state, updatedAt };
+  return { status: 'ready', match, events, state, updatedAt, loaded };
 }

@@ -92,6 +92,7 @@ export const PAGES = [
   '/account/delete',
   '/account-deleted',
   '/m/:matchId',
+  '/overlay/:matchId',
   '/t/:slug',
   '/t/:slug/summary',
   '/p/:playerId',

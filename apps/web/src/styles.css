@@ -46,9 +46,17 @@
   --radius-tab: var(--cr-radius-tab);
   --font-sans: var(--cr-font-sans);
   --animate-celebrate: cr-celebrate 4.5s ease-out both;
+  --animate-overlay-in: cr-overlay-in 0.35s ease-out both;
 }
 
 /* A milestone banner pops in, holds, then fades away (only when motion is welcome). */
+@keyframes cr-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
 @keyframes cr-celebrate {
   0% {
     opacity: 0;
@@ -122,4 +130,14 @@ body {
     background: var(--cr-brand);
     transform: skewX(-14deg);
   }
+}
+
+/* The streaming overlay (ADR 0029): see-through for OBS, and sized to the browser source, so a
+   1920-wide source gets the usual 16px and every rem scales with it. */
+html.overlay,
+html.overlay body {
+  background: transparent;
+}
+html.overlay {
+  font-size: calc(100vw / 120);
 }

@@ -117,13 +117,15 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
-        // Admin and blog pages are useless offline: phones don't download them with the app.
+        // Admin, blog and the streaming overlay are useless offline: phones don't download them
+        // with the app.
         // PostBody holds what the admin editor and the blog pages share.
         globIgnores: [
           '**/node_modules/**/*',
           '**/AdminPage-*.js',
           '**/BlogPages-*.js',
           '**/PostBody-*.js',
+          '**/OverlayPage-*.js',
         ],
       },
     }),

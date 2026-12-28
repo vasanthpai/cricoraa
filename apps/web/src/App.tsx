@@ -69,6 +69,11 @@ const router = createBrowserRouter([
         lazy: page(() => import('./features/auth/AuthCallback'), 'AuthCallback'),
       },
       { path: '/demo', lazy: page(() => import('./features/scoring/DemoScorer'), 'DemoScorer') },
+      // For OBS, over the camera: no bar or footer, a see-through background.
+      {
+        path: '/overlay/:matchId',
+        lazy: page(() => import('./features/overlay/OverlayPage'), 'OverlayPage'),
+      },
       { path: '/privacy', lazy: page(() => import('./features/privacy/Privacy'), 'Privacy') },
       {
         path: '/account-deleted',

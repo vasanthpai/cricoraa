@@ -103,6 +103,7 @@ Local tournaments stream on YouTube and Facebook with OBS, and often pay someone
 - **Setup:** on the match page, "Streaming overlay" gives a link. In OBS (or another app that shows a web page) the organizer adds it as a Browser Source. The background is see-through.
 - **Shows:** both teams, score, overs, run rate, target and runs needed; the two batters and the bowler; this over as ball circles; a short banner for four, six, wicket, fifty and hundred (from the #67 celebrations); a summary between innings and at the end.
 - **Layouts:** a bar along the bottom and a corner box, with the tournament logo.
+- **Cards:** a new batter or bowler gets a card with their details and figures, and a round spot for their photo once players can add one (v0.3); a wicket gets a card with the batter's innings and the fall. Decided in [ADR 0029](../adr/0029-streaming-overlay.md).
 - **Delay:** a stream reaches viewers 10–30 seconds late. A delay setting on the link holds the overlay back by the same time, so "SIX!" doesn't show before the ball is hit.
 - **Apps:** OBS and Streamlabs on a computer show web pages. Phone streaming apps vary; we test the common ones and say which work.
 - **Size:** about two PRs: the overlay page with layouts and delay, then a setup screen with a preview.
