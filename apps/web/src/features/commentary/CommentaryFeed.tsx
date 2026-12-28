@@ -1,4 +1,5 @@
-import type { CommentaryLine } from './commentary';
+import { useEffect, useRef, useState } from 'react';
+import { newestFirst, type CommentaryLine } from './commentary';
 
 const BALL_CHIP: Record<CommentaryLine['kind'], string> = {
   four: 'border-boundary text-boundary',
@@ -13,17 +14,51 @@ const BALL_CHIP: Record<CommentaryLine['kind'], string> = {
   result: 'border-line text-ink',
 };
 
-/** Ball-by-ball commentary, newest first. Milestones and wickets stand out. */
+/**
+ * Ball-by-ball commentary, newest first. Milestones and wickets stand out. A page of lines at a
+ * time: older ones load as the reader nears the end, or with the button.
+ */
 export function CommentaryFeed({ lines }: { lines: CommentaryLine[] }) {
+  const [pages, setPages] = useState(1);
+  const end = useRef<HTMLDivElement>(null);
+  const { shown, older } = newestFirst(lines, pages);
+
+  useEffect(() => {
+    const target = end.current;
+    if (!target || older === 0 || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setPages((n) => n + 1);
+      },
+      // Start loading a little before the end comes into view, so scrolling doesn't stall.
+      { rootMargin: '400px' },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [older, pages]);
+
   if (lines.length === 0) return <p className="text-ink-muted">No balls scored yet.</p>;
   return (
-    <ol aria-label="Commentary" className="flex flex-col gap-2">
-      {[...lines].reverse().map((line) => (
-        <li key={line.id}>
-          <Line line={line} />
-        </li>
-      ))}
-    </ol>
+    <div className="flex flex-col gap-3">
+      <ol aria-label="Commentary" className="flex flex-col gap-2">
+        {shown.map((line) => (
+          <li key={line.id}>
+            <Line line={line} />
+          </li>
+        ))}
+      </ol>
+      {older > 0 && (
+        <div ref={end}>
+          <button
+            type="button"
+            onClick={() => setPages(pages + 1)}
+            className="border-line bg-surface rounded-button min-h-11 w-full border font-semibold"
+          >
+            Show older balls ({older} more)
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 

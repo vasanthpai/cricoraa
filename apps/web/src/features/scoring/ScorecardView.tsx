@@ -1,7 +1,6 @@
 import { parsePlayingConditions } from '@cricoraa/schema';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { DESKTOP, useMediaQuery } from '../../lib/use-media-query';
 import { CommentaryFeed } from '../commentary/CommentaryFeed';
 import type { CommentaryLine } from '../commentary/commentary';
 import type { MatchDetails } from '../matches/api';
@@ -23,7 +22,7 @@ export function ScorecardView({
   onEditBall,
   match,
   commentary,
-  sideCommentary = false,
+  startOnCommentary = false,
   linkPlayers = false,
 }: {
   cards: InningsCard[];
@@ -31,25 +30,23 @@ export function ScorecardView({
   onEditBall?: (index: number) => void;
   /** Adds the Squads and Info tabs. */
   match?: MatchDetails;
-  /** Adds the Commentary tab. */
+  /** Adds the Commentary tab, first. */
   commentary?: CommentaryLine[];
-  /** On a computer, shows the commentary beside the scorecard instead of in a tab. */
-  sideCommentary?: boolean;
+  /** Opens on the commentary (match and live pages); the scorer's own card opens on the card. */
+  startOnCommentary?: boolean;
   /** Links names to player pages. Never while scoring: a stray tap would leave the match. */
   linkPlayers?: boolean;
 }) {
-  const [picked, setTab] = useState<Tab>('card');
-  const desktop = useMediaQuery(DESKTOP);
-  const beside = sideCommentary && desktop && commentary !== undefined;
-  const tab: Tab = beside && picked === 'comms' ? 'card' : picked;
+  const [tab, setTab] = useState<Tab>(startOnCommentary && commentary ? 'comms' : 'card');
   // Innings the viewer opened or closed; the rest follow the default (only the latest open).
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const latest = cards.at(-1)?.title;
   const isOpen = (title: string) => toggled[title] ?? title === latest;
 
+  // Commentary in its own tab, never beside the card: a long match makes it very long.
   const tabs: [Tab, string][] = [
+    ...(commentary ? ([['comms', 'Commentary']] as [Tab, string][]) : []),
     ['card', 'Scorecard'],
-    ...(commentary && !beside ? ([['comms', 'Commentary']] as [Tab, string][]) : []),
     ['overs', 'Overs'],
     ...(match
       ? ([
@@ -59,7 +56,7 @@ export function ScorecardView({
       : []),
   ];
 
-  const card = (
+  return (
     <div className="flex min-w-0 flex-col gap-4">
       <div
         role="tablist"
@@ -112,16 +109,6 @@ export function ScorecardView({
       {tab === 'comms' && commentary && <CommentaryFeed lines={commentary} />}
       {tab === 'squads' && match && <Squads match={match} />}
       {tab === 'info' && match && <Info match={match} />}
-    </div>
-  );
-  if (!beside) return card;
-  return (
-    <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start gap-8">
-      {card}
-      <section aria-label="Commentary" className="flex min-w-0 flex-col gap-3">
-        <h2 className="flex min-h-11 items-center text-lg font-bold">Commentary</h2>
-        <CommentaryFeed lines={commentary} />
-      </section>
     </div>
   );
 }

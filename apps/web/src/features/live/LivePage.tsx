@@ -87,7 +87,7 @@ export function LivePage() {
             cards={scorecard(state.conditions, events, roster)}
             match={match}
             commentary={comms}
-            sideCommentary
+            startOnCommentary
             linkPlayers
           />
         </div>

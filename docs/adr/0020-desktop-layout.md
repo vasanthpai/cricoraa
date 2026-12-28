@@ -29,3 +29,7 @@ Every screen was built for a phone: content is capped at 448px (`max-w-md`) and 
 ## Update, December 2026
 
 With the Broadcast theme ([ADR 0025](0025-broadcast-theme-light-and-dark.md)), signed-in phones and tablets also get a slim top bar with the logo spot and the light/dark switch. The sections stay in the bottom bar, now with an icon above each label. Pages opened from a link (live match, tournament, player) still have no top bar on a phone, so their score band starts at the top of the screen.
+
+## Later change
+
+- 2026-12-28: the commentary moved from beside the scorecard into its own tab, the first one, where the match and live pages open. On a long match the side column ran far below the card. The feed shows 30 lines at a time and loads older ones while scrolling.

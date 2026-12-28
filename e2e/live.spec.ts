@@ -51,16 +51,21 @@ test('a viewer without an account follows the live score as balls are scored', a
     viewer.getByRole('region', { name: 'Match score' }).getByText('Lions 5/0'),
   ).toBeVisible({ timeout: 10_000 });
 
-  // On a computer the commentary is beside the scorecard; on a phone it has its own tab.
+  // The live page opens on the commentary, its first tab, newest ball first.
   const desktop = (viewer.viewportSize()?.width ?? 0) >= 1024;
-  await expect(viewer.getByRole('tab', { name: 'Commentary' })).toHaveCount(desktop ? 0 : 1);
-  await expect(viewer.getByRole('region', { name: 'Commentary' })).toHaveCount(desktop ? 1 : 0);
+  const tabs = viewer.getByRole('tablist', { name: 'Scorecard view' }).getByRole('tab');
+  await expect(tabs.first()).toHaveText('Commentary');
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+  await expect(
+    viewer.getByRole('list', { name: 'Commentary' }).getByRole('listitem').first(),
+  ).toContainText('1 run');
   await expect(viewer.getByRole('link', { name: 'Sign in' })).toHaveCount(desktop ? 1 : 0);
 
   // Names open player pages here, but never on the scoring screen.
   await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
   await expect(page.getByRole('table', { name: /batting/ })).toContainText('Lalit');
   await expect(page.getByRole('link', { name: 'Lalit' })).toHaveCount(0);
+  await viewer.getByRole('tab', { name: 'Scorecard' }).click();
   await viewer.getByRole('link', { name: 'Lalit', exact: true }).click();
   await expect(viewer.getByRole('heading', { name: 'Lalit', level: 1 })).toBeVisible();
 
