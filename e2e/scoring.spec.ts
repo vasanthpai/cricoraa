@@ -339,4 +339,13 @@ test('edit an earlier ball: a four that was a six, a dot that was a catch, then 
   await expect(page.getByText('Lions 7/1')).toBeVisible();
   await page.getByRole('button', { name: 'Undo edit' }).click();
   await expect(page.getByText('Lions 7/0')).toBeVisible();
+
+  // The Changes tab keeps the record of all three, in order.
+  await page.getByRole('button', { name: 'Scorecard', exact: true }).click();
+  await page.getByRole('tab', { name: 'Changes' }).click();
+  await expect(page.getByRole('region', { name: 'Changes' }).getByRole('listitem')).toHaveText([
+    'Lions innings, ball 0.1: four changed to six',
+    'Lions innings, ball 0.2: no run changed to Lalit out, c Tejas b Tarun, and the balls after it updated',
+    'Lions innings, ball 0.2: the change was undone',
+  ]);
 });

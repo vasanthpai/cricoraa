@@ -12,6 +12,7 @@ import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
 import { commentary } from '../commentary/commentary';
+import { scoringChanges } from './change-history';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
@@ -139,7 +140,13 @@ export function MatchPage() {
               <h2 className="font-semibold">Scorecard</h2>
               <ShareSummary match={match.data} events={events} result={state?.result ?? null} />
             </div>
-            <ScorecardView cards={cards} match={match.data} startOnCommentary commentary={lines} />
+            <ScorecardView
+              cards={cards}
+              match={match.data}
+              startOnCommentary
+              commentary={lines}
+              changes={scoringChanges(parsed, events, roster)}
+            />
           </section>
           {state && (
             <div className="hidden w-96 shrink-0 lg:block">

@@ -74,8 +74,8 @@ test('a wrong toss and a wrong name in the XI are put right, and viewers see it'
 
   // Everyone can see what was corrected.
   await viewer.reload();
-  await viewer.getByRole('tab', { name: 'Info' }).click();
-  const info = viewer.getByRole('region', { name: 'Match info' });
-  await expect(info).toContainText('Toss corrected: it said Lions won and chose to bat');
-  await expect(info).toContainText('Latif replaced Lalit in the Lions XI');
+  await viewer.getByRole('tab', { name: 'Changes' }).click();
+  const changes = viewer.getByRole('region', { name: 'Changes' });
+  await expect(changes).toContainText('Toss corrected: it said Lions won and chose to bat');
+  await expect(changes).toContainText('Latif replaced Lalit in the Lions XI');
 });

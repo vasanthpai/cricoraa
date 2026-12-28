@@ -144,26 +144,15 @@ export function wrapText(
 /** Shortens text with "…" until it fits (exported for the preview card). */
 export const fitWidth = ellipsize;
 
-export function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, 28);
-}
-
-type Theme = ReturnType<typeof palette>;
+export type Theme = ReturnType<typeof palette>;
 
 /** Letter spacing where the browser's canvas has it (all current ones); ignored elsewhere. */
-function tracking(ctx: CanvasRenderingContext2D, px: number) {
+export function tracking(ctx: CanvasRenderingContext2D, px: number) {
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${px}px`;
 }
 
 /** The Broadcast slant: a parallelogram leaning right, as on the app's buttons and headings. */
-function slant(
+export function slant(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -177,6 +166,130 @@ function slant(
   ctx.lineTo(x + w - cut, y + h);
   ctx.lineTo(x, y + h);
   ctx.closePath();
+}
+
+/** Sizes for a band; the share cards and the smaller link preview use their own. */
+export type BandSize = {
+  pad: number;
+  chipTop: number;
+  chipHeight: number;
+  chipText: number;
+  /** From the chip's foot to the first title baseline. */
+  titleGap: number;
+  title: number;
+  minTitle: number;
+  titleLines: number;
+  details: number;
+  detailsGap: number;
+  bottom: number;
+};
+
+/**
+ * The dark band at the top of every share image (A + F): a yellow chip saying what it is, the
+ * title in condensed capitals, a details line, and the faint slanted stripe. Returns its foot.
+ */
+export function drawBand(
+  ctx: CanvasRenderingContext2D,
+  p: Theme,
+  width: number,
+  { chip, title, details }: { chip: string; title: string; details: string | null },
+  size: BandSize,
+): number {
+  const inner = width - size.pad * 2;
+  const cased = (text: string) => (p.upper ? text.toUpperCase() : text);
+  // Measured first by drawing unseen, then drawn over its own background.
+  const text = () => {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = p.panelInk;
+    let y = wrapText(
+      ctx,
+      cased(title),
+      size.pad,
+      size.chipTop + size.chipHeight + size.titleGap,
+      inner,
+      { size: size.title, minSize: size.minTitle, weight: 800, family: p.scoreFont },
+      size.titleLines,
+    );
+    if (details) {
+      y += size.detailsGap;
+      ctx.fillStyle = p.panelMuted;
+      fitText(ctx, details, size.pad, y, inner, {
+        size: size.details,
+        weight: 600,
+        family: p.font,
+      });
+    }
+    return y;
+  };
+  ctx.globalAlpha = 0;
+  const bottom = text() + size.bottom;
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = p.panel;
+  ctx.fillRect(0, 0, width, bottom);
+  if (p.stripe > 0) {
+    ctx.globalAlpha = p.stripe;
+    ctx.fillStyle = p.brand;
+    const w = width * 0.38;
+    slant(ctx, width - w * 0.84, 0, w, bottom, w * 0.3);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.font = `700 ${size.chipText}px ${p.scoreFont}`;
+  tracking(ctx, size.chipText / 10);
+  const chipWidth = ctx.measureText(chip).width + size.chipText * 1.2;
+  ctx.fillStyle = p.accent;
+  ctx.fillRect(size.pad, size.chipTop, chipWidth, size.chipHeight);
+  ctx.fillStyle = p.accentInk;
+  ctx.textAlign = 'left';
+  ctx.fillText(
+    chip,
+    size.pad + size.chipText * 0.6,
+    size.chipTop + size.chipHeight / 2 + size.chipText * 0.36,
+  );
+  tracking(ctx, 0);
+
+  text();
+  return bottom;
+}
+
+/** The band of the portrait share cards (1080 × 1350). */
+export const CARD_BAND: BandSize = {
+  pad: PAD,
+  chipTop: 64,
+  chipHeight: 52,
+  chipText: 30,
+  titleGap: 92,
+  title: 88,
+  minTitle: 60,
+  titleLines: 3,
+  details: 34,
+  detailsGap: 60,
+  bottom: 56,
+};
+
+/** A heading under the band: a slanted brand mark, then the text. Returns the last baseline. */
+export function markedHeading(
+  ctx: CanvasRenderingContext2D,
+  p: Theme,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  { size, minSize, colour }: { size: number; minSize: number; colour: string },
+): number {
+  ctx.fillStyle = p.brand;
+  slant(ctx, x, y - size * 0.8, size / 4, size * 0.94, size / 10);
+  ctx.fill();
+  ctx.fillStyle = colour;
+  ctx.textAlign = 'left';
+  const indent = size * 0.56;
+  return wrapText(ctx, p.upper ? text.toUpperCase() : text, x + indent, y, maxWidth - indent, {
+    size,
+    minSize,
+    weight: 800,
+    family: p.scoreFont,
+  });
 }
 
 /**
@@ -198,66 +311,24 @@ export function drawSummaryCard(canvas: HTMLCanvasElement, summary: MatchSummary
   ctx.fillStyle = p.bg;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
-  // The band: chip, the teams (up to three lines), then ground and date. Measured first by
-  // drawing unseen, then drawn over its own background.
-  const chipTop = 64;
-  const chipHeight = 52;
-  const band = () => {
-    ctx.fillStyle = p.panelInk;
-    let y = wrapText(
-      ctx,
-      cased(summary.heading),
-      PAD,
-      chipTop + chipHeight + 92,
-      inner,
-      { size: 88, minSize: 60, weight: 800, family: p.scoreFont },
-      3,
-    );
-    if (summary.details) {
-      y += 60;
-      ctx.fillStyle = p.panelMuted;
-      fitText(ctx, summary.details, PAD, y, inner, { size: 34, weight: 600, family: p.font });
-    }
-    return y;
-  };
-  ctx.globalAlpha = 0;
-  const bandBottom = band() + 56;
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = p.panel;
-  ctx.fillRect(0, 0, CARD_WIDTH, bandBottom);
-  if (p.stripe > 0) {
-    ctx.globalAlpha = p.stripe;
-    ctx.fillStyle = p.brand;
-    const w = CARD_WIDTH * 0.38;
-    slant(ctx, CARD_WIDTH - w * 0.84, 0, w, bandBottom, w * 0.3);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-  }
-
   // The chip says what the card is: a result, or a match still going on.
-  const chip = summary.finished ? 'RESULT' : 'LIVE';
-  ctx.font = `700 30px ${p.scoreFont}`;
-  tracking(ctx, 3);
-  const chipWidth = ctx.measureText(chip).width + 36;
-  ctx.fillStyle = p.accent;
-  ctx.fillRect(PAD, chipTop, chipWidth, chipHeight);
-  ctx.fillStyle = p.accentInk;
-  ctx.fillText(chip, PAD + 18, chipTop + 37);
-  tracking(ctx, 0);
-
-  band();
+  const bandBottom = drawBand(
+    ctx,
+    p,
+    CARD_WIDTH,
+    {
+      chip: summary.finished ? 'RESULT' : 'LIVE',
+      title: summary.heading,
+      details: summary.details || null,
+    },
+    CARD_BAND,
+  );
 
   // The result (or "In progress") is the line people read first: never cut short.
-  const statusTop = bandBottom + 96;
-  ctx.fillStyle = p.brand;
-  slant(ctx, PAD, statusTop - 52, 16, 60, 6);
-  ctx.fill();
-  ctx.fillStyle = summary.finished ? p.score : p.brand;
-  let y = wrapText(ctx, cased(summary.status), PAD + 36, statusTop, inner - 36, {
+  let y = markedHeading(ctx, p, summary.status, PAD, bandBottom + 96, inner, {
     size: 64,
     minSize: 44,
-    weight: 800,
-    family: p.scoreFont,
+    colour: summary.finished ? p.score : p.brand,
   });
   if (summary.superOver) {
     ctx.fillStyle = p.inkMuted;

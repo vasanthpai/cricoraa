@@ -129,7 +129,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 - [ ] Streaming overlay for OBS: layouts, delay setting, big-moment banners
 - [ ] Player cards and milestone badges to share
 - [ ] Ground QR code poster and big-screen scoreboard
-- [ ] Change history on the match page
+- [x] Change history on the match page: a Changes tab, shown only when something changed, with toss, XI and support fixes and every ball edited or taken back
 - [ ] Android app on the Play Store (Capacitor)
 - [ ] Sign in with a mobile number: WhatsApp code, Google and email second (needs the domain; SMS waits for v1.0)
 - [ ] Visual admin panel and app polish: mockup first

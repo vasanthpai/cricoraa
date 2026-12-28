@@ -47,6 +47,7 @@ import { useSyncState } from '../../lib/sync-client';
 import { ScorecardView } from './ScorecardView';
 import { Celebration } from '../commentary/Celebration';
 import { commentary } from '../commentary/commentary';
+import { scoringChanges } from '../matches/change-history';
 import { reportError } from '../../lib/telemetry';
 import { useScoringTelemetry } from './use-scoring-telemetry';
 import { scorecard } from './scorecard';
@@ -190,6 +191,7 @@ function Scorer({ session }: { session: ScoringSession }) {
           onEditBall={setEditing}
           match={match}
           commentary={comms}
+          changes={scoringChanges(state.conditions, events, roster)}
         />
         <Celebration lines={comms} />
       </main>

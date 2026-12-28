@@ -223,7 +223,7 @@ test('support fixes a ball when the organizer asks, and everyone sees it', async
 
   // The viewer, who never reloaded, sees the score and why it changed.
   await expect(viewer.getByText('Lions 10/0').first()).toBeVisible();
-  await viewer.getByRole('tab', { name: 'Info' }).click();
+  await viewer.getByRole('tab', { name: 'Changes' }).click();
   await expect(
     viewer.getByText('Corrected by Cricoraa support: Both captains agreed it was a six'),
   ).toBeVisible();
@@ -296,7 +296,7 @@ test('support gives a wrong name’s balls to the right player, and the scorer g
   await viewer.getByRole('tab', { name: 'Scorecard' }).click();
   await expect(viewer.getByRole('row', { name: /Laxman.* 10\* / })).toBeVisible();
   await expect(viewer.getByText('Lalit')).toHaveCount(0);
-  await viewer.getByRole('tab', { name: 'Info' }).click();
+  await viewer.getByRole('tab', { name: 'Changes' }).click();
   await expect(
     viewer.getByText('Laxman replaced Lalit in the Lions XI, with everything scored'),
   ).toBeVisible();
