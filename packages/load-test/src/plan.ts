@@ -121,6 +121,25 @@ export function summary(values: number[]): Summary {
   return { count: sorted.length, p50: rank(0.5), p95: rank(0.95), max: sorted.at(-1)! };
 }
 
+export type Timing = { seq: number; ms: number };
+
+const STAGES = [
+  { label: 'balls 1–50', from: 0, to: 50 },
+  { label: 'balls 51–150', from: 50, to: 150 },
+  { label: 'ball 151 on', from: 150, to: Infinity },
+];
+
+/**
+ * Save times by how far into the match the ball was. The server replays the whole match for
+ * every ball, so late balls cost more; this shows by how much. Stages with no balls are left out.
+ */
+export function byStage(timings: Timing[]): { label: string; summary: Summary }[] {
+  return STAGES.map(({ label, from, to }) => ({
+    label,
+    summary: summary(timings.filter((t) => t.seq >= from && t.seq < to).map((t) => t.ms)),
+  })).filter((stage) => stage.summary.count > 0);
+}
+
 /** When a run counts as passed: what a scorer and a viewer would still call fine. */
 export const PASS = {
   /** Share of balls the server didn't save on the first try. */

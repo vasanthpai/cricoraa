@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { replay } from '@cricoraa/engine';
 import { parseMatchEvent, parsePlayingConditions, type MatchEventInput } from '@cricoraa/schema';
-import { GOLDEN_MATCH, SIZES, parseArgs, scorersFor, sidesOf, summary, withIds } from '../src/plan';
+import {
+  GOLDEN_MATCH,
+  SIZES,
+  byStage,
+  parseArgs,
+  scorersFor,
+  sidesOf,
+  summary,
+  withIds,
+} from '../src/plan';
 
 const golden = GOLDEN_MATCH as unknown as {
   conditions: unknown;
@@ -56,6 +65,23 @@ describe('sizes and arguments', () => {
     expect(scorersFor(10)).toBe(1);
     expect(scorersFor(11)).toBe(2);
     expect(scorersFor(50)).toBe(5);
+  });
+});
+
+describe('by stage of the match', () => {
+  it('splits save times by how far into the match the ball was, to see the replay grow', () => {
+    const stages = byStage([
+      { seq: 0, ms: 100 },
+      { seq: 49, ms: 200 },
+      { seq: 50, ms: 300 },
+      { seq: 200, ms: 900 },
+    ]);
+    expect(stages.map((s) => [s.label, s.summary.count, s.summary.max])).toEqual([
+      ['balls 1–50', 2, 200],
+      ['balls 51–150', 1, 300],
+      ['ball 151 on', 1, 900],
+    ]);
+    expect(byStage([{ seq: 3, ms: 10 }]).map((s) => s.label)).toEqual(['balls 1–50']);
   });
 });
 

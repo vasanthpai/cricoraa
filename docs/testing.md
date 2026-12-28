@@ -134,7 +134,7 @@ The numbers can be changed when starting a run. What one run does:
 4. Checks that every ball the server saved is stored, and that each match's stored score equals the engine's.
 5. Deletes the test accounts through `delete-account` after making their matches private, so their matches and balls go with them (ADR 0023).
 
-It **passes** when fewer than 1 ball in 100 fails on the first try, 95 balls in 100 are saved within 2 seconds and reach a viewer within 5, every viewer connects, every score matches and the test data is gone. The report is on the run's summary page. The service key is read from Supabase with the deploy token for that run only, and hidden in the logs.
+It **passes** when fewer than 1 ball in 100 fails on the first try, 95 balls in 100 are saved within 2 seconds and reach a viewer within 5, every viewer connects, every score matches and the test data is gone. The report is on the run's summary page. The service key is read from Supabase with the deploy token for that run only, and hidden in the logs. Functions are asked to run in the database's region (`x-region`), as they do for a phone in India; without that, a GitHub machine in the US gets a function there, a world away from every database query. The report also shows the round trip on its own and the save time by stage of the match, because the server replays the whole match for every ball.
 
 Staging is on the free plan, which allows about 200 live connections at once, so a `full` run there mostly measures the free plan. Run `small` after changing the test, and `full` after the move to the paid plan, before the first big tournament.
 

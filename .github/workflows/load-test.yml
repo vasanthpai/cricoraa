@@ -63,6 +63,10 @@ jobs:
           fi
           echo "::add-mask::$key"
           echo "SUPABASE_SERVICE_ROLE_KEY=$key" >> "$GITHUB_ENV"
+          # Functions then run next to the database, as they do for a phone in India.
+          region=$(supabase projects list -o json \
+            | jq -r --arg ref "$SUPABASE_PROJECT_REF" '(if type == "array" then . else .projects end)[] | select(.ref == $ref) | .region')
+          echo "SUPABASE_REGION=$region" >> "$GITHUB_ENV"
 
       - name: Run the load test
         env:
