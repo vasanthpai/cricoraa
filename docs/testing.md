@@ -12,6 +12,7 @@ Correctness is the product: a wrong score loses an organizer for good. The bar r
 | Seed sync     | `seed.sql` presets equal code presets          | `packages/schema/src/seed-sync.test.ts`      | Every PR                                       |
 | Database      | Migrations apply; lint; RLS tests; types fresh | CI job `database`, `supabase/tests/` (pgTAP) | Every PR                                       |
 | End to end    | Real browser flows on mobile and desktop       | `e2e/` (Playwright)                          | Every PR, and as smoke tests after each deploy |
+| Load test     | Many scorers and viewers at once on staging    | `packages/load-test`                         | By hand: Actions → Load test → Run workflow    |
 | Field test    | Real scorers at real matches                   | You, at the ground                           | Before each release                            |
 
 ## Invariants checked today
@@ -115,6 +116,29 @@ Every page loads its own code when it is first opened (`lazy` routes in `App.tsx
 - **Real phones** (`web_vital` in PostHog, staging and production only, not with Do Not Track): the browser's own timings (LCP, INP, CLS, FCP, TTFB) for the page each visit landed on, by route pattern (`/m/:matchId`, never the address) and the network type. Lab scores say what could be slow; these say what people get.
 
 First measured on 2026-12-25: the first page's scripts went from 351 KB to 176 KB. On 2026-12-26 the public tournament page's own code went from 94 KB to 86 KB (stats load when shown).
+
+## Load test
+
+Many matches scored at once against **staging**, never production. It runs only when started by hand: GitHub → Actions → **Load test** → Run workflow, then pick a size. One run at a time.
+
+| Size    | Matches | Viewers | Minutes | A ball every | Like                                      |
+| ------- | ------- | ------- | ------- | ------------ | ----------------------------------------- |
+| `small` | 5       | 10      | 5       | 5 s          | A check that the test itself works        |
+| `full`  | 50      | 200     | 20      | 4 s          | About 200 matches at a real scorer's pace |
+
+The numbers can be changed when starting a run. What one run does:
+
+1. Removes accounts an earlier run left behind (`load-test+…@example.com`), if it was cut short.
+2. Makes a few scorer accounts (at most 10 matches each, because Supabase limits sign-ins from one machine), two teams of 11 each, and public matches with a toss and both XIs, through the same `create_match` and scorer lock as the app.
+3. Each match replays a real T20 (Pakistan v India, Cricsheet 1298150) ball by ball through `submit-events`, retrying a failed ball the way the outbox does. Viewers join the live pages and fetch new balls when Realtime tells them, as `use-live-match` does.
+4. Checks that every ball the server saved is stored, and that each match's stored score equals the engine's.
+5. Deletes the test accounts through `delete-account` after making their matches private, so their matches and balls go with them (ADR 0023).
+
+It **passes** when fewer than 1 ball in 100 fails on the first try, 95 balls in 100 are saved within 2 seconds and reach a viewer within 5, every viewer connects, every score matches and the test data is gone. The report is on the run's summary page. The service key is read from Supabase with the deploy token for that run only, and hidden in the logs.
+
+Staging is on the free plan, which allows about 200 live connections at once, so a `full` run there mostly measures the free plan. Run `small` after changing the test, and `full` after the move to the paid plan, before the first big tournament.
+
+**New features:** the test covers scoring, sync and live pages. A feature that adds traffic while matches are on (the auction room, the streaming overlay, the big-screen scoreboard, push notifications) adds its own viewers or actions to `packages/load-test` in the same PR, and its PR runs `small` once.
 
 ## Accessibility
 

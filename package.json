@@ -29,7 +29,8 @@
     "db:types": "supabase gen types typescript --local > apps/web/src/lib/database.types.ts",
     "prepare": "husky",
     "build:functions": "node scripts/build-functions.mjs",
-    "golden:import": "node scripts/golden-import.mjs"
+    "golden:import": "node scripts/golden-import.mjs",
+    "load-test": "pnpm --filter @cricoraa/load-test start"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

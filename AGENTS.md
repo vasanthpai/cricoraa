@@ -10,6 +10,7 @@ These rules apply to every agent (Claude Code or others) and every human contrib
 | `packages/schema`     | Zod schemas: Playing Conditions, match events, presets               |
 | `packages/sync`       | Sync protocol, `submit-events` checks, admin check and rebuild       |
 | `packages/themes`     | Design tokens (`--cr-*` CSS variables) and theme helpers             |
+| `packages/load-test`  | Many fake scorers and viewers against staging, started by hand       |
 | `apps/web`            | React + Vite PWA: scorer, organizer and public pages                 |
 | `supabase/migrations` | SQL migrations, one per change, never edited after merge             |
 | `supabase/functions`  | Edge functions (Deno). They import the bundled engine                |

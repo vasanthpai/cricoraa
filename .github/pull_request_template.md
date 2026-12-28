@@ -6,6 +6,7 @@
 
 - [ ] Unit / golden tests added or updated (`pnpm test`)
 - [ ] E2E checked if the scorer flow changed (`pnpm test:e2e`)
+- [ ] Load test: a feature that adds traffic during matches adds itself to `packages/load-test` and runs `small` once
 - [ ] Tried it on a phone-sized screen
 
 ## Checklist

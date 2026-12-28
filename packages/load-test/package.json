@@ -1,0 +1,22 @@
+{
+  "name": "@cricoraa/load-test",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Many fake scorers and viewers against staging, started by hand from GitHub Actions.",
+  "scripts": {
+    "start": "node run.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@cricoraa/engine": "workspace:*",
+    "@cricoraa/schema": "workspace:*",
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

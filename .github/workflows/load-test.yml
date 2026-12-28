@@ -1,0 +1,78 @@
+name: Load test
+
+# Started by hand only (Actions → Load test → Run workflow), and only ever against staging.
+# Many fake scorers send balls through submit-events while fake viewers watch the live pages;
+# then every stored ball is checked against the engine and the test accounts are deleted.
+# See docs/testing.md#load-test.
+on:
+  workflow_dispatch:
+    inputs:
+      size:
+        description: 'small: 5 matches, 10 viewers, 5 minutes. full: 50 matches, 200 viewers, 20 minutes'
+        type: choice
+        options: [small, full]
+        default: small
+      matches:
+        description: 'Matches at once (optional, 1–100)'
+        required: false
+      viewers:
+        description: 'Viewers on the live pages (optional, 0–500)'
+        required: false
+      minutes:
+        description: 'Minutes of scoring (optional, 1–60)'
+        required: false
+
+# One at a time: two runs would measure each other.
+concurrency:
+  group: load-test
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: staging
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+
+      # The service key is read from Supabase for this run only and hidden in the logs.
+      - name: Get the staging service key
+        run: |
+          key=$(supabase projects api-keys --project-ref "$SUPABASE_PROJECT_REF" -o json \
+            | jq -r '.[] | select(.name == "service_role") | .api_key')
+          if [ -z "$key" ] || [ "$key" = "null" ]; then
+            echo "::error::No service_role key found for the staging project."
+            exit 1
+          fi
+          echo "::add-mask::$key"
+          echo "SUPABASE_SERVICE_ROLE_KEY=$key" >> "$GITHUB_ENV"
+
+      - name: Run the load test
+        env:
+          SIZE: ${{ inputs.size }}
+          MATCHES: ${{ inputs.matches }}
+          VIEWERS: ${{ inputs.viewers }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          args=("$SIZE")
+          [ -n "$MATCHES" ] && args+=(--matches "$MATCHES")
+          [ -n "$VIEWERS" ] && args+=(--viewers "$VIEWERS")
+          [ -n "$MINUTES" ] && args+=(--minutes "$MINUTES")
+          pnpm load-test "${args[@]}"
