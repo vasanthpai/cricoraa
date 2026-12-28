@@ -19,6 +19,7 @@ import {
   GOLDEN_MATCH,
   MATCHES_PER_SCORER,
   PASS,
+  byStage,
   parseArgs,
   scorersFor,
   sidesOf,
@@ -26,6 +27,7 @@ import {
   withIds,
   type Size,
   type Summary,
+  type Timing,
 } from './plan';
 
 const EMAIL_PREFIX = 'load-test+';
@@ -182,7 +184,35 @@ async function newMatch(scorer: Scorer, setup: Awaited<ReturnType<typeof teamsFo
 
 // ---- Scoring ----------------------------------------------------------------------------------
 
+/**
+ * Supabase runs a function near whoever calls it. A phone in India gets one next to the database
+ * (ap-south-1); a GitHub machine in the US would get one there, a world away from every database
+ * query it makes. Asking for the database's region measures what scorers get.
+ */
+const region = process.env.SUPABASE_REGION;
+const functionHeaders = (token: string) => ({
+  Authorization: `Bearer ${token}`,
+  apikey: anonKey,
+  'Content-Type': 'application/json',
+  ...(region ? { 'x-region': region } : {}),
+});
+
+/** The round trip alone: the function answers OPTIONS without touching the database. */
+async function roundTrip(): Promise<number[]> {
+  const times: number[] = [];
+  for (let i = 0; i < 10; i++) {
+    const started = performance.now();
+    await fetch(`${url}/functions/v1/submit-events`, {
+      method: 'OPTIONS',
+      headers: region ? { 'x-region': region } : {},
+    }).then((r) => r.text());
+    times.push(performance.now() - started);
+  }
+  return times;
+}
+
 const saveMs: number[] = [];
+const saveTimings: Timing[] = [];
 const failures = new Map<string, number>();
 /** When each ball was saved, to time how long it takes to reach a viewer. */
 const savedAt = new Map<string, number>();
@@ -193,11 +223,7 @@ async function submit(match: Match, seq: number): Promise<boolean> {
   try {
     const response = await fetch(`${url}/functions/v1/submit-events`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${match.scorer.token}`,
-        apikey: anonKey,
-        'Content-Type': 'application/json',
-      },
+      headers: functionHeaders(match.scorer.token),
       body: JSON.stringify({
         matchId: match.id,
         deviceId: match.deviceId,
@@ -207,6 +233,7 @@ async function submit(match: Match, seq: number): Promise<boolean> {
     });
     const body = (await response.json().catch(() => null)) as { ok?: boolean; code?: string };
     saveMs.push(performance.now() - started);
+    saveTimings.push({ seq, ms: performance.now() - started });
     if (body?.ok === true) {
       savedAt.set(`${match.id}:${seq}`, Date.now());
       return true;
@@ -332,11 +359,7 @@ async function cleanup(scorers: Scorer[], matchIds: string[]): Promise<string[]>
   for (const scorer of scorers) {
     const response = await fetch(`${url}/functions/v1/delete-account`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${scorer.token}`,
-        apikey: anonKey,
-        'Content-Type': 'application/json',
-      },
+      headers: functionHeaders(scorer.token),
       body: JSON.stringify({ confirm: 'DELETE', keepName: false }),
     });
     const body = (await response.json().catch(() => null)) as { ok?: boolean } | null;
@@ -366,6 +389,7 @@ function report(
   problems: string[],
   cleanupProblems: string[],
   left: number,
+  network: number[],
 ) {
   const sent = matches.reduce((n, m) => n + m.sent, 0);
   const failed = [...failures.values()].reduce((n, c) => n + c, 0);
@@ -418,6 +442,8 @@ function report(
     ...checks.map((c) => `| ${c.name} | ${c.value} | ${c.ok ? '✅' : '❌'} |`),
     '',
     `Save a ball (ms, middle / 95 in 100 / slowest): ${ms(saves)}`,
+    ...byStage(saveTimings).map((stage) => `- ${stage.label}: ${ms(stage.summary)}`),
+    `Round trip with no database work (ms): ${ms(summary(network))}${region ? `, functions run in ${region}` : ''}`,
     `Reach a viewer (ms, middle / 95 in 100 / slowest): ${ms(views)}`,
     failures.size > 0
       ? `Failures: ${[...failures].map(([code, n]) => `${code} ×${n}`).join(', ')}`
@@ -436,6 +462,7 @@ async function main() {
   const size = parseArgs(process.argv.slice(2));
   const runId = Date.now().toString(36);
   const left = await sweep();
+  const network = await roundTrip();
   const scorers: Scorer[] = [];
   const matches: Match[] = [];
   let problems: string[];
@@ -468,7 +495,7 @@ async function main() {
       matches.map((m) => m.id),
     ).catch((error: unknown) => [String(error)]);
   }
-  if (!report(size, matches, problems, cleanupProblems, left)) process.exitCode = 1;
+  if (!report(size, matches, problems, cleanupProblems, left, network)) process.exitCode = 1;
 }
 
 main().catch((error: unknown) => {
