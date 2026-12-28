@@ -126,7 +126,7 @@ Most people expect to sign in with their mobile number. The plan: **mobile numbe
 
 ## Roles
 
-Roles are hats, not kinds of people ([ADR 0019](../adr/0019-team-roles-and-player-accounts.md), [ADR 0021](../adr/0021-platform-admins.md)). One account can organize tournament A, captain a team and play in tournament B.
+Roles are hats, not kinds of people ([ADR 0028](../adr/0028-roles-are-hats.md), building on [ADR 0019](../adr/0019-team-roles-and-player-accounts.md) and [ADR 0021](../adr/0021-platform-admins.md)). One account can organize tournament A, captain a team and play in tournament B.
 
 - **User:** anyone signed in.
 - **Player:** a name in a squad. Many never sign in; when they do, they claim their record.
