@@ -494,7 +494,7 @@ const when = (at: string) =>
 function Changes({ match, changes }: { match: MatchDetails; changes: ScoringChange[] }) {
   const setup = corrections(match);
   return (
-    <section aria-label="Changes" className="flex flex-col gap-5 text-sm">
+    <section aria-label="Changes" className="flex max-w-3xl flex-col gap-5 text-sm">
       {setup.length > 0 && (
         <div>
           <h3 className="font-semibold">Toss, teams and support fixes</h3>
