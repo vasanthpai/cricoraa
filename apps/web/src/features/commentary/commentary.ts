@@ -305,3 +305,15 @@ function dismissal(
   for (const id of [bowlerId, wicket.fielderId, wicket.playerOutId]) if (id) names[id] = name(id);
   return dismissalText(wicket, bowlerId ?? undefined, names);
 }
+
+/** Lines shown at a time: a long match has hundreds, and a phone only needs the latest. */
+export const COMMENTARY_PAGE = 30;
+
+/** The newest `pages` pages of lines, newest first, and how many older lines are left. */
+export function newestFirst(
+  lines: CommentaryLine[],
+  pages: number,
+): { shown: CommentaryLine[]; older: number } {
+  const count = Math.min(lines.length, pages * COMMENTARY_PAGE);
+  return { shown: lines.slice(lines.length - count).reverse(), older: lines.length - count };
+}

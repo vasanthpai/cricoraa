@@ -266,6 +266,7 @@ test('wickets: free-hit rules, a catch with undo, a run out with crossing, all o
   // Back to scoring, and the match page shows the same card.
   await page.getByRole('button', { name: 'Back to scoring' }).click();
   await page.getByRole('link', { name: '← Match' }).click();
+  await page.getByRole('tab', { name: 'Scorecard' }).click();
   await expect(
     page.getByRole('region', { name: 'Scorecard so far' }).getByRole('region', {
       name: 'Lions innings',

@@ -8,7 +8,7 @@ import {
   type PlayingConditions,
 } from '@cricoraa/schema';
 import { resultText, type Roster } from '../scoring/session';
-import { commentary } from './commentary';
+import { COMMENTARY_PAGE, commentary, newestFirst, type CommentaryLine } from './commentary';
 
 const squad = (prefix: string, names: string[]) =>
   names.map((name, i) => ({ id: `${prefix}${i + 1}`, name }));
@@ -225,5 +225,19 @@ describe('results decided off the field', () => {
   it('an abandonment before the toss is no result', () => {
     const feed = lines(t5(6), [{ type: 'inningsEnd', reason: 'abandoned' }]);
     expect(feed.map((l) => l.text)).toEqual(['No result']);
+  });
+});
+
+describe('newestFirst', () => {
+  // A long match has hundreds of lines: the feed shows them a page at a time as you scroll.
+  const lines = Array.from({ length: 70 }, (_, i) => ({ id: `l${i}` }) as CommentaryLine);
+
+  it('shows the newest page first, then older ones', () => {
+    const first = newestFirst(lines, 1);
+    expect(first.shown.map((l) => l.id).slice(0, 2)).toEqual(['l69', 'l68']);
+    expect(first.shown).toHaveLength(COMMENTARY_PAGE);
+    expect(first.older).toBe(70 - COMMENTARY_PAGE);
+    expect(newestFirst(lines, 3)).toMatchObject({ older: 0 });
+    expect(newestFirst(lines, 3).shown.at(-1)?.id).toBe('l0');
   });
 });

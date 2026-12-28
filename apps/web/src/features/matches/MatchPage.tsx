@@ -137,7 +137,7 @@ export function MatchPage() {
           <ScorecardView
             cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}
             match={match.data}
-            sideCommentary
+            startOnCommentary
             commentary={commentary(
               parsePlayingConditions(conditions),
               events,
