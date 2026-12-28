@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { User } from '@supabase/supabase-js';
 import { authErrorMessage, clearNext, peekNext, rememberNext, safeNext } from './redirect';
-import { displayName, storedUser } from './stored-session';
+import { displayName, homeWhileChecking, storedUser } from './stored-session';
 
 class MemoryStorage implements Storage {
   private items = new Map<string, string>();
@@ -90,6 +90,18 @@ describe('storedUser', () => {
     for (const raw of [null, '', 'not json', '{}', '{"user":null}', '{"user":{"id":3}}']) {
       expect(storedUser(raw)).toBeNull();
     }
+  });
+});
+
+describe('homeWhileChecking', () => {
+  // The staging home page flashed the visitor page before the dashboard on every visit.
+  it('waits for the dashboard when this phone has a saved sign-in', () => {
+    expect(homeWhileChecking(JSON.stringify({ user: { id: 'u1' } }))).toBe('wait');
+  });
+
+  it('shows the visitor page at once when it has none', () => {
+    expect(homeWhileChecking(null)).toBe('visitor');
+    expect(homeWhileChecking('not json')).toBe('visitor');
   });
 });
 
