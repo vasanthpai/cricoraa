@@ -21,6 +21,7 @@ export function Header({
   log,
   wide = false,
   showScore = true,
+  flush = false,
 }: {
   state: MatchState;
   names: Names;
@@ -30,6 +31,8 @@ export function Header({
   wide?: boolean;
   /** The live page shows the score in its band, so the box starts with the run rate. */
   showScore?: boolean;
+  /** In a side column (always, or from computer width up): no page padding or rule of its own. */
+  flush?: boolean | 'wide';
 }) {
   const board = scoreboard(state);
   const inn = state.innings.at(-1);
@@ -67,7 +70,11 @@ export function Header({
   return (
     <section
       aria-label="Score"
-      className={`border-line border-b px-4 pt-2 pb-3 ${wide ? 'lg:pb-6' : ''}`}
+      className={
+        flush === true
+          ? ''
+          : `border-line border-b px-4 pt-2 pb-3 ${wide ? 'lg:pb-6' : ''} ${flush === 'wide' ? 'lg:border-0 lg:p-0' : ''}`
+      }
     >
       {/* A TV score box in Broadcast: the score, who is in and this over on one panel. In the
           other themes the panel is the page, with no padding and no stripe. */}

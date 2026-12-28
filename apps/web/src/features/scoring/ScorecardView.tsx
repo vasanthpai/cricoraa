@@ -384,7 +384,7 @@ function Squads({ match }: { match: MatchDetails }) {
     return { team, xi, bench };
   });
   return (
-    <>
+    <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
       {sides.map(({ team, xi, bench }) => (
         <section
           key={team.id}
@@ -431,7 +431,7 @@ function Squads({ match }: { match: MatchDetails }) {
           )}
         </section>
       ))}
-    </>
+    </div>
   );
 }
 
@@ -464,7 +464,7 @@ function Info({ match }: { match: MatchDetails }) {
   return (
     <section
       aria-label="Match info"
-      className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4"
+      className="bg-surface border-line rounded-card flex max-w-3xl flex-col gap-3 border p-4"
     >
       <h2 className="font-display text-lg font-bold">Match info</h2>
       <dl className="grid grid-cols-[6rem_1fr] gap-x-3 gap-y-2 text-sm">
