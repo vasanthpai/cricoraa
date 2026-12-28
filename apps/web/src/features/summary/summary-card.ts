@@ -6,7 +6,22 @@ export const CARD_HEIGHT = 1350;
 const PAD = 64;
 
 type Palette = Record<
-  'bg' | 'surface' | 'line' | 'ink' | 'inkMuted' | 'brand' | 'brandInk' | 'score',
+  | 'bg'
+  | 'surface'
+  | 'line'
+  | 'ink'
+  | 'inkMuted'
+  | 'brand'
+  | 'brandInk'
+  | 'score'
+  | 'accent'
+  | 'accentInk'
+  | 'panel'
+  | 'panelInk'
+  | 'panelMuted'
+  | 'panelScore'
+  | 'panelBrand'
+  | 'panelRow',
   string
 >;
 
@@ -14,11 +29,19 @@ type Palette = Record<
  * The card uses the theme the viewer has on, read from the design tokens; or the one of `from`,
  * an element with its own `data-theme`.
  */
-export function palette(
-  from: Element = document.documentElement,
-): Palette & { font: string; scoreFont: string } {
+export function palette(from: Element = document.documentElement): Palette & {
+  font: string;
+  scoreFont: string;
+  /** Corner radius on the card, in its pixels: small in Broadcast, round in the older looks. */
+  radius: number;
+  /** The faint slanted stripe on dark bands (0 = none). */
+  stripe: number;
+  /** Headings and labels in capitals, as the theme writes them. */
+  upper: boolean;
+} {
   const css = getComputedStyle(from);
   const token = (name: string) => css.getPropertyValue(`--cr-${name}`).trim();
+  const rem = Number.parseFloat(token('radius-card'));
   return {
     bg: token('bg'),
     surface: token('surface'),
@@ -28,8 +51,20 @@ export function palette(
     brand: token('brand'),
     brandInk: token('brand-ink'),
     score: token('score'),
+    accent: token('accent') || token('brand'),
+    accentInk: token('accent-ink') || token('brand-ink'),
+    panel: token('panel') || token('hero'),
+    panelInk: token('panel-ink') || token('hero-ink'),
+    panelMuted: token('panel-muted') || token('hero-muted'),
+    panelScore: token('panel-score') || token('hero-score'),
+    panelBrand: token('panel-brand') || token('accent'),
+    panelRow: token('panel-row') || token('panel'),
     font: token('font-sans') || 'sans-serif',
     scoreFont: token('font-score') || token('font-sans') || 'sans-serif',
+    // A 1080-pixel card is about twice a phone screen's width.
+    radius: Number.isFinite(rem) ? Math.min(28, Math.round(rem * 16 * 2)) : 28,
+    stripe: Number.parseFloat(token('panel-stripe')) || 0,
+    upper: token('heading-case') === 'uppercase',
   };
 }
 
@@ -120,13 +155,42 @@ export function roundRect(
   ctx.roundRect(x, y, w, h, 28);
 }
 
-/** Draws the summary onto a canvas of CARD_WIDTH × CARD_HEIGHT. */
+type Theme = ReturnType<typeof palette>;
+
+/** Letter spacing where the browser's canvas has it (all current ones); ignored elsewhere. */
+function tracking(ctx: CanvasRenderingContext2D, px: number) {
+  if ('letterSpacing' in ctx) ctx.letterSpacing = `${px}px`;
+}
+
+/** The Broadcast slant: a parallelogram leaning right, as on the app's buttons and headings. */
+function slant(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  cut: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + cut, y);
+  ctx.lineTo(x + w, y);
+  ctx.lineTo(x + w - cut, y + h);
+  ctx.lineTo(x, y + h);
+  ctx.closePath();
+}
+
+/**
+ * Draws the summary onto a canvas of CARD_WIDTH × CARD_HEIGHT, in the look of the app (A + F in
+ * Broadcast): a dark band with a slanted stripe and a yellow chip, the result under a slanted
+ * mark, and a score panel for each side.
+ */
 export function drawSummaryCard(canvas: HTMLCanvasElement, summary: MatchSummary): void {
   canvas.width = CARD_WIDTH;
   canvas.height = CARD_HEIGHT;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const p = palette();
+  const cased = (text: string) => (p.upper ? text.toUpperCase() : text);
   const inner = CARD_WIDTH - PAD * 2;
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
@@ -134,114 +198,175 @@ export function drawSummaryCard(canvas: HTMLCanvasElement, summary: MatchSummary
   ctx.fillStyle = p.bg;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
-  // Header band: the teams (two lines if the names are long), then ground and date. It is
-  // measured first by drawing off-band, then drawn over its own background.
-  const header = () => {
+  // The band: chip, the teams (up to three lines), then ground and date. Measured first by
+  // drawing unseen, then drawn over its own background.
+  const chipTop = 64;
+  const chipHeight = 52;
+  const band = () => {
+    ctx.fillStyle = p.panelInk;
     let y = wrapText(
       ctx,
-      summary.heading,
+      cased(summary.heading),
       PAD,
-      110,
+      chipTop + chipHeight + 92,
       inner,
-      { size: 64, weight: 800, family: p.font },
+      { size: 88, minSize: 60, weight: 800, family: p.scoreFont },
       3,
     );
     if (summary.details) {
-      y += 58;
-      fitText(ctx, summary.details, PAD, y, inner, { size: 34, family: p.font });
+      y += 60;
+      ctx.fillStyle = p.panelMuted;
+      fitText(ctx, summary.details, PAD, y, inner, { size: 34, weight: 600, family: p.font });
     }
     return y;
   };
-  ctx.fillStyle = p.brand;
-  const headerBottom = header() + 52;
-  ctx.fillRect(0, 0, CARD_WIDTH, headerBottom);
-  ctx.fillStyle = p.brandInk;
-  header();
+  ctx.globalAlpha = 0;
+  const bandBottom = band() + 56;
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = p.panel;
+  ctx.fillRect(0, 0, CARD_WIDTH, bandBottom);
+  if (p.stripe > 0) {
+    ctx.globalAlpha = p.stripe;
+    ctx.fillStyle = p.brand;
+    const w = CARD_WIDTH * 0.38;
+    slant(ctx, CARD_WIDTH - w * 0.84, 0, w, bandBottom, w * 0.3);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  // The chip says what the card is: a result, or a match still going on.
+  const chip = summary.finished ? 'RESULT' : 'LIVE';
+  ctx.font = `700 30px ${p.scoreFont}`;
+  tracking(ctx, 3);
+  const chipWidth = ctx.measureText(chip).width + 36;
+  ctx.fillStyle = p.accent;
+  ctx.fillRect(PAD, chipTop, chipWidth, chipHeight);
+  ctx.fillStyle = p.accentInk;
+  ctx.fillText(chip, PAD + 18, chipTop + 37);
+  tracking(ctx, 0);
+
+  band();
 
   // The result (or "In progress") is the line people read first: never cut short.
+  const statusTop = bandBottom + 96;
+  ctx.fillStyle = p.brand;
+  slant(ctx, PAD, statusTop - 52, 16, 60, 6);
+  ctx.fill();
   ctx.fillStyle = summary.finished ? p.score : p.brand;
-  let y = wrapText(ctx, summary.status, PAD, headerBottom + 90, inner, {
-    size: 56,
+  let y = wrapText(ctx, cased(summary.status), PAD + 36, statusTop, inner - 36, {
+    size: 64,
+    minSize: 44,
     weight: 800,
-    family: p.font,
+    family: p.scoreFont,
   });
   if (summary.superOver) {
     ctx.fillStyle = p.inkMuted;
-    y = wrapText(ctx, summary.superOver, PAD, y + 56, inner, { size: 32, family: p.font });
+    y = wrapText(ctx, summary.superOver, PAD + 36, y + 54, inner - 36, {
+      size: 32,
+      family: p.font,
+    });
   }
-  y += 40;
+  y += 44;
 
-  const footer = 120;
-  const panelHeight = (CARD_HEIGHT - footer - y) / 2;
+  const footer = 110;
+  const gap = 24;
+  const panelHeight = (CARD_HEIGHT - footer - y - gap) / 2;
   for (const side of summary.sides) {
-    drawSide(ctx, p, side, y, panelHeight - 24);
-    y += panelHeight;
+    drawSide(ctx, p, side, y, panelHeight, cased);
+    y += panelHeight + gap;
   }
 
   // The watermark: small, at the foot, never over the numbers.
   ctx.fillStyle = p.inkMuted;
   ctx.textAlign = 'center';
-  ctx.font = `500 30px ${p.font}`;
-  ctx.fillText('Scored on Cricoraa', CARD_WIDTH / 2, CARD_HEIGHT - 60);
+  ctx.font = `700 32px ${p.scoreFont}`;
+  tracking(ctx, 2);
+  ctx.fillText(cased('Scored on Cricoraa'), CARD_WIDTH / 2, CARD_HEIGHT - 50);
+  tracking(ctx, 0);
 }
 
 function drawSide(
   ctx: CanvasRenderingContext2D,
-  p: ReturnType<typeof palette>,
+  p: Theme,
   side: SideSummary,
   top: number,
   height: number,
+  cased: (text: string) => string,
 ): void {
   const inner = CARD_WIDTH - PAD * 2;
-  roundRect(ctx, PAD, top, inner, height);
-  ctx.fillStyle = p.surface;
-  ctx.fill();
-  ctx.strokeStyle = p.line;
-  ctx.lineWidth = 3;
-  ctx.stroke();
+  const head = 146;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(PAD, top, inner, height, p.radius);
+  ctx.clip();
+  ctx.fillStyle = p.panel;
+  ctx.fillRect(PAD, top, inner, height);
+  ctx.fillStyle = p.panelRow;
+  ctx.fillRect(PAD, top + head, inner, height - head);
+  // The score bug's coloured edge.
+  ctx.fillStyle = p.panelBrand;
+  ctx.fillRect(PAD, top, 12, height);
+  ctx.restore();
 
-  const x = PAD + 40;
-  const width = inner - 80;
-  const scoreText = side.overs === null ? side.score : `${side.score} (${side.overs} ov)`;
-  ctx.font = `800 56px ${p.scoreFont}`;
-  const scoreWidth = Math.min(ctx.measureText(scoreText).width, width * 0.55);
+  const x = PAD + 48;
+  const width = inner - 88;
+  ctx.font = `800 80px ${p.scoreFont}`;
+  const scoreWidth = Math.min(ctx.measureText(side.score).width, width * 0.5);
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = p.ink;
-  fitText(ctx, side.team, x, top + 80, width - scoreWidth - 30, {
-    size: 48,
+  ctx.fillStyle = p.panelInk;
+  fitText(ctx, cased(side.team), x, top + 92, width - scoreWidth - 30, {
+    size: 54,
     weight: 700,
-    family: p.font,
+    family: p.scoreFont,
   });
   ctx.textAlign = 'right';
-  ctx.fillStyle = p.score;
-  fitText(ctx, scoreText, x + width, top + 80, scoreWidth, {
-    size: 56,
+  ctx.fillStyle = p.panelScore;
+  fitText(ctx, side.score, x + width, top + 92, scoreWidth, {
+    size: 80,
     weight: 800,
     family: p.scoreFont,
   });
+  if (side.overs !== null) {
+    ctx.fillStyle = p.panelMuted;
+    ctx.font = `600 32px ${p.scoreFont}`;
+    ctx.fillText(cased(`${side.overs} overs`), x + width, top + 132);
+  }
 
   ctx.textAlign = 'left';
   const columnWidth = width / 2 - 30;
+  // Rows sit closer when the panel is short; one that would still not fit is left off, never
+  // drawn over another (long team names and a super over leave little room).
+  const firstRow = top + head + 104;
+  const room = top + height - 30 - firstRow;
+  const fits = Math.max(1, Math.floor(room / 46) + 1);
+  const rows = Math.min(Math.max(side.batters.length, side.bowlers.length, 1), fits);
+  const spacing = rows === 1 ? 0 : Math.min(54, room / (rows - 1));
   const column = (title: string, people: Performer[], left: number) => {
-    ctx.fillStyle = p.inkMuted;
-    ctx.font = `600 28px ${p.font}`;
-    ctx.fillText(title.toUpperCase(), left, top + 150);
-    ctx.fillStyle = p.ink;
-    people.forEach((person, i) => {
-      const lineY = top + 205 + i * 54;
+    ctx.fillStyle = p.panelBrand;
+    ctx.font = `700 30px ${p.scoreFont}`;
+    tracking(ctx, 3);
+    ctx.fillText(title.toUpperCase(), left, top + head + 54);
+    tracking(ctx, 0);
+    people.slice(0, rows).forEach((person, i) => {
+      const lineY = firstRow + i * spacing;
       // The figures are always shown in full; only a long name is shortened.
-      ctx.font = `400 36px ${p.font}`;
+      ctx.font = `700 38px ${p.scoreFont}`;
       const figures = ` ${person.figures}`;
       const figuresWidth = ctx.measureText(figures).width;
+      ctx.font = `500 36px ${p.font}`;
       const name = ellipsize(ctx, person.name, columnWidth - figuresWidth);
+      ctx.fillStyle = p.panelInk;
       ctx.fillText(name, left, lineY);
-      ctx.fillText(figures, left + ctx.measureText(name).width, lineY);
+      const nameWidth = ctx.measureText(name).width;
+      ctx.font = `700 38px ${p.scoreFont}`;
+      ctx.fillStyle = p.panelScore;
+      ctx.fillText(figures, left + nameWidth, lineY);
     });
     if (people.length === 0) {
-      ctx.fillStyle = p.inkMuted;
-      ctx.font = `400 36px ${p.font}`;
-      ctx.fillText('—', left, top + 205);
+      ctx.fillStyle = p.panelMuted;
+      ctx.font = `500 36px ${p.font}`;
+      ctx.fillText('—', left, firstRow);
     }
   };
   column('Batting', side.batters, x);

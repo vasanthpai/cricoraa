@@ -39,7 +39,7 @@ export function CommentaryFeed({ lines }: { lines: CommentaryLine[] }) {
 
   if (lines.length === 0) return <p className="text-ink-muted">No balls scored yet.</p>;
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex max-w-3xl flex-col gap-3">
       <ol aria-label="Commentary" className="flex flex-col gap-2">
         {shown.map((line) => (
           <li key={line.id}>
