@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { TeamBadge, type TeamLook } from '../../components/TeamBadge';
 import type { Roster } from '../scoring/session';
-import { statusLine, teamLines, type BandState } from './match-band';
+import { statusLine, teamLines, type BandState, type MatchContext } from './match-band';
 
 /**
  * The top of a match page, like a TV score band: a row per team with its score, the batting
@@ -15,7 +15,7 @@ export function MatchBand({
   state,
   roster,
   meta,
-  back,
+  context,
   live = false,
   actions,
   className = 'lg:rounded-card',
@@ -26,7 +26,8 @@ export function MatchBand({
   roster: Roster;
   /** "T8 · Maidan Ground". */
   meta: string;
-  back?: { to: string; label: string } | null;
+  /** The tournament it belongs to (a link where the viewer can open it), or "Quick match". */
+  context?: MatchContext;
   live?: boolean;
   actions?: ReactNode;
   /** Full width on a phone on the live page; a card inside a padded page. */
@@ -45,11 +46,19 @@ export function MatchBand({
       />
       <div className="relative flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-2 lg:w-[36rem]">
-          {back && (
-            <Link to={back.to} className="text-panel-muted text-sm font-semibold hover:underline">
-              ← {back.label}
-            </Link>
-          )}
+          {context &&
+            (context.to ? (
+              <Link
+                to={context.to}
+                className="bg-accent text-accent-ink cut font-display self-start px-3 py-1 text-sm font-bold tracking-wider uppercase hover:underline"
+              >
+                {context.label} ›
+              </Link>
+            ) : (
+              <span className="border-panel-muted text-panel-muted font-display self-start border px-2.5 py-0.5 text-sm font-bold tracking-wider uppercase">
+                {context.label}
+              </span>
+            ))}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="font-display text-xl font-bold tracking-wide uppercase">
               {home.name} v {away.name}

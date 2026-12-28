@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { statusLine, teamLines, type BandState } from './match-band';
+import { matchContext, statusLine, teamLines, type BandState } from './match-band';
 import { rosterOf } from './preview';
 
 const inn = (
@@ -75,5 +75,36 @@ describe('score band', () => {
     });
     expect(teamLines(s).some((l) => l.batting)).toBe(false);
     expect(statusLine(s, roster)).toBe('Tigers won by 6 wickets with 5 balls left');
+  });
+});
+
+describe('what the match belongs to', () => {
+  const cup = { name: 'Sunday Cup', slug: 'sunday-cup', owner_id: 'org' };
+
+  it('links a tournament match to the public tournament page', () => {
+    expect(matchContext({ tournamentId: 't1', tournament: cup, userId: null })).toEqual({
+      label: 'Sunday Cup',
+      to: '/t/sunday-cup',
+    });
+    expect(matchContext({ tournamentId: 't1', tournament: cup, userId: 'fan' })?.to).toBe(
+      '/t/sunday-cup',
+    );
+  });
+
+  it('sends the organizer to their own tournament page', () => {
+    expect(matchContext({ tournamentId: 't1', tournament: cup, userId: 'org' })?.to).toBe(
+      '/tournaments/t1',
+    );
+  });
+
+  it('names a tournament the viewer can’t open without a link, and says quick match otherwise', () => {
+    expect(matchContext({ tournamentId: 't1', tournament: null, userId: null })).toEqual({
+      label: 'Tournament match',
+      to: null,
+    });
+    expect(matchContext({ tournamentId: null, tournament: null, userId: null })).toEqual({
+      label: 'Quick match',
+      to: null,
+    });
   });
 });

@@ -6,6 +6,7 @@ import { COLUMNS, PAGE } from '../../components/page';
 import { loadEvents } from '../../lib/outbox';
 import { catchUpWithServer, readServerEvents } from '../../lib/sync-client';
 import { MatchBand } from '../live/MatchBand';
+import { matchContext } from '../live/match-band';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
@@ -65,14 +66,11 @@ export function MatchPage() {
         meta={[conditions.name, describeConditions(conditions), match.data.ground]
           .filter(Boolean)
           .join(' · ')}
-        back={
-          match.data.tournament_id
-            ? {
-                to: `/tournaments/${match.data.tournament_id}`,
-                label: match.data.tournaments?.name ?? 'Tournament',
-              }
-            : null
-        }
+        context={matchContext({
+          tournamentId: match.data.tournament_id,
+          tournament: match.data.tournaments,
+          userId: auth.status === 'signedIn' ? auth.user.id : null,
+        })}
         live={!!state && state.innings.length > 0 && !state.result}
         className="rounded-card"
       />
