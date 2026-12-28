@@ -22,6 +22,14 @@ export function storedUser(raw: string | null): User | null {
   }
 }
 
+/**
+ * What the home page shows while the sign-in is checked: a saved sign-in will almost always turn
+ * into the dashboard, so wait for it instead of flashing the visitor page first.
+ */
+export function homeWhileChecking(raw: string | null): 'wait' | 'visitor' {
+  return storedUser(raw) ? 'wait' : 'visitor';
+}
+
 export function displayName(user: User): string {
   const meta = user.user_metadata as Record<string, unknown> | undefined;
   const name = meta?.full_name ?? meta?.name;

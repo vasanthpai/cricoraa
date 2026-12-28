@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router';
 import { useAuth } from '../features/auth/auth-context';
-import { displayName } from '../features/auth/stored-session';
+import { AUTH_STORAGE_KEY, displayName, homeWhileChecking } from '../features/auth/stored-session';
 import { TourHome } from '../features/home/TourHome';
 import { isHomeLayout, useHomeLayout } from '../lib/site-settings';
 
@@ -22,6 +22,12 @@ export function Home() {
         <Dashboard userId={auth.user.id} name={displayName(auth.user)} />
       </Suspense>
     );
+  }
+  if (
+    auth.status === 'loading' &&
+    homeWhileChecking(localStorage.getItem(AUTH_STORAGE_KEY)) === 'wait'
+  ) {
+    return loading;
   }
   return <VisitorHome />;
 }
