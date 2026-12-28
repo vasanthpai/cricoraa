@@ -189,6 +189,31 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
+  packages/load-test:
+    dependencies:
+      '@cricoraa/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@cricoraa/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@supabase/supabase-js':
+        specifier: ^2.120.0
+        version: 2.120.0
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
   packages/schema:
     dependencies:
       zod:
