@@ -69,47 +69,50 @@ export function LivePage() {
       <Celebration lines={comms} />
       {stale && !state?.result && <StaleNote updatedAt={updatedAt!} now={now} />}
       {state ? (
-        <>
-          {/* On a computer the live box sits in the side column instead. */}
-          <div className="lg:hidden">
+        // One live box: above the tabs on a phone, at the top of the side column on a computer,
+        // where the tabs stay one readable column with the match at a glance beside them.
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-4 lg:px-4">
+          <div className="lg:col-start-2 lg:row-start-1">
             <LiveScore state={state} events={events} roster={roster} names={names} />
           </div>
-          <TournamentChaseNeed
-            tournamentId={match.tournament_id}
-            matchId={match.id}
-            state={state}
-          />
-        </>
+          <div className="flex min-w-0 flex-col gap-3 px-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:px-0">
+            <TournamentChaseNeed
+              tournamentId={match.tournament_id}
+              matchId={match.id}
+              state={state}
+            />
+            {state.innings.length > 0 && (
+              <>
+                <div className="grid lg:justify-start">
+                  <ShareSummary match={match} events={events} result={state.result} />
+                </div>
+                <ScorecardView
+                  cards={cards}
+                  match={match}
+                  commentary={comms}
+                  startOnCommentary
+                  linkPlayers
+                />
+              </>
+            )}
+          </div>
+          {state.innings.length > 0 && (
+            <div className="hidden lg:col-start-2 lg:row-start-2 lg:block">
+              <MatchSide
+                match={match}
+                state={state}
+                events={events}
+                roster={roster}
+                names={names}
+                cards={cards}
+                lines={comms}
+                live={false}
+              />
+            </div>
+          )}
+        </div>
       ) : (
         <p className="text-ink-muted px-4">The match hasn’t started yet.</p>
-      )}
-      {state && state.innings.length > 0 && (
-        // A computer: the tabs in one readable column, the match at a glance beside them.
-        <div className="flex flex-col gap-3 px-4 lg:flex-row lg:items-start lg:gap-8">
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
-            <div className="grid lg:justify-start">
-              <ShareSummary match={match} events={events} result={state.result} />
-            </div>
-            <ScorecardView
-              cards={cards}
-              match={match}
-              commentary={comms}
-              startOnCommentary
-              linkPlayers
-            />
-          </div>
-          <div className="hidden w-96 shrink-0 lg:block">
-            <MatchSide
-              match={match}
-              state={state}
-              events={events}
-              roster={roster}
-              names={names}
-              cards={cards}
-              lines={comms}
-            />
-          </div>
-        </div>
       )}
       <PublicFooter>Scored live on</PublicFooter>
     </main>
@@ -130,7 +133,9 @@ function LiveScore({
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
   // Once it's over, the band has the result and the scorecard has the rest.
   if (state.result) return null;
-  return <Header state={state} names={names} roster={roster} log={log} wide showScore={false} />;
+  return (
+    <Header state={state} names={names} roster={roster} log={log} showScore={false} flush="wide" />
+  );
 }
 
 /** Ticks every 30 seconds, so "updated 4 min ago" stays true. */

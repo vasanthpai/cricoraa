@@ -34,6 +34,7 @@ export function MatchSide({
   names,
   cards,
   lines,
+  live = true,
 }: {
   match: MatchDetails;
   state: MatchState;
@@ -42,6 +43,8 @@ export function MatchSide({
   names: Names;
   cards: InningsCard[];
   lines: CommentaryLine[];
+  /** Shows the live box; the live page places its own, so it is never on the page twice. */
+  live?: boolean;
 }) {
   const log = useMemo(() => ballLog(state.conditions, events), [state.conditions, events]);
   const latest = latestBalls(lines);
@@ -50,7 +53,7 @@ export function MatchSide({
   const toss = match.toss;
   return (
     <aside aria-label="Match at a glance" className="flex flex-col gap-4">
-      {!state.result && state.innings.length > 0 && (
+      {live && !state.result && state.innings.length > 0 && (
         <Header state={state} names={names} roster={roster} log={log} showScore={false} flush />
       )}
       {latest.length > 0 && (
