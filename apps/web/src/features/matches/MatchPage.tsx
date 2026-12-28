@@ -11,6 +11,7 @@ import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
 import { commentary } from '../commentary/commentary';
+import { scoringChanges } from './change-history';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { scorecard } from '../scoring/scorecard';
 import { rosterOf } from '../scoring/use-scoring';
@@ -137,6 +138,11 @@ export function MatchPage() {
             match={match.data}
             startOnCommentary
             commentary={commentary(
+              parsePlayingConditions(conditions),
+              events,
+              rosterOf(match.data),
+            )}
+            changes={scoringChanges(
               parsePlayingConditions(conditions),
               events,
               rosterOf(match.data),
