@@ -4,13 +4,14 @@ import { Link } from 'react-router';
 import { CommentaryFeed } from '../commentary/CommentaryFeed';
 import type { CommentaryLine } from '../commentary/commentary';
 import type { MatchDetails } from '../matches/api';
+import type { ScoringChange } from '../matches/change-history';
 import { corrections } from '../matches/fix-match';
 import { battingFirst, describeConditions } from '../matches/setup';
 import { ballStyle } from './describe-ball';
 import { extrasText, type InningsCard } from './scorecard';
 import type { DismissalPart } from './session';
 
-type Tab = 'card' | 'comms' | 'overs' | 'squads' | 'info';
+type Tab = 'card' | 'comms' | 'overs' | 'squads' | 'info' | 'changes';
 
 /**
  * The scorecard (one collapsible section per innings, the latest first and open), the overs,
@@ -24,6 +25,7 @@ export function ScorecardView({
   commentary,
   startOnCommentary = false,
   linkPlayers = false,
+  changes = [],
 }: {
   cards: InningsCard[];
   /** When given, balls in the Overs tab can be tapped to edit them (by event position). */
@@ -36,6 +38,8 @@ export function ScorecardView({
   startOnCommentary?: boolean;
   /** Links names to player pages. Never while scoring: a stray tap would leave the match. */
   linkPlayers?: boolean;
+  /** Balls edited or taken back while scoring; with the match's own fixes, the Changes tab. */
+  changes?: ScoringChange[];
 }) {
   const [tab, setTab] = useState<Tab>(startOnCommentary && commentary ? 'comms' : 'card');
   // Innings the viewer opened or closed; the rest follow the default (only the latest open).
@@ -53,6 +57,10 @@ export function ScorecardView({
           ['squads', 'Squads'],
           ['info', 'Info'],
         ] as [Tab, string][])
+      : []),
+    // Only when something changed: most matches never need it.
+    ...(match && (changes.length > 0 || corrections(match).length > 0)
+      ? ([['changes', 'Changes']] as [Tab, string][])
       : []),
   ];
 
@@ -109,6 +117,7 @@ export function ScorecardView({
       {tab === 'comms' && commentary && <CommentaryFeed lines={commentary} />}
       {tab === 'squads' && match && <Squads match={match} />}
       {tab === 'info' && match && <Info match={match} />}
+      {tab === 'changes' && match && <Changes match={match} changes={changes} />}
     </div>
   );
 }
@@ -428,7 +437,6 @@ function Squads({ match }: { match: MatchDetails }) {
 
 /** Format, local rules, toss, ground and date. */
 function Info({ match }: { match: MatchDetails }) {
-  const corrected = corrections(match);
   const conditions = parsePlayingConditions(match.playing_conditions);
   const team = { home: match.home, away: match.away };
   const rows: [string, string][] = [
@@ -467,22 +475,46 @@ function Info({ match }: { match: MatchDetails }) {
           </div>
         ))}
       </dl>
-      {corrected.length > 0 && (
-        <div className="border-line border-t pt-3 text-sm">
-          <h3 className="font-semibold">Corrected after the match was set up</h3>
+    </section>
+  );
+}
+
+const when = (at: string) =>
+  new Date(at).toLocaleString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+
+/**
+ * Everything changed after the fact, so anyone can see the record was not quietly rewritten:
+ * the toss, the XIs and support fixes (with when), then balls edited or taken back.
+ */
+function Changes({ match, changes }: { match: MatchDetails; changes: ScoringChange[] }) {
+  const setup = corrections(match);
+  return (
+    <section aria-label="Changes" className="flex flex-col gap-5 text-sm">
+      {setup.length > 0 && (
+        <div>
+          <h3 className="font-semibold">Toss, teams and support fixes</h3>
           <ul className="text-ink-muted mt-1 flex flex-col gap-1">
-            {corrected.map((correction) => (
+            {setup.map((correction) => (
               <li key={correction.key}>
-                {correction.text} ·{' '}
-                {new Date(correction.at).toLocaleString('en-IN', {
-                  day: 'numeric',
-                  month: 'short',
-                  hour: 'numeric',
-                  minute: '2-digit',
-                })}
+                {correction.text} · {when(correction.at)}
               </li>
             ))}
           </ul>
+        </div>
+      )}
+      {changes.length > 0 && (
+        <div>
+          <h3 className="font-semibold">While scoring</h3>
+          <ol className="text-ink-muted mt-1 flex flex-col gap-1">
+            {changes.map((change) => (
+              <li key={change.key}>{change.text}</li>
+            ))}
+          </ol>
         </div>
       )}
     </section>

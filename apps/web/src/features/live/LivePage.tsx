@@ -6,6 +6,7 @@ import { PageNotAvailable } from '../../components/PageNotAvailable';
 import { PublicFooter } from '../../components/PublicFooter';
 import { Celebration } from '../commentary/Celebration';
 import { commentary } from '../commentary/commentary';
+import { scoringChanges } from '../matches/change-history';
 import { ScorecardView } from '../scoring/ScorecardView';
 import { Header } from '../scoring/ScoreHeader';
 import { scorecard } from '../scoring/scorecard';
@@ -38,6 +39,7 @@ export function LivePage() {
     [...roster.home.players, ...roster.away.players].map((p) => [p.id, p.name]),
   );
   const comms = state ? commentary(state.conditions, events, roster) : [];
+  const changes = state ? scoringChanges(state.conditions, events, roster) : [];
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8 md:max-w-3xl lg:max-w-[85rem] lg:px-6 lg:pt-6">
@@ -87,6 +89,7 @@ export function LivePage() {
             cards={scorecard(state.conditions, events, roster)}
             match={match}
             commentary={comms}
+            changes={changes}
             startOnCommentary
             linkPlayers
           />
