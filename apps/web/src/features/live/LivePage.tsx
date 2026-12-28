@@ -16,6 +16,7 @@ import { ShareSummary } from '../summary/ShareSummary';
 import { TournamentChaseNeed } from '../tournaments/WhatTheyNeed';
 import { MatchBand } from './MatchBand';
 import { matchContext } from './match-band';
+import { MatchSide } from './MatchSide';
 import { ShareLiveLink } from './ShareLiveLink';
 import { useLiveMatch } from './use-live-match';
 
@@ -38,9 +39,10 @@ export function LivePage() {
     [...roster.home.players, ...roster.away.players].map((p) => [p.id, p.name]),
   );
   const comms = state ? commentary(state.conditions, events, roster) : [];
+  const cards = state ? scorecard(state.conditions, events, roster) : [];
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8 md:max-w-3xl lg:max-w-[85rem] lg:px-6 lg:pt-6">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-3 pb-8 md:max-w-3xl lg:max-w-7xl lg:px-6 lg:pt-6">
       <MatchBand
         home={match.home}
         away={match.away}
@@ -68,7 +70,10 @@ export function LivePage() {
       {stale && !state?.result && <StaleNote updatedAt={updatedAt!} now={now} />}
       {state ? (
         <>
-          <LiveScore state={state} events={events} roster={roster} names={names} />
+          {/* On a computer the live box sits in the side column instead. */}
+          <div className="lg:hidden">
+            <LiveScore state={state} events={events} roster={roster} names={names} />
+          </div>
           <TournamentChaseNeed
             tournamentId={match.tournament_id}
             matchId={match.id}
@@ -79,17 +84,31 @@ export function LivePage() {
         <p className="text-ink-muted px-4">The match hasn’t started yet.</p>
       )}
       {state && state.innings.length > 0 && (
-        <div className="flex flex-col gap-3 px-4">
-          <div className="grid lg:justify-start">
-            <ShareSummary match={match} events={events} result={state.result} />
+        // A computer: the tabs in one readable column, the match at a glance beside them.
+        <div className="flex flex-col gap-3 px-4 lg:flex-row lg:items-start lg:gap-8">
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
+            <div className="grid lg:justify-start">
+              <ShareSummary match={match} events={events} result={state.result} />
+            </div>
+            <ScorecardView
+              cards={cards}
+              match={match}
+              commentary={comms}
+              startOnCommentary
+              linkPlayers
+            />
           </div>
-          <ScorecardView
-            cards={scorecard(state.conditions, events, roster)}
-            match={match}
-            commentary={comms}
-            startOnCommentary
-            linkPlayers
-          />
+          <div className="hidden w-96 shrink-0 lg:block">
+            <MatchSide
+              match={match}
+              state={state}
+              events={events}
+              roster={roster}
+              names={names}
+              cards={cards}
+              lines={comms}
+            />
+          </div>
         </div>
       )}
       <PublicFooter>Scored live on</PublicFooter>

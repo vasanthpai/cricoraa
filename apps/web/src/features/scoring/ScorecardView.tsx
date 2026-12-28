@@ -198,82 +198,77 @@ function PlayerName({ id, name, link }: { id: string; name: string; link: boolea
 }
 
 function Card({ card, linkPlayers }: { card: InningsCard; linkPlayers: boolean }) {
-  // Wide screens: batting and bowling side by side, so no table stretches past easy reading.
   return (
-    <div className="flex flex-col gap-1 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-8">
-      <div className="flex min-w-0 flex-col">
-        <table className="w-full text-sm" aria-label={`${card.title} batting`}>
-          <thead>
-            <tr>
-              <th className={thLeft}>Batter</th>
-              <th className={th}>R</th>
-              <th className={th}>B</th>
-              <th className={th}>4s</th>
-              <th className={th}>6s</th>
-              <th className={th}>SR</th>
+    <>
+      <table className="w-full text-sm" aria-label={`${card.title} batting`}>
+        <thead>
+          <tr>
+            <th className={thLeft}>Batter</th>
+            <th className={th}>R</th>
+            <th className={th}>B</th>
+            <th className={th}>4s</th>
+            <th className={th}>6s</th>
+            <th className={th}>SR</th>
+          </tr>
+        </thead>
+        <tbody>
+          {card.batting.map((b) => (
+            <tr key={b.playerId} className="border-line border-t">
+              <td className="px-1 py-2 align-top">
+                <span className="font-semibold">
+                  <PlayerName id={b.playerId} name={b.name} link={linkPlayers} />
+                </span>
+                <HowOut parts={b.howOutParts} />
+              </td>
+              <td className={`${td} text-base font-bold`}>
+                {b.runs}
+                {b.notOut ? '*' : ''}
+              </td>
+              <td className={td}>{b.balls}</td>
+              <td className={td}>{b.fours}</td>
+              <td className={td}>{b.sixes}</td>
+              <td className={`${td} text-ink-muted`}>{b.strikeRate}</td>
             </tr>
-          </thead>
-          <tbody>
-            {card.batting.map((b) => (
-              <tr key={b.playerId} className="border-line border-t">
-                <td className="px-1 py-2 align-top">
-                  <span className="font-semibold">
-                    <PlayerName id={b.playerId} name={b.name} link={linkPlayers} />
-                  </span>
-                  <HowOut parts={b.howOutParts} />
-                </td>
-                <td className={`${td} text-base font-bold`}>
-                  {b.runs}
-                  {b.notOut ? '*' : ''}
-                </td>
-                <td className={td}>{b.balls}</td>
-                <td className={td}>{b.fours}</td>
-                <td className={td}>{b.sixes}</td>
-                <td className={`${td} text-ink-muted`}>{b.strikeRate}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          ))}
+        </tbody>
+      </table>
 
-        <dl className="flex flex-col text-sm">
-          <div className="border-line flex justify-between gap-2 border-t px-1 py-2">
-            <dt className="text-extra font-semibold">Extras</dt>
-            <dd className="text-extra font-score">{extrasText(card)}</dd>
+      <dl className="flex flex-col text-sm">
+        <div className="border-line flex justify-between gap-2 border-t px-1 py-2">
+          <dt className="text-extra font-semibold">Extras</dt>
+          <dd className="text-extra font-score">{extrasText(card)}</dd>
+        </div>
+        <div className="bg-surface-muted rounded-button flex items-baseline justify-between gap-2 px-2 py-2">
+          <dt className="font-display text-base font-bold">Total</dt>
+          <dd>
+            <span className="font-score text-base font-bold">
+              {card.runs}/{card.wickets}
+            </span>{' '}
+            <span className="text-ink-muted text-xs">
+              ({card.overs} ov, RR {card.runRate})
+            </span>
+          </dd>
+        </div>
+        {card.didNotBat.length > 0 && (
+          <div className="px-1 pt-3">
+            <dt className="inline font-semibold">{card.closed ? 'Did not bat' : 'Yet to bat'}: </dt>
+            <dd className="text-ink-muted inline">{card.didNotBat.join(', ')}</dd>
           </div>
-          <div className="bg-surface-muted rounded-button flex items-baseline justify-between gap-2 px-2 py-2">
-            <dt className="font-display text-base font-bold">Total</dt>
-            <dd>
-              <span className="font-score text-base font-bold">
-                {card.runs}/{card.wickets}
-              </span>{' '}
-              <span className="text-ink-muted text-xs">
-                ({card.overs} ov, RR {card.runRate})
-              </span>
+        )}
+        {card.fallOfWickets.length > 0 && (
+          <div className="px-1 pt-2">
+            <dt className="inline font-semibold">Fall of wickets: </dt>
+            <dd className="text-ink-muted inline">
+              {card.fallOfWickets
+                .map((f) => `${f.wicket}-${f.runs} (${f.name}, ${f.overs})`)
+                .join(', ')}
             </dd>
           </div>
-          {card.didNotBat.length > 0 && (
-            <div className="px-1 pt-3">
-              <dt className="inline font-semibold">
-                {card.closed ? 'Did not bat' : 'Yet to bat'}:{' '}
-              </dt>
-              <dd className="text-ink-muted inline">{card.didNotBat.join(', ')}</dd>
-            </div>
-          )}
-          {card.fallOfWickets.length > 0 && (
-            <div className="px-1 pt-2">
-              <dt className="inline font-semibold">Fall of wickets: </dt>
-              <dd className="text-ink-muted inline">
-                {card.fallOfWickets
-                  .map((f) => `${f.wicket}-${f.runs} (${f.name}, ${f.overs})`)
-                  .join(', ')}
-              </dd>
-            </div>
-          )}
-        </dl>
-      </div>
+        )}
+      </dl>
 
       {card.bowling.length > 0 && (
-        <table className="w-full text-sm" aria-label={`${card.title} bowling`}>
+        <table className="mt-1 w-full text-sm" aria-label={`${card.title} bowling`}>
           <thead>
             <tr>
               <th className={thLeft}>Bowler</th>
@@ -304,7 +299,7 @@ function Card({ card, linkPlayers }: { card: InningsCard; linkPlayers: boolean }
           </tbody>
         </table>
       )}
-    </div>
+    </>
   );
 }
 
@@ -317,16 +312,12 @@ function Overs({
 }) {
   if (card.overList.length === 0) return <p className="text-ink-muted text-sm">No balls yet.</p>;
   return (
-    // Wide screens: each over a tile in a grid, its total next to its balls.
-    <ol
-      className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-3 xl:grid-cols-3"
-      aria-label={`${card.title} overs`}
-    >
+    <ol className="flex flex-col" aria-label={`${card.title} overs`}>
       {[...card.overList].reverse().map((over) => (
         <li
           key={over.number}
           aria-label={`Over ${over.number}`}
-          className="border-line lg:rounded-card flex flex-col gap-2 border-t py-3 first:border-0 lg:border lg:px-3 lg:first:border"
+          className="border-line flex flex-col gap-2 border-t py-3 first:border-0"
         >
           <p className="flex justify-between text-sm">
             <span>

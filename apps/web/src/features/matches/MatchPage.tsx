@@ -7,6 +7,7 @@ import { loadEvents } from '../../lib/outbox';
 import { catchUpWithServer, readServerEvents } from '../../lib/sync-client';
 import { MatchBand } from '../live/MatchBand';
 import { matchContext } from '../live/match-band';
+import { MatchSide } from '../live/MatchSide';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
@@ -55,6 +56,10 @@ export function MatchPage() {
       // No batting order yet (the scorer picks batters as they come in), so sort by name.
       .sort((a, b) => a.players.name.localeCompare(b.players.name));
   const state = stateOf(conditions, events);
+  const roster = rosterOf(match.data);
+  const parsed = parsePlayingConditions(conditions);
+  const cards = scored ? scorecard(parsed, events, roster) : [];
+  const lines = scored ? commentary(parsed, events, roster) : [];
 
   return (
     <main className={PAGE}>
@@ -127,22 +132,29 @@ export function MatchPage() {
         />
       )}
       {scored && (
-        <section aria-label="Scorecard so far" className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-semibold">Scorecard</h2>
-            <ShareSummary match={match.data} events={events} result={state?.result ?? null} />
-          </div>
-          <ScorecardView
-            cards={scorecard(parsePlayingConditions(conditions), events, rosterOf(match.data))}
-            match={match.data}
-            startOnCommentary
-            commentary={commentary(
-              parsePlayingConditions(conditions),
-              events,
-              rosterOf(match.data),
-            )}
-          />
-        </section>
+        // A computer: the tabs in one readable column, the match at a glance beside them.
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8">
+          <section aria-label="Scorecard so far" className="flex min-w-0 flex-1 flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-semibold">Scorecard</h2>
+              <ShareSummary match={match.data} events={events} result={state?.result ?? null} />
+            </div>
+            <ScorecardView cards={cards} match={match.data} startOnCommentary commentary={lines} />
+          </section>
+          {state && (
+            <div className="hidden w-96 shrink-0 lg:block">
+              <MatchSide
+                match={match.data}
+                state={state}
+                events={events}
+                roster={roster}
+                names={namesOf(roster)}
+                cards={cards}
+                lines={lines}
+              />
+            </div>
+          )}
+        </div>
       )}
       {/* Before the first ball, the XIs; after it, the scorecard's Squads tab shows them. */}
       {!scored && toss && (
@@ -197,3 +209,6 @@ const stateOf = (conditions: PlayingConditions, events: MatchEvent[]) => {
   const replayed = replay(parsePlayingConditions(conditions), events);
   return replayed.ok ? replayed.value : null;
 };
+
+const namesOf = (roster: ReturnType<typeof rosterOf>) =>
+  Object.fromEntries([...roster.home.players, ...roster.away.players].map((p) => [p.id, p.name]));

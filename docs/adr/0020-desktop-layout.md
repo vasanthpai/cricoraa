@@ -33,4 +33,4 @@ With the Broadcast theme ([ADR 0025](0025-broadcast-theme-light-and-dark.md)), s
 ## Later change
 
 - 2026-12-28: the commentary moved from beside the scorecard into its own tab, the first one, where the match and live pages open. On a long match the side column ran far below the card. The feed shows 30 lines at a time and loads older ones while scrolling.
-- 2026-12-28: no tab stretches one column across a wide screen. The scorecard puts batting and bowling side by side in each innings, the overs are tiles in a grid (two or three across), the squads sit side by side, and text tabs (commentary, info) keep a readable width. Phones are unchanged.
+- 2026-12-28: no tab stretches one column across a wide screen. On the match and live pages the tabs stay one readable column (the scorecard as on a phone) and a side column beside them shows the live box (who is in, the bowler, this over), the latest balls, the top performers and the match details. Squads sit side by side. Chosen from a mockup of three directions. Phones are unchanged.
