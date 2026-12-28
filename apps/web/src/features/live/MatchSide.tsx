@@ -81,7 +81,7 @@ export function MatchSide({
           </ul>
         </Box>
       )}
-      <Box title="Match info">
+      <Box title="Match details">
         <p className="text-ink-muted leading-relaxed">
           {[
             parsePlayingConditions(match.playing_conditions).name,
