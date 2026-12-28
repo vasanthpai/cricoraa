@@ -1,5 +1,5 @@
 import { DEFAULT_THEME, themeMode } from '@cricoraa/themes';
-import { fitText, palette, wrapText } from './summary-card';
+import { drawBand, fitText, markedHeading, palette, tracking, type BandSize } from './summary-card';
 import type { MatchSummary } from './summary';
 
 /** The shape link previews show best (WhatsApp, Facebook, X). */
@@ -9,9 +9,25 @@ export const PREVIEW_HEIGHT = 630;
 export const PREVIEW_MAX_BYTES = 250_000;
 const PAD = 56;
 
+/** The preview's band: one line of teams, at a size that reads in a chat bubble. */
+const PREVIEW_BAND: BandSize = {
+  pad: PAD,
+  chipTop: 40,
+  chipHeight: 42,
+  chipText: 26,
+  titleGap: 70,
+  title: 64,
+  minTitle: 44,
+  titleLines: 1,
+  details: 28,
+  detailsGap: 44,
+  bottom: 34,
+};
+
 /**
- * The result at a glance for a link preview: the result, then each team's score. Always in the
- * default theme, so the preview doesn't depend on the scorer's phone (sunlight mode, say).
+ * The result at a glance for a link preview, in the app's look (A + F): the band, the result,
+ * then a score panel per team. Always in the default theme, so the preview doesn't depend on the
+ * scorer's phone (sunlight mode, say).
  */
 export function drawPreviewCard(canvas: HTMLCanvasElement, summary: MatchSummary): void {
   canvas.width = PREVIEW_WIDTH;
@@ -25,66 +41,73 @@ export function drawPreviewCard(canvas: HTMLCanvasElement, summary: MatchSummary
   const p = palette(themed);
   themed.remove();
   const inner = PREVIEW_WIDTH - PAD * 2;
+  const cased = (text: string) => (p.upper ? text.toUpperCase() : text);
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-
   ctx.fillStyle = p.bg;
   ctx.fillRect(0, 0, PREVIEW_WIDTH, PREVIEW_HEIGHT);
-  ctx.fillStyle = p.brand;
-  ctx.fillRect(0, 0, PREVIEW_WIDTH, 14);
 
-  // The result is what people look for; it may take two lines. The result and the scores sit
-  // together in the middle: measured first by drawing unseen, then drawn.
-  const rowHeight = 132;
-  const status = (top: number) =>
-    wrapText(ctx, summary.status, PAD, top, inner, { size: 60, weight: 800, family: p.font });
-  ctx.globalAlpha = 0;
-  const statusDepth = status(0);
-  ctx.globalAlpha = 1;
-  const blockHeight = 60 + statusDepth + 40 + rowHeight * 2 - 20;
-  const statusTop = 14 + (PREVIEW_HEIGHT - 14 - 72 - blockHeight) / 2 + 60;
-  ctx.fillStyle = summary.finished ? p.score : p.brand;
-  const top = status(statusTop) + 40;
+  const bandBottom = drawBand(
+    ctx,
+    p,
+    PREVIEW_WIDTH,
+    {
+      chip: summary.finished ? 'RESULT' : 'LIVE',
+      title: summary.heading,
+      details: summary.details || null,
+    },
+    PREVIEW_BAND,
+  );
 
+  // The result is what people look for; it may take two lines.
+  const statusBottom = markedHeading(ctx, p, summary.status, PAD, bandBottom + 62, inner, {
+    size: 46,
+    minSize: 34,
+    colour: summary.finished ? p.score : p.brand,
+  });
+
+  const footer = 52;
+  const gap = 14;
+  const top = statusBottom + 26;
+  const rowHeight = Math.min(92, (PREVIEW_HEIGHT - footer - top - gap) / 2);
   summary.sides.forEach((side, i) => {
-    const rowTop = top + i * rowHeight;
+    const rowTop = top + i * (rowHeight + gap);
+    ctx.save();
     ctx.beginPath();
-    ctx.roundRect(PAD, rowTop, inner, rowHeight - 20, 24);
-    ctx.fillStyle = p.surface;
-    ctx.fill();
-    ctx.strokeStyle = p.line;
-    ctx.lineWidth = 3;
-    ctx.stroke();
+    ctx.roundRect(PAD, rowTop, inner, rowHeight, p.radius);
+    ctx.clip();
+    ctx.fillStyle = p.panel;
+    ctx.fillRect(PAD, rowTop, inner, rowHeight);
+    ctx.fillStyle = p.panelBrand;
+    ctx.fillRect(PAD, rowTop, 10, rowHeight);
+    ctx.restore();
 
-    const baseline = rowTop + 76;
+    const baseline = rowTop + rowHeight / 2 + 18;
     const score = side.overs === null ? side.score : `${side.score} (${side.overs} ov)`;
-    ctx.font = `800 58px ${p.scoreFont}`;
+    ctx.font = `800 54px ${p.scoreFont}`;
     const scoreWidth = Math.min(ctx.measureText(score).width, inner * 0.5);
     ctx.textAlign = 'right';
-    ctx.fillStyle = side.overs === null ? p.inkMuted : p.score;
-    fitText(ctx, score, PAD + inner - 36, baseline, scoreWidth, {
-      size: 58,
+    ctx.fillStyle = side.overs === null ? p.panelMuted : p.panelScore;
+    fitText(ctx, score, PAD + inner - 32, baseline, scoreWidth, {
+      size: 54,
       weight: 800,
       family: p.scoreFont,
     });
     ctx.textAlign = 'left';
-    ctx.fillStyle = p.ink;
-    fitText(ctx, side.team, PAD + 36, baseline, inner - scoreWidth - 108, {
-      size: 50,
+    ctx.fillStyle = p.panelInk;
+    fitText(ctx, cased(side.team), PAD + 40, baseline, inner - scoreWidth - 100, {
+      size: 46,
       weight: 700,
-      family: p.font,
+      family: p.scoreFont,
     });
   });
 
   ctx.fillStyle = p.inkMuted;
-  ctx.font = `500 28px ${p.font}`;
-  fitText(ctx, summary.details, PAD, PREVIEW_HEIGHT - 30, inner - 300, {
-    size: 28,
-    family: p.font,
-  });
   ctx.textAlign = 'right';
-  ctx.font = `600 28px ${p.font}`;
-  ctx.fillText('Scored on Cricoraa', PAD + inner, PREVIEW_HEIGHT - 30);
+  ctx.font = `700 26px ${p.scoreFont}`;
+  tracking(ctx, 2);
+  ctx.fillText(cased('Scored on Cricoraa'), PAD + inner, PREVIEW_HEIGHT - 20);
+  tracking(ctx, 0);
 }
 
 /** As a JPEG small enough for WhatsApp: lower quality until it fits. */
