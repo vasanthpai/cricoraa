@@ -100,6 +100,8 @@ An innings closes automatically when the side is all out, the overs are complete
 
 Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result) · awarded · super over · boundary count · coin toss.
 
+Once there is a result the only event accepted is `playerOfMatch` (see [Tournament stats](#tournament-stats)); anything else fails with `matchComplete`.
+
 `inningsEnd { reason: 'abandoned' }` is also accepted with no innings in progress, before the first ball or between innings, and gives no result. `matchAwarded { winner, reason }` records a result decided off the field: `walkover` (the other side didn't turn up), `forfeit`, or `awarded` by the umpires or organizer (Law 16.3, e.g. a side refuses to play on). It is accepted before the first ball or during play, and the result is a win with margin `{ type: 'awarded', reason }`.
 
 The scoring screen offers these under **Rain or end the match**: declare (first innings only), no result, or either side gives up. The batting side giving up is `conceded`; the fielding side, or either side between innings, is a `forfeit`. A conceded match counts for NRR (the side that gave up faces its full quota); a forfeit doesn't. "Nobody can come in: all out" appears with the next-batter list when only retired-hurt batters are left.
@@ -182,8 +184,11 @@ Presets: `standard`, `icc` (wins before NRR) and `noShowPenalty` (awarded loss �
 | 3 wickets; 5 wickets     | 8; 16 (five instead of three)                              |
 | Runs saved               | 1 per run below the match's run rate for the balls bowled  |
 | Catch; run out; stumping | 8; 8; 12                                                   |
+| Win (`win`)              | 10, in the player of the match suggestion only             |
 
-Fast scoring and runs saved compare with the match's own run rate (both innings), so slow batting and expensive bowling cost points, and the score means the same in a T5 as in a T20. `matchStats` lists a match's players highest impact first: the player of the match suggestion.
+Fast scoring and runs saved compare with the match's own run rate (both innings), so slow batting and expensive bowling cost points, and the score means the same in a T5 as in a T20. `matchStats` lists a match's players highest impact first.
+
+**Player of the match** ([ADR 0032](adr/0032-player-of-the-match.md)): `suggestPlayerOfMatch(match, weights)` lists the players who took part by impact plus `win` for the winning side (none after a tie or no result); the first is the suggestion. The scorer names one with `playerOfMatch { playerId }`, the one event accepted after the result (before it: `noResultYet`). A later one replaces it, and undo takes it back first. An edit to an earlier ball keeps it while the match still has a result and drops it if the match reopens. Quick matches use the standard weights.
 
 **Leaderboards** (`leaderboard(players, kind, { minimums, limit })`): most runs (level: fewer balls), most wickets (level: better economy), strike rate and economy (only players over the minimums), most sixes, most dismissals (level: more catches) and impact. Players level on every count share a rank, and players level with the last row shown are shown too. `suggestAwards` takes the top of each board for best batter, bowler, fielder, strike rate, economy, most sixes and MVP; when players are level it suggests all of them and the organizer picks.
 

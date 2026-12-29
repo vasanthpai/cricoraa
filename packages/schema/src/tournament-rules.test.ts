@@ -81,6 +81,7 @@ describe('tournament rules', () => {
       catch: 8,
       runOut: 8,
       stumping: 12,
+      win: 10,
     });
   });
 

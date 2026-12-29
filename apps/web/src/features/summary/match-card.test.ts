@@ -16,6 +16,7 @@ const summary: MatchSummary = {
   details: 'Maidan · 22 Dec 2026',
   sides: [side('Lions', '60/3'), side('Tigers', '55/7')],
   superOver: null,
+  playerOfMatch: null,
 };
 const match = { visibility: 'public', created_by: 'me', assigned_scorer_id: null };
 

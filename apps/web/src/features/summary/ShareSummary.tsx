@@ -1,4 +1,4 @@
-import type { MatchResult } from '@cricoraa/engine';
+import { resolveEvents, type MatchResult } from '@cricoraa/engine';
 import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useCallback, useMemo, useState } from 'react';
 import { ImageShareSheet } from '../../components/ImageShareSheet';
@@ -30,7 +30,13 @@ export function ShareSummary({
   const [open, setOpen] = useState(false);
   const summary = useMemo(() => {
     const roster = rosterOf(match);
+    // The latest pick in effect: undo has already taken back any that were undone.
+    const resolved = resolveEvents(events);
+    const award = resolved.ok
+      ? resolved.value.findLast((e) => e.type === 'playerOfMatch')
+      : undefined;
     return matchSummary({
+      playerOfMatchId: award?.type === 'playerOfMatch' ? award.playerId : null,
       cards: scorecard(parsePlayingConditions(match.playing_conditions), events, roster),
       result,
       roster,

@@ -26,6 +26,7 @@ import {
 } from './overlay';
 import { Mark, Notice, Panel, Rows } from './overlay-parts';
 import { TableScene } from './TableScene';
+import { playerOfMatch } from '../live/match-band';
 import { useMoment } from './use-moment';
 import { useTournamentFigures } from './use-overlay-tournament';
 
@@ -571,11 +572,18 @@ function Result({
     `${p.name} (${p.team})`,
     p.figure,
   ]);
+  const award = playerOfMatch(state, roster);
   return (
     <Panel label={label} heading="Result">
       <p className="bg-accent text-accent-ink font-display px-9 py-5 text-6xl leading-none font-bold uppercase">
         {state.result ? resultText(state.result, roster) : ''}
       </p>
+      {award && (
+        <p className="bg-panel-row font-display px-9 py-4 text-4xl font-bold uppercase">
+          <span className="text-accent">Player of the match</span> {award.name}{' '}
+          <span className="text-panel-muted">({award.team})</span>
+        </p>
+      )}
       <div className="bg-panel flex flex-col gap-6 px-9 py-7">
         <div className="grid grid-cols-2 gap-12">
           {cards.map((c) => (

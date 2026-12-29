@@ -457,6 +457,8 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
       return 'strike swap';
     case 'matchAwarded':
       return 'match awarded';
+    case 'playerOfMatch':
+      return 'player of the match';
     case 'tieDecision':
       return last.decision === 'superOver'
         ? 'super over chosen'

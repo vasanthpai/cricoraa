@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchContext, statusLine, teamLines, type BandState } from './match-band';
+import { matchContext, playerOfMatch, statusLine, teamLines, type BandState } from './match-band';
 import { rosterOf } from './preview';
 
 const inn = (
@@ -75,6 +75,20 @@ describe('score band', () => {
     });
     expect(teamLines(s).some((l) => l.batting)).toBe(false);
     expect(statusLine(s, roster)).toBe('Tigers won by 6 wickets with 5 balls left');
+  });
+
+  it('names the player of the match once the scorer has', () => {
+    const named = {
+      ...roster,
+      away: { ...roster.away, players: [{ id: 'a1', name: 'Tarun' }] },
+    };
+    expect(playerOfMatch({}, named)).toBeNull();
+    expect(playerOfMatch({ playerOfMatch: 'a1' }, named)).toEqual({
+      name: 'Tarun',
+      team: 'Tigers',
+    });
+    // A player no longer in the XI (swapped out by support) is left out, not shown as an id.
+    expect(playerOfMatch({ playerOfMatch: 'x9' }, named)).toBeNull();
   });
 });
 

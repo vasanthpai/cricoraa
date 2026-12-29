@@ -2,7 +2,13 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { TeamBadge, type TeamLook } from '../../components/TeamBadge';
 import type { Roster } from '../scoring/session';
-import { statusLine, teamLines, type BandState, type MatchContext } from './match-band';
+import {
+  playerOfMatch,
+  statusLine,
+  teamLines,
+  type BandState,
+  type MatchContext,
+} from './match-band';
 
 /**
  * The top of a match page, like a TV score band: a row per team with its score, the batting
@@ -35,6 +41,7 @@ export function MatchBand({
 }) {
   const teams = { home, away };
   const status = statusLine(state, roster);
+  const award = playerOfMatch(state, roster);
   return (
     <section
       aria-label="Match score"
@@ -102,6 +109,15 @@ export function MatchBand({
           {status && (
             <p className="font-display text-panel-brand text-lg font-bold tracking-wide uppercase">
               {status}
+            </p>
+          )}
+          {award && (
+            <p className="text-sm">
+              <span className="text-panel-muted font-semibold tracking-wide uppercase">
+                Player of the match
+              </span>{' '}
+              <span className="font-bold">{award.name}</span>{' '}
+              <span className="text-panel-muted">{award.team}</span>
             </p>
           )}
         </div>

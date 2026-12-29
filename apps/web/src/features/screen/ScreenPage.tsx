@@ -13,6 +13,7 @@ import { partnership, playingXi, screenOf, type Moment } from '../overlay/overla
 import { useMoment } from '../overlay/use-moment';
 import { panelBallStyle } from '../scoring/describe-ball';
 import { rosterOf } from '../scoring/roster';
+import { playerOfMatch } from '../live/match-band';
 import { scorecard, type InningsCard } from '../scoring/scorecard';
 import { ballLog, resultText, scoreboard, thisOver, type Roster } from '../scoring/session';
 import { feedRows, lastWicket, screenOptions, type ScreenLayout } from './screen';
@@ -476,6 +477,7 @@ function Summary({
       ? `${roster[card.battingSide === 'home' ? 'away' : 'home'].name} need ${card.runs + 1} to win`
       : null;
   const top = topPerformers(cards, roster);
+  const award = playerOfMatch(state, roster);
   return (
     <>
       <div className="flex flex-1 flex-col justify-center gap-7 px-10 py-6">
@@ -485,6 +487,12 @@ function Summary({
         {state.result && (
           <p className="bg-accent text-accent-ink font-display m-0 self-start px-5 py-2.5 text-[3.4rem] leading-none font-extrabold uppercase">
             {resultText(state.result, roster)}
+          </p>
+        )}
+        {award && (
+          <p className="font-display m-0 text-[2.4rem] font-bold uppercase">
+            <span className="text-accent">Player of the match</span> {award.name}{' '}
+            <span className="text-panel-muted">({award.team})</span>
           </p>
         )}
         <div className="grid grid-cols-2 gap-12">

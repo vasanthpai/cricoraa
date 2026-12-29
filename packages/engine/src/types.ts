@@ -110,6 +110,8 @@ export interface MatchState {
   decision?: MatchDecision | null;
   /** With `tieDecidedBy: 'scorer'`. Optional so older snapshots still read. */
   tieChoices?: TieChoice[];
+  /** Named by the scorer after the result (ADR 0032). Optional so older snapshots still read. */
+  playerOfMatch?: string;
   result: MatchResult | null;
 }
 

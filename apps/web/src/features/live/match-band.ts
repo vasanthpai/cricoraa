@@ -16,6 +16,8 @@ export type BandState = {
     closed: unknown;
   }[];
   result: MatchResult | null;
+  /** Named by the scorer after the result (ADR 0032). */
+  playerOfMatch?: string;
 };
 
 export type TeamLine = {
@@ -58,6 +60,20 @@ export function statusLine(state: BandState | null, roster: Roster): string | nu
   if (inn.ballsLimit === null) return `${prefix}${name} need ${need} to win`;
   const balls = inn.ballsLimit - inn.legalBalls;
   return `${prefix}${name} need ${need} from ${balls} ${balls === 1 ? 'ball' : 'balls'}`;
+}
+
+/** The player of the match and their team, once the scorer has named one. */
+export function playerOfMatch(
+  state: Pick<BandState, 'playerOfMatch'> | null,
+  roster: Roster,
+): { name: string; team: string } | null {
+  const id = state?.playerOfMatch;
+  if (!id) return null;
+  for (const side of ['home', 'away'] as const) {
+    const player = roster[side].players.find((p) => p.id === id);
+    if (player) return { name: player.name, team: roster[side].name };
+  }
+  return null;
 }
 
 /** The tag above the teams: the tournament (a link where the viewer can open it), or a quick match. */
