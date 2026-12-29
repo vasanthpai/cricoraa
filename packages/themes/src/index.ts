@@ -85,6 +85,9 @@ export const TOKEN_NAMES = [
   'panel-six',
   'panel-wicket',
   'panel-row',
+  // The two sides in match charts: told apart by colour-blind readers too (#68).
+  'chart-home',
+  'chart-away',
 ] as const;
 
 /** Shape and type tokens every theme must define. */
@@ -134,6 +137,9 @@ export const CONTRAST_PAIRS: { text: string; on: string; min: number }[] = [
   { text: 'panel-score', on: 'panel', min: 3 },
   { text: 'panel-extra', on: 'panel', min: 4.5 },
   { text: 'six', on: 'surface', min: 4.5 },
+  // Chart lines and bars are graphics: 3:1 against the surface they sit on.
+  { text: 'chart-home', on: 'surface', min: 3 },
+  { text: 'chart-away', on: 'surface', min: 3 },
   // Filled balls in the score panel carry the panel's own colour as text.
   { text: 'panel', on: 'panel-four', min: 4.5 },
   { text: 'panel', on: 'panel-six', min: 4.5 },
