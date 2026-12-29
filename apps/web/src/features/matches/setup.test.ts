@@ -10,6 +10,7 @@ import {
   conditionsFrom,
   describeConditions,
   rulesFormFor,
+  rulesFormOf,
   togglePlayer,
   xiProblem,
   xisClash,
@@ -31,6 +32,7 @@ describe('rulesFormFor', () => {
       limitOvers: true,
       bowlersAllowedMore: [],
       partOverCountsAsOver: true,
+      onTie: 'ask',
     });
   });
 
@@ -41,8 +43,22 @@ describe('rulesFormFor', () => {
 
 describe('conditionsFrom', () => {
   it('returns the preset unchanged when nothing was edited', () => {
-    const result = conditionsFrom('t20', rulesFormFor('t20'));
+    const result = conditionsFrom('t20', { ...rulesFormFor('t20'), onTie: 'superOver' });
     expect(result).toEqual({ ok: true, value: getPreset('t20') });
+  });
+
+  it('asks the scorer on a tie by default, without making the format custom (ADR 0030)', () => {
+    const result = conditionsFrom('t20', rulesFormFor('t20'));
+    expect(result).toEqual({
+      ok: true,
+      value: { ...getPreset('t20'), superOverOnTie: false, tieDecidedBy: 'scorer' },
+    });
+    const tied = conditionsFrom('t5', { ...rulesFormFor('t5'), onTie: 'tie' });
+    expect(tied.ok && [tied.value.superOverOnTie, tied.value.tieDecidedBy]).toEqual([
+      false,
+      'rules',
+    ]);
+    if (result.ok) expect(rulesFormOf(result.value).onTie).toBe('ask');
   });
 
   it('applies the edits and marks the format as custom', () => {

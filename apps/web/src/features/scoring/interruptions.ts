@@ -143,6 +143,14 @@ export function endings(state: MatchState, roster: Roster): Ending[] {
           : { type: 'matchAwarded', winner: other(side), reason: 'forfeit' },
     });
   }
+  // The umpires or the organizer decide (Law 16.3): a side refuses to play on, a dispute.
+  for (const side of ['home', 'away'] as const) {
+    options.push({
+      key: `awarded-${side}`,
+      label: `Award the match to ${roster[side].name}`,
+      event: { type: 'matchAwarded', winner: side, reason: 'awarded' },
+    });
+  }
   return options.flatMap((option): Ending[] => {
     const r = applyEvent(state, option.event as ScoringEvent);
     if (!r.ok) return [];

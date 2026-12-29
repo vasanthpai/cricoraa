@@ -76,6 +76,8 @@ export type ResultMargin =
   | { type: 'superOver'; round: number }
   /** Super over tied; decided by most boundaries (fours and sixes) in the whole match. */
   | { type: 'boundaryCount' }
+  /** A tie the scorer settled with a coin toss (`tieDecision`). */
+  | { type: 'coinToss' }
   /** Decided off the field: walkover, forfeit or awarded (`matchAwarded`). */
   | { type: 'awarded'; reason: AwardReason };
 
@@ -87,6 +89,10 @@ export type MatchResult =
 
 export type MatchDecision =
   { type: 'abandoned' } | { type: 'awarded'; winner: TeamSide; reason: AwardReason };
+
+/** The scorer's answer to each tie in turn: the match, then any tied super over. */
+export type TieChoice =
+  { decision: 'superOver' } | { decision: 'tie' } | { decision: 'coinToss'; winner: TeamSide };
 
 export interface MatchState {
   conditions: PlayingConditions;
@@ -102,6 +108,8 @@ export interface MatchState {
    * or awarded to a side. Optional so snapshots stored before it existed still read.
    */
   decision?: MatchDecision | null;
+  /** With `tieDecidedBy: 'scorer'`. Optional so older snapshots still read. */
+  tieChoices?: TieChoice[];
   result: MatchResult | null;
 }
 

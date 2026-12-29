@@ -174,7 +174,7 @@ async function makeTap(page: Page, tap: Tap) {
       await page.getByRole('button', { name: 'Penalty runs' }).click();
       return page.getByRole('button', { name: new RegExp(`^5 to ${escape(tap.team)}`) }).click();
     case 'revise': {
-      await page.getByRole('button', { name: 'Rain or early finish' }).click();
+      await page.getByRole('button', { name: 'Rain or end the match' }).click();
       const form = page.getByRole('form', { name: 'Change overs' });
       await form.getByLabel('Overs per innings').fill(String(tap.overs));
       if (tap.target !== null) await form.getByLabel('Target').fill(String(tap.target));

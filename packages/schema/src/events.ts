@@ -134,6 +134,17 @@ export const MatchAwardedEventSchema = z.object({
 export type AwardReason = z.infer<typeof MatchAwardedEventSchema>['reason'];
 
 /**
+ * The scorer settles a level finish (with `tieDecidedBy: 'scorer'`): play a super over, leave
+ * the match tied, or name the side that won a coin toss. A tied super over asks again.
+ */
+export const TieDecisionEventSchema = z.object({
+  type: z.literal('tieDecision'),
+  decision: z.enum(['superOver', 'tie', 'coinToss']),
+  /** With `coinToss`: the side that won it. */
+  winner: TeamSideSchema.optional(),
+});
+
+/**
  * The umpire says the other batter is facing (a scorer can't see every crossing): swap the
  * ends without a delivery. Later balls record their striker, so replay checks the swap.
  */
@@ -154,6 +165,7 @@ export const ScoringEventSchema = z.discriminatedUnion('type', [
   ReviseInningsEventSchema,
   SwapStrikeEventSchema,
   MatchAwardedEventSchema,
+  TieDecisionEventSchema,
 ]);
 export type ScoringEvent = z.infer<typeof ScoringEventSchema>;
 export type ScoringEventInput = z.input<typeof ScoringEventSchema>;

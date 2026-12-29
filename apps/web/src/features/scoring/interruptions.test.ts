@@ -170,6 +170,8 @@ describe('endings', () => {
       abandoned: 'The match ends: No result.',
       'gaveUp-home': 'The match ends: Tigers won: Lions forfeited.',
       'gaveUp-away': 'The match ends: Lions won: Tigers forfeited.',
+      'awarded-home': 'The match ends: Lions were awarded the match.',
+      'awarded-away': 'The match ends: Tigers were awarded the match.',
     });
   });
 
@@ -179,6 +181,8 @@ describe('endings', () => {
       abandoned: 'The match ends: No result.',
       'gaveUp-home': 'The match ends: Tigers won: Lions conceded.',
       'gaveUp-away': 'The match ends: Lions won: Tigers forfeited.',
+      'awarded-home': 'The match ends: Lions were awarded the match.',
+      'awarded-away': 'The match ends: Tigers were awarded the match.',
     });
   });
 

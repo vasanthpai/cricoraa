@@ -9,6 +9,7 @@ import {
   selectAll,
   togglePlayer,
   xiFromLast,
+  type OnTie,
   type RulesField,
   type RulesForm,
   type Side,
@@ -224,6 +225,16 @@ const TOGGLE_FIELDS: { field: RulesField; label: string }[] = [
   { field: 'lastManStanding', label: 'Last man stands (bats alone)' },
 ];
 
+const ON_TIE: { value: OnTie; label: string; hint: string }[] = [
+  {
+    value: 'ask',
+    label: 'The scorer chooses',
+    hint: 'Super over, tie or coin toss, decided at the ground',
+  },
+  { value: 'superOver', label: 'Super over', hint: 'Another if the super over is tied' },
+  { value: 'tie', label: 'Match tied', hint: 'Both sides share the points' },
+];
+
 export function FormatStep({
   presetKey,
   rules,
@@ -321,6 +332,24 @@ export function FormatStep({
                     />
                   </label>
                 ))}
+                <fieldset className={row}>
+                  <legend className="float-left mb-2 w-full font-semibold">
+                    When scores are level
+                  </legend>
+                  <div className="flex flex-col gap-2">
+                    {ON_TIE.map(({ value, label, hint }) => (
+                      <Choice
+                        key={value}
+                        name={`${radioName}-tie`}
+                        checked={rules.onTie === value}
+                        onChange={() => onRules({ ...rules, onTie: value })}
+                        hint={hint}
+                      >
+                        {label}
+                      </Choice>
+                    ))}
+                  </div>
+                </fieldset>
               </>
             )}
           </div>

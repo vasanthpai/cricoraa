@@ -1,6 +1,7 @@
 import { applyEvent, type MatchState } from '@cricoraa/engine';
 import type { BallEvent, DismissalKind, MatchEvent, TeamSide } from '@cricoraa/schema';
 import { useMemo, useState, type ReactNode } from 'react';
+import { TieSheet } from './TieSheet';
 import { Link, useParams } from 'react-router';
 import {
   ballEvent,
@@ -324,6 +325,13 @@ function Scorer({ session }: { session: ScoringSession }) {
             )}
           </>
         )}
+        {!interrupted && step.kind === 'tie' && (
+          <TieSheet
+            roster={roster}
+            again={(state.innings.at(-1)?.superOver ?? null) !== null}
+            onDecide={(event, message) => void record(event, message)}
+          />
+        )}
         {!interrupted && step.kind === 'openers' && (
           <OpenersPicker
             key={state.innings.length}
@@ -364,7 +372,7 @@ function Scorer({ session }: { session: ScoringSession }) {
               onClick={() => setInterrupting(true)}
               className="text-ink-muted min-h-11 text-sm font-semibold"
             >
-              Rain or early finish
+              Rain or end the match
             </button>
           </div>
         )}

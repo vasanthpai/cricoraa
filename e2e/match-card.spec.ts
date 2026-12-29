@@ -23,8 +23,8 @@ test('a finished public match gets a card for its link preview', async ({ page, 
   await expect(page.getByText('✓ Synced')).toBeVisible();
   expect((await request.head(card)).status()).not.toBe(200);
 
-  await tap(page, 'Rain or early finish');
-  const sheet = region(page, 'Rain or early finish');
+  await tap(page, 'Rain or end the match');
+  const sheet = region(page, 'Rain or end the match');
   await sheet.getByRole('button', { name: /^No result/ }).click();
   await sheet.getByRole('button', { name: 'Confirm' }).click();
   await expect(page.getByText('No result').first()).toBeVisible();

@@ -27,8 +27,52 @@ export function computeResult(state: MatchState): MatchResult | null {
 
   if (!second || second.closed === null || first.closed === null) return null;
   const main = mainResult(c, first, second);
-  if (main.kind !== 'tie' || !c.superOverOnTie) return main;
+  if (main.kind !== 'tie') return main;
+  if (c.tieDecidedBy === 'scorer') return scorerTieResult(state, main);
+  if (!c.superOverOnTie) return main;
   return superOverResult(state);
+}
+
+/** Each tie in turn takes the scorer's choice; a super over chosen and won decides it. */
+function scorerTieResult(state: MatchState, main: MatchResult): MatchResult | null {
+  const choices = state.tieChoices ?? [];
+  for (let k = 0; ; k++) {
+    const choice = choices[k];
+    if (!choice) return null;
+    if (choice.decision === 'tie') return k === 0 ? main : { kind: 'tie' };
+    if (choice.decision === 'coinToss') {
+      return { kind: 'win', winner: choice.winner, margin: { type: 'coinToss' } };
+    }
+    const round = k + 1;
+    const [a, b] = state.innings.filter((i) => i.superOver === round);
+    if (!a || !b || a.closed === null || b.closed === null) return null;
+    if (a.runs !== b.runs) {
+      const winner = a.runs > b.runs ? a.battingSide : b.battingSide;
+      return { kind: 'win', winner, margin: { type: 'superOver', round } };
+    }
+  }
+}
+
+/** How many level finishes there have been: the match, then each tied super over chosen. */
+function tiesSoFar(state: MatchState): number {
+  const [first, second] = state.innings.filter((i) => i.superOver === null);
+  if (!first || !second || first.closed === null || second.closed === null) return 0;
+  if (mainResult(state.conditions, first, second).kind !== 'tie') return 0;
+  const choices = state.tieChoices ?? [];
+  let ties = 1;
+  for (let round = 1; choices[round - 1]?.decision === 'superOver'; round++) {
+    const [a, b] = state.innings.filter((i) => i.superOver === round);
+    if (!a || !b || a.closed === null || b.closed === null || a.runs !== b.runs) break;
+    ties++;
+  }
+  return ties;
+}
+
+/** The scorer must now say how a tie is settled (`tieDecision`) before play can go on. */
+export function awaitingTieDecision(state: MatchState): boolean {
+  if (state.conditions.tieDecidedBy !== 'scorer' || state.result !== null) return false;
+  if (state.innings.at(-1)?.closed === null) return false;
+  return tiesSoFar(state) > (state.tieChoices ?? []).length;
 }
 
 /** Super overs in order: the first untied one decides; a tied one follows `ifTiedAgain`. */

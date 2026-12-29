@@ -79,6 +79,12 @@ export const PlayingConditionsSchema = z
     /** A tied match goes to a super over (rules below). */
     superOverOnTie: z.boolean().default(false),
 
+    /**
+     * Who settles a tie: `rules` (the setting above, as the organizer chose) or `scorer`, who is
+     * asked at the time: a super over, leave it a tie, or a coin toss (ADR 0030).
+     */
+    tieDecidedBy: z.enum(['rules', 'scorer']).default('rules'),
+
     /** Super-over rules, chosen by the organizer. Defaults follow ICC playing conditions. */
     superOver: z
       .object({

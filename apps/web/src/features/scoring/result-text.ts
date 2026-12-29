@@ -30,6 +30,8 @@ export function resultText(
       return `${winner} won the super over`;
     case 'boundaryCount':
       return `${winner} won on boundary count`;
+    case 'coinToss':
+      return `${winner} won on the coin toss`;
     case 'awarded': {
       const loser = roster[other(result.winner)].name;
       if (m.reason === 'walkover') return `${winner} won: walkover (${loser} did not play)`;
