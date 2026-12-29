@@ -1,27 +1,34 @@
 import { replay, type MatchState } from '@cricoraa/engine';
 import { parsePlayingConditions, type MatchEvent, type PlayingConditions } from '@cricoraa/schema';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { TeamBadge } from '../../components/TeamBadge';
 import { matchContext } from '../live/match-band';
 import { topPerformers } from '../live/match-side';
 import { useLiveMatch } from '../live/use-live-match';
 import type { MatchDetails } from '../matches/api';
-import { battingFigures, bowlingFigures, careerBallsPerOver } from '../players/career';
+import { battingFigures, bowlingFigures, careerBallsPerOver, type Figure } from '../players/career';
 import { usePlayerPage } from '../players/api';
 import { panelBallStyle } from '../scoring/describe-ball';
 import { rosterOf } from '../scoring/roster';
 import { scorecard, type InningsCard } from '../scoring/scorecard';
+import { battingFirst } from '../matches/setup';
 import { ballLog, resultText, scoreboard, thisOver, type Roster } from '../scoring/session';
 import {
   durationOf,
   newMoments,
   overlayOptions,
+  partnership,
+  playingXi,
   screenOf,
   shownCount,
   type Moment,
   type OverlayLayout,
+  type Partnership,
 } from './overlay';
+import { Mark, Notice, Panel, Rows } from './overlay-parts';
+import { TableScene } from './TableScene';
+import { useTournamentFigures } from './use-overlay-tournament';
 
 /**
  * The streaming overlay (ADR 0029): a page OBS shows as a Browser Source over the camera. The
@@ -48,7 +55,8 @@ export function OverlayPage() {
           page, then reload this source.
         </Notice>
       )}
-      {live.status === 'ready' && live.loaded && (
+      {live.status === 'ready' && options.show === 'table' && <TableScene match={live.match} />}
+      {live.status === 'ready' && live.loaded && options.show === 'score' && (
         <Overlay
           match={live.match}
           events={live.events}
@@ -57,14 +65,6 @@ export function OverlayPage() {
         />
       )}
     </div>
-  );
-}
-
-function Notice({ children }: { children: ReactNode }) {
-  return (
-    <p className="bg-panel text-panel-ink fixed bottom-8 left-8 max-w-xl px-6 py-4 text-xl">
-      {children}
-    </p>
   );
 }
 
@@ -140,6 +140,7 @@ function Overlay({
   }, [conditions, shown]);
   const moment = useMoment(conditions, shown, roster);
   const cards = useMemo(() => scorecard(conditions, shown, roster), [conditions, shown, roster]);
+  const stand = useMemo(() => partnership(conditions, shown, roster), [conditions, shown, roster]);
   const screen = screenOf(state);
   const tournament = matchContext({
     tournamentId: match.tournament_id,
@@ -149,6 +150,7 @@ function Overlay({
   const label = match.tournament_id ? tournament.label : conditions.name;
 
   if (screen === 'waiting' || !state) {
+    if (match.toss) return <BeforeMatch match={match} label={label} />;
     return <Notice>{label} · waiting for the first ball</Notice>;
   }
   if (screen === 'break')
@@ -165,6 +167,7 @@ function Overlay({
       match={match}
       label={label}
       layout={layout}
+      stand={stand}
     />
   );
   return (
@@ -184,14 +187,6 @@ function Overlay({
   );
 }
 
-function Mark() {
-  return (
-    <span className="bg-panel text-panel-ink font-display px-2.5 py-0.5 text-sm font-bold tracking-wide uppercase">
-      Scored on Cricoraa
-    </span>
-  );
-}
-
 function Score({
   state,
   cards,
@@ -200,6 +195,7 @@ function Score({
   match,
   label,
   layout,
+  stand,
 }: {
   state: MatchState;
   cards: InningsCard[];
@@ -208,6 +204,7 @@ function Score({
   match: MatchDetails;
   label: string;
   layout: OverlayLayout;
+  stand: Partnership | null;
 }) {
   const board = scoreboard(state)!;
   const inn = state.innings.at(-1)!;
@@ -250,6 +247,9 @@ function Score({
       <span className="font-display text-4xl leading-none font-bold">{board.runRate}</span>
     </>
   );
+  // Shown once the pair has faced a ball: "0 (0)" says nothing.
+  const standText =
+    stand && (stand.runs > 0 || stand.balls > 0) ? `${stand.runs} (${stand.balls})` : null;
   const balls = (
     <ol className="flex gap-2" aria-label="This over">
       {over.map((b, i) => (
@@ -290,6 +290,12 @@ function Score({
           <div className="border-panel-row flex flex-col gap-1.5 border-t pt-3">
             {batter(inn.strikerId, true)}
             {batter(inn.nonStrikerId, false)}
+            {standText && (
+              <p className="text-panel-muted flex justify-between text-xl font-semibold">
+                <span>Partnership</span>
+                <span>{standText}</span>
+              </p>
+            )}
             {bowler && (
               <p className="text-panel-muted flex justify-between text-xl font-semibold">
                 <span>{bowler.name}</span>
@@ -325,6 +331,13 @@ function Score({
 
   return (
     <section aria-label="Score" className="fixed inset-x-[3.75rem] bottom-[2.6rem]">
+      {standText && (
+        <p className="bg-panel-row text-panel-ink font-display absolute bottom-full left-[8.6rem] flex gap-3 px-5 py-1 text-xl uppercase">
+          <span className="text-panel-muted">Partnership</span>
+          <b>{standText}</b>
+          <span className="text-panel-muted normal-case">{stand!.names.join(' & ')}</span>
+        </p>
+      )}
       <div className="text-panel-ink flex h-[8.6rem] items-stretch">
         <div className="bg-brand flex w-[8.6rem] items-center justify-center">
           <TeamBadge team={team[board.battingSide]} size="lg" />
@@ -429,6 +442,7 @@ function PlayerCard({
   match: MatchDetails;
 }) {
   const page = usePlayerPage(moment.playerId);
+  const tournament = useTournamentFigures(match.tournament_id, match.id);
   const team = moment.side === 'home' ? match.home : match.away;
   const player = page.data?.player;
   const career = page.data?.career ?? null;
@@ -444,12 +458,18 @@ function PlayerCard({
   const wanted = batting
     ? ['Runs', 'Average', 'Strike rate', 'Highest']
     : ['Wickets', 'Economy', 'Best', 'Overs'];
-  const figures = career
-    ? ((batting
-        ? battingFigures(career)
-        : bowlingFigures(career, careerBallsPerOver(page.data?.appearances ?? []))) ?? [])
-    : [];
-  const shown = wanted.flatMap((label) => figures.filter((f) => f.label === label));
+  const figuresOf = (
+    p: Parameters<typeof battingFigures>[0] | null | undefined,
+    ballsPerOver: number,
+  ): Figure[] => (p ? ((batting ? battingFigures(p) : bowlingFigures(p, ballsPerOver)) ?? []) : []);
+  const pick = (figures: Figure[]) =>
+    wanted.flatMap((label) => figures.filter((f) => f.label === label));
+  // In a tournament its own figures come first: that's what the commentators talk about.
+  const inTournament = tournament.data?.players.find((p) => p.playerId === moment.playerId);
+  const tournamentShown = pick(figuresOf(inTournament, match.playing_conditions.ballsPerOver ?? 6));
+  const careerShown = pick(figuresOf(career, careerBallsPerOver(page.data?.appearances ?? [])));
+  const shown = tournamentShown.length > 0 ? tournamentShown : careerShown;
+  const tournamentName = match.tournaments?.name ?? 'the tournament';
   const initials = moment.name
     .split(/\s+/)
     .map((w) => w[0])
@@ -482,6 +502,12 @@ function PlayerCard({
           {line && <span className="text-panel-muted text-2xl">{line}</span>}
         </div>
       </div>
+      {tournamentShown.length > 0 && (
+        <p className="bg-panel-row font-display text-panel-muted px-7 pt-3 text-lg uppercase">
+          In {tournamentName} · {inTournament!.matches} match
+          {inTournament!.matches === 1 ? '' : 'es'}
+        </p>
+      )}
       {shown.length > 0 && (
         <div className="bg-panel-row grid grid-cols-4 gap-4 px-7 py-4">
           {shown.map((f) => (
@@ -496,7 +522,9 @@ function PlayerCard({
         {[
           today && `Today ${today}`,
           career
-            ? `Career on Cricoraa · ${career.matches} match${career.matches === 1 ? '' : 'es'}`
+            ? tournamentShown.length > 0
+              ? `${career.matches} match${career.matches === 1 ? '' : 'es'} on Cricoraa`
+              : `Career on Cricoraa · ${career.matches} match${career.matches === 1 ? '' : 'es'}`
             : page.isPending
               ? null
               : 'First match on Cricoraa',
@@ -504,49 +532,6 @@ function PlayerCard({
           .filter(Boolean)
           .join(' · ') || '\u00a0'}
       </p>
-    </div>
-  );
-}
-
-function Panel({
-  label,
-  heading,
-  children,
-}: {
-  label: string;
-  heading: string;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      aria-label={heading}
-      className="text-panel-ink motion-safe:animate-overlay-in fixed top-[10rem] left-1/2 flex w-[77rem] -translate-x-1/2 flex-col"
-    >
-      <div className="bg-brand text-brand-ink flex justify-between px-7 py-3">
-        <span className="font-display text-2xl font-bold uppercase">{label}</span>
-        <span className="font-display text-2xl font-bold uppercase">{heading}</span>
-      </div>
-      {children}
-      <div className="flex justify-end pt-2">
-        <Mark />
-      </div>
-    </section>
-  );
-}
-
-function Rows({ title, rows }: { title: string; rows: [string, string][] }) {
-  return (
-    <div>
-      <p className="font-display text-panel-muted pb-1 text-xl uppercase">{title}</p>
-      {rows.map(([name, figure]) => (
-        <p
-          key={name}
-          className="border-panel-row flex justify-between border-t py-2.5 text-2xl font-semibold"
-        >
-          <span>{name}</span>
-          <span>{figure}</span>
-        </p>
-      ))}
     </div>
   );
 }
@@ -633,6 +618,40 @@ function Result({
           ))}
         </div>
         {top.length > 0 && <Rows title="Top performers" rows={top} />}
+      </div>
+    </Panel>
+  );
+}
+
+/** Before the first ball: who won the toss and both playing XIs. */
+function BeforeMatch({ match, label }: { match: MatchDetails; label: string }) {
+  const toss = match.toss!;
+  const team = { home: match.home, away: match.away };
+  const first = battingFirst(toss);
+  const sides = [first, first === 'home' ? 'away' : 'home'] as const;
+  return (
+    <Panel label={label} heading="Before the match">
+      <p className="bg-accent text-accent-ink font-display px-9 py-4 text-4xl font-bold uppercase">
+        {team[toss.winner].name} won the toss and chose to {toss.choice}
+      </p>
+      <div className="bg-panel grid grid-cols-2 gap-12 px-9 py-7">
+        {sides.map((side) => (
+          <div key={side} className="flex flex-col gap-3">
+            <p className="flex items-center gap-4">
+              <TeamBadge team={team[side]} size="lg" />
+              <span className="font-display text-5xl leading-none font-bold uppercase">
+                {team[side].name}
+              </span>
+            </p>
+            <ol className="columns-2 gap-8 text-2xl font-semibold">
+              {playingXi(match.match_players, team[side].id).map((name) => (
+                <li key={name} className="border-panel-row break-inside-avoid border-t py-2">
+                  {name}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
     </Panel>
   );

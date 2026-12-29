@@ -64,58 +64,64 @@ export function useTournamentStats(
     // A new ball changes the key: keep showing the last figures (and any half-typed award form
     // under them) while the new ones are worked out.
     placeholderData: keepPreviousData,
-    queryFn: async (): Promise<TournamentStats> => {
-      const played = fixtures.filter((f) => f.state && f.state.innings.length > 0);
-      const [events, players] = await Promise.all([
-        allPages((from, to) =>
-          client()
-            .from('match_events')
-            .select('match_id, seq, payload, matches!inner(tournament_id)')
-            .eq('matches.tournament_id', t.id)
-            .order('match_id')
-            .order('seq')
-            .range(from, to),
-        ),
-        allPages((from, to) =>
-          client()
-            .from('match_players')
-            .select('match_id, team_id, is_keeper, players(id, name), matches!inner(tournament_id)')
-            .eq('matches.tournament_id', t.id)
-            .order('match_id')
-            .order('player_id')
-            .range(from, to),
-        ),
-      ]);
-      const byMatch = new Map<string, MatchEvent[]>();
-      for (const row of events) {
-        const list = byMatch.get(row.match_id) ?? [];
-        list.push(parseMatchEvent(row.payload));
-        byMatch.set(row.match_id, list);
-      }
-      const names = new Map<string, string>();
-      for (const row of players) if (row.players) names.set(row.players.id, row.players.name);
-
-      const matches: StatsMatch[] = played.map((f) => {
-        const keepers: Partial<Record<TeamSide, string>> = {};
-        for (const row of players) {
-          if (row.match_id !== f.id || !row.is_keeper || !row.players) continue;
-          if (row.team_id === f.home_team_id) keepers.home = row.players.id;
-          if (row.team_id === f.away_team_id) keepers.away = row.players.id;
-        }
-        return {
-          id: f.id,
-          teams: { home: f.home_team_id, away: f.away_team_id },
-          // The snapshot carries the Playing Conditions the match was played under.
-          conditions: f.state!.conditions,
-          events: byMatch.get(f.id) ?? [],
-          keepers,
-        };
-      });
-      const r = tournamentStats(matches, t.rules.awards.impact);
-      if (!r.ok) throw new Error(r.error.message);
-      return { ...r.value, names };
-    },
+    queryFn: () => fetchTournamentStats(t, fixtures),
   });
+}
+
+/** Works out the stats of the fixtures played so far, from every ball. */
+export async function fetchTournamentStats(
+  t: Pick<TournamentDetails, 'id' | 'rules'>,
+  fixtures: readonly Fixture[],
+): Promise<TournamentStats> {
+  const played = fixtures.filter((f) => f.state && f.state.innings.length > 0);
+  const [events, players] = await Promise.all([
+    allPages((from, to) =>
+      client()
+        .from('match_events')
+        .select('match_id, seq, payload, matches!inner(tournament_id)')
+        .eq('matches.tournament_id', t.id)
+        .order('match_id')
+        .order('seq')
+        .range(from, to),
+    ),
+    allPages((from, to) =>
+      client()
+        .from('match_players')
+        .select('match_id, team_id, is_keeper, players(id, name), matches!inner(tournament_id)')
+        .eq('matches.tournament_id', t.id)
+        .order('match_id')
+        .order('player_id')
+        .range(from, to),
+    ),
+  ]);
+  const byMatch = new Map<string, MatchEvent[]>();
+  for (const row of events) {
+    const list = byMatch.get(row.match_id) ?? [];
+    list.push(parseMatchEvent(row.payload));
+    byMatch.set(row.match_id, list);
+  }
+  const names = new Map<string, string>();
+  for (const row of players) if (row.players) names.set(row.players.id, row.players.name);
+
+  const matches: StatsMatch[] = played.map((f) => {
+    const keepers: Partial<Record<TeamSide, string>> = {};
+    for (const row of players) {
+      if (row.match_id !== f.id || !row.is_keeper || !row.players) continue;
+      if (row.team_id === f.home_team_id) keepers.home = row.players.id;
+      if (row.team_id === f.away_team_id) keepers.away = row.players.id;
+    }
+    return {
+      id: f.id,
+      teams: { home: f.home_team_id, away: f.away_team_id },
+      // The snapshot carries the Playing Conditions the match was played under.
+      conditions: f.state!.conditions,
+      events: byMatch.get(f.id) ?? [],
+      keepers,
+    };
+  });
+  const r = tournamentStats(matches, t.rules.awards.impact);
+  if (!r.ok) throw new Error(r.error.message);
+  return { ...r.value, names };
 }
 
 const awardKeys = (tournamentId: string) => ['tournaments', 'awards', tournamentId] as const;

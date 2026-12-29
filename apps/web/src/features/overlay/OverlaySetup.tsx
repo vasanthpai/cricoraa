@@ -1,16 +1,17 @@
 import { useId, useState } from 'react';
-import { MAX_DELAY_SECONDS, overlayLink, type OverlayLayout } from './overlay';
+import { MAX_DELAY_SECONDS, overlayLink, type OverlayLayout, type OverlayShow } from './overlay';
 
 /**
  * The link for OBS: pick the layout and the stream's delay, copy, and add it as a Browser Source.
  * Only for public matches, since the overlay reads the same public feed as viewers.
  */
-export function OverlaySetup({ matchId }: { matchId: string }) {
+export function OverlaySetup({ matchId, tournament }: { matchId: string; tournament: boolean }) {
+  const [show, setShow] = useState<OverlayShow>('score');
   const [layout, setLayout] = useState<OverlayLayout>('bar');
   const [delay, setDelay] = useState(0);
   const [copied, setCopied] = useState(false);
   const delayId = useId();
-  const link = overlayLink(window.location.origin, matchId, { layout, delaySeconds: delay });
+  const link = overlayLink(window.location.origin, matchId, { layout, delaySeconds: delay, show });
 
   const copy = async () => {
     try {
@@ -30,31 +31,30 @@ export function OverlaySetup({ matchId }: { matchId: string }) {
           Add this link in OBS as a Browser Source, 1920 × 1080. The score shows over your camera
           picture with a see-through background.
         </p>
-        <fieldset className="flex flex-wrap gap-2">
-          <legend className="mb-1 font-semibold">Layout</legend>
-          {(
-            [
+        {tournament && (
+          <Choice
+            legend="Scene"
+            name="overlay-show"
+            value={show}
+            onChange={setShow}
+            options={[
+              ['score', 'Score over the play'],
+              ['table', 'Points table'],
+            ]}
+          />
+        )}
+        {show === 'score' && (
+          <Choice
+            legend="Layout"
+            name="overlay-layout"
+            value={layout}
+            onChange={setLayout}
+            options={[
               ['bar', 'Bar along the bottom'],
               ['corner', 'Box in the corner'],
-            ] as const
-          ).map(([value, label]) => (
-            <label
-              key={value}
-              className={`rounded-button flex min-h-11 cursor-pointer items-center gap-2 border px-3 ${
-                layout === value ? 'border-brand' : 'border-line'
-              }`}
-            >
-              <input
-                type="radio"
-                name="overlay-layout"
-                value={value}
-                checked={layout === value}
-                onChange={() => setLayout(value)}
-              />
-              {label}
-            </label>
-          ))}
-        </fieldset>
+            ]}
+          />
+        )}
         <label htmlFor={delayId} className="flex flex-col gap-1">
           <span className="font-semibold">Delay, in seconds</span>
           <span className="text-ink-muted">
@@ -85,10 +85,60 @@ export function OverlaySetup({ matchId }: { matchId: string }) {
             {copied ? 'Copied' : 'Copy link'}
           </button>
         </div>
+        <figure className="flex flex-col gap-1">
+          {/* The real overlay, small: it sizes itself to its frame as it does to the OBS source. */}
+          <iframe
+            key={link}
+            src={link}
+            title="Overlay preview"
+            loading="lazy"
+            className="bg-hero border-line aspect-video w-full border"
+          />
+          <figcaption className="text-ink-muted">
+            Preview, live: the dark background stands in for your camera picture.
+          </figcaption>
+        </figure>
         <a href={link} target="_blank" rel="noreferrer" className="text-brand font-semibold">
           Open the overlay in a new tab ›
         </a>
       </div>
     </details>
+  );
+}
+
+function Choice<T extends string>({
+  legend,
+  name,
+  value,
+  onChange,
+  options,
+}: {
+  legend: string;
+  name: string;
+  value: T;
+  onChange: (value: T) => void;
+  options: readonly (readonly [T, string])[];
+}) {
+  return (
+    <fieldset className="flex flex-wrap gap-2">
+      <legend className="mb-1 font-semibold">{legend}</legend>
+      {options.map(([option, label]) => (
+        <label
+          key={option}
+          className={`rounded-button flex min-h-11 cursor-pointer items-center gap-2 border px-3 ${
+            value === option ? 'border-brand' : 'border-line'
+          }`}
+        >
+          <input
+            type="radio"
+            name={name}
+            value={option}
+            checked={value === option}
+            onChange={() => onChange(option)}
+          />
+          {label}
+        </label>
+      ))}
+    </fieldset>
   );
 }

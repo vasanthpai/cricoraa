@@ -158,30 +158,32 @@ export function usePublicTournament(slug: string) {
 const POLL_MS = 60_000;
 
 /** The tournament's fixtures in match order, each with its match state so far. */
+export async function fetchFixtures(tournamentId: string) {
+  const { data, error } = await client()
+    .from('matches')
+    .select(
+      `id, status, toss, round, match_number, scheduled_at, ground, stage_id, group_id,
+       bracket_key, assigned_scorer_id,
+       home_team_id, away_team_id, match_snapshots(state)`,
+    )
+    .eq('tournament_id', tournamentId)
+    .order('match_number', { ascending: true });
+  if (error) throw error;
+  return data.map(({ match_snapshots, ...f }) => ({
+    ...f,
+    // Written by submit-events from the same engine's replay.
+    state: (match_snapshots?.state ?? null) as unknown as MatchState | null,
+  }));
+}
+
 export function useFixtures(tournamentId: string) {
   return useQuery({
     queryKey: tournamentKeys.fixtures(tournamentId),
-    queryFn: async () => {
-      const { data, error } = await client()
-        .from('matches')
-        .select(
-          `id, status, toss, round, match_number, scheduled_at, ground, stage_id, group_id,
-           bracket_key, assigned_scorer_id,
-           home_team_id, away_team_id, match_snapshots(state)`,
-        )
-        .eq('tournament_id', tournamentId)
-        .order('match_number', { ascending: true });
-      if (error) throw error;
-      return data.map(({ match_snapshots, ...f }) => ({
-        ...f,
-        // Written by submit-events from the same engine's replay.
-        state: (match_snapshots?.state ?? null) as unknown as MatchState | null,
-      }));
-    },
+    queryFn: () => fetchFixtures(tournamentId),
     refetchInterval: POLL_MS,
   });
 }
-export type Fixture = NonNullable<ReturnType<typeof useFixtures>['data']>[number];
+export type Fixture = Awaited<ReturnType<typeof fetchFixtures>>[number];
 
 /** Realtime filters take at most this many ids; the poll covers the rest. */
 const MAX_WATCHED = 100;
