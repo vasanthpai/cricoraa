@@ -1,5 +1,6 @@
 import {
   applyEvent,
+  awaitingTieDecision,
   formatOvers,
   resolveEvents,
   runRate,
@@ -37,6 +38,8 @@ export type Step =
   | { kind: 'batter' }
   | { kind: 'bowler' }
   | { kind: 'ball' }
+  /** Scores level and the scorer settles it: a super over, a tie or a coin toss (ADR 0030). */
+  | { kind: 'tie' }
   /** `result` is null only if no innings can start and the engine has no result. */
   | { kind: 'finished'; result: MatchResult | null };
 
@@ -60,6 +63,7 @@ function sidesThatCanBat(state: MatchState): TeamSide[] {
 
 export function nextStep(state: MatchState, battingFirst: TeamSide): Step {
   if (state.result) return { kind: 'finished', result: state.result };
+  if (awaitingTieDecision(state)) return { kind: 'tie' };
   const inn = state.innings.at(-1);
   if (!inn || inn.closed !== null) {
     const sides = sidesThatCanBat(state);
@@ -453,6 +457,12 @@ export function lastEventLabel(events: readonly MatchEvent[], names: Names): str
       return 'strike swap';
     case 'matchAwarded':
       return 'match awarded';
+    case 'tieDecision':
+      return last.decision === 'superOver'
+        ? 'super over chosen'
+        : last.decision === 'tie'
+          ? 'tie accepted'
+          : 'coin toss';
     case 'reviseInnings':
       return 'overs change';
     case 'inningsEnd':

@@ -24,9 +24,9 @@ export function InterruptionSheet({
   };
 
   return (
-    <section aria-label="Rain or early finish" className="flex flex-col gap-5">
+    <section aria-label="Rain or end the match" className="flex flex-col gap-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold">Rain or early finish</h2>
+        <h2 className="text-lg font-bold">Rain or end the match</h2>
         <button
           type="button"
           onClick={ending ? () => setEnding(null) : onDone}

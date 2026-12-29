@@ -79,8 +79,8 @@ test('what a team needs: before the match and at the innings break', async ({ pa
   await open('Eagles', 'Tigers');
   await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
   await page.getByRole('button', { name: 'Four, 4 runs', exact: true }).click();
-  await page.getByRole('button', { name: 'Rain or early finish' }).click();
-  const sheet = region(page, 'Rain or early finish');
+  await page.getByRole('button', { name: 'Rain or end the match' }).click();
+  const sheet = region(page, 'Rain or end the match');
   await sheet.getByRole('button', { name: /declare/ }).click();
   await sheet.getByRole('button', { name: 'Confirm' }).click();
 

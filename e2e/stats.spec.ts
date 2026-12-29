@@ -67,11 +67,11 @@ test('stats, awards and the tournament summary', async ({ page, request, browser
   await open(first, second);
   await tap(page, 'Four, 4 runs');
   await tap(page, 'Four, 4 runs');
-  await tap(page, 'Rain or early finish');
-  await region(page, 'Rain or early finish')
+  await tap(page, 'Rain or end the match');
+  await region(page, 'Rain or end the match')
     .getByRole('button', { name: /declare/ })
     .click();
-  await region(page, 'Rain or early finish').getByRole('button', { name: 'Confirm' }).click();
+  await region(page, 'Rain or end the match').getByRole('button', { name: 'Confirm' }).click();
   await open(second, first);
   await tap(page, 'Six, 6 runs');
   await tap(page, 'Four, 4 runs');

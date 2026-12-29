@@ -6,7 +6,7 @@ import type {
   TeamSide,
 } from '@cricoraa/schema';
 import { bowlerOverLimitError } from './bowler-limits';
-import { computeResult } from './result';
+import { awaitingTieDecision, computeResult } from './result';
 import {
   fail,
   ok,
@@ -14,6 +14,7 @@ import {
   type EngineResult,
   type InningsState,
   type MatchState,
+  type TieChoice,
 } from './types';
 
 export function createMatch(conditions: PlayingConditions): MatchState {
@@ -95,6 +96,21 @@ export function applyEvent(state: MatchState, event: ScoringEvent): EngineResult
         swapStrike(inn);
         return ok(next);
       });
+    case 'tieDecision': {
+      if (!awaitingTieDecision(next)) {
+        return fail('notTied', 'There is no tie to settle now.');
+      }
+      if (event.decision === 'coinToss' && !event.winner) {
+        return fail('coinTossWinner', 'Say which side won the coin toss.');
+      }
+      const choice: TieChoice =
+        event.decision === 'coinToss'
+          ? { decision: 'coinToss', winner: event.winner! }
+          : { decision: event.decision };
+      next.tieChoices = [...(next.tieChoices ?? []), choice];
+      next.result = computeResult(next);
+      return ok(next);
+    }
     case 'matchAwarded':
       next.decision = { type: 'awarded', winner: event.winner, reason: event.reason };
       next.result = computeResult(next);
@@ -204,13 +220,19 @@ function nextSuperOver(
 ): { round: number; battingSide: TeamSide; first: boolean } | null {
   const c = state.conditions;
   const last = state.innings.at(-1);
-  if (!c.superOverOnTie || !last) return null;
+  const scorer = c.tieDecidedBy === 'scorer';
+  if ((!c.superOverOnTie && !scorer) || !last) return null;
   const played = state.innings.filter((i) => i.superOver !== null).length;
   if (played % 2 === 1) {
     const battingSide = last.battingSide === 'home' ? 'away' : 'home';
     return { round: last.superOver!, battingSide, first: false };
   }
   const round = played / 2 + 1;
+  // The scorer chose each super over; the organizer's repeat rules don't apply.
+  if (scorer) {
+    const chosen = state.tieChoices?.[round - 1]?.decision === 'superOver';
+    return chosen ? { round, battingSide: last.battingSide, first: true } : null;
+  }
   if (round > 1 && c.superOver.ifTiedAgain !== 'repeat') return null;
   if (c.superOver.maxSuperOvers !== null && round > c.superOver.maxSuperOvers) return null;
   return { round, battingSide: last.battingSide, first: true };
@@ -259,6 +281,9 @@ function startInnings(
     return fail('inningsInProgress', 'The current innings has not finished.');
   }
   const isSuperOver = state.innings.length >= 2 * c.inningsPerSide;
+  if (isSuperOver && awaitingTieDecision(state)) {
+    return fail('tieUndecided', 'The match is tied: choose a super over, a tie or a coin toss.');
+  }
   const next = isSuperOver ? nextSuperOver(state) : null;
   if (isSuperOver && !next) {
     return fail('noMoreInnings', 'All innings have been played.');

@@ -36,6 +36,7 @@ Any **combination** of supported options needs no code. A new **kind** of rule n
 | `superOver.ifTiedAgain`                        | `repeat` (default), `tie` or `boundaryCount`                                                                                                                                                                                                                                                  |
 | `superOver.maxSuperOvers`                      | with `repeat`: cap before calling it a tie (`null` = none)                                                                                                                                                                                                                                    |
 | `superOver.sameBowlerAgain`                    | bowler of a super over may bowl the next one for that side (default no)                                                                                                                                                                                                                       |
+| `tieDecidedBy`                                 | `rules` (default: the settings above decide) or `scorer`: a tie waits for the scorer's `tieDecision` (super over, tie or coin toss) ([ADR 0030](adr/0030-the-scorer-settles-a-tie.md))                                                                                                        |
 
 ## Supported deliveries
 
@@ -71,11 +72,19 @@ The scorer sees a before → after preview of every total and figure that change
 
 When the match is tied and `superOverOnTie` is on, the result waits for a super over. The side that batted second bats first; in each repeat the side that batted second in the previous super over bats first. A super-over innings ends after `superOver.wickets` wickets, its overs, or when the target (first super-over score + 1) is reached. If it is tied again the organizer's `ifTiedAgain` applies: `repeat` (up to `maxSuperOvers`), `tie`, or `boundaryCount` (fours and sixes by batters across the whole match, super overs included; level is a tie). Unless `sameBowlerAgain` is on, whoever bowled the previous super over for a side can't bowl the next one. Rain revisions don't apply to super overs. The result is `win` with margin `{ type: 'superOver', round }` or `{ type: 'boundaryCount' }`.
 
+With `tieDecidedBy: 'scorer'` a level finish waits for `tieDecision { decision, winner? }` instead ([ADR 0030](adr/0030-the-scorer-settles-a-tie.md)):
+
+- `superOver` lets the next super over start, under the super-over rules above. A tied super over asks again; `ifTiedAgain` and `maxSuperOvers` don't apply.
+- `tie` ends the match tied.
+- `coinToss` with `winner` is a win with margin `{ type: 'coinToss' }`.
+
+It is refused when nothing is waiting to be settled (`notTied`) or a coin toss has no winner (`coinTossWinner`). A super over started before the choice is refused (`tieUndecided`).
+
 ## Rain-reduced matches
 
 A `reviseInnings { overs, target? }` event records the umpires' revision. It can come before the match, during an innings or between innings, and applies to the current innings and every one after it. `overs` can't be fewer than the overs already bowled (equal ends the innings at once) or more than the match allows. `target` is only accepted for the chase; the engine applies it and does not compute DLS. Bowler limits scale with the overs, rounded up (20 overs / 4 each → 10 overs / 2 each; 12 overs → 3 each). Against a revised target the result compares the chase with the target (defeat by `target − 1 − runs`, tie on `target − 1`) and carries `revisedTarget: true`. Revised overs must be whole overs for now.
 
-On the scoring screen this is **Rain or early finish**, which shows what the change leads to before it is saved. Once there is a target, the screen always records it with the new overs, even when the number is the same, so net run rate counts the side batting first over the chase's overs.
+On the scoring screen this is **Rain or end the match**, which shows what the change leads to before it is saved. Once there is a target, the screen always records it with the new overs, even when the number is the same, so net run rate counts the side batting first over the chase's overs.
 
 ## Penalty runs
 
@@ -89,11 +98,11 @@ A `swapStrike` event swaps the striker and non-striker without a delivery, for w
 
 An innings closes automatically when the side is all out, the overs are complete or the target is reached. If a retired-hurt batter can't return and nobody else is left to bat, the scorer ends the innings with `inningsEnd { reason: 'allOut' }`; the engine accepts it only in that situation.
 
-Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result) · awarded.
+Win by runs · win by wickets (with balls remaining) · tie · conceded · abandoned (no result) · awarded · super over · boundary count · coin toss.
 
 `inningsEnd { reason: 'abandoned' }` is also accepted with no innings in progress, before the first ball or between innings, and gives no result. `matchAwarded { winner, reason }` records a result decided off the field: `walkover` (the other side didn't turn up), `forfeit`, or `awarded` by the umpires or organizer (Law 16.3, e.g. a side refuses to play on). It is accepted before the first ball or during play, and the result is a win with margin `{ type: 'awarded', reason }`.
 
-The scoring screen offers these under **Rain or early finish**: declare (first innings only), no result, or either side gives up. The batting side giving up is `conceded`; the fielding side, or either side between innings, is a `forfeit`. A conceded match counts for NRR (the side that gave up faces its full quota); a forfeit doesn't. "Nobody can come in: all out" appears with the next-batter list when only retired-hurt batters are left.
+The scoring screen offers these under **Rain or end the match**: declare (first innings only), no result, or either side gives up. The batting side giving up is `conceded`; the fielding side, or either side between innings, is a `forfeit`. A conceded match counts for NRR (the side that gave up faces its full quota); a forfeit doesn't. "Nobody can come in: all out" appears with the next-batter list when only retired-hurt batters are left.
 
 ## Points and NRR
 

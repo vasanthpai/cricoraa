@@ -160,6 +160,14 @@ export function commentary(
         text: `${plural(event.runs, 'penalty run')} to ${roster[event.side].name}.`,
         score,
       });
+    } else if (event.type === 'tieDecision' && event.decision !== 'tie') {
+      add({
+        kind: 'info',
+        text:
+          event.decision === 'superOver'
+            ? 'Scores level: the teams play a super over.'
+            : 'Scores level: a coin toss decides it.',
+      });
     } else if (event.type === 'reviseInnings') {
       const target = event.target === undefined ? '' : ` The target is now ${event.target}.`;
       add({

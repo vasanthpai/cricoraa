@@ -114,6 +114,7 @@ export async function fetchTournament(key: 'id' | 'slug', value: string) {
             ...(ownConditions ?? conditions),
             ...(saved.kind === 'knockout' && {
               superOverOnTie: saved.settings.ifTied === 'superOver',
+              tieDecidedBy: 'rules' as const,
             }),
           },
           entrants: [...stage.stage_entrants]

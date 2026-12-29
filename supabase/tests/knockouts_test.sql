@@ -2,7 +2,7 @@
 -- Run with `supabase test db`.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(25);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'organizer@example.com'),
@@ -127,6 +127,9 @@ select public.start_fixture(
 select is(
   (select playing_conditions ->> 'superOverOnTie' from public.matches where bracket_key = 'F'),
   'false', 'the stage''s tie rule is frozen at the toss');
+select is(
+  (select playing_conditions ->> 'tieDecidedBy' from public.matches where bracket_key = 'F'),
+  'rules', 'a knockout tie follows the stage, not the scorer');
 select is(
   (select public.stage_conditions(league) ->> 'superOverOnTie' from ids), 'false',
   'a league stage keeps the format''s own rule');

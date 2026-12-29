@@ -30,13 +30,22 @@ export type RulesForm = {
   bowlersAllowedMore: { bowlers: string; maxOvers: string }[];
   /** A bowler who bowls part of an over has used a whole over of their limit. */
   partOverCountsAsOver: boolean;
+  /** When scores are level: ask the scorer then, play a super over, or call it a tie. */
+  onTie: OnTie;
 };
+export type OnTie = 'ask' | 'superOver' | 'tie';
 export type RulesField = keyof RulesForm;
 
 const text = (value: number | null) => (value === null ? '' : String(value));
 
+/** A new match or tournament asks the scorer on a tie: grounds settle ties in different ways. */
 export function rulesFormFor(presetKey: PresetKey): RulesForm {
-  return rulesFormOf(getPreset(presetKey));
+  return { ...rulesFormOf(getPreset(presetKey)), onTie: 'ask' };
+}
+
+function onTieOf(c: Pick<PlayingConditions, 'superOverOnTie' | 'tieDecidedBy'>): OnTie {
+  if (c.tieDecidedBy === 'scorer') return 'ask';
+  return c.superOverOnTie ? 'superOver' : 'tie';
 }
 
 const CUSTOM = ' (custom)';
@@ -69,6 +78,7 @@ export function rulesFormOf(preset: PlayingConditions): RulesForm {
       maxOvers: text(row.maxOvers),
     })),
     partOverCountsAsOver: preset.partOverCountsAsOver,
+    onTie: onTieOf(preset),
   };
 }
 
@@ -123,7 +133,12 @@ export function conditionsFrom(presetKey: PresetKey, form: RulesForm): Condition
           .map((phase) => ({ ...phase, toOver: Math.min(phase.toOver, oversPerInnings) }))
       : preset.powerplays,
   };
+  // Settling a tie is about the day, not the format: it doesn't make the format "custom".
   const custom = JSON.stringify(edited) !== JSON.stringify(preset);
+  Object.assign(edited, {
+    superOverOnTie: form.onTie === 'superOver',
+    tieDecidedBy: form.onTie === 'ask' ? 'scorer' : 'rules',
+  });
 
   const parsed = PlayingConditionsSchema.safeParse({
     ...edited,

@@ -48,6 +48,8 @@ function stepWords(e: ScoringEvent, state: MatchState | null, names: Names): str
       return 'a change of strike';
     case 'matchAwarded':
       return 'the awarded result';
+    case 'tieDecision':
+      return 'how the tie was settled';
   }
 }
 

@@ -1,4 +1,11 @@
-import { applyEvent, createMatch, replay, resolveEvents, type MatchState } from '@cricoraa/engine';
+import {
+  applyEvent,
+  awaitingTieDecision,
+  createMatch,
+  replay,
+  resolveEvents,
+  type MatchState,
+} from '@cricoraa/engine';
 import type {
   BallEvent,
   MatchEvent,
@@ -139,6 +146,7 @@ export function planEdit(request: EditRequest): EditPlan {
       event.type !== 'inningsStart' &&
       event.type !== 'reviseInnings' &&
       event.type !== 'matchAwarded' &&
+      event.type !== 'tieDecision' &&
       !(event.type === 'inningsEnd' && event.reason === 'abandoned' && inn.closed !== null);
     if (state.result !== null || (innEvent && inn.closed !== null)) {
       if (event.type === 'ball') removed += 1;
@@ -269,6 +277,13 @@ export function planEdit(request: EditRequest): EditPlan {
       }
       case 'retire': {
         const r = apply({ ...event, playerId: renamed(event.playerId)! });
+        if (!r.ok) return { kind: 'blocked', reason: `${r.error.message} ${UNDO_HINT}` };
+        break;
+      }
+      case 'tieDecision': {
+        // The edit settled the match another way: the scorer's tie choice is no longer needed.
+        if (!awaitingTieDecision(state)) break;
+        const r = apply(event);
         if (!r.ok) return { kind: 'blocked', reason: `${r.error.message} ${UNDO_HINT}` };
         break;
       }
