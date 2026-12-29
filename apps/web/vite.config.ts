@@ -117,7 +117,7 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
-        // Admin, blog and the streaming overlay are useless offline: phones don't download them
+        // Admin, blog, the streaming overlay and the big screen are useless offline: phones don't download them
         // with the app.
         // PostBody holds what the admin editor and the blog pages share.
         globIgnores: [
@@ -126,6 +126,8 @@ export default defineConfig({
           '**/BlogPages-*.js',
           '**/PostBody-*.js',
           '**/OverlayPage-*.js',
+          '**/ScreenPage-*.js',
+          '**/Printables-*.js',
         ],
       },
     }),

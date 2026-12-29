@@ -1,5 +1,5 @@
 import { replay, type MatchState } from '@cricoraa/engine';
-import { parsePlayingConditions, type MatchEvent, type PlayingConditions } from '@cricoraa/schema';
+import { parsePlayingConditions, type MatchEvent } from '@cricoraa/schema';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { TeamBadge } from '../../components/TeamBadge';
@@ -15,8 +15,6 @@ import { scorecard, type InningsCard } from '../scoring/scorecard';
 import { battingFirst } from '../matches/setup';
 import { ballLog, resultText, scoreboard, thisOver, type Roster } from '../scoring/session';
 import {
-  durationOf,
-  newMoments,
   overlayOptions,
   partnership,
   playingXi,
@@ -28,6 +26,7 @@ import {
 } from './overlay';
 import { Mark, Notice, Panel, Rows } from './overlay-parts';
 import { TableScene } from './TableScene';
+import { useMoment } from './use-moment';
 import { useTournamentFigures } from './use-overlay-tournament';
 
 /**
@@ -89,32 +88,6 @@ function useShownEvents(events: MatchEvent[], delayMs: number): MatchEvent[] {
 
   const shown = delayMs === 0 ? events.length : Math.min(count, events.length);
   return useMemo(() => events.slice(0, shown), [events, shown]);
-}
-
-/** One banner or card at a time, in order, each for its own time on screen. */
-function useMoment(
-  conditions: PlayingConditions,
-  shown: MatchEvent[],
-  roster: Roster,
-): Moment | null {
-  const [queue, setQueue] = useState<Moment[]>([]);
-  // How far the effective events have been announced; null until the first look.
-  const announced = useRef<number | null>(null);
-
-  useEffect(() => {
-    const r = newMoments(conditions, shown, roster, announced.current ?? Number.MAX_SAFE_INTEGER);
-    announced.current = r.resolvedLength;
-    // A burst (a delay catching up, a reconnect) keeps only the latest few.
-    if (r.moments.length > 0) setQueue((q) => [...q, ...r.moments].slice(-4));
-  }, [conditions, shown, roster]);
-
-  const current = queue[0] ?? null;
-  useEffect(() => {
-    if (!current) return;
-    const timer = setTimeout(() => setQueue((q) => q.slice(1)), durationOf(current));
-    return () => clearTimeout(timer);
-  }, [current]);
-  return current;
 }
 
 function Overlay({
