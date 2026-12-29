@@ -22,4 +22,9 @@ Local tournaments stream on YouTube and Facebook with OBS, and often pay someone
 
 - The overlay works for any public match, quick or tournament, from the first ball.
 - Organizers need a computer running OBS. Phone streaming apps vary; we test the common ones and say which work.
-- Next, in a second step: a setup screen with a live preview, a card before the match (toss and Playing XIs), a partnership strip, the points table between innings, and tournament figures on the player cards.
+- The second step (2026-12-29) added:
+  - a live preview in the setup box: the real overlay page in a small frame, since it sizes itself to whatever holds it
+  - before the first ball, the toss and both playing XIs
+  - a partnership strip, once the pair has faced a ball
+  - the points table as its own scene, `?show=table`, so the streamer cuts to it in OBS when they choose. It shows the match's own group, or for a knockout the latest table with both teams in it, and follows the results as they come in.
+  - tournament figures on the player cards. They cover the tournament's earlier matches, are worked out once when the overlay opens (not every ball, which would download the whole tournament's balls each time), and are shown ahead of career figures when there are any.

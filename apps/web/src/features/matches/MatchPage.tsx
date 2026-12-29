@@ -98,7 +98,12 @@ export function MatchPage() {
                 <p className="text-ink-muted text-sm">Anyone with the link can watch live.</p>
                 <ShareLiveLink matchId={match.data.id} text={`${home.name} v ${away.name}, live`} />
               </div>
-              {(mine || asSupport) && <OverlaySetup matchId={match.data.id} />}
+              {(mine || asSupport) && (
+                <OverlaySetup
+                  matchId={match.data.id}
+                  tournament={match.data.tournament_id !== null}
+                />
+              )}
             </>
           ) : (
             <p className="text-ink-muted text-sm">Only you can see this match.</p>

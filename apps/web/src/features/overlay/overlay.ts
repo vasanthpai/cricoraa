@@ -1,11 +1,14 @@
-import { replay, resolveEvents, type MatchState } from '@cricoraa/engine';
+import { applyEvent, createMatch, replay, resolveEvents, type MatchState } from '@cricoraa/engine';
 import type { MatchEvent, PlayingConditions, TeamSide } from '@cricoraa/schema';
 import { commentary, type CommentaryLine } from '../commentary/commentary';
 import { scorecard } from '../scoring/scorecard';
 import type { Roster } from '../scoring/session';
+import type { GroupTable } from '../tournaments/table';
 
 export type OverlayLayout = 'bar' | 'corner';
-export type OverlayOptions = { layout: OverlayLayout; delaySeconds: number };
+/** The score over the play, or the points table as a scene of its own. */
+export type OverlayShow = 'score' | 'table';
+export type OverlayOptions = { layout: OverlayLayout; delaySeconds: number; show: OverlayShow };
 
 /** A stream runs 10–30 seconds behind; two minutes covers the slowest. */
 export const MAX_DELAY_SECONDS = 120;
@@ -16,12 +19,14 @@ export function overlayOptions(search: string): OverlayOptions {
   const layout = params.get('layout') === 'corner' ? 'corner' : 'bar';
   const delay = Math.round(Number(params.get('delay') ?? 0));
   const delaySeconds = Number.isFinite(delay) ? Math.min(Math.max(delay, 0), MAX_DELAY_SECONDS) : 0;
-  return { layout, delaySeconds };
+  const show = params.get('show') === 'table' ? 'table' : 'score';
+  return { layout, delaySeconds, show };
 }
 
 export function overlayLink(origin: string, matchId: string, options: OverlayOptions): string {
   const params = new URLSearchParams();
-  if (options.layout !== 'bar') params.set('layout', options.layout);
+  if (options.show === 'table') params.set('show', 'table');
+  else if (options.layout !== 'bar') params.set('layout', options.layout);
   if (options.delaySeconds > 0) params.set('delay', String(options.delaySeconds));
   const query = params.toString();
   return `${origin}/overlay/${matchId}${query ? `?${query}` : ''}`;
@@ -191,4 +196,85 @@ export function screenOf(state: MatchState | null): Screen {
   const inn = state.innings.at(-1);
   if (!inn) return 'waiting';
   return inn.closed !== null ? 'break' : 'live';
+}
+
+export type Partnership = { runs: number; balls: number; names: [string, string] };
+
+/**
+ * The stand between the two batters in now: every run while they were together (extras too, as
+ * scorebooks count them) and the legal balls. It starts again at a wicket, a retirement or a new
+ * innings: whenever the pair changes.
+ */
+export function partnership(
+  conditions: PlayingConditions,
+  events: readonly MatchEvent[],
+  roster: Roster,
+): Partnership | null {
+  const resolved = resolveEvents(events);
+  if (!resolved.ok) return null;
+  let state = createMatch(conditions);
+  let stand = { pair: '', runs: 0, balls: 0 };
+  for (const event of resolved.value) {
+    const r = applyEvent(state, event);
+    if (!r.ok) break;
+    const sameInnings = r.value.innings.length === state.innings.length;
+    const was = state.innings.at(-1);
+    const now = r.value.innings.at(-1);
+    state = r.value;
+    if (!now) continue;
+    // A wicket ball's runs still belong to the stand it ended.
+    if (sameInnings && was && event.type === 'ball') {
+      stand.runs += now.runs - was.runs;
+      stand.balls += now.legalBalls - was.legalBalls;
+    }
+    const pair = [now.strikerId, now.nonStrikerId].sort().join('|');
+    if (!sameInnings || pair !== stand.pair) stand = { pair, runs: 0, balls: 0 };
+  }
+  const inn = state.innings.at(-1);
+  if (!inn?.strikerId || !inn.nonStrikerId || inn.closed !== null) return null;
+  const names = Object.fromEntries(
+    [...roster.home.players, ...roster.away.players].map((p) => [p.id, p.name]),
+  );
+  const [first, second] = [inn.strikerId, inn.nonStrikerId].sort((a, b) =>
+    (names[a] ?? a).localeCompare(names[b] ?? b),
+  ) as [string, string];
+  return {
+    runs: stand.runs,
+    balls: stand.balls,
+    names: [names[first] ?? 'Batter', names[second] ?? 'Batter'],
+  };
+}
+
+type XiEntry = {
+  team_id: string;
+  is_captain: boolean;
+  is_keeper: boolean;
+  players: { id: string; name: string };
+};
+
+/** One side's playing XI by name, the captain and keeper marked as on a team sheet. */
+export function playingXi(players: readonly XiEntry[], teamId: string): string[] {
+  return players
+    .filter((p) => p.team_id === teamId)
+    .sort((a, b) => a.players.name.localeCompare(b.players.name, undefined, { numeric: true }))
+    .map((p) => {
+      const marks = [p.is_captain && 'c', p.is_keeper && 'wk'].filter(Boolean);
+      return marks.length > 0 ? `${p.players.name} (${marks.join(', ')})` : p.players.name;
+    });
+}
+
+/**
+ * The table a match's viewers care about: its own group's, or for a knockout the latest table
+ * both teams played in. Null when there is none (a knockout-only tournament).
+ */
+export function tableFor(
+  tables: readonly GroupTable[],
+  fixture: { group_id: string | null; home_team_id: string; away_team_id: string },
+): GroupTable | null {
+  const own = tables.find((t) => t.groupId === fixture.group_id);
+  if (own) return own;
+  const has = (t: GroupTable, id: string) => t.rows.some((r) => r.teamId === id);
+  return (
+    tables.findLast((t) => has(t, fixture.home_team_id) && has(t, fixture.away_team_id)) ?? null
+  );
 }
