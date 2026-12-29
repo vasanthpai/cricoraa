@@ -141,3 +141,13 @@ html.overlay body {
 html.overlay {
   font-size: calc(100vw / 120);
 }
+
+/* The big screen at the ground: the same idea, solid, with a 1280-wide window at 16px. */
+html.screen {
+  font-size: calc(100vw / 80);
+}
+
+/* The printed poster and table card fill the sheet edge to edge. */
+@page {
+  margin: 0;
+}

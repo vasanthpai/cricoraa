@@ -193,6 +193,11 @@ export function TournamentView({
                   <Link to={`/tournaments/${t.id}/structure`} className="text-panel-brand">
                     Change structure
                   </Link>
+                  {t.visibility === 'public' && !t.hidden_pages && (
+                    <Link to={`/t/${t.slug}/poster`} className="text-panel-brand">
+                      QR poster
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

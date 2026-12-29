@@ -106,7 +106,7 @@ export function OverlaySetup({ matchId, tournament }: { matchId: string; tournam
   );
 }
 
-function Choice<T extends string>({
+export function Choice<T extends string>({
   legend,
   name,
   value,

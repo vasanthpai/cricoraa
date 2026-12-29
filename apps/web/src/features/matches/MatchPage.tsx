@@ -9,6 +9,7 @@ import { MatchBand } from '../live/MatchBand';
 import { matchContext } from '../live/match-band';
 import { MatchSide } from '../live/MatchSide';
 import { OverlaySetup } from '../overlay/OverlaySetup';
+import { ScreenSetup } from '../screen/ScreenSetup';
 import { ShareLiveLink } from '../live/ShareLiveLink';
 import { ShareSummary } from '../summary/ShareSummary';
 import { replay } from '@cricoraa/engine';
@@ -99,10 +100,13 @@ export function MatchPage() {
                 <ShareLiveLink matchId={match.data.id} text={`${home.name} v ${away.name}, live`} />
               </div>
               {(mine || asSupport) && (
-                <OverlaySetup
-                  matchId={match.data.id}
-                  tournament={match.data.tournament_id !== null}
-                />
+                <>
+                  <ScreenSetup matchId={match.data.id} />
+                  <OverlaySetup
+                    matchId={match.data.id}
+                    tournament={match.data.tournament_id !== null}
+                  />
+                </>
               )}
             </>
           ) : (

@@ -74,6 +74,19 @@ const router = createBrowserRouter([
         path: '/overlay/:matchId',
         lazy: page(() => import('./features/overlay/OverlayPage'), 'OverlayPage'),
       },
+      // A TV or projector at the ground, and the posters printed for it: no bar or footer.
+      {
+        path: '/screen/:matchId',
+        lazy: page(() => import('./features/screen/ScreenPage'), 'ScreenPage'),
+      },
+      {
+        path: '/m/:matchId/card',
+        lazy: page(() => import('./features/screen/Printables'), 'MatchCard'),
+      },
+      {
+        path: '/t/:slug/poster',
+        lazy: page(() => import('./features/screen/Printables'), 'TournamentPoster'),
+      },
       { path: '/privacy', lazy: page(() => import('./features/privacy/Privacy'), 'Privacy') },
       {
         path: '/account-deleted',
