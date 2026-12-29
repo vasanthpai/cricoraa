@@ -126,7 +126,8 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 
 [Plan](plans/growth-and-earning.md), [ADR 0024](adr/0024-growth-before-billing.md).
 
-- [ ] Streaming overlay for OBS: layouts, delay setting, big-moment banners
+- [x] Streaming overlay for OBS: layouts, delay setting, big-moment banners, wicket and new batter and bowler cards, innings break and result ([ADR 0029](adr/0029-streaming-overlay.md))
+- [ ] Streaming overlay, second step: setup screen with a preview, before the match (toss and XIs), partnership strip, points table, tournament figures on player cards
 - [ ] Player cards and milestone badges to share
 - [ ] Ground QR code poster and big-screen scoreboard
 - [x] Change history on the match page: a Changes tab, shown only when something changed, with toss, XI and support fixes and every ball edited or taken back
