@@ -145,6 +145,15 @@ export const TieDecisionEventSchema = z.object({
 });
 
 /**
+ * The player of the match (ADR 0032), named by the scorer once the match has a result. A later
+ * one replaces it; undo takes it back.
+ */
+export const PlayerOfMatchEventSchema = z.object({
+  type: z.literal('playerOfMatch'),
+  playerId: z.string().min(1),
+});
+
+/**
  * The umpire says the other batter is facing (a scorer can't see every crossing): swap the
  * ends without a delivery. Later balls record their striker, so replay checks the swap.
  */
@@ -166,6 +175,7 @@ export const ScoringEventSchema = z.discriminatedUnion('type', [
   SwapStrikeEventSchema,
   MatchAwardedEventSchema,
   TieDecisionEventSchema,
+  PlayerOfMatchEventSchema,
 ]);
 export type ScoringEvent = z.infer<typeof ScoringEventSchema>;
 export type ScoringEventInput = z.input<typeof ScoringEventSchema>;

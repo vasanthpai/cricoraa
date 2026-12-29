@@ -264,6 +264,27 @@ describe('editing an earlier ball', () => {
     );
   });
 
+  it('keeps the player of the match while the result stands, and drops it if the edit reopens', () => {
+    const chase = score([
+      ...([{ open: 'home' }, 1, 1, 1, 1, 1, 1] as Tap[]),
+      ...[2, 3, 4, 5].flatMap((n): Tap[] => [{ bowl: n % 2 ? 'a3' : 'a2' }, 0, 0, 0, 0, 0, 0]),
+      { open: 'away' },
+      6,
+      1,
+    ]);
+    const named = [...chase, parseMatchEvent({ type: 'playerOfMatch', playerId: 'a1' })];
+    const after = (index: number, runs: number) => {
+      const plan = ready(edit(named, index, (s) => ballEvent(s, runs, runs === 6)));
+      return stateOf([...named, plan.correction]);
+    };
+    // Target 7. The 1 was a 2: Tigers still win on that ball, so the award stands.
+    expect(after(chase.length - 1, 2).playerOfMatch).toBe('a1');
+    // The 6 was a 4: Tigers end on 5/0 and still need two, so the match is open again.
+    const reopened = after(chase.length - 2, 4);
+    expect(reopened.result).toBeNull();
+    expect(reopened.playerOfMatch).toBeUndefined();
+  });
+
   it('refuses a change it cannot repair, and says what to do', () => {
     const allOut = score([
       { open: 'home' },

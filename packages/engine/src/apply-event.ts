@@ -65,6 +65,13 @@ export function maxBalls(c: PlayingConditions): number | null {
  * `undo` and `correction` events are resolved by `replay`, never passed here.
  */
 export function applyEvent(state: MatchState, event: ScoringEvent): EngineResult<MatchState> {
+  if (event.type === 'playerOfMatch') {
+    // The one event that comes after the result: the award is part of the finished match.
+    if (state.result === null) {
+      return fail('noResultYet', 'The player of the match is named once the match has a result.');
+    }
+    return ok({ ...structuredClone(state), playerOfMatch: event.playerId });
+  }
   if (state.result !== null) {
     return fail('matchComplete', 'The match already has a result.');
   }

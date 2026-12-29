@@ -77,7 +77,7 @@ These are done in v0.2.x ([plan](plans/growth-and-earning.md#when-v01x-happens))
 
 - [x] Scoring screen gaps found by the robot: mid-over bowler change, retire and penalty between overs (#87, second half; rain and early finishes are done)
 - [ ] Charts: worm, Manhattan, partnerships, run rate, phase splits (#68)
-- [ ] Player of the match: impact score suggestion, scorer accepts or picks (#69)
+- [x] Player of the match: impact score suggestion, scorer accepts or picks (#69, [ADR 0032](adr/0032-player-of-the-match.md))
 - [ ] Kannada and Hindi: translation setup and first strings (#70)
 
 ## v0.2 League — additions

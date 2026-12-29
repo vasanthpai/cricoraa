@@ -1,6 +1,7 @@
 import type { MatchResult } from '@cricoraa/engine';
 import type { TeamSide } from '@cricoraa/schema';
 import type { BattingLine, BowlingLine, InningsCard } from '../scoring/scorecard';
+import { playerOfMatch } from '../live/match-band';
 import { resultText, type Roster } from '../scoring/session';
 
 /** One performer on the card, already written the way scorers write it. */
@@ -25,6 +26,8 @@ export type MatchSummary = {
   sides: [SideSummary, SideSummary];
   /** "Super over: Tigers 11/1, Lions 8/2", when one was played. */
   superOver: string | null;
+  /** "Player of the match: Lalit (Lions)", once the scorer has named one. */
+  playerOfMatch: string | null;
 };
 
 const TOP = 2;
@@ -50,10 +53,12 @@ export function matchSummary({
   roster,
   ground,
   date,
+  playerOfMatchId = null,
 }: {
   cards: InningsCard[];
   result: MatchResult | null;
   roster: Roster;
+  playerOfMatchId?: string | null;
   ground: string | null;
   date: string;
 }): MatchSummary {
@@ -80,6 +85,7 @@ export function matchSummary({
     };
   };
   const superOvers = cards.filter((card) => card.superOver !== null);
+  const award = playerOfMatch({ playerOfMatch: playerOfMatchId ?? undefined }, roster);
   return {
     heading: `${roster.home.name} v ${roster.away.name}`,
     status: result ? resultText(result, roster) : 'In progress',
@@ -94,5 +100,6 @@ export function matchSummary({
         : `Super over: ${superOvers
             .map((card) => `${roster[card.battingSide].name} ${card.runs}/${card.wickets}`)
             .join(', ')}`,
+    playerOfMatch: award ? `Player of the match: ${award.name} (${award.team})` : null,
   };
 }

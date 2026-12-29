@@ -50,6 +50,8 @@ function stepWords(e: ScoringEvent, state: MatchState | null, names: Names): str
       return 'the awarded result';
     case 'tieDecision':
       return 'how the tie was settled';
+    case 'playerOfMatch':
+      return `${name(e.playerId)} as player of the match`;
   }
 }
 

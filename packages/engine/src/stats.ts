@@ -6,7 +6,7 @@ import type {
   TournamentRules,
 } from '@cricoraa/schema';
 import { applyEvent, createMatch } from './apply-event';
-import { resolveEvents } from './replay';
+import { replay, resolveEvents } from './replay';
 import { fail, ok, type EngineResult, type InningsState, type MatchState } from './types';
 
 /** One match of a tournament, as the stats need it: replayed here from its events. */
@@ -436,6 +436,38 @@ function impactOf(p: PlayerStats, w: ImpactWeights, perBall: number): number {
   if (bowl.innings > 0) score += (bowl.legalBalls * perBall - bowl.runs) * w.runsSaved;
   score += field.catches * w.catch + field.runOuts * w.runOut + field.stumpings * w.stumping;
   return score;
+}
+
+/** A player in the player of the match suggestion (ADR 0032). */
+export interface PlayerOfMatchCandidate extends PlayerStats {
+  /** Played for the side that won. */
+  winner: boolean;
+  /** The impact, plus `weights.win` for the winning side: the suggestion's order. */
+  score: number;
+}
+
+/**
+ * Everyone who took part, best first, for the player of the match: the first is the
+ * suggestion. A tie or no result gives no one the win bonus.
+ */
+export function suggestPlayerOfMatch(
+  m: StatsMatch,
+  weights: ImpactWeights,
+): EngineResult<PlayerOfMatchCandidate[]> {
+  const stats = matchStats(m, weights);
+  if (!stats.ok) return stats;
+  const state = replay(m.conditions, m.events);
+  if (!state.ok) return state;
+  const result = state.value.result;
+  const winningTeam = result?.kind === 'win' ? m.teams[result.winner] : null;
+  return ok(
+    stats.value.players
+      .map((p) => {
+        const winner = p.teamId === winningTeam;
+        return { ...p, winner, score: p.impact + (winner ? weights.win : 0) };
+      })
+      .sort((a, b) => b.score - a.score),
+  );
 }
 
 /** Every player's figures across the tournament, and its records. Computed, never stored. */

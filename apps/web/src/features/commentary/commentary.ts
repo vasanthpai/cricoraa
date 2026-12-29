@@ -160,6 +160,8 @@ export function commentary(
         text: `${plural(event.runs, 'penalty run')} to ${roster[event.side].name}.`,
         score,
       });
+    } else if (event.type === 'playerOfMatch') {
+      add({ kind: 'info', text: `Player of the match: ${name(event.playerId)}.` });
     } else if (event.type === 'tieDecision' && event.decision !== 'tie') {
       add({
         kind: 'info',

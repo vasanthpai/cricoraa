@@ -140,6 +140,15 @@ export function planEdit(request: EditRequest): EditPlan {
     const event = tail[i]!;
     const inn = state.innings.at(-1)!;
 
+    if (event.type === 'playerOfMatch') {
+      // The award stands while the match still has a result; it goes if the edit reopens it.
+      if (state.result !== null) {
+        const r = apply(event);
+        if (!r.ok) return { kind: 'blocked', reason: `${r.error.message} ${UNDO_HINT}` };
+      }
+      continue;
+    }
+
     // The edit ended the match or this innings sooner: what followed is no longer needed.
     // Match-level events don't need an open innings.
     const innEvent =

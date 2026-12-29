@@ -152,6 +152,18 @@ describe('matchSummary', () => {
     expect(s.sides[1]!.batters[0]!.text).toBe('Tarun 30 (20)');
   });
 
+  it('names the player of the match once the scorer has', () => {
+    const named: Roster = {
+      ...roster,
+      away: { name: 'Tigers', players: [{ id: 'a1', name: 'Tarun' }] },
+    };
+    const args = { ...base, roster: named, cards: [lionsInnings, tigersInnings], result: null };
+    expect(matchSummary(args).playerOfMatch).toBeNull();
+    expect(matchSummary({ ...args, playerOfMatchId: 'a1' }).playerOfMatch).toBe(
+      'Player of the match: Tarun (Tigers)',
+    );
+  });
+
   it('says tied and no result, and leaves out a missing ground', () => {
     expect(
       matchSummary({

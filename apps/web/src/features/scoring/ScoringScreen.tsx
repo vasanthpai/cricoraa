@@ -1,6 +1,7 @@
 import { applyEvent, type MatchState } from '@cricoraa/engine';
 import type { BallEvent, DismissalKind, MatchEvent, TeamSide } from '@cricoraa/schema';
 import { useMemo, useState, type ReactNode } from 'react';
+import { PlayerOfMatchCard } from './PlayerOfMatchCard';
 import { TieSheet } from './TieSheet';
 import { Link, useParams } from 'react-router';
 import {
@@ -344,6 +345,15 @@ function Scorer({ session }: { session: ScoringSession }) {
         {step.kind === 'finished' && (
           <div className="bg-surface border-line rounded-card flex flex-col gap-3 border p-4 text-center">
             <p className="text-score text-xl font-bold">{resultText(step.result, roster)}</p>
+            {state.result !== null && (
+              <PlayerOfMatchCard
+                state={state}
+                events={events}
+                roster={roster}
+                tournamentId={match.tournament_id}
+                onPick={(event, message) => void record(event, message)}
+              />
+            )}
             <ShareSummary
               match={match}
               events={events}

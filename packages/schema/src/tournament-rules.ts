@@ -51,6 +51,11 @@ export const ImpactWeightsSchema = z
     catch: weight(8),
     runOut: weight(8),
     stumping: weight(12),
+    /**
+     * Added to each player of the winning side in the player of the match suggestion only: the
+     * most valuable player adds up the figures, not the wins.
+     */
+    win: weight(10),
   })
   .prefault({});
 export type ImpactWeights = z.infer<typeof ImpactWeightsSchema>;

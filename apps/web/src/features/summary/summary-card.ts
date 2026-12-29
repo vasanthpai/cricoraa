@@ -330,12 +330,10 @@ export function drawSummaryCard(canvas: HTMLCanvasElement, summary: MatchSummary
     minSize: 44,
     colour: summary.finished ? p.score : p.brand,
   });
-  if (summary.superOver) {
+  for (const line of [summary.superOver, summary.playerOfMatch]) {
+    if (!line) continue;
     ctx.fillStyle = p.inkMuted;
-    y = wrapText(ctx, summary.superOver, PAD + 36, y + 54, inner - 36, {
-      size: 32,
-      family: p.font,
-    });
+    y = wrapText(ctx, line, PAD + 36, y + 54, inner - 36, { size: 32, family: p.font });
   }
   y += 44;
 
