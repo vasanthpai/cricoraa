@@ -12,7 +12,7 @@ A team's colour is data from the database, not a design choice. It is only shown
 
 1. `packages/themes/src/tokens.css` defines the `--cr-*` variables for each theme in a `[data-theme='…']` block; a theme with two modes has a `[data-theme='…'][data-mode='light']` and a `[data-mode='dark']` block. Colours are `#rrggbb`; shape and type tokens are `radius-card`, `radius-button`, `radius-tab`, `button-cut`, `button-clip`, `button-focus-offset`, `panel-pad`, `heading-mark`, `font-sans`, `font-score`, `heading-case`, `heading-tracking`.
 2. `apps/web/src/styles.css` maps them to Tailwind utilities in `@theme inline`, adds `font-display` (display face and case) and `font-score` (display face with equal-width digits), gives every `h1` the display face and case and every `h2` the display face, and puts the theme's `heading-mark` (Broadcast's slanted bar) before each `h2` outside dialogs.
-3. Components use utilities only: `bg-surface`, `bg-surface-muted`, `text-ink`, `text-ink-muted`, `border-line`, `bg-brand`, `text-brand-ink`, `bg-accent`, `text-accent-ink`, `text-score`, `text-boundary`, `text-six`, `text-wicket`, `text-extra`, `text-fielder`, `text-bowler`, `bg-hero`, `text-hero-ink`, `text-hero-muted`, `text-hero-score`, `bg-tab-on`, `text-tab-on-ink`, `border-tab-on-line`, `bg-panel`, `text-panel-ink`, `text-panel-muted`, `text-panel-score`, `text-panel-brand`, `text-panel-extra`, `p-panel`, `cut`, `rounded-card`, `rounded-button`, `rounded-tab`, `font-display`, `font-score`.
+3. Components use utilities only: `bg-surface`, `bg-surface-muted`, `text-ink`, `text-ink-muted`, `border-line`, `bg-brand`, `text-brand-ink`, `bg-accent`, `text-accent-ink`, `text-score`, `text-boundary`, `text-six`, `text-wicket`, `text-extra`, `text-fielder`, `text-bowler`, `bg-hero`, `text-hero-ink`, `text-hero-muted`, `text-hero-score`, `bg-tab-on`, `text-tab-on-ink`, `border-tab-on-line`, `bg-panel`, `text-panel-ink`, `text-panel-muted`, `text-panel-score`, `text-panel-brand`, `text-panel-extra`, `p-panel`, `cut`, `rounded-card`, `rounded-button`, `rounded-tab`, `font-display`, `font-score`, and in charts `stroke-chart-home`, `fill-chart-away`, `bg-chart-home` and so on.
 4. `applyTheme(root, theme, mode)` sets `data-theme` and `data-mode`. A one-mode theme always gets its own mode; Broadcast gets the mode the person chose, or the phone's setting.
 5. Fonts are self-hosted from `@fontsource` (latin only, in `src/fonts.css`), so they work offline; a browser downloads only the active theme's files.
 
@@ -77,3 +77,7 @@ Add a `[data-theme='<id>']` block (or one per mode) to `tokens.css` with every t
 ## Screen skins
 
 For screens that need different layouts (the scoreboard first), each skin is a separate component receiving the same engine state. Skins never contain scoring logic.
+
+## Chart colours
+
+`chart-home` and `chart-away` colour the two sides in match charts (#68): blue `#1f4fe0` and orange `#e8590c` on the light themes, `#6b93ff` and `#e76624` on the dark ones. The pairs were checked for colour-blind readers (protan, deutan and tritan) against each theme's surface, and keep 3:1 contrast with it, a test checks that. Wickets are dots in `ink` with a `surface` ring, never red, which sits too close to orange. Lines and bars never carry meaning alone: every chart has a legend, its summary in words and a table view.

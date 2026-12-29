@@ -46,6 +46,8 @@
   --cr-panel-brand: #c8f53b;
   --cr-panel-extra: #e8c547;
   --cr-six: #4fd1c5;
+  --cr-chart-home: #6b93ff;
+  --cr-chart-away: #e76624;
   --cr-panel-four: #4fd1c5;
   --cr-panel-six: #4fd1c5;
   --cr-panel-wicket: #ff7a7a;
@@ -99,6 +101,8 @@
   --cr-panel-brand: #1f5e3b;
   --cr-panel-extra: #7d5200;
   --cr-six: #2f5d8a;
+  --cr-chart-home: #1f4fe0;
+  --cr-chart-away: #e8590c;
   --cr-panel-four: #2f5d8a;
   --cr-panel-six: #2f5d8a;
   --cr-panel-wicket: #8e2a2a;
@@ -152,6 +156,8 @@
   --cr-panel-brand: #1f4fe0;
   --cr-panel-extra: #a54b08;
   --cr-six: #1f4fe0;
+  --cr-chart-home: #1f4fe0;
+  --cr-chart-away: #e8590c;
   --cr-panel-four: #1f4fe0;
   --cr-panel-six: #1f4fe0;
   --cr-panel-wicket: #c62828;
@@ -230,6 +236,8 @@
   --cr-panel-brand: #ffd23f;
   --cr-panel-extra: #fdba74;
   --cr-six: #6d28d9;
+  --cr-chart-home: #1f4fe0;
+  --cr-chart-away: #e8590c;
   --cr-panel-four: #2dd4bf;
   --cr-panel-six: #c4b5fd;
   --cr-panel-wicket: #ff6b5e;
@@ -271,6 +279,8 @@
   --cr-panel-brand: #ffd23f;
   --cr-panel-extra: #fdba74;
   --cr-six: #c4b5fd;
+  --cr-chart-home: #6b93ff;
+  --cr-chart-away: #e76624;
   --cr-panel-four: #2dd4bf;
   --cr-panel-six: #c4b5fd;
   --cr-panel-wicket: #ff6b5e;

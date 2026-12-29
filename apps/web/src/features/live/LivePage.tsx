@@ -20,6 +20,7 @@ import { matchContext } from './match-band';
 import { MatchSide } from './MatchSide';
 import { ShareLiveLink } from './ShareLiveLink';
 import { useLiveMatch } from './use-live-match';
+import { matchCharts } from '../charts/charts';
 
 /** After this long without new balls, viewers are told when the score was last updated. */
 const STALE_MS = 2 * 60_000;
@@ -95,6 +96,14 @@ export function LivePage() {
                   changes={changes}
                   startOnCommentary
                   linkPlayers
+                  charts={
+                    state
+                      ? {
+                          innings: matchCharts(state.conditions, events, roster),
+                          ballsPerOver: state.conditions.ballsPerOver,
+                        }
+                      : undefined
+                  }
                 />
               </>
             )}

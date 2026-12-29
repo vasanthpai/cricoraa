@@ -23,6 +23,7 @@ import { useMatch } from './api';
 import { helpOpenUntil } from './fix-match';
 import { FixMatch } from './FixMatch';
 import { useAuth } from '../auth/auth-context';
+import { matchCharts } from '../charts/charts';
 
 /** A created match: rules, toss and XIs, the way into scoring, and the scorecard so far. */
 export function MatchPage() {
@@ -159,6 +160,14 @@ export function MatchPage() {
               startOnCommentary
               commentary={lines}
               changes={scoringChanges(parsed, events, roster)}
+              charts={
+                scored
+                  ? {
+                      innings: matchCharts(parsed, events, roster),
+                      ballsPerOver: parsed.ballsPerOver,
+                    }
+                  : undefined
+              }
             />
           </section>
           {state && (

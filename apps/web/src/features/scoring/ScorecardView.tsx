@@ -1,6 +1,8 @@
 import { parsePlayingConditions } from '@cricoraa/schema';
 import { useState } from 'react';
 import { Link } from 'react-router';
+import type { InningsChart } from '../charts/charts';
+import { MatchCharts } from '../charts/MatchCharts';
 import { CommentaryFeed } from '../commentary/CommentaryFeed';
 import type { CommentaryLine } from '../commentary/commentary';
 import type { MatchDetails } from '../matches/api';
@@ -11,7 +13,7 @@ import { ballStyle } from './describe-ball';
 import { extrasText, type InningsCard } from './scorecard';
 import type { DismissalPart } from './session';
 
-type Tab = 'card' | 'comms' | 'overs' | 'squads' | 'info' | 'changes';
+type Tab = 'card' | 'comms' | 'overs' | 'charts' | 'squads' | 'info' | 'changes';
 
 /**
  * The scorecard (one collapsible section per innings, the latest first and open), the overs,
@@ -26,6 +28,7 @@ export function ScorecardView({
   startOnCommentary = false,
   linkPlayers = false,
   changes = [],
+  charts,
 }: {
   cards: InningsCard[];
   /** When given, balls in the Overs tab can be tapped to edit them (by event position). */
@@ -40,6 +43,8 @@ export function ScorecardView({
   linkPlayers?: boolean;
   /** Balls edited or taken back while scoring; with the match's own fixes, the Changes tab. */
   changes?: ScoringChange[];
+  /** Adds the Charts tab (#68), after Overs. */
+  charts?: { innings: InningsChart[]; ballsPerOver: number };
 }) {
   const [tab, setTab] = useState<Tab>(startOnCommentary && commentary ? 'comms' : 'card');
   // Innings the viewer opened or closed; the rest follow the default (only the latest open).
@@ -52,6 +57,7 @@ export function ScorecardView({
     ...(commentary ? ([['comms', 'Commentary']] as [Tab, string][]) : []),
     ['card', 'Scorecard'],
     ['overs', 'Overs'],
+    ...(charts ? ([['charts', 'Charts']] as [Tab, string][]) : []),
     ...(match
       ? ([
           ['squads', 'Squads'],
@@ -115,6 +121,9 @@ export function ScorecardView({
         ))}
 
       {tab === 'comms' && commentary && <CommentaryFeed lines={commentary} />}
+      {tab === 'charts' && charts && (
+        <MatchCharts innings={charts.innings} ballsPerOver={charts.ballsPerOver} />
+      )}
       {tab === 'squads' && match && <Squads match={match} />}
       {tab === 'info' && match && <Info match={match} />}
       {tab === 'changes' && match && <Changes match={match} changes={changes} />}
