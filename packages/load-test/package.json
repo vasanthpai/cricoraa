@@ -11,7 +11,7 @@
   "dependencies": {
     "@cricoraa/engine": "workspace:*",
     "@cricoraa/schema": "workspace:*",
-    "@supabase/supabase-js": "^2.120.0"
+    "@supabase/supabase-js": "^2.121.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
