@@ -42,6 +42,7 @@ const player = (over: Partial<PlayerStats> = {}): PlayerStats => ({
     best: { wickets: 2, runs: 18 },
     threeWickets: 0,
     fiveWickets: 0,
+    hatTricks: 0,
   },
   fielding: { catches: 2, runOuts: 1, stumpings: 0, keeperCatches: 0 },
   impact: 148.6,

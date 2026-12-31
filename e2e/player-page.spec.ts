@@ -50,6 +50,27 @@ test('a player page: details, team, career figures and recent form, for anyone',
   }).toPass();
   await check(page);
 
+  // Badges still to earn, and a season card to share in either size.
+  const badges = page.getByRole('region', { name: 'Badges' });
+  await expect(badges).toContainText('0 of 9 earned');
+  await expect(badges).toContainText('First fifty');
+  await expect(badges).toContainText('Best so far 10');
+  await page
+    .getByRole('region', { name: 'Cards to share' })
+    .getByRole('button', { name: /Season \d{4}/ })
+    .click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByRole('img', { name: /Lalit: Season \d{4}/ })).toBeVisible();
+  await sheet.getByRole('button', { name: 'Square 1:1' }).click();
+  await expect(sheet.getByRole('button', { name: 'Square 1:1' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  const square = sheet.getByRole('img', { name: /Lalit: Season \d{4}/ });
+  await expect(square).toBeVisible();
+  expect(await square.evaluate((img: HTMLImageElement) => img.naturalHeight)).toBe(1080);
+  await sheet.getByRole('button', { name: 'Close' }).click();
+
   // Signed out, on another phone: the match is public, so the figures are the same.
   const viewer = await (await browser.newContext()).newPage();
   await viewer.goto(new URL(playerUrl).pathname);

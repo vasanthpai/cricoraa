@@ -37,6 +37,7 @@ export {
   battingAverage,
   bowlingAverage,
   bowlingStrikeRate,
+  addPlayerStats,
   careerStats,
   economy,
   leaderboard,

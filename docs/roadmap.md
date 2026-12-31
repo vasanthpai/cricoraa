@@ -128,7 +128,7 @@ Tournaments, fixtures, the points table, the match calculator ("win by X runs or
 
 - [x] Streaming overlay for OBS: layouts, delay setting, big-moment banners, wicket and new batter and bowler cards, innings break and result ([ADR 0029](adr/0029-streaming-overlay.md))
 - [x] Streaming overlay, second step: setup screen with a preview, before the match (toss and XIs), partnership strip, points table, tournament figures on player cards
-- [ ] Player cards and milestone badges to share
+- [x] Player cards and milestone badges to share: nine badges on the player page, milestone and season cards in story and square sizes ([ADR 0033](adr/0033-player-cards-and-badges.md))
 - [x] Ground QR code poster and big-screen scoreboard: two layouts, moments, an A4 tournament poster and a scorer’s table card ([ADR 0031](adr/0031-big-screen-and-ground-qr.md))
 - [x] Scorer settles a tie: super over, tie or coin toss; "Award the match" when ending early; "When scores are level" in setup ([ADR 0030](adr/0030-the-scorer-settles-a-tie.md))
 - [x] Change history on the match page: a Changes tab, shown only when something changed, with toss, XI and support fixes and every ball edited or taken back
