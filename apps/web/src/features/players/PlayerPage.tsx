@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router';
 import { PublicFooter } from '../../components/PublicFooter';
 import { PAGE } from '../../components/page';
 import { TeamBadge } from '../../components/TeamBadge';
+import { PlayerCards } from '../cards/PlayerCards';
 import { PLAYER_ROLES, playerDetailsText } from '../teams/team-form';
 import { usePlayerPage } from './api';
 import {
@@ -142,6 +143,14 @@ export function PlayerPage() {
             {fielding && <FigureTable title="Fielding" figures={fielding} />}
           </div>
           <div className="flex flex-col gap-5">
+            <PlayerCards
+              player={{
+                name: player.name,
+                initials: initials(player.name),
+                details: [role, details].filter(Boolean).join(' · ') || null,
+              }}
+              appearances={appearances}
+            />
             <section aria-label="Recent form" className="flex flex-col gap-2">
               <h2 className="font-semibold">Recent form</h2>
               <FormChart appearances={appearances.slice(0, RECENT)} />

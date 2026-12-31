@@ -7,6 +7,7 @@ import {
   strikeRate,
   type PlayerStats,
 } from '@cricoraa/engine';
+import type { PlayerBalls } from '../cards/balls';
 
 /** One match the player took part in, newest first on the page. */
 export type Appearance = {
@@ -14,9 +15,17 @@ export type Appearance = {
   /** When it was played (scheduled time, else when it was created). */
   playedAt: string;
   opponent: string;
+  /** The player's own team in that match. */
+  team: string;
   tournament: string | null;
   ballsPerOver: number;
   figures: PlayerStats;
+  /** "Lions won by 25 runs"; null until the match has a result. */
+  result: string | null;
+  /** The scorer named this player the player of the match. */
+  playerOfMatch: boolean;
+  /** Every ball faced and bowled, for player cards; kept only for a match with a milestone. */
+  balls: PlayerBalls | null;
 };
 
 const one = (n: number | null) => (n === null ? '–' : n.toFixed(1));

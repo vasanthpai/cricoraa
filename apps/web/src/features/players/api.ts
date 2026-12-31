@@ -2,6 +2,8 @@ import { careerStats, type MatchState, type PlayerStats, type StatsMatch } from 
 import { getTournamentRulesPreset, parseMatchEvent, type MatchEvent } from '@cricoraa/schema';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '../../lib/supabase';
+import { playerBalls } from '../cards/balls';
+import { resultText } from '../scoring/result-text';
 import { allPages } from '../tournaments/stats-api';
 import type { Appearance } from './career';
 
@@ -144,14 +146,28 @@ export function usePlayerPage(playerId: string) {
         const figures = byMatch.get(m.id);
         if (!figures) return [];
         const home = row.team_id === m.home_team_id;
+        const names = {
+          home: { name: m.home?.name ?? 'Home' },
+          away: { name: m.away?.name ?? 'Away' },
+        };
+        const playerOfMatch = !!state!.playerOfMatch && ids.includes(state!.playerOfMatch);
+        // Only a match with something to put on a player card keeps its balls.
+        const milestone =
+          playerOfMatch ||
+          figures.batting.fifties + figures.batting.hundreds > 0 ||
+          figures.bowling.fiveWickets + figures.bowling.hatTricks > 0;
         return [
           {
             matchId: m.id,
             playedAt,
-            opponent: (home ? m.away?.name : m.home?.name) ?? 'Opponent',
+            opponent: (home ? names.away : names.home).name,
+            team: (home ? names.home : names.away).name,
             tournament: m.tournaments?.name ?? null,
             ballsPerOver: state!.conditions.ballsPerOver,
             figures,
+            result: state!.result ? resultText(state!.result, names) : null,
+            playerOfMatch,
+            balls: milestone ? playerBalls(state!.conditions, events.get(m.id) ?? [], ids) : null,
           },
         ];
       });

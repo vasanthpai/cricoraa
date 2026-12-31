@@ -35,7 +35,13 @@ export type TelemetryEvents = {
   };
   share_clicked: {
     what:
-      'liveLink' | 'summaryCard' | 'tournamentLink' | 'tournamentCard' | 'inviteLink' | 'blogPost';
+      | 'liveLink'
+      | 'summaryCard'
+      | 'tournamentLink'
+      | 'tournamentCard'
+      | 'playerCard'
+      | 'inviteLink'
+      | 'blogPost';
   };
 };
 
