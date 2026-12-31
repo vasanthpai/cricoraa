@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getTournamentRulesPreset, parseMatchEvent, type MatchEventInput } from '@cricoraa/schema';
 import {
+  addPlayerStats,
   battingAverage,
   careerStats,
   economy,
@@ -13,7 +14,7 @@ import {
   type PlayerStats,
   type StatsMatch,
 } from '../src/stats';
-import { batterIn, bowled, bowler, conditions, dot, repeat, runs, start } from './helpers';
+import { batterIn, bowled, bowler, conditions, dot, repeat, runs, start, wide } from './helpers';
 
 const weights = getTournamentRulesPreset('standard').awards.impact;
 /** Two overs a side, three players a side (all out at two wickets), no bowling limit. */
@@ -163,6 +164,7 @@ describe('tournamentStats: bowling and fielding', () => {
       best: { wickets: 1, runs: 0 },
       threeWickets: 0,
       fiveWickets: 0,
+      hatTricks: 0,
     });
     expect(player('a1').bowling).toMatchObject({
       legalBalls: 6,
@@ -191,6 +193,63 @@ describe('tournamentStats: bowling and fielding', () => {
     });
     expect(player('h1').fielding).toMatchObject({ stumpings: 1, catches: 0 });
     expect(player('a1').fielding).toMatchObject({ runOuts: 1 });
+  });
+});
+
+describe('matchStats: hat-tricks', () => {
+  /*
+   * Lions (h1–h8) bat for three overs.
+   *   Over 1, a1: four dots, then h1 and h3 bowled with the last two balls.
+   *   Over 2, a2: h2 and h5 bowled, h6 run out, h7 bowled, two dots. Three wickets for a2,
+   *   but the run out in between breaks the run.
+   *   Over 3, a1: a wide, then h4 bowled: a1's third wicket in three deliveries, across his
+   *   overs. The wide doesn't count as a delivery that breaks it. Lions all out.
+   */
+  const longer = conditions('t5', {
+    oversPerInnings: 3,
+    playersPerSide: 8,
+    maxOversPerBowler: null,
+  });
+  const m3: StatsMatch = {
+    id: 'm3',
+    teams: { home: 'Lions', away: 'Tigers' },
+    conditions: longer,
+    events: [
+      start('home', 'h1', 'h2', 'a1'),
+      ...repeat(4, dot),
+      bowled('h1'),
+      batterIn('h3'),
+      bowled('h3'),
+      batterIn('h4'),
+      bowler('a2'),
+      bowled('h2'),
+      batterIn('h5'),
+      bowled('h5'),
+      batterIn('h6'),
+      wicket('runOut', 'h6', 'a1'),
+      batterIn('h7'),
+      bowled('h7'),
+      batterIn('h8'),
+      dot(),
+      dot(),
+      bowler('a1'),
+      wide(),
+      bowled('h4'),
+    ].map(parseMatchEvent),
+  };
+
+  function figures(id: string) {
+    const r = matchStats(m3, weights);
+    if (!r.ok) throw new Error(r.error.message);
+    return r.value.players.find((p) => p.playerId === id)!.bowling;
+  }
+
+  it('counts three wickets in a row by one bowler, across his overs and past a wide', () => {
+    expect(figures('a1')).toMatchObject({ wickets: 3, hatTricks: 1 });
+  });
+
+  it('does not count three wickets broken by a ball without one', () => {
+    expect(figures('a2')).toMatchObject({ wickets: 3, hatTricks: 0 });
   });
 });
 
@@ -364,6 +423,12 @@ describe('careerStats', () => {
     expect(c.matches[0]!.figures.batting).toMatchObject({ runs: 11, balls: 9, notOuts: 1 });
     expect(c.matches[1]!.figures.batting).toMatchObject({ runs: 0, ducks: 1 });
     expect(c.matches[1]!.figures.fielding).toMatchObject({ stumpings: 1, keeperCatches: 0 });
+  });
+
+  it('adds two matches’ figures the same way, for a season', () => {
+    const c = career([m1, m2], ['a1']);
+    const [first, second] = c.matches.map((m) => m.figures);
+    expect(addPlayerStats(first!, second!)).toEqual(c.career);
   });
 
   it('puts together one person’s records: the same account in different teams', () => {

@@ -54,6 +54,12 @@ export interface BowlingFigures {
   /** Innings of 3 or 4 wickets; five or more count in `fiveWickets` only. */
   threeWickets: number;
   fiveWickets: number;
+  /**
+   * Wickets credited to the bowler with three of their deliveries in a row in one innings, across
+   * their overs. A wide or no-ball without a wicket doesn't break the run; a legal ball without
+   * one does (a run out included). Four in a row is still one.
+   */
+  hatTricks: number;
 }
 
 export interface FieldingFigures {
@@ -147,6 +153,7 @@ const emptyBowling = (): BowlingFigures => ({
   best: null,
   threeWickets: 0,
   fiveWickets: 0,
+  hatTricks: 0,
 });
 const emptyFielding = (): FieldingFigures => ({
   catches: 0,
@@ -184,6 +191,7 @@ const betterFigures = (
 interface BallByBall {
   dotBalls: Map<string, number>;
   maidens: Map<string, number>;
+  hatTricks: Map<string, number>;
   /** Balls each batter took to reach 50, per innings index. */
   fifties: Map<string, number>[];
   /** Best partnership per innings index. */
@@ -197,11 +205,14 @@ function replayBallByBall(m: StatsMatch): EngineResult<{ state: MatchState; ball
   const balls: BallByBall = {
     dotBalls: new Map(),
     maidens: new Map(),
+    hatTricks: new Map(),
     fifties: [],
     partnerships: [],
   };
   const add = (map: Map<string, number>, id: string) => map.set(id, (map.get(id) ?? 0) + 1);
   const overs: ({ bowlerId: string; runs: number; legal: number } | null)[] = [];
+  // Wickets in a row for each bowler, per innings.
+  const streaks: Map<string, number>[] = [];
   const current: ({
     key: string;
     runs: number;
@@ -226,6 +237,13 @@ function replayBallByBall(m: StatsMatch): EngineResult<{ state: MatchState; ball
     if (bowlerId) {
       const conceded = now.bowlers[bowlerId]!.runs - (was.bowlers[bowlerId]?.runs ?? 0);
       if (legal === 1 && conceded === 0) add(balls.dotBalls, bowlerId);
+      const streak = (streaks[index] ??= new Map());
+      const credited = now.bowlers[bowlerId]!.wickets > (was.bowlers[bowlerId]?.wickets ?? 0);
+      if (credited) {
+        const run = (streak.get(bowlerId) ?? 0) + 1;
+        streak.set(bowlerId, run);
+        if (run === 3) add(balls.hatTricks, bowlerId);
+      } else if (legal === 1) streak.set(bowlerId, 0);
       // A maiden is a whole over by one bowler: a change mid-over starts afresh.
       let over = overs[index];
       if (!over || over.bowlerId !== bowlerId) over = { bowlerId, runs: 0, legal: 0 };
@@ -386,6 +404,7 @@ export function matchStats(m: StatsMatch, weights: ImpactWeights): EngineResult<
   }
   for (const [id, count] of balls.dotBalls) players.get(id)!.bowling.dotBalls += count;
   for (const [id, count] of balls.maidens) players.get(id)!.bowling.maidens += count;
+  for (const [id, count] of balls.hatTricks) players.get(id)!.bowling.hatTricks += count;
 
   const result = state.result;
   if (result?.kind === 'win') {
@@ -528,6 +547,13 @@ export function careerStats(
   }
   return ok({ career, matches: played });
 }
+
+/**
+ * Two sets of one player's figures added up, as a career adds its matches: the best score and
+ * best figures are the better of the two, and the team is the later one's. Player cards use it
+ * for a season.
+ */
+export const addPlayerStats = (a: PlayerStats, b: PlayerStats): PlayerStats => combine(a, b);
 
 function combine(a: PlayerStats, b: PlayerStats): PlayerStats {
   const sum = <T extends object>(x: T, y: T, skip: (keyof T)[]): T => {

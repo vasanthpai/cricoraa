@@ -48,6 +48,7 @@ const figures = (over: {
     best: null,
     threeWickets: 0,
     fiveWickets: 0,
+    hatTricks: 0,
     ...over.bowling,
   },
   fielding: { catches: 0, runOuts: 0, stumpings: 0, keeperCatches: 0, ...over.fielding },
@@ -150,9 +151,13 @@ describe('form bars', () => {
     matchId: id,
     playedAt: '2026-12-01T10:00:00Z',
     opponent: 'Tigers',
+    team: 'Lions',
     tournament: null,
     ballsPerOver: 6,
     figures: figures({ batting }),
+    result: null,
+    playerOfMatch: false,
+    balls: null,
   });
 
   it('scales the runs to the best score and marks not outs', () => {
