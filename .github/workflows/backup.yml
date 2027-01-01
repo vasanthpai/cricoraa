@@ -120,7 +120,7 @@ jobs:
           rm -rf copy names.txt
           ls -lh "cricoraa-production-$day.tar.gz.age"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cricoraa-production-${{ env.DAY }}
           path: cricoraa-production-${{ env.DAY }}.tar.gz.age
